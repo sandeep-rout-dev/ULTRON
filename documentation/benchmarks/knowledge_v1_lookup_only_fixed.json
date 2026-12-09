@@ -1,0 +1,1484 @@
+{
+ "mode": "lookup only",
+ "test": "knowledge_test_v1.json",
+ "evaluated": "2026-12-09 17:22:28",
+ "total": {
+  "correct": 65,
+  "total": 100,
+  "percent": 65.0
+ },
+ "tasks": {
+  "capital": {
+   "correct": 19,
+   "looked_up": 20,
+   "total": 20
+  },
+  "space and science": {
+   "correct": 10,
+   "looked_up": 20,
+   "total": 20
+  },
+  "people": {
+   "correct": 12,
+   "looked_up": 20,
+   "total": 20
+  },
+  "places": {
+   "correct": 7,
+   "looked_up": 15,
+   "total": 15
+  },
+  "history": {
+   "correct": 5,
+   "looked_up": 10,
+   "total": 10
+  },
+  "things": {
+   "correct": 12,
+   "looked_up": 15,
+   "total": 15
+  }
+ },
+ "answers": [
+  {
+   "task": "capital",
+   "question": "What is the capital of Japan?",
+   "expect": {
+    "any": [
+     "Tokyo"
+    ]
+   },
+   "calls": [
+    "lookup: What is the capital of Japan?"
+   ],
+   "output": "Capital of Japan: The capital of Japan is Tokyo.",
+   "correct": true
+  },
+  {
+   "task": "capital",
+   "question": "Which city is the capital of France?",
+   "expect": {
+    "any": [
+     "Paris"
+    ]
+   },
+   "calls": [
+    "lookup: Which city is the capital of France?"
+   ],
+   "output": "Capital of France: The capital of France is Paris.",
+   "correct": true
+  },
+  {
+   "task": "capital",
+   "question": "Tell me the capital of Italy.",
+   "expect": {
+    "any": [
+     "Rome"
+    ]
+   },
+   "calls": [
+    "lookup: Tell me the capital of Italy."
+   ],
+   "output": "Italy: The capital of Italy is Rome.",
+   "correct": true
+  },
+  {
+   "task": "capital",
+   "question": "What's Germany's capital?",
+   "expect": {
+    "any": [
+     "Berlin"
+    ]
+   },
+   "calls": [
+    "lookup: What's Germany's capital?"
+   ],
+   "output": "Germany: The capital of Germany is Berlin.",
+   "correct": true
+  },
+  {
+   "task": "capital",
+   "question": "capital of spain",
+   "expect": {
+    "any": [
+     "Madrid"
+    ]
+   },
+   "calls": [
+    "lookup: capital of spain"
+   ],
+   "output": "Spain: The capital of Spain is Madrid.",
+   "correct": true
+  },
+  {
+   "task": "capital",
+   "question": "Which city is Egypt's capital?",
+   "expect": {
+    "any": [
+     "Cairo"
+    ]
+   },
+   "calls": [
+    "lookup: Which city is Egypt's capital?"
+   ],
+   "output": "Egypt: Cairo is the capital, largest city, and most important cultural center, while Alexandria is the second-largest city and an important hub of industry and tourism.",
+   "correct": true
+  },
+  {
+   "task": "capital",
+   "question": "Do you know the capital of Russia?",
+   "expect": {
+    "any": [
+     "Moscow"
+    ]
+   },
+   "calls": [
+    "lookup: Do you know the capital of Russia?"
+   ],
+   "output": "Russia: The capital of Russia is Moscow.",
+   "correct": true
+  },
+  {
+   "task": "capital",
+   "question": "What is the capital city of Canada?",
+   "expect": {
+    "any": [
+     "Ottawa"
+    ]
+   },
+   "calls": [
+    "lookup: What is the capital city of Canada?"
+   ],
+   "output": "Canada: The capital of Canada is Ottawa.",
+   "correct": true
+  },
+  {
+   "task": "capital",
+   "question": "Name the capital of Australia.",
+   "expect": {
+    "any": [
+     "Canberra"
+    ]
+   },
+   "calls": [
+    "lookup: Name the capital of Australia."
+   ],
+   "output": "Australia: The capital of Australia is Canberra.",
+   "correct": true
+  },
+  {
+   "task": "capital",
+   "question": "What city is the capital of India?",
+   "expect": {
+    "any": [
+     "New Delhi",
+     "Delhi"
+    ]
+   },
+   "calls": [
+    "lookup: What city is the capital of India?"
+   ],
+   "output": "India: The capital of India is New Delhi.",
+   "correct": true
+  },
+  {
+   "task": "capital",
+   "question": "Where is the government of Kenya based? Which city?",
+   "expect": {
+    "any": [
+     "Nairobi"
+    ]
+   },
+   "calls": [
+    "lookup: Where is the government of Kenya based? Which city?"
+   ],
+   "output": "Kenya: The largest city of Kenya is Nairobi.",
+   "correct": true
+  },
+  {
+   "task": "capital",
+   "question": "What is the capital of Brazil?",
+   "expect": {
+    "any": [
+     "Brasília",
+     "Brasilia"
+    ]
+   },
+   "calls": [
+    "lookup: What is the capital of Brazil?"
+   ],
+   "output": "Capitals of Brazil: The capital of Brazil is Brasília, a planned city that was built to be the capital of the country.",
+   "correct": true
+  },
+  {
+   "task": "capital",
+   "question": "Which city is the capital of Argentina?",
+   "expect": {
+    "any": [
+     "Buenos Aires"
+    ]
+   },
+   "calls": [
+    "lookup: Which city is the capital of Argentina?"
+   ],
+   "output": "Argentina: In eastern Argentina is Buenos Aires, the capital of Argentina, it is also one of the largest cities in the world.",
+   "correct": true
+  },
+  {
+   "task": "capital",
+   "question": "capital of norway?",
+   "expect": {
+    "any": [
+     "Oslo"
+    ]
+   },
+   "calls": [
+    "lookup: capital of norway?"
+   ],
+   "output": "Norway: The capital of Norway is Oslo.",
+   "correct": true
+  },
+  {
+   "task": "capital",
+   "question": "What is Greece's capital city?",
+   "expect": {
+    "any": [
+     "Athens"
+    ]
+   },
+   "calls": [
+    "lookup: What is Greece's capital city?"
+   ],
+   "output": "Greece: Its capital city is Athens.",
+   "correct": true
+  },
+  {
+   "task": "capital",
+   "question": "Tell me the capital of Thailand",
+   "expect": {
+    "any": [
+     "Bangkok"
+    ]
+   },
+   "calls": [
+    "lookup: Tell me the capital of Thailand"
+   ],
+   "output": "Thailand: Thailand ( or ;, ), officially the Kingdom of Thailand (, ; ), is a country in Southeast Asia.",
+   "correct": false
+  },
+  {
+   "task": "capital",
+   "question": "What's the capital of Peru?",
+   "expect": {
+    "any": [
+     "Lima"
+    ]
+   },
+   "calls": [
+    "lookup: What's the capital of Peru?"
+   ],
+   "output": "Peru: The capital of Peru is Lima.",
+   "correct": true
+  },
+  {
+   "task": "capital",
+   "question": "Which city is the capital of Portugal?",
+   "expect": {
+    "any": [
+     "Lisbon"
+    ]
+   },
+   "calls": [
+    "lookup: Which city is the capital of Portugal?"
+   ],
+   "output": "Portugal: Its capital city is Lisbon.",
+   "correct": true
+  },
+  {
+   "task": "capital",
+   "question": "What is the capital of South Korea?",
+   "expect": {
+    "any": [
+     "Seoul"
+    ]
+   },
+   "calls": [
+    "lookup: What is the capital of South Korea?"
+   ],
+   "output": "South Korea: The capital of South Korea is Seoul, South Korea.",
+   "correct": true
+  },
+  {
+   "task": "capital",
+   "question": "Name Sweden's capital.",
+   "expect": {
+    "any": [
+     "Stockholm"
+    ]
+   },
+   "calls": [
+    "lookup: Name Sweden's capital."
+   ],
+   "output": "Sweden: The capital of Sweden is Stockholm.",
+   "correct": true
+  },
+  {
+   "task": "space and science",
+   "question": "What is the largest planet in the Solar System?",
+   "expect": {
+    "any": [
+     "Jupiter"
+    ]
+   },
+   "calls": [
+    "lookup: What is the largest planet in the Solar System?"
+   ],
+   "output": "Planet: Jupiter is the biggest planet in the Solar System, while the smallest planet in the Solar System is Mercury.",
+   "correct": true
+  },
+  {
+   "task": "space and science",
+   "question": "Which planet is closest to the Sun?",
+   "expect": {
+    "any": [
+     "Mercury"
+    ]
+   },
+   "calls": [
+    "lookup: Which planet is closest to the Sun?"
+   ],
+   "output": "Mercury (planet): It is also the closest planet to the Sun.",
+   "correct": true
+  },
+  {
+   "task": "space and science",
+   "question": "Which planet is known as the Red Planet?",
+   "expect": {
+    "any": [
+     "Mars"
+    ]
+   },
+   "calls": [
+    "lookup: Which planet is known as the Red Planet?"
+   ],
+   "output": "Mars: Mars, also known as The Red Planet, is the fourth planet from the Sun and the second-smallest planet in the Solar System, after Mercury.",
+   "correct": true
+  },
+  {
+   "task": "space and science",
+   "question": "What does the Earth orbit?",
+   "expect": {
+    "any": [
+     "Sun"
+    ]
+   },
+   "calls": [
+    "lookup: What does the Earth orbit?"
+   ],
+   "output": "Orbit: For instance: “The earth orbits around the Sun.” The word ‘revolves’ has the same meaning, but 'rotates' is the spin of the object.",
+   "correct": true
+  },
+  {
+   "task": "space and science",
+   "question": "What is the natural satellite of the Earth called?",
+   "expect": {
+    "any": [
+     "Moon"
+    ]
+   },
+   "calls": [
+    "lookup: What is the natural satellite of the Earth called?"
+   ],
+   "output": "Natural satellite: The Earth has only one moon.",
+   "correct": true
+  },
+  {
+   "task": "space and science",
+   "question": "What is water made of?",
+   "expect": {
+    "any": [
+     "hydrogen"
+    ]
+   },
+   "calls": [
+    "lookup: What is water made of?"
+   ],
+   "output": "Water: Water is a simple chemical compound made of two hydrogen atoms and one oxygen atom.",
+   "correct": true
+  },
+  {
+   "task": "space and science",
+   "question": "What gas do plants take in from the air?",
+   "expect": {
+    "any": [
+     "carbon dioxide"
+    ]
+   },
+   "calls": [
+    "lookup: What gas do plants take in from the air?"
+   ],
+   "output": "Cyclonic separation: Cyclonic separation is a process to take out all of the unwanted particles from air, gas, or steam.",
+   "correct": false
+  },
+  {
+   "task": "space and science",
+   "question": "What is the chemical symbol for gold?",
+   "expect": {
+    "any": [
+     "Au"
+    ]
+   },
+   "calls": [
+    "lookup: What is the chemical symbol for gold?"
+   ],
+   "output": "Chemical symbol: A chemical symbol is the shortform of the name of an element.",
+   "correct": false
+  },
+  {
+   "task": "space and science",
+   "question": "What is the hardest natural material?",
+   "expect": {
+    "any": [
+     "diamond"
+    ]
+   },
+   "calls": [
+    "lookup: What is the hardest natural material?"
+   ],
+   "output": "Tungsten carbide: Tungsten carbide is one of the hardest known materials.",
+   "correct": false
+  },
+  {
+   "task": "space and science",
+   "question": "At what temperature does water boil in Celsius?",
+   "expect": {
+    "any": [
+     "100"
+    ]
+   },
+   "calls": [
+    "lookup: At what temperature does water boil in Celsius?"
+   ],
+   "output": "Celsius: (Water boils at a lower temperature at higher altitudes.) 1 °C is therefore a hundredth of that difference.",
+   "correct": false
+  },
+  {
+   "task": "space and science",
+   "question": "What is the center of an atom called?",
+   "expect": {
+    "any": [
+     "nucleus"
+    ]
+   },
+   "calls": [
+    "lookup: What is the center of an atom called?"
+   ],
+   "output": "Atom: An atom is an extremely small piece of matter.",
+   "correct": false
+  },
+  {
+   "task": "space and science",
+   "question": "Which organ pumps blood around the body?",
+   "expect": {
+    "any": [
+     "heart"
+    ]
+   },
+   "calls": [
+    "lookup: Which organ pumps blood around the body?"
+   ],
+   "output": "Coronary artery disease: The heart pumps blood full of oxygen and nutrients through the arteries, working with the lungs to get it to different parts of the body.",
+   "correct": true
+  },
+  {
+   "task": "space and science",
+   "question": "How many legs does a spider have?",
+   "expect": {
+    "any": [
+     "eight",
+     "8"
+    ]
+   },
+   "calls": [
+    "lookup: How many legs does a spider have?"
+   ],
+   "output": "Spider: They have eight legs, and mouthparts (chelicerae) with fangs that inject venom.",
+   "correct": true
+  },
+  {
+   "task": "space and science",
+   "question": "What is the biggest ocean on Earth?",
+   "expect": {
+    "any": [
+     "Pacific"
+    ]
+   },
+   "calls": [
+    "lookup: What is the biggest ocean on Earth?"
+   ],
+   "output": "Ocean: Oceans (or marine) cover 70% of Earth.",
+   "correct": false
+  },
+  {
+   "task": "space and science",
+   "question": "What is the closest star to the Earth?",
+   "expect": {
+    "any": [
+     "Sun"
+    ]
+   },
+   "calls": [
+    "lookup: What is the closest star to the Earth?"
+   ],
+   "output": "Red dwarf: The closest star to the Earth is named Proxima Centauri.",
+   "correct": false
+  },
+  {
+   "task": "space and science",
+   "question": "What force pulls things toward the ground?",
+   "expect": {
+    "any": [
+     "gravity"
+    ]
+   },
+   "calls": [
+    "lookup: What force pulls things toward the ground?"
+   ],
+   "output": "Roller coaster: Scientifically, a roller coaster works because of gravity, a force that pulls things down to the ground.",
+   "correct": true
+  },
+  {
+   "task": "space and science",
+   "question": "Which planet has the most famous rings?",
+   "expect": {
+    "any": [
+     "Saturn"
+    ]
+   },
+   "calls": [
+    "lookup: Which planet has the most famous rings?"
+   ],
+   "output": "Planetary ring: The gas giants Jupiter, Saturn, Uranus and Neptune are the only planets known to have rings, with the rings of Saturn being the most spectacular system of rings.",
+   "correct": true
+  },
+  {
+   "task": "space and science",
+   "question": "What is the frozen form of water called?",
+   "expect": {
+    "any": [
+     "ice"
+    ]
+   },
+   "calls": [
+    "lookup: What is the frozen form of water called?"
+   ],
+   "output": "Snow: Snow forms when water in the atmosphere becomes frozen.",
+   "correct": false
+  },
+  {
+   "task": "space and science",
+   "question": "What do bees make?",
+   "expect": {
+    "any": [
+     "honey"
+    ]
+   },
+   "calls": [
+    "lookup: What do bees make?"
+   ],
+   "output": "Bee-eater: Hymenoptera (ants, bees and wasps) make up from 20% to 96% of all insects eaten.",
+   "correct": false
+  },
+  {
+   "task": "space and science",
+   "question": "What is the largest mammal?",
+   "expect": {
+    "any": [
+     "blue whale"
+    ]
+   },
+   "calls": [
+    "lookup: What is the largest mammal?"
+   ],
+   "output": "Mammal: Mammals are in the class Mammalia.",
+   "correct": false
+  },
+  {
+   "task": "people",
+   "question": "Who wrote Romeo and Juliet?",
+   "expect": {
+    "any": [
+     "Shakespeare"
+    ]
+   },
+   "calls": [
+    "lookup: Who wrote Romeo and Juliet?"
+   ],
+   "output": "Romeo and Juliet: Romeo and Juliet is a play written by William Shakespeare.",
+   "correct": true
+  },
+  {
+   "task": "people",
+   "question": "Who was the first president of the United States?",
+   "expect": {
+    "any": [
+     "Washington"
+    ]
+   },
+   "calls": [
+    "lookup: Who was the first president of the United States?"
+   ],
+   "output": "President of the United States: The president of the United States (POTUS) is the head of state and head of government of the United States of America and the commander-in-chief of the United States Armed Forces.",
+   "correct": false
+  },
+  {
+   "task": "people",
+   "question": "Who painted the Mona Lisa?",
+   "expect": {
+    "any": [
+     "Leonardo",
+     "da Vinci"
+    ]
+   },
+   "calls": [
+    "lookup: Who painted the Mona Lisa?"
+   ],
+   "output": "Mona Lisa: The Mona Lisa (also known as La Gioconda or La Joconde) is a 16th-century portrait, painted in oil by Leonardo da Vinci during the Renaissance in Florence, Italy.",
+   "correct": true
+  },
+  {
+   "task": "people",
+   "question": "Who came up with the theory of relativity?",
+   "expect": {
+    "any": [
+     "Einstein"
+    ]
+   },
+   "calls": [
+    "lookup: Who came up with the theory of relativity?"
+   ],
+   "output": "Theory of relativity: He came up with two theories to do that.",
+   "correct": false
+  },
+  {
+   "task": "people",
+   "question": "Who invented the telephone?",
+   "expect": {
+    "any": [
+     "Bell"
+    ]
+   },
+   "calls": [
+    "lookup: Who invented the telephone?"
+   ],
+   "output": "Antonio Meucci: He invented the first type of telephone, also known as the first 'talking telegraph' 1857.",
+   "correct": false
+  },
+  {
+   "task": "people",
+   "question": "Who was the first person to walk on the Moon?",
+   "expect": {
+    "any": [
+     "Armstrong"
+    ]
+   },
+   "calls": [
+    "lookup: Who was the first person to walk on the Moon?"
+   ],
+   "output": "Neil Armstrong: Neil Alden Armstrong (August 5, 1930 – August 25, 2012) was an American astronaut, and engineer, and is known as the first person to walk on the moon.",
+   "correct": true
+  },
+  {
+   "task": "people",
+   "question": "Who wrote Harry Potter?",
+   "expect": {
+    "any": [
+     "Rowling"
+    ]
+   },
+   "calls": [
+    "lookup: Who wrote Harry Potter?"
+   ],
+   "output": "Harry Potter: Harry Potter is a series of seven fantasy novels and eight movies by British author J.",
+   "correct": false
+  },
+  {
+   "task": "people",
+   "question": "Who discovered penicillin?",
+   "expect": {
+    "any": [
+     "Fleming"
+    ]
+   },
+   "calls": [
+    "lookup: Who discovered penicillin?"
+   ],
+   "output": "Penicillin: It was one of the first antibiotics to be discovered, and worked well against staphylococci and streptococci.",
+   "correct": false
+  },
+  {
+   "task": "people",
+   "question": "Who was Mahatma Gandhi?",
+   "expect": {
+    "any": [
+     "India",
+     "Indian"
+    ]
+   },
+   "calls": [
+    "lookup: Who was Mahatma Gandhi?"
+   ],
+   "output": "Mahatma Gandhi: He is more commonly called Mahatma Gandhi. mahatma is an honorific meaning \"great-soul\" or \"venerable\" in Sanskrit.",
+   "correct": false
+  },
+  {
+   "task": "people",
+   "question": "Who was Isaac Newton?",
+   "expect": {
+    "any": [
+     "physicist",
+     "mathematician",
+     "scientist",
+     "gravity"
+    ]
+   },
+   "calls": [
+    "lookup: Who was Isaac Newton?"
+   ],
+   "output": "Isaac Newton: Sir Isaac Newton (25 December 1643 – 31 March 1727) was an English physicist, mathematician and astronomer.",
+   "correct": true
+  },
+  {
+   "task": "people",
+   "question": "Who composed the Fifth Symphony, the famous one, Ludwig van who?",
+   "expect": {
+    "any": [
+     "Beethoven"
+    ]
+   },
+   "calls": [
+    "lookup: Who composed the Fifth Symphony, the famous one, Ludwig van who?"
+   ],
+   "output": "Ludwig van Beethoven: His best-known works are his third (Eroica), fifth, sixth (Pastorale) and ninth (Choral) symphonies, the eighth (Pathetique) and fourteenth (Moonlight) piano sonatas, two of his later piano concertos, his opera…",
+   "correct": true
+  },
+  {
+   "task": "people",
+   "question": "Who was Cleopatra?",
+   "expect": {
+    "any": [
+     "Egypt"
+    ]
+   },
+   "calls": [
+    "lookup: Who was Cleopatra?"
+   ],
+   "output": "Cleopatra: Cleopatra was a name of several ancient Egyptian women.",
+   "correct": true
+  },
+  {
+   "task": "people",
+   "question": "Who wrote Pride and Prejudice?",
+   "expect": {
+    "any": [
+     "Austen"
+    ]
+   },
+   "calls": [
+    "lookup: Who wrote Pride and Prejudice?"
+   ],
+   "output": "Pride and Prejudice: Pride and Prejudice is a book by Jane Austen.",
+   "correct": true
+  },
+  {
+   "task": "people",
+   "question": "Who founded Microsoft with Paul Allen?",
+   "expect": {
+    "any": [
+     "Gates"
+    ]
+   },
+   "calls": [
+    "lookup: Who founded Microsoft with Paul Allen?"
+   ],
+   "output": "Paul Allen: Paul Gardner Allen (January 21, 1953 - October 15, 2018) was an American who created Microsoft with Bill Gates.",
+   "correct": true
+  },
+  {
+   "task": "people",
+   "question": "Who was Marie Curie?",
+   "expect": {
+    "any": [
+     "physicist",
+     "chemist",
+     "scientist",
+     "radioactiv"
+    ]
+   },
+   "calls": [
+    "lookup: Who was Marie Curie?"
+   ],
+   "output": "Marie Curie: Marie Salomée Skłodowska, Madame Pierre Curie was a Polish-born French physicist and chemist.",
+   "correct": true
+  },
+  {
+   "task": "people",
+   "question": "Who developed the theory of evolution by natural selection?",
+   "expect": {
+    "any": [
+     "Darwin"
+    ]
+   },
+   "calls": [
+    "lookup: Who developed the theory of evolution by natural selection?"
+   ],
+   "output": "Darwin Medal: The medal was first awarded to Alfred Russel Wallace, who independently developed the theory of evolution by natural selection.",
+   "correct": true
+  },
+  {
+   "task": "people",
+   "question": "Who was Nelson Mandela?",
+   "expect": {
+    "any": [
+     "South Africa"
+    ]
+   },
+   "calls": [
+    "lookup: Who was Nelson Mandela?"
+   ],
+   "output": "Nelson Mandela: Nelson Rolihlahla Mandela (18 July 1918 – 5 December 2013) was a South African politician and civil rights activist.",
+   "correct": true
+  },
+  {
+   "task": "people",
+   "question": "Who painted The Starry Night?",
+   "expect": {
+    "any": [
+     "Van Gogh",
+     "Gogh"
+    ]
+   },
+   "calls": [
+    "lookup: Who painted The Starry Night?"
+   ],
+   "output": "The Starry Night: It was painted in 1889.",
+   "correct": false
+  },
+  {
+   "task": "people",
+   "question": "Who wrote The Odyssey?",
+   "expect": {
+    "any": [
+     "Homer"
+    ]
+   },
+   "calls": [
+    "lookup: Who wrote The Odyssey?"
+   ],
+   "output": "Odyssey: The Odyssey is a major Ancient Greek epic poem.",
+   "correct": false
+  },
+  {
+   "task": "people",
+   "question": "Who was Albert Einstein?",
+   "expect": {
+    "any": [
+     "physicist",
+     "scientist",
+     "relativity"
+    ]
+   },
+   "calls": [
+    "lookup: Who was Albert Einstein?"
+   ],
+   "output": "Albert Einstein: Albert Einstein (14 March 1879 – 18 April 1955) was a German-born Jewish scientist.",
+   "correct": true
+  },
+  {
+   "task": "places",
+   "question": "What is the longest river in the world?",
+   "expect": {
+    "any": [
+     "Nile",
+     "Amazon"
+    ]
+   },
+   "calls": [
+    "lookup: What is the longest river in the world?"
+   ],
+   "output": "Yangtze River: The Yangtze River, or Yangzi (Simple Chinese: 扬子江 / Traditional Chinese: 揚子江), or Chang Jiang (Simple Chinese: 长江 / Traditional Chinese: 長江), is the longest River in China and Asia, as well as the world's fourth longest…",
+   "correct": false
+  },
+  {
+   "task": "places",
+   "question": "What is the tallest mountain on Earth?",
+   "expect": {
+    "any": [
+     "Everest"
+    ]
+   },
+   "calls": [
+    "lookup: What is the tallest mountain on Earth?"
+   ],
+   "output": "Edmund Hillary: Mount Everest is the tallest mountain on Earth.",
+   "correct": true
+  },
+  {
+   "task": "places",
+   "question": "What is the largest desert in Africa?",
+   "expect": {
+    "any": [
+     "Sahara"
+    ]
+   },
+   "calls": [
+    "lookup: What is the largest desert in Africa?"
+   ],
+   "output": "Desert: The largest hot desert is the Sahara desert, in northern Africa, covering nine million square kilometres.",
+   "correct": true
+  },
+  {
+   "task": "places",
+   "question": "On which continent is Brazil?",
+   "expect": {
+    "any": [
+     "South America"
+    ]
+   },
+   "calls": [
+    "lookup: On which continent is Brazil?"
+   ],
+   "output": "Passionfruit: Is native to the tropical and subtropical zones of the American continent, with a large center of diversity located in Brazil and neighboring South American countries.",
+   "correct": true
+  },
+  {
+   "task": "places",
+   "question": "Which country has the most people?",
+   "expect": {
+    "any": [
+     "India",
+     "China"
+    ]
+   },
+   "calls": [
+    "lookup: Which country has the most people?"
+   ],
+   "output": "Metro Manila: It has more people than most regions and metropolitan areas of the country.",
+   "correct": false
+  },
+  {
+   "task": "places",
+   "question": "What is the largest country by area?",
+   "expect": {
+    "any": [
+     "Russia"
+    ]
+   },
+   "calls": [
+    "lookup: What is the largest country by area?"
+   ],
+   "output": "Central America: This is a list of the countries in Central America, from the largest to the smallest: While Nicaragua is the largest country in area, of Central America, Guatemala has the largest population by country in Central America,…",
+   "correct": false
+  },
+  {
+   "task": "places",
+   "question": "Which continent is Egypt in?",
+   "expect": {
+    "any": [
+     "Africa"
+    ]
+   },
+   "calls": [
+    "lookup: Which continent is Egypt in?"
+   ],
+   "output": "Ahmose I: His rule lead to the Hyksos being removed from Egypt he secured Canaan And Nubia once again and for a moment the New Kingdom of Egypt looked like the Middle Kingdom of Egypt but Thutmose I will strengthen it up to Mitanni like…",
+   "correct": false
+  },
+  {
+   "task": "places",
+   "question": "Where is the Eiffel Tower?",
+   "expect": {
+    "any": [
+     "Paris"
+    ]
+   },
+   "calls": [
+    "lookup: Where is the Eiffel Tower?"
+   ],
+   "output": "Eiffel Tower: The Eiffel Tower (French: La Tour Eiffel, [tuʁ ɛfɛl], IPA pronunciation: \"EYE-full\" English; \"Eiffel\" French) is a wrought-iron landmark in Paris.",
+   "correct": true
+  },
+  {
+   "task": "places",
+   "question": "In which country is the Great Wall?",
+   "expect": {
+    "any": [
+     "China"
+    ]
+   },
+   "calls": [
+    "lookup: In which country is the Great Wall?"
+   ],
+   "output": "Great Wall: The Great Walls are the largest known structures in the universe.",
+   "correct": false
+  },
+  {
+   "task": "places",
+   "question": "Where is the Taj Mahal?",
+   "expect": {
+    "any": [
+     "India",
+     "Agra"
+    ]
+   },
+   "calls": [
+    "lookup: Where is the Taj Mahal?"
+   ],
+   "output": "Taj Mahal: The Taj Mahal is a Mughal Historical Site, mosque and tomb in India.",
+   "correct": true
+  },
+  {
+   "task": "places",
+   "question": "What ocean is between Europe and North America?",
+   "expect": {
+    "any": [
+     "Atlantic"
+    ]
+   },
+   "calls": [
+    "lookup: What ocean is between Europe and North America?"
+   ],
+   "output": "Ocean liner: The “golden Age” of the ocean liner was the first half of the 20th Century, when ocean liners commonly carried hundreds upon thousands of poor immigrants from Europe to North America, the United States especially.",
+   "correct": false
+  },
+  {
+   "task": "places",
+   "question": "Which country is Kyoto in?",
+   "expect": {
+    "any": [
+     "Japan"
+    ]
+   },
+   "calls": [
+    "lookup: Which country is Kyoto in?"
+   ],
+   "output": "Kyoto: Kyoto is a city in Japan.",
+   "correct": true
+  },
+  {
+   "task": "places",
+   "question": "What is the smallest continent?",
+   "expect": {
+    "any": [
+     "Australia",
+     "Oceania"
+    ]
+   },
+   "calls": [
+    "lookup: What is the smallest continent?"
+   ],
+   "output": "Continent: A continent is a large area of the land on Earth that is joined.",
+   "correct": false
+  },
+  {
+   "task": "places",
+   "question": "Where are the pyramids of Giza?",
+   "expect": {
+    "any": [
+     "Egypt"
+    ]
+   },
+   "calls": [
+    "lookup: Where are the pyramids of Giza?"
+   ],
+   "output": "Giza Necropolis: Giza Necropolis (also called the Giza pyramid complex) is a necropolis on the Giza Plateau near the city of Cairo, Egypt.",
+   "correct": true
+  },
+  {
+   "task": "places",
+   "question": "Which country is shaped like a boot?",
+   "expect": {
+    "any": [
+     "Italy"
+    ]
+   },
+   "calls": [
+    "lookup: Which country is shaped like a boot?"
+   ],
+   "output": "Boot: A boot is a type of footwear that protects the foot and ankle.",
+   "correct": false
+  },
+  {
+   "task": "history",
+   "question": "When did World War II end?",
+   "expect": {
+    "any": [
+     "1945"
+    ]
+   },
+   "calls": [
+    "lookup: When did World War II end?"
+   ],
+   "output": "World War II: World War II, or the Second World War, was a global conflict (1 September 1939 – 2 September 1945) which involved fighting between the Allies and the Axis.",
+   "correct": true
+  },
+  {
+   "task": "history",
+   "question": "When did World War I begin?",
+   "expect": {
+    "any": [
+     "1914"
+    ]
+   },
+   "calls": [
+    "lookup: When did World War I begin?"
+   ],
+   "output": "LNWR electric units: The first electric passenger trains ran in 1914, limited to the West London line route (Willesden to Earls Court), and full services over the whole network did not begin until 1922, work having been delayed by the…",
+   "correct": true
+  },
+  {
+   "task": "history",
+   "question": "In which year did humans first land on the Moon?",
+   "expect": {
+    "any": [
+     "1969"
+    ]
+   },
+   "calls": [
+    "lookup: In which year did humans first land on the Moon?"
+   ],
+   "output": "Exploration of the Moon: The Soviet Union was the first country to land on the moon ( Without any Humans ) and the United States was behind in the space race but the United States was the first one to land with a human on the moon which…",
+   "correct": false
+  },
+  {
+   "task": "history",
+   "question": "When did India become independent?",
+   "expect": {
+    "any": [
+     "1947"
+    ]
+   },
+   "calls": [
+    "lookup: When did India become independent?"
+   ],
+   "output": "Vedaranyam: Rajagopalachari, who would later become independent India's first Governor-General, started a salt walk in Vedaranyam that was similar to the Dandi March started by Gandhi in 1930 to fight against the sales tax forced on…",
+   "correct": false
+  },
+  {
+   "task": "history",
+   "question": "What year did Christopher Columbus first reach the Americas?",
+   "expect": {
+    "any": [
+     "1492"
+    ]
+   },
+   "calls": [
+    "lookup: What year did Christopher Columbus first reach the Americas?"
+   ],
+   "output": "Christopher Columbus: While Leif Erikson was the first European to land on the soils of America, it was not well documented and did not lead to the later contact between Europe and the New World.",
+   "correct": false
+  },
+  {
+   "task": "history",
+   "question": "When did the Titanic sink?",
+   "expect": {
+    "any": [
+     "1912"
+    ]
+   },
+   "calls": [
+    "lookup: When did the Titanic sink?"
+   ],
+   "output": "Titanic: Before the Titanic sailed, many people thought it would be almost impossible for ships of this design to sink, due to her configuration of watertight bulkheads and an incident involving her older sister, the Olympic.",
+   "correct": false
+  },
+  {
+   "task": "history",
+   "question": "When did the Berlin Wall fall?",
+   "expect": {
+    "any": [
+     "1989"
+    ]
+   },
+   "calls": [
+    "lookup: When did the Berlin Wall fall?"
+   ],
+   "output": "Berlin Wall: The Berlin Wall (German: Berliner Mauer) was a wall that separated the city of Berlin in Germany from 1961 to 1989.",
+   "correct": true
+  },
+  {
+   "task": "history",
+   "question": "What was the Roman Empire?",
+   "expect": {
+    "any": [
+     "Rome",
+     "Roman"
+    ]
+   },
+   "calls": [
+    "lookup: What was the Roman Empire?"
+   ],
+   "output": "Roman Empire: The Roman Empire ruled the Mediterranean and much of Europe, Western Asia and North Africa.",
+   "correct": true
+  },
+  {
+   "task": "history",
+   "question": "When was the United States Declaration of Independence signed?",
+   "expect": {
+    "any": [
+     "1776"
+    ]
+   },
+   "calls": [
+    "lookup: When was the United States Declaration of Independence signed?"
+   ],
+   "output": "United States Declaration of Independence: The United States Declaration of Independence is an important document in the history of the United States of America.",
+   "correct": false
+  },
+  {
+   "task": "history",
+   "question": "What was the Cold War?",
+   "expect": {
+    "any": [
+     "Soviet",
+     "United States",
+     "USSR"
+    ]
+   },
+   "calls": [
+    "lookup: What was the Cold War?"
+   ],
+   "output": "Cold War: The Cold War (1947-1991) was the fighting between the United States and its allies and the Soviet Union and its allies between the end of World War II and the fall of the Soviet Union.",
+   "correct": true
+  },
+  {
+   "task": "things",
+   "question": "What is a volcano?",
+   "expect": {
+    "any": [
+     "magma",
+     "lava",
+     "mountain",
+     "opening"
+    ]
+   },
+   "calls": [
+    "lookup: What is a volcano?"
+   ],
+   "output": "Volcano: A volcano is a mountain that has lava (hot, liquid rock) coming out from a magma chamber under the ground, or did have in the past.",
+   "correct": true
+  },
+  {
+   "task": "things",
+   "question": "What is a computer?",
+   "expect": {
+    "any": [
+     "machine",
+     "device",
+     "electronic"
+    ]
+   },
+   "calls": [
+    "lookup: What is a computer?"
+   ],
+   "output": "Computer: A computer is a machine that uses electronics to input, process, store, and output data.",
+   "correct": true
+  },
+  {
+   "task": "things",
+   "question": "What is photosynthesis?",
+   "expect": {
+    "any": [
+     "plants",
+     "light",
+     "sunlight"
+    ]
+   },
+   "calls": [
+    "lookup: What is photosynthesis?"
+   ],
+   "output": "Photosynthesis: Photosynthesis is a process in which green plants make their own food from sunlight, using the help of leaves to produce sugar.",
+   "correct": true
+  },
+  {
+   "task": "things",
+   "question": "What is the Internet?",
+   "expect": {
+    "any": [
+     "network",
+     "computers"
+    ]
+   },
+   "calls": [
+    "lookup: What is the Internet?"
+   ],
+   "output": "Internet: The Internet is the world’s largest global communication network for computers and other devices.",
+   "correct": true
+  },
+  {
+   "task": "things",
+   "question": "What is democracy?",
+   "expect": {
+    "any": [
+     "government",
+     "people",
+     "vote"
+    ]
+   },
+   "calls": [
+    "lookup: What is democracy?"
+   ],
+   "output": "Democracy: Democracy means rule by the people.",
+   "correct": true
+  },
+  {
+   "task": "things",
+   "question": "What is a mammal?",
+   "expect": {
+    "any": [
+     "milk",
+     "animal"
+    ]
+   },
+   "calls": [
+    "lookup: What is a mammal?"
+   ],
+   "output": "Mammal: Mammals are in the class Mammalia.",
+   "correct": false
+  },
+  {
+   "task": "things",
+   "question": "What is an earthquake?",
+   "expect": {
+    "any": [
+     "shaking",
+     "ground",
+     "Earth"
+    ]
+   },
+   "calls": [
+    "lookup: What is an earthquake?"
+   ],
+   "output": "Earthquake: An earthquake is when Earth's tectonic plates shake and move Earth's surface.",
+   "correct": true
+  },
+  {
+   "task": "things",
+   "question": "What language is spoken in Brazil?",
+   "expect": {
+    "any": [
+     "Portuguese"
+    ]
+   },
+   "calls": [
+    "lookup: What language is spoken in Brazil?"
+   ],
+   "output": "Tupi language: The Tupí language was the language spoken by the indigenous Tupí people of Brazil.",
+   "correct": false
+  },
+  {
+   "task": "things",
+   "question": "What is the currency of Japan?",
+   "expect": {
+    "any": [
+     "yen"
+    ]
+   },
+   "calls": [
+    "lookup: What is the currency of Japan?"
+   ],
+   "output": "Japan: The currency of Japan is Yen (¥.",
+   "correct": true
+  },
+  {
+   "task": "things",
+   "question": "What is the main language of Mexico?",
+   "expect": {
+    "any": [
+     "Spanish"
+    ]
+   },
+   "calls": [
+    "lookup: What is the main language of Mexico?"
+   ],
+   "output": "Mexico: The language of Mexico is Spanish.",
+   "correct": true
+  },
+  {
+   "task": "things",
+   "question": "What is cricket?",
+   "expect": {
+    "any": [
+     "sport",
+     "game",
+     "bat"
+    ]
+   },
+   "calls": [
+    "lookup: What is cricket?"
+   ],
+   "output": "Cricket: Cricket is a sport.",
+   "correct": true
+  },
+  {
+   "task": "things",
+   "question": "What is chess?",
+   "expect": {
+    "any": [
+     "game",
+     "board"
+    ]
+   },
+   "calls": [
+    "lookup: What is chess?"
+   ],
+   "output": "Chess: Chess is a board game for two players.",
+   "correct": true
+  },
+  {
+   "task": "things",
+   "question": "What animal is the largest cat?",
+   "expect": {
+    "any": [
+     "tiger"
+    ]
+   },
+   "calls": [
+    "lookup: What animal is the largest cat?"
+   ],
+   "output": "Sand cat: Sometimes people call it \"desert cat,\" but that is really the name of a different animal.",
+   "correct": false
+  },
+  {
+   "task": "things",
+   "question": "What is a penguin?",
+   "expect": {
+    "any": [
+     "bird"
+    ]
+   },
+   "calls": [
+    "lookup: What is a penguin?"
+   ],
+   "output": "Penguin: Penguins are seabirds in the family Spheniscidae.",
+   "correct": true
+  },
+  {
+   "task": "things",
+   "question": "What is a dolphin?",
+   "expect": {
+    "any": [
+     "mammal",
+     "whale",
+     "marine",
+     "sea"
+    ]
+   },
+   "calls": [
+    "lookup: What is a dolphin?"
+   ],
+   "output": "Dolphin: Dolphins are part of the toothed whales.",
+   "correct": true
+  }
+ ]
+}

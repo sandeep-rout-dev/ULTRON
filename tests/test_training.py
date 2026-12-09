@@ -1,0 +1,212 @@
+import math
+
+import numpy as np
+import pytest
+import torch
+
+from ultron.core.tokenizer import UltronTokenizer
+from ultron.training.datasets.loader import TokenShard
+from ultron.training.datasets.registry import _iter_txt
+from ultron.training.preprocessing.clean import CleanConfig, Cleaner
+from ultron.training.preprocessing.dedup import ExactDeduper, MinHashDeduper
+from ultron.training.preprocessing.shards import ParallelEncoder, ShardWriter, split_of
+from ultron.training.trainer.trainer import TrainConfig, Trainer, lr_at, make_optimizer
+
+GOOD = ("The little robot walked to the river every morning. It liked to watch the water move "
+        "and count the stones on the bank before going home for breakfast.")
+
+
+# ---------------------------------------------------------------- cleaning
+def test_cleaner_keeps_good_and_normalizes():
+    c = Cleaner()
+    out = c("  " + GOOD.replace(". ", ".\r\n") + "   \n\n\n\n")
+    assert out is not None and "\r" not in out and not out.endswith(" ")
+    assert c.stats["kept"] == 1
+
+
+@pytest.mark.parametrize("text,reason", [
+    ("Too short.", "reject_too_short"),
+    ("$$$ ### 123 456 789 %%% &&& *** ((( ))) !!! @@@ ^^^ ~~~ ``` 000 111 222 333", "reject_mostly_symbols"),
+    ("\n".join(["Click here to subscribe now please"] * 10), "reject_repeated_lines"),
+])
+def test_cleaner_rejects(text, reason):
+    c = Cleaner()
+    assert c(text) is None and c.stats[reason] == 1
+
+
+def test_cleaner_removes_control_chars():
+    assert "\x00" not in Cleaner()(GOOD + "\x00\x07")
+
+
+# ---------------------------------------------------------------- dedup
+def test_exact_dedup_ignores_case_and_spacing():
+    d = ExactDeduper()
+    assert not d.is_duplicate(GOOD)
+    assert d.is_duplicate(GOOD.upper().replace(" ", "   "))
+
+
+def test_minhash_catches_near_duplicates_only():
+    rng = np.random.default_rng(0)
+    vocab = [f"w{i}" for i in range(2000)]
+    doc = " ".join(rng.choice(vocab, 300))
+    words = doc.split()
+    words[150] = "CHANGED"
+    near = " ".join(words)
+    other = " ".join(rng.choice(vocab, 300))
+    assert MinHashDeduper.jaccard(doc, near) > 0.9
+    d = MinHashDeduper()
+    assert not d.is_duplicate(doc)
+    assert d.is_duplicate(near)
+    assert not d.is_duplicate(other)
+
+
+# ---------------------------------------------------------------- splitting and reading
+def test_split_is_deterministic_and_proportional():
+    docs = [f"document number {i}" for i in range(20000)]
+    a = [split_of(d, 50) for d in docs]
+    assert a == [split_of(d, 50) for d in docs]
+    assert 0.04 < a.count("val") / len(a) < 0.06
+
+
+def test_txt_reader_handles_separator_across_blocks(tmp_path):
+    docs = [f"story {i} " + "x" * (i % 500) for i in range(6000)]   # > 1 MB, separators cross block edges
+    p = tmp_path / "s.txt"
+    p.write_text("<|endoftext|>".join(docs), encoding="utf-8")
+    assert list(_iter_txt(p, "<|endoftext|>")) == docs
+
+
+# ---------------------------------------------------------------- shards and batches
+@pytest.fixture(scope="module")
+def tiny_tok(tmp_path_factory):
+    tok = UltronTokenizer.train([GOOD * 5, "Once upon a time there was a cat. " * 50], vocab_size=300,
+                                log=lambda *_: None)
+    p = tmp_path_factory.mktemp("tok") / "tok.json"
+    tok.save(p)
+    return tok, p
+
+
+def test_parallel_encoder_matches_direct_and_keeps_order(tiny_tok):
+    tok, p = tiny_tok
+    docs = [f"{i}: " + GOOD[: (i * 7) % len(GOOD)] for i in range(700)]
+    enc = ParallelEncoder(str(p), workers=2, batch_docs=50)
+    try:
+        out = list(enc.encode_stream(((i, d) for i, d in enumerate(docs)), max_pending=3))
+    finally:
+        enc.close()
+    assert [k for k, _ in out] == list(range(700))
+    for (i, arr), d in zip(out, docs):
+        assert arr.tolist() == [tok.special_id("<|bos|>")] + tok.encode(d) + [tok.special_id("<|eos|>")]
+
+
+def test_shard_batches(tmp_path):
+    w = ShardWriter(tmp_path / "train.bin")
+    w.write(np.arange(5000, dtype=np.uint16))
+    w.close({"tokenizer_fingerprint": "x"})
+    s = TokenShard(tmp_path / "train.bin")
+    assert len(s) == 5000 and s.meta["tokens"] == 5000
+    x, y = s.batch(4, 16, seed=1, step=3)
+    assert x.shape == (4, 16) and torch.equal(x[:, 1:], y[:, :-1]) and torch.equal(y - x, torch.ones_like(x))
+    x2, _ = s.batch(4, 16, seed=1, step=3)
+    x3, _ = s.batch(4, 16, seed=1, step=4)
+    assert torch.equal(x, x2) and not torch.equal(x, x3)
+
+
+# ---------------------------------------------------------------- schedule and optimizer
+def test_lr_schedule():
+    cfg = TrainConfig(run_name="t", data_dir="", out_dir="", lr=1e-3, min_lr=1e-4, warmup_steps=10)
+    assert math.isclose(lr_at(0, cfg, 100), 1e-4)
+    assert math.isclose(lr_at(9, cfg, 100), 1e-3)
+    assert lr_at(50, cfg, 100) < 1e-3
+    assert math.isclose(lr_at(100, cfg, 100), 1e-4)
+    assert all(lr_at(s, cfg, 100) >= lr_at(s + 1, cfg, 100) for s in range(10, 100))
+
+
+def test_fused_adamw_matches_standard():
+    from ultron.core.language_model import ModelConfig, UltronLM
+    cfg = ModelConfig(vocab_size=100, d_model=16, n_layers=1, n_heads=2, max_seq_len=16)
+    results = []
+    for fused in (False, True):
+        torch.manual_seed(0)
+        m = UltronLM(cfg)
+        opt = make_optimizer(m, TrainConfig(run_name="t", data_dir="", out_dir="", fused_adamw=fused))
+        for _ in range(3):
+            ids = torch.randint(0, 100, (2, 8), generator=torch.Generator().manual_seed(1))
+            m(ids, ids)[1].backward()
+            opt.step()
+            opt.zero_grad()
+        results.append(torch.cat([p.detach().flatten() for p in m.parameters()]))
+    assert torch.allclose(results[0], results[1], atol=1e-6)
+
+
+def test_weight_decay_only_on_matrices():
+    from ultron.core.language_model import ModelConfig, UltronLM
+    m = UltronLM(ModelConfig(vocab_size=100, d_model=16, n_layers=1, n_heads=2, max_seq_len=16))
+    opt = make_optimizer(m, TrainConfig(run_name="t", data_dir="", out_dir=""))
+    decay, nodecay = opt.param_groups
+    assert all(p.dim() >= 2 for p in decay["params"]) and nodecay["weight_decay"] == 0.0
+    assert all(p.dim() == 1 for p in nodecay["params"])
+
+
+# ---------------------------------------------------------------- trainer end to end
+def _make_data(tok, d):
+    rng = np.random.default_rng(0)
+    texts = [GOOD, "Once upon a time there was a cat. The cat sat on a mat."]
+    for split, n in (("train", 400), ("val_demo", 40)):
+        w = ShardWriter(d / f"{split}.bin")
+        for i in range(n):
+            w.write(np.array([tok.special_id("<|bos|>")] + tok.encode(texts[rng.integers(2)])
+                             + [tok.special_id("<|eos|>")], dtype=np.uint16))
+        w.close({"tokenizer_fingerprint": tok.fingerprint})
+
+
+def _cfg(tmp_path, out, **kw):
+    base = dict(run_name="t", data_dir=str(tmp_path / "data"), out_dir=str(tmp_path / out), model="nano",
+                model_overrides=dict(d_model=32, n_layers=2, n_heads=4, max_seq_len=32),
+                total_tokens=4 * 32 * 2 * 80, batch_size=4, grad_accum=2, lr=3e-3, min_lr=3e-4, warmup_steps=5,
+                eval_every=10, eval_batches=2, log_every=1, checkpoint_every=10, milestone_every=1000,
+                sample_every=1000, sample_prompts=["Once"], backup_dir=str(tmp_path / "bk"), threads=2)
+    base.update(kw)
+    return TrainConfig(**base)
+
+
+def test_trainer_learns_checkpoints_and_resumes_exactly(tiny_tok, tmp_path):
+    tok, _ = tiny_tok
+    (tmp_path / "data").mkdir()
+    _make_data(tok, tmp_path / "data")
+    quiet = lambda *_: None
+
+    full = Trainer(_cfg(tmp_path, "A"), tok, resume=False, log=quiet)
+    sa = full.run()
+    assert sa["stopped_because"] == "finished" and sa["step"] == 80
+    losses = [__import__("json").loads(l)["loss"] for l in (tmp_path / "A/train_log.jsonl").read_text().splitlines()]
+    print('loss first/last', losses[0], losses[-1], 'eval', sa['final_eval'])
+    assert losses[-1] < losses[0] * 0.6                                  # it learned
+    for name in ("latest", "best"):
+        assert (tmp_path / "A" / name / "model.pt").exists()
+    assert sa["final_eval"]["demo"]["loss"] < 3.5   # ln(300) = 5.7 when guessing
+
+    # Same run, interrupted at step 17 with a STOP file, then resumed.
+    out_b = tmp_path / "B"
+
+    def stopper(msg):
+        if msg.startswith("step     17/"):
+            (out_b / "STOP").write_text("")
+    sb1 = Trainer(_cfg(tmp_path, "B"), tok, resume=False, log=stopper).run()
+    assert sb1["stopped_because"] == "STOP file" and sb1["step"] == 17
+    sb2 = Trainer(_cfg(tmp_path, "B"), tok, resume=True, log=quiet).run()
+    assert sb2["step"] == 80
+
+    from ultron.core.language_model import load_model
+    ma, _ = load_model(tmp_path / "A" / "latest")
+    mb, _ = load_model(tmp_path / "B" / "latest")
+    for a, b in zip(ma.state_dict().values(), mb.state_dict().values()):
+        assert torch.equal(a, b)                                          # resumed run == uninterrupted run
+
+
+def test_trainer_refuses_mismatched_tokenizer(tiny_tok, tmp_path):
+    tok, _ = tiny_tok
+    (tmp_path / "data").mkdir()
+    _make_data(tok, tmp_path / "data")
+    other = UltronTokenizer.train(["different text entirely " * 30], vocab_size=290, log=lambda *_: None)
+    with pytest.raises(ValueError, match="tokenized with"):
+        Trainer(_cfg(tmp_path, "C"), other, resume=False, log=lambda *_: None)

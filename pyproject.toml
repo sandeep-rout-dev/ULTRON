@@ -1,0 +1,9 @@
+[project]
+name = "ultron"
+version = "0.10.0"
+description = "ULTRON: an independent AI system built from scratch"
+requires-python = ">=3.12"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

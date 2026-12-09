@@ -1,0 +1,9 @@
+# Large artifacts live outside the OneDrive-synced repository.
+data_root: "C:/ULTRON_DATA"
+datasets: "C:/ULTRON_DATA/datasets"
+shards: "C:/ULTRON_DATA/shards"
+checkpoints: "C:/ULTRON_DATA/checkpoints"
+backups: "C:/ULTRON_DATA/backups"
+logs: "C:/ULTRON_DATA/logs"
+memory_db: "C:/ULTRON_DATA/memory/ultron_memory.sqlite3"
+audit_log: "C:/ULTRON_DATA/audit/audit.jsonl"

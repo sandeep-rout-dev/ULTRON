@@ -1,0 +1,6862 @@
+[
+{
+"task": "sums (small)",
+"messages": [
+{
+"role": "user",
+"content": "42 + 56 comes to what?"
+}
+],
+"expect": {
+"number": 98.0
+}
+},
+{
+"task": "sums (small)",
+"messages": [
+{
+"role": "user",
+"content": "Give me the result of 54 + 43."
+}
+],
+"expect": {
+"number": 97.0
+}
+},
+{
+"task": "sums (small)",
+"messages": [
+{
+"role": "user",
+"content": "Give me the result of 2 + 0."
+}
+],
+"expect": {
+"number": 2.0
+}
+},
+{
+"task": "sums (small)",
+"messages": [
+{
+"role": "user",
+"content": "2 + 0 comes to what?"
+}
+],
+"expect": {
+"number": 2.0
+}
+},
+{
+"task": "sums (small)",
+"messages": [
+{
+"role": "user",
+"content": "1+5 comes to what?"
+}
+],
+"expect": {
+"number": 6.0
+}
+},
+{
+"task": "sums (small)",
+"messages": [
+{
+"role": "user",
+"content": "79 - 47 comes to what?"
+}
+],
+"expect": {
+"number": 32.0
+}
+},
+{
+"task": "sums (small)",
+"messages": [
+{
+"role": "user",
+"content": "I can't do 98 - 5 by myself."
+}
+],
+"expect": {
+"number": 93.0
+}
+},
+{
+"task": "sums (small)",
+"messages": [
+{
+"role": "user",
+"content": "My homework says 7 + 2."
+}
+],
+"expect": {
+"number": 9.0
+}
+},
+{
+"task": "sums (small)",
+"messages": [
+{
+"role": "user",
+"content": "27 - 27 comes to what?"
+}
+],
+"expect": {
+"number": 0.0
+}
+},
+{
+"task": "sums (small)",
+"messages": [
+{
+"role": "user",
+"content": "So if I type 19-3, what should I see?"
+}
+],
+"expect": {
+"number": 16.0
+}
+},
+{
+"task": "sums (small)",
+"messages": [
+{
+"role": "user",
+"content": "I can't do 1 + 3 by myself."
+}
+],
+"expect": {
+"number": 4.0
+}
+},
+{
+"task": "sums (small)",
+"messages": [
+{
+"role": "user",
+"content": "5 - 5 comes to what?"
+}
+],
+"expect": {
+"number": 0.0
+}
+},
+{
+"task": "sums (small)",
+"messages": [
+{
+"role": "user",
+"content": "I can't do 90 - 85 by myself."
+}
+],
+"expect": {
+"number": 5.0
+}
+},
+{
+"task": "sums (small)",
+"messages": [
+{
+"role": "user",
+"content": "So if I type 82 + 0, what should I see?"
+}
+],
+"expect": {
+"number": 82.0
+}
+},
+{
+"task": "sums (small)",
+"messages": [
+{
+"role": "user",
+"content": "So if I type 73-65, what should I see?"
+}
+],
+"expect": {
+"number": 8.0
+}
+},
+{
+"task": "sums (small)",
+"messages": [
+{
+"role": "user",
+"content": "Give me the result of 87-27."
+}
+],
+"expect": {
+"number": 60.0
+}
+},
+{
+"task": "sums (small)",
+"messages": [
+{
+"role": "user",
+"content": "My homework says 47-26."
+}
+],
+"expect": {
+"number": 21.0
+}
+},
+{
+"task": "sums (small)",
+"messages": [
+{
+"role": "user",
+"content": "2 + 7 comes to what?"
+}
+],
+"expect": {
+"number": 9.0
+}
+},
+{
+"task": "sums (small)",
+"messages": [
+{
+"role": "user",
+"content": "51 - 45 comes to what?"
+}
+],
+"expect": {
+"number": 6.0
+}
+},
+{
+"task": "sums (small)",
+"messages": [
+{
+"role": "user",
+"content": "I can't do 93-60 by myself."
+}
+],
+"expect": {
+"number": 33.0
+}
+},
+{
+"task": "sums (small)",
+"messages": [
+{
+"role": "user",
+"content": "I can't do 21+39 by myself."
+}
+],
+"expect": {
+"number": 60.0
+}
+},
+{
+"task": "sums (small)",
+"messages": [
+{
+"role": "user",
+"content": "I can't do 5 - 5 by myself."
+}
+],
+"expect": {
+"number": 0.0
+}
+},
+{
+"task": "sums (small)",
+"messages": [
+{
+"role": "user",
+"content": "My homework says 2 + 0."
+}
+],
+"expect": {
+"number": 2.0
+}
+},
+{
+"task": "sums (small)",
+"messages": [
+{
+"role": "user",
+"content": "I can't do 73 - 21 by myself."
+}
+],
+"expect": {
+"number": 52.0
+}
+},
+{
+"task": "sums (small)",
+"messages": [
+{
+"role": "user",
+"content": "1 + 5 comes to what?"
+}
+],
+"expect": {
+"number": 6.0
+}
+},
+{
+"task": "sums (small)",
+"messages": [
+{
+"role": "user",
+"content": "Give me the result of 2 + 6."
+}
+],
+"expect": {
+"number": 8.0
+}
+},
+{
+"task": "sums (small)",
+"messages": [
+{
+"role": "user",
+"content": "So if I type 7 + 11, what should I see?"
+}
+],
+"expect": {
+"number": 18.0
+}
+},
+{
+"task": "sums (small)",
+"messages": [
+{
+"role": "user",
+"content": "So if I type 57-57, what should I see?"
+}
+],
+"expect": {
+"number": 0.0
+}
+},
+{
+"task": "sums (small)",
+"messages": [
+{
+"role": "user",
+"content": "Give me the result of 76 + 86."
+}
+],
+"expect": {
+"number": 162.0
+}
+},
+{
+"task": "sums (small)",
+"messages": [
+{
+"role": "user",
+"content": "63 - 0 comes to what?"
+}
+],
+"expect": {
+"number": 63.0
+}
+},
+{
+"task": "sums (big)",
+"messages": [
+{
+"role": "user",
+"content": "Give me the result of 81 + 3697."
+}
+],
+"expect": {
+"number": 3778.0
+}
+},
+{
+"task": "sums (big)",
+"messages": [
+{
+"role": "user",
+"content": "I can't do 4790 + 9155 by myself."
+}
+],
+"expect": {
+"number": 13945.0
+}
+},
+{
+"task": "sums (big)",
+"messages": [
+{
+"role": "user",
+"content": "My homework says 58952+996."
+}
+],
+"expect": {
+"number": 59948.0
+}
+},
+{
+"task": "sums (big)",
+"messages": [
+{
+"role": "user",
+"content": "My homework says 330 + 7,542."
+}
+],
+"expect": {
+"number": 7872.0
+}
+},
+{
+"task": "sums (big)",
+"messages": [
+{
+"role": "user",
+"content": "My homework says 88 + 67690."
+}
+],
+"expect": {
+"number": 67778.0
+}
+},
+{
+"task": "sums (big)",
+"messages": [
+{
+"role": "user",
+"content": "961 + 223805 comes to what?"
+}
+],
+"expect": {
+"number": 224766.0
+}
+},
+{
+"task": "sums (big)",
+"messages": [
+{
+"role": "user",
+"content": "I can't do 6989 + 136 by myself."
+}
+],
+"expect": {
+"number": 7125.0
+}
+},
+{
+"task": "sums (big)",
+"messages": [
+{
+"role": "user",
+"content": "So if I type 8814-34, what should I see?"
+}
+],
+"expect": {
+"number": 8780.0
+}
+},
+{
+"task": "sums (big)",
+"messages": [
+{
+"role": "user",
+"content": "My homework says 38159 + 30."
+}
+],
+"expect": {
+"number": 38189.0
+}
+},
+{
+"task": "sums (big)",
+"messages": [
+{
+"role": "user",
+"content": "My homework says 518831 - 3061."
+}
+],
+"expect": {
+"number": 515770.0
+}
+},
+{
+"task": "sums (big)",
+"messages": [
+{
+"role": "user",
+"content": "My homework says 5782 + 29."
+}
+],
+"expect": {
+"number": 5811.0
+}
+},
+{
+"task": "sums (big)",
+"messages": [
+{
+"role": "user",
+"content": "23081 - 4771 comes to what?"
+}
+],
+"expect": {
+"number": 18310.0
+}
+},
+{
+"task": "sums (big)",
+"messages": [
+{
+"role": "user",
+"content": "I can't do 2071 + 7786 by myself."
+}
+],
+"expect": {
+"number": 9857.0
+}
+},
+{
+"task": "sums (big)",
+"messages": [
+{
+"role": "user",
+"content": "I can't do 44542+55 by myself."
+}
+],
+"expect": {
+"number": 44597.0
+}
+},
+{
+"task": "sums (big)",
+"messages": [
+{
+"role": "user",
+"content": "I can't do 963 + 879743 by myself."
+}
+],
+"expect": {
+"number": 880706.0
+}
+},
+{
+"task": "sums (big)",
+"messages": [
+{
+"role": "user",
+"content": "So if I type 8606 + 7461, what should I see?"
+}
+],
+"expect": {
+"number": 16067.0
+}
+},
+{
+"task": "sums (big)",
+"messages": [
+{
+"role": "user",
+"content": "Give me the result of 649 + 3809."
+}
+],
+"expect": {
+"number": 4458.0
+}
+},
+{
+"task": "sums (big)",
+"messages": [
+{
+"role": "user",
+"content": "Give me the result of 367-803920."
+}
+],
+"expect": {
+"number": -803553.0
+}
+},
+{
+"task": "sums (big)",
+"messages": [
+{
+"role": "user",
+"content": "I can't do 189190 - 3405 by myself."
+}
+],
+"expect": {
+"number": 185785.0
+}
+},
+{
+"task": "sums (big)",
+"messages": [
+{
+"role": "user",
+"content": "I can't do 440534 - 512 by myself."
+}
+],
+"expect": {
+"number": 440022.0
+}
+},
+{
+"task": "sums (big)",
+"messages": [
+{
+"role": "user",
+"content": "So if I type 926905+12588, what should I see?"
+}
+],
+"expect": {
+"number": 939493.0
+}
+},
+{
+"task": "sums (big)",
+"messages": [
+{
+"role": "user",
+"content": "233359 + 1342 comes to what?"
+}
+],
+"expect": {
+"number": 234701.0
+}
+},
+{
+"task": "sums (big)",
+"messages": [
+{
+"role": "user",
+"content": "So if I type 42242 - 509, what should I see?"
+}
+],
+"expect": {
+"number": 41733.0
+}
+},
+{
+"task": "sums (big)",
+"messages": [
+{
+"role": "user",
+"content": "Give me the result of 85+398569."
+}
+],
+"expect": {
+"number": 398654.0
+}
+},
+{
+"task": "sums (big)",
+"messages": [
+{
+"role": "user",
+"content": "38144 - 137 comes to what?"
+}
+],
+"expect": {
+"number": 38007.0
+}
+},
+{
+"task": "sums (big)",
+"messages": [
+{
+"role": "user",
+"content": "Give me the result of 706 + 310."
+}
+],
+"expect": {
+"number": 1016.0
+}
+},
+{
+"task": "sums (big)",
+"messages": [
+{
+"role": "user",
+"content": "593+7563 comes to what?"
+}
+],
+"expect": {
+"number": 8156.0
+}
+},
+{
+"task": "sums (big)",
+"messages": [
+{
+"role": "user",
+"content": "I can't do 72697 - 31664 by myself."
+}
+],
+"expect": {
+"number": 41033.0
+}
+},
+{
+"task": "sums (big)",
+"messages": [
+{
+"role": "user",
+"content": "My homework says 4040 - 426."
+}
+],
+"expect": {
+"number": 3614.0
+}
+},
+{
+"task": "sums (big)",
+"messages": [
+{
+"role": "user",
+"content": "I can't do 99,085 + 48,114 by myself."
+}
+],
+"expect": {
+"number": 147199.0
+}
+},
+{
+"task": "sums (times, divide)",
+"messages": [
+{
+"role": "user",
+"content": "My homework says 73 x 46."
+}
+],
+"expect": {
+"number": 3358.0
+}
+},
+{
+"task": "sums (times, divide)",
+"messages": [
+{
+"role": "user",
+"content": "My homework says 120/10."
+}
+],
+"expect": {
+"number": 12.0
+}
+},
+{
+"task": "sums (times, divide)",
+"messages": [
+{
+"role": "user",
+"content": "467 × 1 comes to what?"
+}
+],
+"expect": {
+"number": 467.0
+}
+},
+{
+"task": "sums (times, divide)",
+"messages": [
+{
+"role": "user",
+"content": "I can't do 62x2 by myself."
+}
+],
+"expect": {
+"number": 124.0
+}
+},
+{
+"task": "sums (times, divide)",
+"messages": [
+{
+"role": "user",
+"content": "I can't do 9*37 by myself."
+}
+],
+"expect": {
+"number": 333.0
+}
+},
+{
+"task": "sums (times, divide)",
+"messages": [
+{
+"role": "user",
+"content": "I can't do 12 × 5 by myself."
+}
+],
+"expect": {
+"number": 60.0
+}
+},
+{
+"task": "sums (times, divide)",
+"messages": [
+{
+"role": "user",
+"content": "So if I type 11 times 75, what should I see?"
+}
+],
+"expect": {
+"number": 825.0
+}
+},
+{
+"task": "sums (times, divide)",
+"messages": [
+{
+"role": "user",
+"content": "So if I type 94*21, what should I see?"
+}
+],
+"expect": {
+"number": 1974.0
+}
+},
+{
+"task": "sums (times, divide)",
+"messages": [
+{
+"role": "user",
+"content": "Give me the result of 4 ÷ 1."
+}
+],
+"expect": {
+"number": 4.0
+}
+},
+{
+"task": "sums (times, divide)",
+"messages": [
+{
+"role": "user",
+"content": "2/5 comes to what?"
+}
+],
+"expect": {
+"number": 0.4
+}
+},
+{
+"task": "sums (times, divide)",
+"messages": [
+{
+"role": "user",
+"content": "Give me the result of 2/1."
+}
+],
+"expect": {
+"number": 2.0
+}
+},
+{
+"task": "sums (times, divide)",
+"messages": [
+{
+"role": "user",
+"content": "Give me the result of 12x86."
+}
+],
+"expect": {
+"number": 1032.0
+}
+},
+{
+"task": "sums (times, divide)",
+"messages": [
+{
+"role": "user",
+"content": "Give me the result of 11×6."
+}
+],
+"expect": {
+"number": 66.0
+}
+},
+{
+"task": "sums (times, divide)",
+"messages": [
+{
+"role": "user",
+"content": "So if I type 6 x 30, what should I see?"
+}
+],
+"expect": {
+"number": 180.0
+}
+},
+{
+"task": "sums (times, divide)",
+"messages": [
+{
+"role": "user",
+"content": "My homework says 3 × 10."
+}
+],
+"expect": {
+"number": 30.0
+}
+},
+{
+"task": "sums (times, divide)",
+"messages": [
+{
+"role": "user",
+"content": "2 divided by 1 comes to what?"
+}
+],
+"expect": {
+"number": 2.0
+}
+},
+{
+"task": "sums (times, divide)",
+"messages": [
+{
+"role": "user",
+"content": "I can't do 6*76 by myself."
+}
+],
+"expect": {
+"number": 456.0
+}
+},
+{
+"task": "sums (times, divide)",
+"messages": [
+{
+"role": "user",
+"content": "2*3 comes to what?"
+}
+],
+"expect": {
+"number": 6.0
+}
+},
+{
+"task": "sums (times, divide)",
+"messages": [
+{
+"role": "user",
+"content": "So if I type 66243/71, what should I see?"
+}
+],
+"expect": {
+"number": 933.0
+}
+},
+{
+"task": "sums (times, divide)",
+"messages": [
+{
+"role": "user",
+"content": "I can't do 72/12 by myself."
+}
+],
+"expect": {
+"number": 6.0
+}
+},
+{
+"task": "sums (times, divide)",
+"messages": [
+{
+"role": "user",
+"content": "Give me the result of 459*4."
+}
+],
+"expect": {
+"number": 1836.0
+}
+},
+{
+"task": "sums (times, divide)",
+"messages": [
+{
+"role": "user",
+"content": "10 × 81 comes to what?"
+}
+],
+"expect": {
+"number": 810.0
+}
+},
+{
+"task": "sums (times, divide)",
+"messages": [
+{
+"role": "user",
+"content": "My homework says 8x1."
+}
+],
+"expect": {
+"number": 8.0
+}
+},
+{
+"task": "sums (times, divide)",
+"messages": [
+{
+"role": "user",
+"content": "My homework says 8*1."
+}
+],
+"expect": {
+"number": 8.0
+}
+},
+{
+"task": "sums (times, divide)",
+"messages": [
+{
+"role": "user",
+"content": "My homework says 43x8."
+}
+],
+"expect": {
+"number": 344.0
+}
+},
+{
+"task": "sums (times, divide)",
+"messages": [
+{
+"role": "user",
+"content": "My homework says 45*12."
+}
+],
+"expect": {
+"number": 540.0
+}
+},
+{
+"task": "sums (times, divide)",
+"messages": [
+{
+"role": "user",
+"content": "My homework says 2 divided by 1."
+}
+],
+"expect": {
+"number": 2.0
+}
+},
+{
+"task": "sums (times, divide)",
+"messages": [
+{
+"role": "user",
+"content": "I can't do 851 ÷ 2 by myself."
+}
+],
+"expect": {
+"number": 425.5
+}
+},
+{
+"task": "sums (times, divide)",
+"messages": [
+{
+"role": "user",
+"content": "76 * 79 comes to what?"
+}
+],
+"expect": {
+"number": 6004.0
+}
+},
+{
+"task": "sums (times, divide)",
+"messages": [
+{
+"role": "user",
+"content": "So if I type 72 ÷ 12, what should I see?"
+}
+],
+"expect": {
+"number": 6.0
+}
+},
+{
+"task": "sums (long)",
+"messages": [
+{
+"role": "user",
+"content": "So if I type 7 - (44 + 43), what should I see?"
+}
+],
+"expect": {
+"number": -80.0
+}
+},
+{
+"task": "sums (long)",
+"messages": [
+{
+"role": "user",
+"content": "25 * 5 + 14 comes to what?"
+}
+],
+"expect": {
+"number": 139.0
+}
+},
+{
+"task": "sums (long)",
+"messages": [
+{
+"role": "user",
+"content": "So if I type 86 times 13 - 96, what should I see?"
+}
+],
+"expect": {
+"number": 1022.0
+}
+},
+{
+"task": "sums (long)",
+"messages": [
+{
+"role": "user",
+"content": "I can't do 34 + 35 - 32 by myself."
+}
+],
+"expect": {
+"number": 37.0
+}
+},
+{
+"task": "sums (long)",
+"messages": [
+{
+"role": "user",
+"content": "So if I type 0.8*2.8, what should I see?"
+}
+],
+"expect": {
+"number": 2.24
+}
+},
+{
+"task": "sums (long)",
+"messages": [
+{
+"role": "user",
+"content": "I can't do 40 - 32 + 31 by myself."
+}
+],
+"expect": {
+"number": 39.0
+}
+},
+{
+"task": "sums (long)",
+"messages": [
+{
+"role": "user",
+"content": "I can't do 1+(7+36) by myself."
+}
+],
+"expect": {
+"number": 44.0
+}
+},
+{
+"task": "sums (long)",
+"messages": [
+{
+"role": "user",
+"content": "Give me the result of 4 + (1 × 12)."
+}
+],
+"expect": {
+"number": 16.0
+}
+},
+{
+"task": "sums (long)",
+"messages": [
+{
+"role": "user",
+"content": "Give me the result of 71 * 3 + 41."
+}
+],
+"expect": {
+"number": 254.0
+}
+},
+{
+"task": "sums (long)",
+"messages": [
+{
+"role": "user",
+"content": "Give me the result of (5 times 7) times 4."
+}
+],
+"expect": {
+"number": 140.0
+}
+},
+{
+"task": "sums (long)",
+"messages": [
+{
+"role": "user",
+"content": "I can't do (10 * 29) - 12 by myself."
+}
+],
+"expect": {
+"number": 278.0
+}
+},
+{
+"task": "sums (long)",
+"messages": [
+{
+"role": "user",
+"content": "8.6-5.4 comes to what?"
+}
+],
+"expect": {
+"number": 3.2
+}
+},
+{
+"task": "sums (long)",
+"messages": [
+{
+"role": "user",
+"content": "So if I type (2 + 1) + 82, what should I see?"
+}
+],
+"expect": {
+"number": 85.0
+}
+},
+{
+"task": "sums (long)",
+"messages": [
+{
+"role": "user",
+"content": "So if I type 24.06*30, what should I see?"
+}
+],
+"expect": {
+"number": 721.8
+}
+},
+{
+"task": "sums (long)",
+"messages": [
+{
+"role": "user",
+"content": "Give me the result of (10 times 86) + 20."
+}
+],
+"expect": {
+"number": 880.0
+}
+},
+{
+"task": "sums (long)",
+"messages": [
+{
+"role": "user",
+"content": "1+(13+57) comes to what?"
+}
+],
+"expect": {
+"number": 71.0
+}
+},
+{
+"task": "sums (long)",
+"messages": [
+{
+"role": "user",
+"content": "I can't do (40 + 3) times 40 by myself."
+}
+],
+"expect": {
+"number": 1720.0
+}
+},
+{
+"task": "sums (long)",
+"messages": [
+{
+"role": "user",
+"content": "Give me the result of 10 × 25 - 18."
+}
+],
+"expect": {
+"number": 232.0
+}
+},
+{
+"task": "sums (long)",
+"messages": [
+{
+"role": "user",
+"content": "So if I type 30 times (33 times 4), what should I see?"
+}
+],
+"expect": {
+"number": 3960.0
+}
+},
+{
+"task": "sums (long)",
+"messages": [
+{
+"role": "user",
+"content": "Give me the result of (31 - 36) + 7."
+}
+],
+"expect": {
+"number": 2.0
+}
+},
+{
+"task": "sums (long)",
+"messages": [
+{
+"role": "user",
+"content": "(54x23) - 9 comes to what?"
+}
+],
+"expect": {
+"number": 1233.0
+}
+},
+{
+"task": "sums (long)",
+"messages": [
+{
+"role": "user",
+"content": "1+(5+49) comes to what?"
+}
+],
+"expect": {
+"number": 55.0
+}
+},
+{
+"task": "sums (long)",
+"messages": [
+{
+"role": "user",
+"content": "So if I type 22 - 87 + 49, what should I see?"
+}
+],
+"expect": {
+"number": -16.0
+}
+},
+{
+"task": "sums (long)",
+"messages": [
+{
+"role": "user",
+"content": "My homework says 31 - (71 + 34)."
+}
+],
+"expect": {
+"number": -74.0
+}
+},
+{
+"task": "sums (long)",
+"messages": [
+{
+"role": "user",
+"content": "(12 x 97) + 50 comes to what?"
+}
+],
+"expect": {
+"number": 1214.0
+}
+},
+{
+"task": "sums (long)",
+"messages": [
+{
+"role": "user",
+"content": "7.78-19 comes to what?"
+}
+],
+"expect": {
+"number": -11.22
+}
+},
+{
+"task": "sums (long)",
+"messages": [
+{
+"role": "user",
+"content": "My homework says 9.3*0.9."
+}
+],
+"expect": {
+"number": 8.37
+}
+},
+{
+"task": "sums (long)",
+"messages": [
+{
+"role": "user",
+"content": "(40 x 56) + 91 comes to what?"
+}
+],
+"expect": {
+"number": 2331.0
+}
+},
+{
+"task": "sums (long)",
+"messages": [
+{
+"role": "user",
+"content": "So if I type 2.5 - 1.8, what should I see?"
+}
+],
+"expect": {
+"number": 0.7
+}
+},
+{
+"task": "sums (long)",
+"messages": [
+{
+"role": "user",
+"content": "My homework says 46 - 46 + 78."
+}
+],
+"expect": {
+"number": 78.0
+}
+},
+{
+"task": "word problem (1 step)",
+"messages": [
+{
+"role": "user",
+"content": "I collected 9 marbles last week and 14 this week. How many marbles is that altogether?"
+}
+],
+"expect": {
+"number": 23.0
+}
+},
+{
+"task": "word problem (1 step)",
+"messages": [
+{
+"role": "user",
+"content": "I collected 29 mangoes last week and 28 this week. How many mangoes is that altogether?"
+}
+],
+"expect": {
+"number": 57.0
+}
+},
+{
+"task": "word problem (1 step)",
+"messages": [
+{
+"role": "user",
+"content": "Ivan already owns 26 books, and Sara hands over 24 extra. How many books does Ivan own now?"
+}
+],
+"expect": {
+"number": 50.0
+}
+},
+{
+"task": "word problem (1 step)",
+"messages": [
+{
+"role": "user",
+"content": "I collected 2 cups last week and 78 this week. How many cups is that altogether?"
+}
+],
+"expect": {
+"number": 80.0
+}
+},
+{
+"task": "word problem (1 step)",
+"messages": [
+{
+"role": "user",
+"content": "One bag holds 38 eggs and another bag holds 80. How many eggs are in both bags?"
+}
+],
+"expect": {
+"number": 118.0
+}
+},
+{
+"task": "word problem (1 step)",
+"messages": [
+{
+"role": "user",
+"content": "One bag holds 548 bananas and another bag holds 541. How many bananas are in both bags?"
+}
+],
+"expect": {
+"number": 1089.0
+}
+},
+{
+"task": "word problem (1 step)",
+"messages": [
+{
+"role": "user",
+"content": "Lily picked 5 keys. After lunch they picked another 86. What is the total number of keys?"
+}
+],
+"expect": {
+"number": 91.0
+}
+},
+{
+"task": "word problem (1 step)",
+"messages": [
+{
+"role": "user",
+"content": "Peter already owns 55 candies, and Ivy hands over three extra. How many candies does Peter own now?"
+}
+],
+"expect": {
+"number": 58.0
+}
+},
+{
+"task": "word problem (1 step)",
+"messages": [
+{
+"role": "user",
+"content": "Leo already owns 23 cups, and Ben hands over 13 extra. How many cups does Leo own now?"
+}
+],
+"expect": {
+"number": 36.0
+}
+},
+{
+"task": "word problem (1 step)",
+"messages": [
+{
+"role": "user",
+"content": "I collected 15 cups last week and 30 this week. How many cups is that altogether?"
+}
+],
+"expect": {
+"number": 45.0
+}
+},
+{
+"task": "word problem (1 step)",
+"messages": [
+{
+"role": "user",
+"content": "One bag holds eight cups and another bag holds 9. How many cups are in both bags?"
+}
+],
+"expect": {
+"number": 17.0
+}
+},
+{
+"task": "word problem (1 step)",
+"messages": [
+{
+"role": "user",
+"content": "I collected 651 pens last week and 461 this week. How many pens is that altogether?"
+}
+],
+"expect": {
+"number": 1112.0
+}
+},
+{
+"task": "word problem (1 step)",
+"messages": [
+{
+"role": "user",
+"content": "I collected 10 cups last week and eleven this week. How many cups is that altogether?"
+}
+],
+"expect": {
+"number": 21.0
+}
+},
+{
+"task": "word problem (1 step)",
+"messages": [
+{
+"role": "user",
+"content": "One bag holds 19 pencils and another bag holds 8. How many pencils are in both bags?"
+}
+],
+"expect": {
+"number": 27.0
+}
+},
+{
+"task": "word problem (1 step)",
+"messages": [
+{
+"role": "user",
+"content": "I collected 11 cups last week and 11 this week. How many cups is that altogether?"
+}
+],
+"expect": {
+"number": 22.0
+}
+},
+{
+"task": "word problem (1 step)",
+"messages": [
+{
+"role": "user",
+"content": "Nina picked 603 toys. After lunch they picked another 350. What is the total number of toys?"
+}
+],
+"expect": {
+"number": 953.0
+}
+},
+{
+"task": "word problem (1 step)",
+"messages": [
+{
+"role": "user",
+"content": "Mia already owns 12 cookies, and Arjun hands over 21 extra. How many cookies does Mia own now?"
+}
+],
+"expect": {
+"number": 33.0
+}
+},
+{
+"task": "word problem (1 step)",
+"messages": [
+{
+"role": "user",
+"content": "I collected 986 oranges last week and 628 this week. How many oranges is that altogether?"
+}
+],
+"expect": {
+"number": 1614.0
+}
+},
+{
+"task": "word problem (1 step)",
+"messages": [
+{
+"role": "user",
+"content": "Grace already owns 26 stamps, and Anna hands over 44 extra. How many stamps does Grace own now?"
+}
+],
+"expect": {
+"number": 70.0
+}
+},
+{
+"task": "word problem (1 step)",
+"messages": [
+{
+"role": "user",
+"content": "One bag holds 11 cards and another bag holds 33. How many cards are in both bags?"
+}
+],
+"expect": {
+"number": 44.0
+}
+},
+{
+"task": "word problem (1 step)",
+"messages": [
+{
+"role": "user",
+"content": "I need 86 apples but only have 7. How many am I missing?"
+}
+],
+"expect": {
+"number": 79.0
+}
+},
+{
+"task": "word problem (1 step)",
+"messages": [
+{
+"role": "user",
+"content": "Out of 70 eggs, Carlos threw away 5. How many eggs did Carlos keep?"
+}
+],
+"expect": {
+"number": 65.0
+}
+},
+{
+"task": "word problem (1 step)",
+"messages": [
+{
+"role": "user",
+"content": "Out of 690 stamps, Lily threw away 157. How many stamps did Lily keep?"
+}
+],
+"expect": {
+"number": 533.0
+}
+},
+{
+"task": "word problem (1 step)",
+"messages": [
+{
+"role": "user",
+"content": "Out of 71 mangoes, Carlos threw away 49. How many mangoes did Carlos keep?"
+}
+],
+"expect": {
+"number": 22.0
+}
+},
+{
+"task": "word problem (1 step)",
+"messages": [
+{
+"role": "user",
+"content": "Ravi made 12 marbles, but 9 of them broke. How many good marbles are there?"
+}
+],
+"expect": {
+"number": 3.0
+}
+},
+{
+"task": "word problem (1 step)",
+"messages": [
+{
+"role": "user",
+"content": "Out of 46 stickers, Kai threw away 36. How many stickers did Kai keep?"
+}
+],
+"expect": {
+"number": 10.0
+}
+},
+{
+"task": "word problem (1 step)",
+"messages": [
+{
+"role": "user",
+"content": "Out of 16 marbles, Carlos threw away 6. How many marbles did Carlos keep?"
+}
+],
+"expect": {
+"number": 10.0
+}
+},
+{
+"task": "word problem (1 step)",
+"messages": [
+{
+"role": "user",
+"content": "Sara started with 80 mangoes and handed 2 to Ella. What is left for Sara?"
+}
+],
+"expect": {
+"number": 78.0
+}
+},
+{
+"task": "word problem (1 step)",
+"messages": [
+{
+"role": "user",
+"content": "Adam made 89 balls, but 11 of them broke. How many good balls are there?"
+}
+],
+"expect": {
+"number": 78.0
+}
+},
+{
+"task": "word problem (1 step)",
+"messages": [
+{
+"role": "user",
+"content": "Nick started with 55 pens and handed 2 to Ben. What is left for Nick?"
+}
+],
+"expect": {
+"number": 53.0
+}
+},
+{
+"task": "word problem (1 step)",
+"messages": [
+{
+"role": "user",
+"content": "Out of 68 toys, Aisha threw away 51. How many toys did Aisha keep?"
+}
+],
+"expect": {
+"number": 17.0
+}
+},
+{
+"task": "word problem (1 step)",
+"messages": [
+{
+"role": "user",
+"content": "Out of 84 beads, Oscar threw away five. How many beads did Oscar keep?"
+}
+],
+"expect": {
+"number": 79.0
+}
+},
+{
+"task": "word problem (1 step)",
+"messages": [
+{
+"role": "user",
+"content": "Amy started with 785 marbles and handed 662 to Tom. What is left for Amy?"
+}
+],
+"expect": {
+"number": 123.0
+}
+},
+{
+"task": "word problem (1 step)",
+"messages": [
+{
+"role": "user",
+"content": "Out of 93 cookies, Adam threw away 14. How many cookies did Adam keep?"
+}
+],
+"expect": {
+"number": 79.0
+}
+},
+{
+"task": "word problem (1 step)",
+"messages": [
+{
+"role": "user",
+"content": "I need 45 cards but only have 14. How many am I missing?"
+}
+],
+"expect": {
+"number": 31.0
+}
+},
+{
+"task": "word problem (1 step)",
+"messages": [
+{
+"role": "user",
+"content": "Carlos started with 56 cookies and handed eight to Grace. What is left for Carlos?"
+}
+],
+"expect": {
+"number": 48.0
+}
+},
+{
+"task": "word problem (1 step)",
+"messages": [
+{
+"role": "user",
+"content": "I need 7 shells but only have 2. How many am I missing?"
+}
+],
+"expect": {
+"number": 5.0
+}
+},
+{
+"task": "word problem (1 step)",
+"messages": [
+{
+"role": "user",
+"content": "Out of 93 cups, Omar threw away 4. How many cups did Omar keep?"
+}
+],
+"expect": {
+"number": 89.0
+}
+},
+{
+"task": "word problem (1 step)",
+"messages": [
+{
+"role": "user",
+"content": "I need 50 books but only have 27. How many am I missing?"
+}
+],
+"expect": {
+"number": 23.0
+}
+},
+{
+"task": "word problem (1 step)",
+"messages": [
+{
+"role": "user",
+"content": "Amy made 74 books, but twelve of them broke. How many good books are there?"
+}
+],
+"expect": {
+"number": 62.0
+}
+},
+{
+"task": "word problem (1 step)",
+"messages": [
+{
+"role": "user",
+"content": "Every one of my 24 friends brought 9 pens. How many pens did they bring?"
+}
+],
+"expect": {
+"number": 216.0
+}
+},
+{
+"task": "word problem (1 step)",
+"messages": [
+{
+"role": "user",
+"content": "Max fills 16 baskets and puts 10 eggs in every one. What is the total number of eggs?"
+}
+],
+"expect": {
+"number": 160.0
+}
+},
+{
+"task": "word problem (1 step)",
+"messages": [
+{
+"role": "user",
+"content": "A ticket is five dollars. What will 11 tickets cost?"
+}
+],
+"expect": {
+"number": 55.0
+}
+},
+{
+"task": "word problem (1 step)",
+"messages": [
+{
+"role": "user",
+"content": "A ticket is 23 dollars. What will 7 tickets cost?"
+}
+],
+"expect": {
+"number": 161.0
+}
+},
+{
+"task": "word problem (1 step)",
+"messages": [
+{
+"role": "user",
+"content": "Tom walks 11 km each morning. How far is that after 7 mornings?"
+}
+],
+"expect": {
+"number": 77.0
+}
+},
+{
+"task": "word problem (1 step)",
+"messages": [
+{
+"role": "user",
+"content": "Every one of my 11 friends brought 6 bananas. How many bananas did they bring?"
+}
+],
+"expect": {
+"number": 66.0
+}
+},
+{
+"task": "word problem (1 step)",
+"messages": [
+{
+"role": "user",
+"content": "Clara fills 4 baskets and puts 5 eggs in every one. What is the total number of eggs?"
+}
+],
+"expect": {
+"number": 20.0
+}
+},
+{
+"task": "word problem (1 step)",
+"messages": [
+{
+"role": "user",
+"content": "A ticket is 10 dollars. What will 4 tickets cost?"
+}
+],
+"expect": {
+"number": 40.0
+}
+},
+{
+"task": "word problem (1 step)",
+"messages": [
+{
+"role": "user",
+"content": "Nick fills 30 baskets and puts 2 oranges in every one. What is the total number of oranges?"
+}
+],
+"expect": {
+"number": 60.0
+}
+},
+{
+"task": "word problem (1 step)",
+"messages": [
+{
+"role": "user",
+"content": "Aisha fills 9 baskets and puts 10 stickers in every one. What is the total number of stickers?"
+}
+],
+"expect": {
+"number": 90.0
+}
+},
+{
+"task": "word problem (1 step)",
+"messages": [
+{
+"role": "user",
+"content": "Every one of my 4 friends brought 2 marbles. How many marbles did they bring?"
+}
+],
+"expect": {
+"number": 8.0
+}
+},
+{
+"task": "word problem (1 step)",
+"messages": [
+{
+"role": "user",
+"content": "A ticket is 5 dollars. What will eleven tickets cost?"
+}
+],
+"expect": {
+"number": 55.0
+}
+},
+{
+"task": "word problem (1 step)",
+"messages": [
+{
+"role": "user",
+"content": "Leo walks 3 km each morning. How far is that after 12 mornings?"
+}
+],
+"expect": {
+"number": 36.0
+}
+},
+{
+"task": "word problem (1 step)",
+"messages": [
+{
+"role": "user",
+"content": "Hugo walks 12 km each morning. How far is that after 11 mornings?"
+}
+],
+"expect": {
+"number": 132.0
+}
+},
+{
+"task": "word problem (1 step)",
+"messages": [
+{
+"role": "user",
+"content": "Yuki fills 20 baskets and puts 12 cards in every one. What is the total number of cards?"
+}
+],
+"expect": {
+"number": 240.0
+}
+},
+{
+"task": "word problem (1 step)",
+"messages": [
+{
+"role": "user",
+"content": "A ticket is 17 dollars. What will 6 tickets cost?"
+}
+],
+"expect": {
+"number": 102.0
+}
+},
+{
+"task": "word problem (1 step)",
+"messages": [
+{
+"role": "user",
+"content": "Clara fills 4 baskets and puts 6 apples in every one. What is the total number of apples?"
+}
+],
+"expect": {
+"number": 24.0
+}
+},
+{
+"task": "word problem (1 step)",
+"messages": [
+{
+"role": "user",
+"content": "Every one of my 5 friends brought 10 balls. How many balls did they bring?"
+}
+],
+"expect": {
+"number": 50.0
+}
+},
+{
+"task": "word problem (1 step)",
+"messages": [
+{
+"role": "user",
+"content": "Mia walks four km each morning. How far is that after 8 mornings?"
+}
+],
+"expect": {
+"number": 32.0
+}
+},
+{
+"task": "word problem (1 step)",
+"messages": [
+{
+"role": "user",
+"content": "Kai fills 8 baskets and puts 12 mangoes in every one. What is the total number of mangoes?"
+}
+],
+"expect": {
+"number": 96.0
+}
+},
+{
+"task": "word problem (1 step)",
+"messages": [
+{
+"role": "user",
+"content": "27 dollars is shared fairly by three people. What does each person get?"
+}
+],
+"expect": {
+"number": 9.0
+}
+},
+{
+"task": "word problem (1 step)",
+"messages": [
+{
+"role": "user",
+"content": "Dan splits 81 keys evenly between 9 kids. How many go to each kid?"
+}
+],
+"expect": {
+"number": 9.0
+}
+},
+{
+"task": "word problem (1 step)",
+"messages": [
+{
+"role": "user",
+"content": "Hugo splits 9 balls evenly between 3 kids. How many go to each kid?"
+}
+],
+"expect": {
+"number": 3.0
+}
+},
+{
+"task": "word problem (1 step)",
+"messages": [
+{
+"role": "user",
+"content": "Priya splits 154 eggs evenly between 7 kids. How many go to each kid?"
+}
+],
+"expect": {
+"number": 22.0
+}
+},
+{
+"task": "word problem (1 step)",
+"messages": [
+{
+"role": "user",
+"content": "I cut a rope of 18 meters into 2 equal parts. How long is each part?"
+}
+],
+"expect": {
+"number": 9.0
+}
+},
+{
+"task": "word problem (1 step)",
+"messages": [
+{
+"role": "user",
+"content": "Grace splits 104 flowers evenly between 4 kids. How many go to each kid?"
+}
+],
+"expect": {
+"number": 26.0
+}
+},
+{
+"task": "word problem (1 step)",
+"messages": [
+{
+"role": "user",
+"content": "A farmer packs 72 mangoes with eight in every crate. How many crates are filled?"
+}
+],
+"expect": {
+"number": 9.0
+}
+},
+{
+"task": "word problem (1 step)",
+"messages": [
+{
+"role": "user",
+"content": "A farmer packs 36 pencils with 6 in every crate. How many crates are filled?"
+}
+],
+"expect": {
+"number": 6.0
+}
+},
+{
+"task": "word problem (1 step)",
+"messages": [
+{
+"role": "user",
+"content": "A farmer packs 36 stickers with four in every crate. How many crates are filled?"
+}
+],
+"expect": {
+"number": 9.0
+}
+},
+{
+"task": "word problem (1 step)",
+"messages": [
+{
+"role": "user",
+"content": "A farmer packs 114 cards with 6 in every crate. How many crates are filled?"
+}
+],
+"expect": {
+"number": 19.0
+}
+},
+{
+"task": "word problem (1 step)",
+"messages": [
+{
+"role": "user",
+"content": "A farmer packs 18 beads with 3 in every crate. How many crates are filled?"
+}
+],
+"expect": {
+"number": 6.0
+}
+},
+{
+"task": "word problem (1 step)",
+"messages": [
+{
+"role": "user",
+"content": "60 dollars is shared fairly by 6 people. What does each person get?"
+}
+],
+"expect": {
+"number": 10.0
+}
+},
+{
+"task": "word problem (1 step)",
+"messages": [
+{
+"role": "user",
+"content": "20 dollars is shared fairly by 2 people. What does each person get?"
+}
+],
+"expect": {
+"number": 10.0
+}
+},
+{
+"task": "word problem (1 step)",
+"messages": [
+{
+"role": "user",
+"content": "A farmer packs 32 buttons with 8 in every crate. How many crates are filled?"
+}
+],
+"expect": {
+"number": 4.0
+}
+},
+{
+"task": "word problem (1 step)",
+"messages": [
+{
+"role": "user",
+"content": "I cut a rope of 8 meters into 2 equal parts. How long is each part?"
+}
+],
+"expect": {
+"number": 4.0
+}
+},
+{
+"task": "word problem (1 step)",
+"messages": [
+{
+"role": "user",
+"content": "A farmer packs 24 buttons with 12 in every crate. How many crates are filled?"
+}
+],
+"expect": {
+"number": 2.0
+}
+},
+{
+"task": "word problem (1 step)",
+"messages": [
+{
+"role": "user",
+"content": "Zoe splits 36 bananas evenly between four kids. How many go to each kid?"
+}
+],
+"expect": {
+"number": 9.0
+}
+},
+{
+"task": "word problem (1 step)",
+"messages": [
+{
+"role": "user",
+"content": "Maria splits 32 mangoes evenly between 8 kids. How many go to each kid?"
+}
+],
+"expect": {
+"number": 4.0
+}
+},
+{
+"task": "word problem (1 step)",
+"messages": [
+{
+"role": "user",
+"content": "Ruth splits 88 pens evenly between 8 kids. How many go to each kid?"
+}
+],
+"expect": {
+"number": 11.0
+}
+},
+{
+"task": "word problem (1 step)",
+"messages": [
+{
+"role": "user",
+"content": "I cut a rope of 60 meters into twelve equal parts. How long is each part?"
+}
+],
+"expect": {
+"number": 5.0
+}
+},
+{
+"task": "word problem (2 steps)",
+"messages": [
+{
+"role": "user",
+"content": "A farmer had 17 beads, sold 7 of them and packed the others into 2 equal crates. How many beads went in each crate?"
+}
+],
+"expect": {
+"number": 5.0
+}
+},
+{
+"task": "word problem (2 steps)",
+"messages": [
+{
+"role": "user",
+"content": "A farmer had 70 cookies, sold 50 of them and packed the others into 10 equal crates. How many cookies went in each crate?"
+}
+],
+"expect": {
+"number": 2.0
+}
+},
+{
+"task": "word problem (2 steps)",
+"messages": [
+{
+"role": "user",
+"content": "A farmer had 54 flowers, sold 4 of them and packed the others into two equal crates. How many flowers went in each crate?"
+}
+],
+"expect": {
+"number": 25.0
+}
+},
+{
+"task": "word problem (2 steps)",
+"messages": [
+{
+"role": "user",
+"content": "I got 14 buttons from my aunt and 24 from my uncle, but then dropped 26. How many buttons do I have?"
+}
+],
+"expect": {
+"number": 12.0
+}
+},
+{
+"task": "word problem (2 steps)",
+"messages": [
+{
+"role": "user",
+"content": "Priya fills 8 bags with 9 stamps each, then eats 4 of them. How many stamps remain?"
+}
+],
+"expect": {
+"number": 68.0
+}
+},
+{
+"task": "word problem (2 steps)",
+"messages": [
+{
+"role": "user",
+"content": "A farmer had 58 eggs, sold 4 of them and packed the others into 2 equal crates. How many eggs went in each crate?"
+}
+],
+"expect": {
+"number": 27.0
+}
+},
+{
+"task": "word problem (2 steps)",
+"messages": [
+{
+"role": "user",
+"content": "I got 7 cups from my aunt and 55 from my uncle, but then dropped 8. How many cups do I have?"
+}
+],
+"expect": {
+"number": 54.0
+}
+},
+{
+"task": "word problem (2 steps)",
+"messages": [
+{
+"role": "user",
+"content": "I got 16 cookies from my aunt and 26 from my uncle, but then dropped 12. How many cookies do I have?"
+}
+],
+"expect": {
+"number": 30.0
+}
+},
+{
+"task": "word problem (2 steps)",
+"messages": [
+{
+"role": "user",
+"content": "I got 30 stamps from my aunt and 36 from my uncle, but then dropped 8. How many stamps do I have?"
+}
+],
+"expect": {
+"number": 58.0
+}
+},
+{
+"task": "word problem (2 steps)",
+"messages": [
+{
+"role": "user",
+"content": "A farmer had 35 flowers, sold 19 of them and packed the others into 4 equal crates. How many flowers went in each crate?"
+}
+],
+"expect": {
+"number": 4.0
+}
+},
+{
+"task": "word problem (2 steps)",
+"messages": [
+{
+"role": "user",
+"content": "Tickets are 11 dollars each. Clara buys seven and hands over 83 dollars. How much comes back?"
+}
+],
+"expect": {
+"number": 6.0
+}
+},
+{
+"task": "word problem (2 steps)",
+"messages": [
+{
+"role": "user",
+"content": "Kai fills 12 bags with 7 balls each, then eats 5 of them. How many balls remain?"
+}
+],
+"expect": {
+"number": 79.0
+}
+},
+{
+"task": "word problem (2 steps)",
+"messages": [
+{
+"role": "user",
+"content": "Tickets are 3 dollars each. Lily buys 5 and hands over 99 dollars. How much comes back?"
+}
+],
+"expect": {
+"number": 84.0
+}
+},
+{
+"task": "word problem (2 steps)",
+"messages": [
+{
+"role": "user",
+"content": "A farmer had 94 cards, sold 70 of them and packed the others into 4 equal crates. How many cards went in each crate?"
+}
+],
+"expect": {
+"number": 6.0
+}
+},
+{
+"task": "word problem (2 steps)",
+"messages": [
+{
+"role": "user",
+"content": "Mia collected 38 toys, gave 24 to Ruth and then collected 32 more. How many toys does Mia have in the end?"
+}
+],
+"expect": {
+"number": 46.0
+}
+},
+{
+"task": "word problem (2 steps)",
+"messages": [
+{
+"role": "user",
+"content": "I got 23 books from my aunt and 7 from my uncle, but then dropped 26. How many books do I have?"
+}
+],
+"expect": {
+"number": 4.0
+}
+},
+{
+"task": "word problem (2 steps)",
+"messages": [
+{
+"role": "user",
+"content": "Nina collected 85 candies, gave 74 to Anna and then collected 27 more. How many candies does Nina have in the end?"
+}
+],
+"expect": {
+"number": 38.0
+}
+},
+{
+"task": "word problem (2 steps)",
+"messages": [
+{
+"role": "user",
+"content": "A farmer had 85 pens, sold 13 of them and packed the others into 6 equal crates. How many pens went in each crate?"
+}
+],
+"expect": {
+"number": 12.0
+}
+},
+{
+"task": "word problem (2 steps)",
+"messages": [
+{
+"role": "user",
+"content": "Tickets are three dollars each. Ivy buys 5 and hands over 79 dollars. How much comes back?"
+}
+],
+"expect": {
+"number": 64.0
+}
+},
+{
+"task": "word problem (2 steps)",
+"messages": [
+{
+"role": "user",
+"content": "Lily collected 17 buttons, gave 9 to Maria and then collected 43 more. How many buttons does Lily have in the end?"
+}
+],
+"expect": {
+"number": 51.0
+}
+},
+{
+"task": "word problem (2 steps)",
+"messages": [
+{
+"role": "user",
+"content": "Tickets are 4 dollars each. Lucy buys two and hands over 44 dollars. How much comes back?"
+}
+],
+"expect": {
+"number": 36.0
+}
+},
+{
+"task": "word problem (2 steps)",
+"messages": [
+{
+"role": "user",
+"content": "Sara collected 94 toys, gave 8 to Lucy and then collected 9 more. How many toys does Sara have in the end?"
+}
+],
+"expect": {
+"number": 95.0
+}
+},
+{
+"task": "word problem (2 steps)",
+"messages": [
+{
+"role": "user",
+"content": "I got 20 mangoes from my aunt and 24 from my uncle, but then dropped 6. How many mangoes do I have?"
+}
+],
+"expect": {
+"number": 38.0
+}
+},
+{
+"task": "word problem (2 steps)",
+"messages": [
+{
+"role": "user",
+"content": "I got 4 pencils from my aunt and 74 from my uncle, but then dropped 24. How many pencils do I have?"
+}
+],
+"expect": {
+"number": 54.0
+}
+},
+{
+"task": "word problem (2 steps)",
+"messages": [
+{
+"role": "user",
+"content": "Tom collected 45 buttons, gave 38 to Yuki and then collected 46 more. How many buttons does Tom have in the end?"
+}
+],
+"expect": {
+"number": 53.0
+}
+},
+{
+"task": "word problem (2 steps)",
+"messages": [
+{
+"role": "user",
+"content": "A farmer had 28 books, sold 12 of them and packed the others into 2 equal crates. How many books went in each crate?"
+}
+],
+"expect": {
+"number": 8.0
+}
+},
+{
+"task": "word problem (2 steps)",
+"messages": [
+{
+"role": "user",
+"content": "I got 6 keys from my aunt and 55 from my uncle, but then dropped 8. How many keys do I have?"
+}
+],
+"expect": {
+"number": 53.0
+}
+},
+{
+"task": "word problem (2 steps)",
+"messages": [
+{
+"role": "user",
+"content": "Tickets are 3 dollars each. Meera buys 3 and hands over 88 dollars. How much comes back?"
+}
+],
+"expect": {
+"number": 79.0
+}
+},
+{
+"task": "word problem (2 steps)",
+"messages": [
+{
+"role": "user",
+"content": "I got three pens from my aunt and 70 from my uncle, but then dropped 8. How many pens do I have?"
+}
+],
+"expect": {
+"number": 65.0
+}
+},
+{
+"task": "word problem (2 steps)",
+"messages": [
+{
+"role": "user",
+"content": "Leo fills 8 bags with 11 apples each, then eats 59 of them. How many apples remain?"
+}
+],
+"expect": {
+"number": 29.0
+}
+},
+{
+"task": "word problem (2 steps)",
+"messages": [
+{
+"role": "user",
+"content": "Omar fills 2 bags with 12 keys each, then eats 17 of them. How many keys remain?"
+}
+],
+"expect": {
+"number": 7.0
+}
+},
+{
+"task": "word problem (2 steps)",
+"messages": [
+{
+"role": "user",
+"content": "I got 10 flowers from my aunt and 63 from my uncle, but then dropped 46. How many flowers do I have?"
+}
+],
+"expect": {
+"number": 27.0
+}
+},
+{
+"task": "word problem (2 steps)",
+"messages": [
+{
+"role": "user",
+"content": "Aisha collected 60 bananas, gave 21 to Emma and then collected twelve more. How many bananas does Aisha have in the end?"
+}
+],
+"expect": {
+"number": 51.0
+}
+},
+{
+"task": "word problem (2 steps)",
+"messages": [
+{
+"role": "user",
+"content": "Sam collected 29 cards, gave 10 to Maria and then collected 89 more. How many cards does Sam have in the end?"
+}
+],
+"expect": {
+"number": 108.0
+}
+},
+{
+"task": "word problem (2 steps)",
+"messages": [
+{
+"role": "user",
+"content": "Tickets are 2 dollars each. Sara buys 7 and hands over 49 dollars. How much comes back?"
+}
+],
+"expect": {
+"number": 35.0
+}
+},
+{
+"task": "word problem (2 steps)",
+"messages": [
+{
+"role": "user",
+"content": "Ivan fills 21 bags with 7 stickers each, then eats nine of them. How many stickers remain?"
+}
+],
+"expect": {
+"number": 138.0
+}
+},
+{
+"task": "word problem (2 steps)",
+"messages": [
+{
+"role": "user",
+"content": "Tickets are 9 dollars each. Max buys 5 and hands over 52 dollars. How much comes back?"
+}
+],
+"expect": {
+"number": 7.0
+}
+},
+{
+"task": "word problem (2 steps)",
+"messages": [
+{
+"role": "user",
+"content": "Tickets are 10 dollars each. Lucy buys 2 and hands over 99 dollars. How much comes back?"
+}
+],
+"expect": {
+"number": 79.0
+}
+},
+{
+"task": "word problem (2 steps)",
+"messages": [
+{
+"role": "user",
+"content": "A farmer had 11 keys, sold 7 of them and packed the others into 2 equal crates. How many keys went in each crate?"
+}
+],
+"expect": {
+"number": 2.0
+}
+},
+{
+"task": "word problem (2 steps)",
+"messages": [
+{
+"role": "user",
+"content": "Kai collected 55 mangoes, gave 26 to Dan and then collected 12 more. How many mangoes does Kai have in the end?"
+}
+],
+"expect": {
+"number": 41.0
+}
+},
+{
+"task": "word problem (2 steps)",
+"messages": [
+{
+"role": "user",
+"content": "Tickets are 27 dollars each. Zoe buys 2 and hands over 64 dollars. How much comes back?"
+}
+],
+"expect": {
+"number": 10.0
+}
+},
+{
+"task": "word problem (2 steps)",
+"messages": [
+{
+"role": "user",
+"content": "A farmer had 88 bananas, sold four of them and packed the others into 2 equal crates. How many bananas went in each crate?"
+}
+],
+"expect": {
+"number": 42.0
+}
+},
+{
+"task": "word problem (2 steps)",
+"messages": [
+{
+"role": "user",
+"content": "Leo collected 14 stickers, gave 13 to Max and then collected 78 more. How many stickers does Leo have in the end?"
+}
+],
+"expect": {
+"number": 79.0
+}
+},
+{
+"task": "word problem (2 steps)",
+"messages": [
+{
+"role": "user",
+"content": "Clara fills 12 bags with 11 eggs each, then eats 10 of them. How many eggs remain?"
+}
+],
+"expect": {
+"number": 122.0
+}
+},
+{
+"task": "word problem (2 steps)",
+"messages": [
+{
+"role": "user",
+"content": "Tickets are 3 dollars each. Max buys 11 and hands over 66 dollars. How much comes back?"
+}
+],
+"expect": {
+"number": 33.0
+}
+},
+{
+"task": "word problem (2 steps)",
+"messages": [
+{
+"role": "user",
+"content": "Tickets are 6 dollars each. Arjun buys 6 and hands over 89 dollars. How much comes back?"
+}
+],
+"expect": {
+"number": 53.0
+}
+},
+{
+"task": "word problem (2 steps)",
+"messages": [
+{
+"role": "user",
+"content": "Ella collected 40 marbles, gave 14 to Hugo and then collected 6 more. How many marbles does Ella have in the end?"
+}
+],
+"expect": {
+"number": 32.0
+}
+},
+{
+"task": "word problem (2 steps)",
+"messages": [
+{
+"role": "user",
+"content": "Amy collected 29 eggs, gave 10 to Adam and then collected 72 more. How many eggs does Amy have in the end?"
+}
+],
+"expect": {
+"number": 91.0
+}
+},
+{
+"task": "word problem (2 steps)",
+"messages": [
+{
+"role": "user",
+"content": "Ravi collected 26 apples, gave 2 to Leo and then collected 15 more. How many apples does Ravi have in the end?"
+}
+],
+"expect": {
+"number": 39.0
+}
+},
+{
+"task": "word problem (2 steps)",
+"messages": [
+{
+"role": "user",
+"content": "A farmer had 14 books, sold five of them and packed the others into 3 equal crates. How many books went in each crate?"
+}
+],
+"expect": {
+"number": 3.0
+}
+},
+{
+"task": "pattern",
+"messages": [
+{
+"role": "user",
+"content": "Here is a pattern: 5, 17, 29, 41, 53. Which number follows?"
+}
+],
+"expect": {
+"number": 65.0
+}
+},
+{
+"task": "pattern",
+"messages": [
+{
+"role": "user",
+"content": "Guess the number after these: 51, 71, 91"
+}
+],
+"expect": {
+"number": 111.0
+}
+},
+{
+"task": "pattern",
+"messages": [
+{
+"role": "user",
+"content": "Guess the number after these: 99, 79, 59"
+}
+],
+"expect": {
+"number": 39.0
+}
+},
+{
+"task": "pattern",
+"messages": [
+{
+"role": "user",
+"content": "My list goes 25, 22, 19, 16, 13. Say the one that follows."
+}
+],
+"expect": {
+"number": 10.0
+}
+},
+{
+"task": "pattern",
+"messages": [
+{
+"role": "user",
+"content": "Look at 24, 25, 26, 27, 28. What should come after?"
+}
+],
+"expect": {
+"number": 29.0
+}
+},
+{
+"task": "pattern",
+"messages": [
+{
+"role": "user",
+"content": "Here is a pattern: 52, 63, 74. Which number follows?"
+}
+],
+"expect": {
+"number": 85.0
+}
+},
+{
+"task": "pattern",
+"messages": [
+{
+"role": "user",
+"content": "Look at 35, 25, 15. What should come after?"
+}
+],
+"expect": {
+"number": 5.0
+}
+},
+{
+"task": "pattern",
+"messages": [
+{
+"role": "user",
+"content": "Here is a pattern: 52, 45, 38, 31. Which number follows?"
+}
+],
+"expect": {
+"number": 24.0
+}
+},
+{
+"task": "pattern",
+"messages": [
+{
+"role": "user",
+"content": "Here is a pattern: 43, 63, 83. Which number follows?"
+}
+],
+"expect": {
+"number": 103.0
+}
+},
+{
+"task": "pattern",
+"messages": [
+{
+"role": "user",
+"content": "Here is a pattern: 35, 45, 55, 65, 75. Which number follows?"
+}
+],
+"expect": {
+"number": 85.0
+}
+},
+{
+"task": "pattern",
+"messages": [
+{
+"role": "user",
+"content": "My list goes 20, 30, 40, 50, 60. Say the one that follows."
+}
+],
+"expect": {
+"number": 70.0
+}
+},
+{
+"task": "pattern",
+"messages": [
+{
+"role": "user",
+"content": "My list goes 68, 57, 46. Say the one that follows."
+}
+],
+"expect": {
+"number": 35.0
+}
+},
+{
+"task": "pattern",
+"messages": [
+{
+"role": "user",
+"content": "Guess the number after these: 1, 21, 41"
+}
+],
+"expect": {
+"number": 61.0
+}
+},
+{
+"task": "pattern",
+"messages": [
+{
+"role": "user",
+"content": "Look at 18, 13, 8. What should come after?"
+}
+],
+"expect": {
+"number": 3.0
+}
+},
+{
+"task": "pattern",
+"messages": [
+{
+"role": "user",
+"content": "My list goes 10, 30, 50, 70, 90. Say the one that follows."
+}
+],
+"expect": {
+"number": 110.0
+}
+},
+{
+"task": "pattern",
+"messages": [
+{
+"role": "user",
+"content": "Look at 44, 46, 48, 50. What should come after?"
+}
+],
+"expect": {
+"number": 52.0
+}
+},
+{
+"task": "pattern",
+"messages": [
+{
+"role": "user",
+"content": "Look at 57, 65, 73, 81, 89. What should come after?"
+}
+],
+"expect": {
+"number": 97.0
+}
+},
+{
+"task": "pattern",
+"messages": [
+{
+"role": "user",
+"content": "Guess the number after these: 70, 62, 54"
+}
+],
+"expect": {
+"number": 46.0
+}
+},
+{
+"task": "pattern",
+"messages": [
+{
+"role": "user",
+"content": "Guess the number after these: 25, 26, 27"
+}
+],
+"expect": {
+"number": 28.0
+}
+},
+{
+"task": "pattern",
+"messages": [
+{
+"role": "user",
+"content": "Here is a pattern: 43, 49, 55, 61, 67. Which number follows?"
+}
+],
+"expect": {
+"number": 73.0
+}
+},
+{
+"task": "pattern",
+"messages": [
+{
+"role": "user",
+"content": "Guess the number after these: 20, 30, 40, 50, 60"
+}
+],
+"expect": {
+"number": 70.0
+}
+},
+{
+"task": "pattern",
+"messages": [
+{
+"role": "user",
+"content": "Look at 12, 21, 30, 39. What should come after?"
+}
+],
+"expect": {
+"number": 48.0
+}
+},
+{
+"task": "pattern",
+"messages": [
+{
+"role": "user",
+"content": "Look at 13, 20, 27. What should come after?"
+}
+],
+"expect": {
+"number": 34.0
+}
+},
+{
+"task": "pattern",
+"messages": [
+{
+"role": "user",
+"content": "Here is a pattern: 17, 22, 27, 32. Which number follows?"
+}
+],
+"expect": {
+"number": 37.0
+}
+},
+{
+"task": "pattern",
+"messages": [
+{
+"role": "user",
+"content": "Guess the number after these: 9, 16, 23"
+}
+],
+"expect": {
+"number": 30.0
+}
+},
+{
+"task": "pattern",
+"messages": [
+{
+"role": "user",
+"content": "Guess the number after these: 38, 39, 40, 41, 42"
+}
+],
+"expect": {
+"number": 43.0
+}
+},
+{
+"task": "pattern",
+"messages": [
+{
+"role": "user",
+"content": "Here is a pattern: 22, 42, 62. Which number follows?"
+}
+],
+"expect": {
+"number": 82.0
+}
+},
+{
+"task": "pattern",
+"messages": [
+{
+"role": "user",
+"content": "Here is a pattern: 56, 67, 78, 89. Which number follows?"
+}
+],
+"expect": {
+"number": 100.0
+}
+},
+{
+"task": "pattern",
+"messages": [
+{
+"role": "user",
+"content": "Guess the number after these: 5, 17, 29, 41"
+}
+],
+"expect": {
+"number": 53.0
+}
+},
+{
+"task": "pattern",
+"messages": [
+{
+"role": "user",
+"content": "My list goes 55, 48, 41, 34, 27. Say the one that follows."
+}
+],
+"expect": {
+"number": 20.0
+}
+},
+{
+"task": "pattern",
+"messages": [
+{
+"role": "user",
+"content": "My list goes 46, 49, 52. Say the one that follows."
+}
+],
+"expect": {
+"number": 55.0
+}
+},
+{
+"task": "pattern",
+"messages": [
+{
+"role": "user",
+"content": "My list goes 70, 62, 54. Say the one that follows."
+}
+],
+"expect": {
+"number": 46.0
+}
+},
+{
+"task": "pattern",
+"messages": [
+{
+"role": "user",
+"content": "My list goes 16, 27, 38, 49, 60. Say the one that follows."
+}
+],
+"expect": {
+"number": 71.0
+}
+},
+{
+"task": "pattern",
+"messages": [
+{
+"role": "user",
+"content": "Look at 55, 48, 41. What should come after?"
+}
+],
+"expect": {
+"number": 34.0
+}
+},
+{
+"task": "pattern",
+"messages": [
+{
+"role": "user",
+"content": "My list goes 8, 16, 24. Say the one that follows."
+}
+],
+"expect": {
+"number": 32.0
+}
+},
+{
+"task": "pattern",
+"messages": [
+{
+"role": "user",
+"content": "Here is a pattern: 38, 39, 40, 41. Which number follows?"
+}
+],
+"expect": {
+"number": 42.0
+}
+},
+{
+"task": "pattern",
+"messages": [
+{
+"role": "user",
+"content": "My list goes 49, 46, 43, 40, 37. Say the one that follows."
+}
+],
+"expect": {
+"number": 34.0
+}
+},
+{
+"task": "pattern",
+"messages": [
+{
+"role": "user",
+"content": "My list goes 39, 47, 55, 63, 71. Say the one that follows."
+}
+],
+"expect": {
+"number": 79.0
+}
+},
+{
+"task": "pattern",
+"messages": [
+{
+"role": "user",
+"content": "Guess the number after these: 48, 58, 68, 78, 88"
+}
+],
+"expect": {
+"number": 98.0
+}
+},
+{
+"task": "pattern",
+"messages": [
+{
+"role": "user",
+"content": "My list goes 34, 54, 74. Say the one that follows."
+}
+],
+"expect": {
+"number": 94.0
+}
+},
+{
+"task": "who is the most",
+"messages": [
+{
+"role": "user",
+"content": "Listen carefully. Sara is richer than Dan. Dan is richer than Carlos. The poorest person is who?"
+}
+],
+"expect": {
+"any": [
+"Carlos"
+],
+"none": [
+"Sara",
+"Dan"
+]
+}
+},
+{
+"task": "who is the most",
+"messages": [
+{
+"role": "user",
+"content": "Listen carefully. Joe is faster than Oscar. Nina is slower than Oscar. The slowest person is who?"
+}
+],
+"expect": {
+"any": [
+"Nina"
+],
+"none": [
+"Joe",
+"Oscar"
+]
+}
+},
+{
+"task": "who is the most",
+"messages": [
+{
+"role": "user",
+"content": "Listen carefully. Jack is heavier than Ivan. Ivan is heavier than Amy. The lightest person is who?"
+}
+],
+"expect": {
+"any": [
+"Amy"
+],
+"none": [
+"Jack",
+"Ivan"
+]
+}
+},
+{
+"task": "who is the most",
+"messages": [
+{
+"role": "user",
+"content": "Here is what I know. Emma is older than Sara. Sara is older than Yuki. Which one of them is the youngest?"
+}
+],
+"expect": {
+"any": [
+"Yuki"
+],
+"none": [
+"Emma",
+"Sara"
+]
+}
+},
+{
+"task": "who is the most",
+"messages": [
+{
+"role": "user",
+"content": "Tim is taller than Emma. Nina is taller than Tim. Out of the three, name the tallest."
+}
+],
+"expect": {
+"any": [
+"Nina"
+],
+"none": [
+"Tim",
+"Emma"
+]
+}
+},
+{
+"task": "who is the most",
+"messages": [
+{
+"role": "user",
+"content": "Listen carefully. Sam is richer than Ella. Sam is poorer than Ivan. The richest person is who?"
+}
+],
+"expect": {
+"any": [
+"Ivan"
+],
+"none": [
+"Sam",
+"Ella"
+]
+}
+},
+{
+"task": "who is the most",
+"messages": [
+{
+"role": "user",
+"content": "Grace is taller than Sara. Sara is taller than Dan. I want to know the shortest one."
+}
+],
+"expect": {
+"any": [
+"Dan"
+],
+"none": [
+"Grace",
+"Sara"
+]
+}
+},
+{
+"task": "who is the most",
+"messages": [
+{
+"role": "user",
+"content": "Listen carefully. Nina is richer than Jack. Nina is poorer than Meera. The richest person is who?"
+}
+],
+"expect": {
+"any": [
+"Meera"
+],
+"none": [
+"Nina",
+"Jack"
+]
+}
+},
+{
+"task": "who is the most",
+"messages": [
+{
+"role": "user",
+"content": "Here is what I know. Anna is stronger than Tom. Dan is stronger than Anna. Which one of them is the strongest?"
+}
+],
+"expect": {
+"any": [
+"Dan"
+],
+"none": [
+"Anna",
+"Tom"
+]
+}
+},
+{
+"task": "who is the most",
+"messages": [
+{
+"role": "user",
+"content": "Tom is slower than Aisha. Tom is faster than Hugo. I want to know the fastest one."
+}
+],
+"expect": {
+"any": [
+"Aisha"
+],
+"none": [
+"Tom",
+"Hugo"
+]
+}
+},
+{
+"task": "who is the most",
+"messages": [
+{
+"role": "user",
+"content": "Listen carefully. Priya is richer than Nick. Arjun is poorer than Nick. The poorest person is who?"
+}
+],
+"expect": {
+"any": [
+"Arjun"
+],
+"none": [
+"Priya",
+"Nick"
+]
+}
+},
+{
+"task": "who is the most",
+"messages": [
+{
+"role": "user",
+"content": "Listen carefully. Jack is weaker than Anna. Ben is stronger than Anna. The weakest person is who?"
+}
+],
+"expect": {
+"any": [
+"Jack"
+],
+"none": [
+"Ben",
+"Anna"
+]
+}
+},
+{
+"task": "who is the most",
+"messages": [
+{
+"role": "user",
+"content": "Jack is younger than Ravi. Jack is older than Aisha. Out of the three, name the oldest."
+}
+],
+"expect": {
+"any": [
+"Ravi"
+],
+"none": [
+"Jack",
+"Aisha"
+]
+}
+},
+{
+"task": "who is the most",
+"messages": [
+{
+"role": "user",
+"content": "Listen carefully. Max is weaker than Zoe. Max is stronger than Oscar. The weakest person is who?"
+}
+],
+"expect": {
+"any": [
+"Oscar"
+],
+"none": [
+"Zoe",
+"Max"
+]
+}
+},
+{
+"task": "who is the most",
+"messages": [
+{
+"role": "user",
+"content": "Listen carefully. Ben is shorter than Maria. Zoe is taller than Maria. The shortest person is who?"
+}
+],
+"expect": {
+"any": [
+"Ben"
+],
+"none": [
+"Zoe",
+"Maria"
+]
+}
+},
+{
+"task": "who is the most",
+"messages": [
+{
+"role": "user",
+"content": "Listen carefully. Adam is weaker than Ivy. Ivy is weaker than Rose. The weakest person is who?"
+}
+],
+"expect": {
+"any": [
+"Adam"
+],
+"none": [
+"Rose",
+"Ivy"
+]
+}
+},
+{
+"task": "who is the most",
+"messages": [
+{
+"role": "user",
+"content": "Listen carefully. Nina is heavier than Zoe. Zoe is heavier than Sam. The lightest person is who?"
+}
+],
+"expect": {
+"any": [
+"Sam"
+],
+"none": [
+"Nina",
+"Zoe"
+]
+}
+},
+{
+"task": "who is the most",
+"messages": [
+{
+"role": "user",
+"content": "Ruth is faster than Kai. Kai is faster than Ravi. Out of the three, name the fastest."
+}
+],
+"expect": {
+"any": [
+"Ruth"
+],
+"none": [
+"Kai",
+"Ravi"
+]
+}
+},
+{
+"task": "who is the most",
+"messages": [
+{
+"role": "user",
+"content": "Leo is faster than Peter. Leo is slower than Aisha. I want to know the fastest one."
+}
+],
+"expect": {
+"any": [
+"Aisha"
+],
+"none": [
+"Leo",
+"Peter"
+]
+}
+},
+{
+"task": "who is the most",
+"messages": [
+{
+"role": "user",
+"content": "Here is what I know. Jack is taller than Amy. Amy is taller than Peter. Which one of them is the tallest?"
+}
+],
+"expect": {
+"any": [
+"Jack"
+],
+"none": [
+"Amy",
+"Peter"
+]
+}
+},
+{
+"task": "who is the most",
+"messages": [
+{
+"role": "user",
+"content": "Listen carefully. Zoe is older than Ben. Zoe is younger than Kai. The youngest person is who?"
+}
+],
+"expect": {
+"any": [
+"Ben"
+],
+"none": [
+"Kai",
+"Zoe"
+]
+}
+},
+{
+"task": "who is the most",
+"messages": [
+{
+"role": "user",
+"content": "Kai is lighter than Sam. Kai is heavier than Omar. I want to know the heaviest one."
+}
+],
+"expect": {
+"any": [
+"Sam"
+],
+"none": [
+"Kai",
+"Omar"
+]
+}
+},
+{
+"task": "who is the most",
+"messages": [
+{
+"role": "user",
+"content": "Listen carefully. Meera is poorer than Ella. Amy is richer than Ella. The poorest person is who?"
+}
+],
+"expect": {
+"any": [
+"Meera"
+],
+"none": [
+"Amy",
+"Ella"
+]
+}
+},
+{
+"task": "who is the most",
+"messages": [
+{
+"role": "user",
+"content": "Adam is heavier than Hugo. Peter is heavier than Adam. I want to know the heaviest one."
+}
+],
+"expect": {
+"any": [
+"Peter"
+],
+"none": [
+"Adam",
+"Hugo"
+]
+}
+},
+{
+"task": "who is the most",
+"messages": [
+{
+"role": "user",
+"content": "Nick is older than Priya. Clara is older than Nick. Out of the three, name the oldest."
+}
+],
+"expect": {
+"any": [
+"Clara"
+],
+"none": [
+"Nick",
+"Priya"
+]
+}
+},
+{
+"task": "who is the most",
+"messages": [
+{
+"role": "user",
+"content": "Lucy is poorer than Sam. Emma is richer than Sam. I want to know the poorest one."
+}
+],
+"expect": {
+"any": [
+"Lucy"
+],
+"none": [
+"Emma",
+"Sam"
+]
+}
+},
+{
+"task": "who is the most",
+"messages": [
+{
+"role": "user",
+"content": "Amy is poorer than Oscar. Oscar is poorer than Arjun. Out of the three, name the poorest."
+}
+],
+"expect": {
+"any": [
+"Amy"
+],
+"none": [
+"Arjun",
+"Oscar"
+]
+}
+},
+{
+"task": "who is the most",
+"messages": [
+{
+"role": "user",
+"content": "Max is lighter than Omar. Ella is lighter than Max. I want to know the lightest one."
+}
+],
+"expect": {
+"any": [
+"Ella"
+],
+"none": [
+"Omar",
+"Max"
+]
+}
+},
+{
+"task": "who is the most",
+"messages": [
+{
+"role": "user",
+"content": "Dan is heavier than Adam. Dan is lighter than Clara. I want to know the lightest one."
+}
+],
+"expect": {
+"any": [
+"Adam"
+],
+"none": [
+"Clara",
+"Dan"
+]
+}
+},
+{
+"task": "who is the most",
+"messages": [
+{
+"role": "user",
+"content": "Here is what I know. Amy is stronger than Meera. Amy is weaker than Emma. Which one of them is the weakest?"
+}
+],
+"expect": {
+"any": [
+"Meera"
+],
+"none": [
+"Emma",
+"Amy"
+]
+}
+},
+{
+"task": "who is the most",
+"messages": [
+{
+"role": "user",
+"content": "Max is richer than Ivy. Yuki is richer than Max. Out of the three, name the poorest."
+}
+],
+"expect": {
+"any": [
+"Ivy"
+],
+"none": [
+"Yuki",
+"Max"
+]
+}
+},
+{
+"task": "who is the most",
+"messages": [
+{
+"role": "user",
+"content": "Dan is younger than Mia. Zoe is older than Mia. Out of the three, name the oldest."
+}
+],
+"expect": {
+"any": [
+"Zoe"
+],
+"none": [
+"Mia",
+"Dan"
+]
+}
+},
+{
+"task": "who is the most",
+"messages": [
+{
+"role": "user",
+"content": "Nick is heavier than Ivan. Ivan is heavier than Tim. I want to know the lightest one."
+}
+],
+"expect": {
+"any": [
+"Tim"
+],
+"none": [
+"Nick",
+"Ivan"
+]
+}
+},
+{
+"task": "who is the most",
+"messages": [
+{
+"role": "user",
+"content": "Sam is richer than Ben. Sam is poorer than Meera. I want to know the richest one."
+}
+],
+"expect": {
+"any": [
+"Meera"
+],
+"none": [
+"Sam",
+"Ben"
+]
+}
+},
+{
+"task": "who is the most",
+"messages": [
+{
+"role": "user",
+"content": "Tom is heavier than Omar. Tom is lighter than Maria. I want to know the heaviest one."
+}
+],
+"expect": {
+"any": [
+"Maria"
+],
+"none": [
+"Tom",
+"Omar"
+]
+}
+},
+{
+"task": "who is the most",
+"messages": [
+{
+"role": "user",
+"content": "Nina is slower than Arjun. Ivy is faster than Arjun. Out of the three, name the fastest."
+}
+],
+"expect": {
+"any": [
+"Ivy"
+],
+"none": [
+"Arjun",
+"Nina"
+]
+}
+},
+{
+"task": "who is the most",
+"messages": [
+{
+"role": "user",
+"content": "Ruth is older than Peter. Ruth is younger than Hugo. I want to know the youngest one."
+}
+],
+"expect": {
+"any": [
+"Peter"
+],
+"none": [
+"Hugo",
+"Ruth"
+]
+}
+},
+{
+"task": "who is the most",
+"messages": [
+{
+"role": "user",
+"content": "Listen carefully. Priya is slower than Ivy. Priya is faster than Oscar. The slowest person is who?"
+}
+],
+"expect": {
+"any": [
+"Oscar"
+],
+"none": [
+"Ivy",
+"Priya"
+]
+}
+},
+{
+"task": "who is the most",
+"messages": [
+{
+"role": "user",
+"content": "Here is what I know. Nina is younger than Lucy. Adam is older than Lucy. Which one of them is the youngest?"
+}
+],
+"expect": {
+"any": [
+"Nina"
+],
+"none": [
+"Adam",
+"Lucy"
+]
+}
+},
+{
+"task": "who is the most",
+"messages": [
+{
+"role": "user",
+"content": "Ben is taller than Mia. Joe is taller than Ben. I want to know the tallest one."
+}
+],
+"expect": {
+"any": [
+"Joe"
+],
+"none": [
+"Ben",
+"Mia"
+]
+}
+},
+{
+"task": "rules",
+"messages": [
+{
+"role": "user",
+"content": "Suppose this is true. All dogs are friendly. Nick is a dog. Is Nick friendly?"
+}
+],
+"expect": {
+"any": [
+"yes"
+],
+"none": [
+"can't tell"
+],
+"start": [
+"yes"
+]
+}
+},
+{
+"task": "rules",
+"messages": [
+{
+"role": "user",
+"content": "Here are the rules: Sam is a horse. All horses are clever. So, Is Sam clever?"
+}
+],
+"expect": {
+"any": [
+"yes"
+],
+"none": [
+"can't tell"
+],
+"start": [
+"yes"
+]
+}
+},
+{
+"task": "rules",
+"messages": [
+{
+"role": "user",
+"content": "Think about it. No singers are hungry. Kai is a singer. What do you say? Is Kai hungry?"
+}
+],
+"expect": {
+"any": [
+"no"
+],
+"none": [
+"can't tell"
+],
+"start": [
+"no"
+]
+}
+},
+{
+"task": "rules",
+"messages": [
+{
+"role": "user",
+"content": "Think about it. Ivy is a zorp. All lions are lazy. What do you say? Is Ivy lazy?"
+}
+],
+"expect": {
+"any": [
+"can't tell",
+"cannot tell",
+"don't know",
+"not sure"
+]
+}
+},
+{
+"task": "rules",
+"messages": [
+{
+"role": "user",
+"content": "Suppose this is true. No dragons are hungry. Nina is a dragon. Is Nina hungry?"
+}
+],
+"expect": {
+"any": [
+"no"
+],
+"none": [
+"can't tell"
+],
+"start": [
+"no"
+]
+}
+},
+{
+"task": "rules",
+"messages": [
+{
+"role": "user",
+"content": "Think about it. No robots are brave. Ben is a robot. What do you say? Is Ben brave?"
+}
+],
+"expect": {
+"any": [
+"no"
+],
+"none": [
+"can't tell"
+],
+"start": [
+"no"
+]
+}
+},
+{
+"task": "rules",
+"messages": [
+{
+"role": "user",
+"content": "Ella is funny. All lions are funny. My question is this. Is Ella a lion?"
+}
+],
+"expect": {
+"any": [
+"can't tell",
+"cannot tell",
+"don't know",
+"not sure"
+]
+}
+},
+{
+"task": "rules",
+"messages": [
+{
+"role": "user",
+"content": "Here are the rules: No pirates are fast. Joe is a pirate. So, Is Joe fast?"
+}
+],
+"expect": {
+"any": [
+"no"
+],
+"none": [
+"can't tell"
+],
+"start": [
+"no"
+]
+}
+},
+{
+"task": "rules",
+"messages": [
+{
+"role": "user",
+"content": "Think about it. No wugs are tall. Carlos is a wug. What do you say? Is Carlos tall?"
+}
+],
+"expect": {
+"any": [
+"no"
+],
+"none": [
+"can't tell"
+],
+"start": [
+"no"
+]
+}
+},
+{
+"task": "rules",
+"messages": [
+{
+"role": "user",
+"content": "Zoe is a doctor. All singers are lazy. My question is this. Is Zoe lazy?"
+}
+],
+"expect": {
+"any": [
+"can't tell",
+"cannot tell",
+"don't know",
+"not sure"
+]
+}
+},
+{
+"task": "rules",
+"messages": [
+{
+"role": "user",
+"content": "Think about it. All pirates are kind. Aisha is a clown. What do you say? Is Aisha kind?"
+}
+],
+"expect": {
+"any": [
+"can't tell",
+"cannot tell",
+"don't know",
+"not sure"
+]
+}
+},
+{
+"task": "rules",
+"messages": [
+{
+"role": "user",
+"content": "All pirates are blue. Ella is blue. My question is this. Is Ella a pirate?"
+}
+],
+"expect": {
+"any": [
+"can't tell",
+"cannot tell",
+"don't know",
+"not sure"
+]
+}
+},
+{
+"task": "rules",
+"messages": [
+{
+"role": "user",
+"content": "Here are the rules: All kings are happy. Mia is a king. So, Is Mia happy?"
+}
+],
+"expect": {
+"any": [
+"yes"
+],
+"none": [
+"can't tell"
+],
+"start": [
+"yes"
+]
+}
+},
+{
+"task": "rules",
+"messages": [
+{
+"role": "user",
+"content": "Think about it. All dogs are funny. Clara is a zorp. What do you say? Is Clara funny?"
+}
+],
+"expect": {
+"any": [
+"can't tell",
+"cannot tell",
+"don't know",
+"not sure"
+]
+}
+},
+{
+"task": "rules",
+"messages": [
+{
+"role": "user",
+"content": "Carlos is a bird. All zorps are strong. My question is this. Is Carlos strong?"
+}
+],
+"expect": {
+"any": [
+"can't tell",
+"cannot tell",
+"don't know",
+"not sure"
+]
+}
+},
+{
+"task": "rules",
+"messages": [
+{
+"role": "user",
+"content": "Here are the rules: Hugo is a king. No kings are brave. So, Is Hugo brave?"
+}
+],
+"expect": {
+"any": [
+"no"
+],
+"none": [
+"can't tell"
+],
+"start": [
+"no"
+]
+}
+},
+{
+"task": "rules",
+"messages": [
+{
+"role": "user",
+"content": "Suppose this is true. Grace is green. All bears are green. Is Grace a bear?"
+}
+],
+"expect": {
+"any": [
+"can't tell",
+"cannot tell",
+"don't know",
+"not sure"
+]
+}
+},
+{
+"task": "rules",
+"messages": [
+{
+"role": "user",
+"content": "Here are the rules: Zoe is a dog. All dogs are funny. So, Is Zoe funny?"
+}
+],
+"expect": {
+"any": [
+"yes"
+],
+"none": [
+"can't tell"
+],
+"start": [
+"yes"
+]
+}
+},
+{
+"task": "rules",
+"messages": [
+{
+"role": "user",
+"content": "All kings are strong. Ivan is a king. My question is this. Is Ivan strong?"
+}
+],
+"expect": {
+"any": [
+"yes"
+],
+"none": [
+"can't tell"
+],
+"start": [
+"yes"
+]
+}
+},
+{
+"task": "rules",
+"messages": [
+{
+"role": "user",
+"content": "Suppose this is true. Tim is a bear. All bears are lazy. Is Tim lazy?"
+}
+],
+"expect": {
+"any": [
+"yes"
+],
+"none": [
+"can't tell"
+],
+"start": [
+"yes"
+]
+}
+},
+{
+"task": "rules",
+"messages": [
+{
+"role": "user",
+"content": "Here are the rules: No bears are fast. Ruth is a bear. So, Is Ruth fast?"
+}
+],
+"expect": {
+"any": [
+"no"
+],
+"none": [
+"can't tell"
+],
+"start": [
+"no"
+]
+}
+},
+{
+"task": "rules",
+"messages": [
+{
+"role": "user",
+"content": "Suppose this is true. All dogs are clever. Lucy is a singer. Is Lucy clever?"
+}
+],
+"expect": {
+"any": [
+"can't tell",
+"cannot tell",
+"don't know",
+"not sure"
+]
+}
+},
+{
+"task": "rules",
+"messages": [
+{
+"role": "user",
+"content": "Mia is a horse. Some horses are kind. My question is this. Is Mia kind?"
+}
+],
+"expect": {
+"any": [
+"can't tell",
+"cannot tell",
+"don't know",
+"not sure"
+]
+}
+},
+{
+"task": "rules",
+"messages": [
+{
+"role": "user",
+"content": "Suppose this is true. Some bears are clever. Adam is a bear. Is Adam clever?"
+}
+],
+"expect": {
+"any": [
+"can't tell",
+"cannot tell",
+"don't know",
+"not sure"
+]
+}
+},
+{
+"task": "rules",
+"messages": [
+{
+"role": "user",
+"content": "Think about it. No kings are lazy. Omar is a king. What do you say? Is Omar lazy?"
+}
+],
+"expect": {
+"any": [
+"no"
+],
+"none": [
+"can't tell"
+],
+"start": [
+"no"
+]
+}
+},
+{
+"task": "rules",
+"messages": [
+{
+"role": "user",
+"content": "Think about it. All cats are blue. Maria is a cat. What do you say? Is Maria blue?"
+}
+],
+"expect": {
+"any": [
+"yes"
+],
+"none": [
+"can't tell"
+],
+"start": [
+"yes"
+]
+}
+},
+{
+"task": "rules",
+"messages": [
+{
+"role": "user",
+"content": "Think about it. Dan is a singer. No singers are lazy. What do you say? Is Dan lazy?"
+}
+],
+"expect": {
+"any": [
+"no"
+],
+"none": [
+"can't tell"
+],
+"start": [
+"no"
+]
+}
+},
+{
+"task": "rules",
+"messages": [
+{
+"role": "user",
+"content": "Think about it. All wugs are strong. Mia is a wug. What do you say? Is Mia strong?"
+}
+],
+"expect": {
+"any": [
+"yes"
+],
+"none": [
+"can't tell"
+],
+"start": [
+"yes"
+]
+}
+},
+{
+"task": "rules",
+"messages": [
+{
+"role": "user",
+"content": "No bears are kind. Oscar is a bear. My question is this. Is Oscar kind?"
+}
+],
+"expect": {
+"any": [
+"no"
+],
+"none": [
+"can't tell"
+],
+"start": [
+"no"
+]
+}
+},
+{
+"task": "rules",
+"messages": [
+{
+"role": "user",
+"content": "Ravi is a lion. No lions are clever. My question is this. Is Ravi clever?"
+}
+],
+"expect": {
+"any": [
+"no"
+],
+"none": [
+"can't tell"
+],
+"start": [
+"no"
+]
+}
+},
+{
+"task": "rules",
+"messages": [
+{
+"role": "user",
+"content": "Suppose this is true. All farmers are blue. Mia is a pirate. Is Mia blue?"
+}
+],
+"expect": {
+"any": [
+"can't tell",
+"cannot tell",
+"don't know",
+"not sure"
+]
+}
+},
+{
+"task": "rules",
+"messages": [
+{
+"role": "user",
+"content": "No farmers are green. Jack is a farmer. My question is this. Is Jack green?"
+}
+],
+"expect": {
+"any": [
+"no"
+],
+"none": [
+"can't tell"
+],
+"start": [
+"no"
+]
+}
+},
+{
+"task": "rules",
+"messages": [
+{
+"role": "user",
+"content": "Suppose this is true. No kings are kind. Jack is a king. Is Jack kind?"
+}
+],
+"expect": {
+"any": [
+"no"
+],
+"none": [
+"can't tell"
+],
+"start": [
+"no"
+]
+}
+},
+{
+"task": "rules",
+"messages": [
+{
+"role": "user",
+"content": "Here are the rules: Oscar is a lion. No lions are clever. So, Is Oscar clever?"
+}
+],
+"expect": {
+"any": [
+"no"
+],
+"none": [
+"can't tell"
+],
+"start": [
+"no"
+]
+}
+},
+{
+"task": "rules",
+"messages": [
+{
+"role": "user",
+"content": "Here are the rules: Clara is a bear. All bears are small. So, Is Clara small?"
+}
+],
+"expect": {
+"any": [
+"yes"
+],
+"none": [
+"can't tell"
+],
+"start": [
+"yes"
+]
+}
+},
+{
+"task": "rules",
+"messages": [
+{
+"role": "user",
+"content": "Here are the rules: All dragons are lazy. Tim is a dragon. So, Is Tim lazy?"
+}
+],
+"expect": {
+"any": [
+"yes"
+],
+"none": [
+"can't tell"
+],
+"start": [
+"yes"
+]
+}
+},
+{
+"task": "rules",
+"messages": [
+{
+"role": "user",
+"content": "Here are the rules: All zorps are brave. Nick is a singer. So, Is Nick brave?"
+}
+],
+"expect": {
+"any": [
+"can't tell",
+"cannot tell",
+"don't know",
+"not sure"
+]
+}
+},
+{
+"task": "rules",
+"messages": [
+{
+"role": "user",
+"content": "Grace is a farmer. All farmers are small. My question is this. Is Grace small?"
+}
+],
+"expect": {
+"any": [
+"yes"
+],
+"none": [
+"can't tell"
+],
+"start": [
+"yes"
+]
+}
+},
+{
+"task": "rules",
+"messages": [
+{
+"role": "user",
+"content": "Suppose this is true. All wugs are funny. Adam is a wug. Is Adam funny?"
+}
+],
+"expect": {
+"any": [
+"yes"
+],
+"none": [
+"can't tell"
+],
+"start": [
+"yes"
+]
+}
+},
+{
+"task": "rules",
+"messages": [
+{
+"role": "user",
+"content": "All dogs are friendly. Ravi is a dog. My question is this. Is Ravi friendly?"
+}
+],
+"expect": {
+"any": [
+"yes"
+],
+"none": [
+"can't tell"
+],
+"start": [
+"yes"
+]
+}
+},
+{
+"task": "rules",
+"messages": [
+{
+"role": "user",
+"content": "Think about it. No dragons are hungry. Omar is a dragon. What do you say? Is Omar hungry?"
+}
+],
+"expect": {
+"any": [
+"no"
+],
+"none": [
+"can't tell"
+],
+"start": [
+"no"
+]
+}
+},
+{
+"task": "rules",
+"messages": [
+{
+"role": "user",
+"content": "Think about it. Some doctors are tall. Amy is a doctor. What do you say? Is Amy tall?"
+}
+],
+"expect": {
+"any": [
+"can't tell",
+"cannot tell",
+"don't know",
+"not sure"
+]
+}
+},
+{
+"task": "rules",
+"messages": [
+{
+"role": "user",
+"content": "Think about it. Some pirates are old. Oscar is a pirate. What do you say? Is Oscar old?"
+}
+],
+"expect": {
+"any": [
+"can't tell",
+"cannot tell",
+"don't know",
+"not sure"
+]
+}
+},
+{
+"task": "rules",
+"messages": [
+{
+"role": "user",
+"content": "Think about it. All dragons are lazy. Tim is lazy. What do you say? Is Tim a dragon?"
+}
+],
+"expect": {
+"any": [
+"can't tell",
+"cannot tell",
+"don't know",
+"not sure"
+]
+}
+},
+{
+"task": "rules",
+"messages": [
+{
+"role": "user",
+"content": "Sam is a blicket. All blickets are blue. My question is this. Is Sam blue?"
+}
+],
+"expect": {
+"any": [
+"yes"
+],
+"none": [
+"can't tell"
+],
+"start": [
+"yes"
+]
+}
+},
+{
+"task": "plan",
+"messages": [
+{
+"role": "user",
+"content": "Can you organise this for me? First pack my bag, later open the shop. I can only read the book after I open the shop."
+}
+],
+"expect": {
+"steps": [
+"pack my bag",
+"open the shop",
+"read the book"
+]
+}
+},
+{
+"task": "plan",
+"messages": [
+{
+"role": "user",
+"content": "I have some things to do. I can only paint the door after I sweep the floor. I can only sweep the floor after I meet my friend. Sort them for me."
+}
+],
+"expect": {
+"steps": [
+"meet my friend",
+"sweep the floor",
+"paint the door"
+]
+}
+},
+{
+"task": "plan",
+"messages": [
+{
+"role": "user",
+"content": "I have some things to do. First buy milk, later book a ticket. First book a ticket, later open the shop. Sort them for me."
+}
+],
+"expect": {
+"steps": [
+"buy milk",
+"book a ticket",
+"open the shop"
+]
+}
+},
+{
+"task": "plan",
+"messages": [
+{
+"role": "user",
+"content": "I must return the book before I sweep the floor. I can only find my keys after I sweep the floor. Which way round do I do these?"
+}
+],
+"expect": {
+"steps": [
+"return the book",
+"sweep the floor",
+"find my keys"
+]
+}
+},
+{
+"task": "plan",
+"messages": [
+{
+"role": "user",
+"content": "I have some things to do. I can only cook dinner after I call my mom. I can only call my mom after I feed the dog. Sort them for me."
+}
+],
+"expect": {
+"steps": [
+"feed the dog",
+"call my mom",
+"cook dinner"
+]
+}
+},
+{
+"task": "plan",
+"messages": [
+{
+"role": "user",
+"content": "I have some things to do. I must cut the grass before I take a bath. First take a bath, later read the book. Sort them for me."
+}
+],
+"expect": {
+"steps": [
+"cut the grass",
+"take a bath",
+"read the book"
+]
+}
+},
+{
+"task": "plan",
+"messages": [
+{
+"role": "user",
+"content": "First charge my phone, later paint the door. First paint the door, later do my homework. First meet my friend, later charge my phone. How should I go about it, step by step?"
+}
+],
+"expect": {
+"steps": [
+"meet my friend",
+"charge my phone",
+"paint the door",
+"do my homework"
+]
+}
+},
+{
+"task": "plan",
+"messages": [
+{
+"role": "user",
+"content": "I have some things to do. I can only write the report after I find my keys. I can only book a ticket after I write the report. Sort them for me."
+}
+],
+"expect": {
+"steps": [
+"find my keys",
+"write the report",
+"book a ticket"
+]
+}
+},
+{
+"task": "plan",
+"messages": [
+{
+"role": "user",
+"content": "Can you organise this for me? I must paint the door before I clean my room. First clean my room, later learn the song."
+}
+],
+"expect": {
+"steps": [
+"paint the door",
+"clean my room",
+"learn the song"
+]
+}
+},
+{
+"task": "plan",
+"messages": [
+{
+"role": "user",
+"content": "I can only wash the car after I feed the dog. First cook dinner, later feed the dog. Which way round do I do these?"
+}
+],
+"expect": {
+"steps": [
+"cook dinner",
+"feed the dog",
+"wash the car"
+]
+}
+},
+{
+"task": "plan",
+"messages": [
+{
+"role": "user",
+"content": "I have some things to do. I must cook dinner before I visit the bank. First visit the bank, later paint the door. Sort them for me."
+}
+],
+"expect": {
+"steps": [
+"cook dinner",
+"visit the bank",
+"paint the door"
+]
+}
+},
+{
+"task": "plan",
+"messages": [
+{
+"role": "user",
+"content": "Can you organise this for me? I can only bake a cake after I buy milk. I must sweep the floor before I buy milk."
+}
+],
+"expect": {
+"steps": [
+"sweep the floor",
+"buy milk",
+"bake a cake"
+]
+}
+},
+{
+"task": "plan",
+"messages": [
+{
+"role": "user",
+"content": "I have some things to do. I can only sweep the floor after I open the shop. I must take a bath before I open the shop. Sort them for me."
+}
+],
+"expect": {
+"steps": [
+"take a bath",
+"open the shop",
+"sweep the floor"
+]
+}
+},
+{
+"task": "plan",
+"messages": [
+{
+"role": "user",
+"content": "I must bake a cake before I iron my shirt. I can only open the shop after I iron my shirt. I can only bake a cake after I pack my bag. Which way round do I do these?"
+}
+],
+"expect": {
+"steps": [
+"pack my bag",
+"bake a cake",
+"iron my shirt",
+"open the shop"
+]
+}
+},
+{
+"task": "plan",
+"messages": [
+{
+"role": "user",
+"content": "I have some things to do. First cook dinner, later feed the dog. I can only cook dinner after I paint the door. Sort them for me."
+}
+],
+"expect": {
+"steps": [
+"paint the door",
+"cook dinner",
+"feed the dog"
+]
+}
+},
+{
+"task": "plan",
+"messages": [
+{
+"role": "user",
+"content": "I must learn the song before I water the plants. I can only learn the song after I paint the door. Which way round do I do these?"
+}
+],
+"expect": {
+"steps": [
+"paint the door",
+"learn the song",
+"water the plants"
+]
+}
+},
+{
+"task": "plan",
+"messages": [
+{
+"role": "user",
+"content": "Can you organise this for me? I must book a ticket before I take a bath. I must take a bath before I sweep the floor. I must sweep the floor before I bake a cake."
+}
+],
+"expect": {
+"steps": [
+"book a ticket",
+"take a bath",
+"sweep the floor",
+"bake a cake"
+]
+}
+},
+{
+"task": "plan",
+"messages": [
+{
+"role": "user",
+"content": "I can only buy milk after I sweep the floor. First buy milk, later book a ticket. Which way round do I do these?"
+}
+],
+"expect": {
+"steps": [
+"sweep the floor",
+"buy milk",
+"book a ticket"
+]
+}
+},
+{
+"task": "plan",
+"messages": [
+{
+"role": "user",
+"content": "Can you organise this for me? I must charge my phone before I find my keys. First find my keys, later return the book."
+}
+],
+"expect": {
+"steps": [
+"charge my phone",
+"find my keys",
+"return the book"
+]
+}
+},
+{
+"task": "plan",
+"messages": [
+{
+"role": "user",
+"content": "I must take a bath before I do my homework. I can only take a bath after I write the report. I must pay the bill before I write the report. How should I go about it, step by step?"
+}
+],
+"expect": {
+"steps": [
+"pay the bill",
+"write the report",
+"take a bath",
+"do my homework"
+]
+}
+},
+{
+"task": "plan",
+"messages": [
+{
+"role": "user",
+"content": "I have some things to do. I can only learn the song after I pay the bill. I must buy milk before I pay the bill. I can only buy milk after I sweep the floor. Sort them for me."
+}
+],
+"expect": {
+"steps": [
+"sweep the floor",
+"buy milk",
+"pay the bill",
+"learn the song"
+]
+}
+},
+{
+"task": "plan",
+"messages": [
+{
+"role": "user",
+"content": "I must take a bath before I read the book. I can only charge my phone after I read the book. Which way round do I do these?"
+}
+],
+"expect": {
+"steps": [
+"take a bath",
+"read the book",
+"charge my phone"
+]
+}
+},
+{
+"task": "plan",
+"messages": [
+{
+"role": "user",
+"content": "Can you organise this for me? I must book a ticket before I learn the song. First learn the song, later clean my room."
+}
+],
+"expect": {
+"steps": [
+"book a ticket",
+"learn the song",
+"clean my room"
+]
+}
+},
+{
+"task": "plan",
+"messages": [
+{
+"role": "user",
+"content": "I can only pack my bag after I read the book. I must pack my bag before I return the book. Which way round do I do these?"
+}
+],
+"expect": {
+"steps": [
+"read the book",
+"pack my bag",
+"return the book"
+]
+}
+},
+{
+"task": "plan",
+"messages": [
+{
+"role": "user",
+"content": "First wash the car, later cut the grass. I can only wash the car after I open the shop. I must call my mom before I open the shop. How should I go about it, step by step?"
+}
+],
+"expect": {
+"steps": [
+"call my mom",
+"open the shop",
+"wash the car",
+"cut the grass"
+]
+}
+},
+{
+"task": "plan",
+"messages": [
+{
+"role": "user",
+"content": "Can you organise this for me? I can only paint the door after I charge my phone. I can only return the book after I paint the door."
+}
+],
+"expect": {
+"steps": [
+"charge my phone",
+"paint the door",
+"return the book"
+]
+}
+},
+{
+"task": "plan",
+"messages": [
+{
+"role": "user",
+"content": "I have some things to do. First return the book, later meet my friend. First meet my friend, later learn the song. Sort them for me."
+}
+],
+"expect": {
+"steps": [
+"return the book",
+"meet my friend",
+"learn the song"
+]
+}
+},
+{
+"task": "plan",
+"messages": [
+{
+"role": "user",
+"content": "I must read the book before I return the book. I can only read the book after I visit the bank. How should I go about it, step by step?"
+}
+],
+"expect": {
+"steps": [
+"visit the bank",
+"read the book",
+"return the book"
+]
+}
+},
+{
+"task": "plan",
+"messages": [
+{
+"role": "user",
+"content": "Can you organise this for me? First cook dinner, later send the letter. First clean my room, later cook dinner. First send the letter, later find my keys."
+}
+],
+"expect": {
+"steps": [
+"clean my room",
+"cook dinner",
+"send the letter",
+"find my keys"
+]
+}
+},
+{
+"task": "plan",
+"messages": [
+{
+"role": "user",
+"content": "Can you organise this for me? First call my mom, later buy milk. I can only call my mom after I do my homework."
+}
+],
+"expect": {
+"steps": [
+"do my homework",
+"call my mom",
+"buy milk"
+]
+}
+},
+{
+"task": "plan",
+"messages": [
+{
+"role": "user",
+"content": "I have some things to do. I must clean my room before I meet my friend. I can only do my homework after I meet my friend. Sort them for me."
+}
+],
+"expect": {
+"steps": [
+"clean my room",
+"meet my friend",
+"do my homework"
+]
+}
+},
+{
+"task": "plan",
+"messages": [
+{
+"role": "user",
+"content": "I have some things to do. I must buy milk before I open the shop. I can only learn the song after I open the shop. Sort them for me."
+}
+],
+"expect": {
+"steps": [
+"buy milk",
+"open the shop",
+"learn the song"
+]
+}
+},
+{
+"task": "plan",
+"messages": [
+{
+"role": "user",
+"content": "I have some things to do. I can only fix the bike after I cut the grass. I can only cut the grass after I charge my phone. Sort them for me."
+}
+],
+"expect": {
+"steps": [
+"charge my phone",
+"cut the grass",
+"fix the bike"
+]
+}
+},
+{
+"task": "plan",
+"messages": [
+{
+"role": "user",
+"content": "I can only book a ticket after I cut the grass. I must take a bath before I cut the grass. How should I go about it, step by step?"
+}
+],
+"expect": {
+"steps": [
+"take a bath",
+"cut the grass",
+"book a ticket"
+]
+}
+},
+{
+"task": "plan",
+"messages": [
+{
+"role": "user",
+"content": "I have some things to do. I must open the shop before I meet my friend. First do my homework, later open the shop. Sort them for me."
+}
+],
+"expect": {
+"steps": [
+"do my homework",
+"open the shop",
+"meet my friend"
+]
+}
+},
+{
+"task": "plan",
+"messages": [
+{
+"role": "user",
+"content": "I must return the book before I call my mom. First pack my bag, later return the book. I can only clean my room after I call my mom. How should I go about it, step by step?"
+}
+],
+"expect": {
+"steps": [
+"pack my bag",
+"return the book",
+"call my mom",
+"clean my room"
+]
+}
+},
+{
+"task": "plan",
+"messages": [
+{
+"role": "user",
+"content": "I have some things to do. First bake a cake, later pay the bill. I can only bake a cake after I do my homework. Sort them for me."
+}
+],
+"expect": {
+"steps": [
+"do my homework",
+"bake a cake",
+"pay the bill"
+]
+}
+},
+{
+"task": "plan",
+"messages": [
+{
+"role": "user",
+"content": "I can only bake a cake after I iron my shirt. I must cut the grass before I iron my shirt. How should I go about it, step by step?"
+}
+],
+"expect": {
+"steps": [
+"cut the grass",
+"iron my shirt",
+"bake a cake"
+]
+}
+},
+{
+"task": "plan",
+"messages": [
+{
+"role": "user",
+"content": "Can you organise this for me? First open the shop, later find my keys. I must find my keys before I sweep the floor. I must feed the dog before I open the shop."
+}
+],
+"expect": {
+"steps": [
+"feed the dog",
+"open the shop",
+"find my keys",
+"sweep the floor"
+]
+}
+},
+{
+"task": "plan",
+"messages": [
+{
+"role": "user",
+"content": "First cook dinner, later charge my phone. I can only sweep the floor after I charge my phone. How should I go about it, step by step?"
+}
+],
+"expect": {
+"steps": [
+"cook dinner",
+"charge my phone",
+"sweep the floor"
+]
+}
+},
+{
+"task": "code",
+"messages": [
+{
+"role": "user",
+"content": "Could I have some Python which calculates n squared?"
+}
+],
+"expect": {
+"code": "def square(n):\n    return n * n"
+}
+},
+{
+"task": "code",
+"messages": [
+{
+"role": "user",
+"content": "Could I have some Python which displays kitchen?"
+}
+],
+"expect": {
+"code": "print(\"kitchen\")"
+}
+},
+{
+"task": "code",
+"messages": [
+{
+"role": "user",
+"content": "Could I have some Python which tells which of two values is bigger?"
+}
+],
+"expect": {
+"code": "def bigger(a, b):\n    return max(a, b)"
+}
+},
+{
+"task": "code",
+"messages": [
+{
+"role": "user",
+"content": "Could I have some Python which calculates the sum of two values?"
+}
+],
+"expect": {
+"code": "def add(a, b):\n    return a + b"
+}
+},
+{
+"task": "code",
+"messages": [
+{
+"role": "user",
+"content": "Could I have some Python which tells which of two values is smaller?"
+}
+],
+"expect": {
+"code": "def smaller(a, b):\n    return min(a, b)"
+}
+},
+{
+"task": "code",
+"messages": [
+{
+"role": "user",
+"content": "Please code something in Python that tells which of two values is smaller."
+}
+],
+"expect": {
+"code": "def smaller(a, b):\n    return min(a, b)"
+}
+},
+{
+"task": "code",
+"messages": [
+{
+"role": "user",
+"content": "Please code something in Python that says how long a word is."
+}
+],
+"expect": {
+"code": "def length(text):\n    return len(text)"
+}
+},
+{
+"task": "code",
+"messages": [
+{
+"role": "user",
+"content": "Could I have some Python which puts 5 into x and displays it?"
+}
+],
+"expect": {
+"code": "x = 5\nprint(x)"
+}
+},
+{
+"task": "code",
+"messages": [
+{
+"role": "user",
+"content": "Please code something in Python that calculates the sum of two values."
+}
+],
+"expect": {
+"code": "def add(a, b):\n    return a + b"
+}
+},
+{
+"task": "code",
+"messages": [
+{
+"role": "user",
+"content": "Could I have some Python which decides whether n is even?"
+}
+],
+"expect": {
+"code": "def is_even(n):\n    return n % 2 == 0"
+}
+},
+{
+"task": "code",
+"messages": [
+{
+"role": "user",
+"content": "Could I have some Python which puts 6 into x and displays it?"
+}
+],
+"expect": {
+"code": "x = 6\nprint(x)"
+}
+},
+{
+"task": "code",
+"messages": [
+{
+"role": "user",
+"content": "Could I have some Python which calculates the difference of two values?"
+}
+],
+"expect": {
+"code": "def subtract(a, b):\n    return a - b"
+}
+},
+{
+"task": "code",
+"messages": [
+{
+"role": "user",
+"content": "Please code something in Python that decides whether n is even."
+}
+],
+"expect": {
+"code": "def is_even(n):\n    return n % 2 == 0"
+}
+},
+{
+"task": "code",
+"messages": [
+{
+"role": "user",
+"content": "Could I have some Python which displays 9 up to 12?"
+}
+],
+"expect": {
+"code": "for i in range(9, 13):\n    print(i)"
+}
+},
+{
+"task": "code",
+"messages": [
+{
+"role": "user",
+"content": "Could I have some Python which says how long a word is?"
+}
+],
+"expect": {
+"code": "def length(text):\n    return len(text)"
+}
+},
+{
+"task": "code",
+"messages": [
+{
+"role": "user",
+"content": "Please code something in Python that displays 8 up to 12."
+}
+],
+"expect": {
+"code": "for i in range(8, 13):\n    print(i)"
+}
+},
+{
+"task": "code",
+"messages": [
+{
+"role": "user",
+"content": "Could I have some Python which displays simple 4 times?"
+}
+],
+"expect": {
+"code": "for i in range(4):\n    print(\"simple\")"
+}
+},
+{
+"task": "code",
+"messages": [
+{
+"role": "user",
+"content": "Could I have some Python which displays open?"
+}
+],
+"expect": {
+"code": "print(\"open\")"
+}
+},
+{
+"task": "code",
+"messages": [
+{
+"role": "user",
+"content": "Could I have some Python which puts 4 into x and displays it?"
+}
+],
+"expect": {
+"code": "x = 4\nprint(x)"
+}
+},
+{
+"task": "code",
+"messages": [
+{
+"role": "user",
+"content": "Please code something in Python that displays 5 up to 10."
+}
+],
+"expect": {
+"code": "for i in range(5, 11):\n    print(i)"
+}
+},
+{
+"task": "code",
+"messages": [
+{
+"role": "user",
+"content": "Please code something in Python that outputs the word orange."
+}
+],
+"expect": {
+"code": "print(\"orange\")"
+}
+},
+{
+"task": "code",
+"messages": [
+{
+"role": "user",
+"content": "Could I have some Python which puts 9 into x and displays it?"
+}
+],
+"expect": {
+"code": "x = 9\nprint(x)"
+}
+},
+{
+"task": "code",
+"messages": [
+{
+"role": "user",
+"content": "Please code something in Python that calculates the total of some numbers in a list."
+}
+],
+"expect": {
+"code": "def total(items):\n    return sum(items)"
+}
+},
+{
+"task": "code",
+"messages": [
+{
+"role": "user",
+"content": "Please code something in Python that tells which of two values is bigger."
+}
+],
+"expect": {
+"code": "def bigger(a, b):\n    return max(a, b)"
+}
+},
+{
+"task": "code",
+"messages": [
+{
+"role": "user",
+"content": "Could I have some Python which displays bridge?"
+}
+],
+"expect": {
+"code": "print(\"bridge\")"
+}
+},
+{
+"task": "code",
+"messages": [
+{
+"role": "user",
+"content": "Could I have some Python which flips a word around?"
+}
+],
+"expect": {
+"code": "def reverse(text):\n    return text[::-1]"
+}
+},
+{
+"task": "code",
+"messages": [
+{
+"role": "user",
+"content": "Please code something in Python that displays morning."
+}
+],
+"expect": {
+"code": "print(\"morning\")"
+}
+},
+{
+"task": "code",
+"messages": [
+{
+"role": "user",
+"content": "Please code something in Python that flips a word around."
+}
+],
+"expect": {
+"code": "def reverse(text):\n    return text[::-1]"
+}
+},
+{
+"task": "code",
+"messages": [
+{
+"role": "user",
+"content": "Please code something in Python that calculates the difference of two values."
+}
+],
+"expect": {
+"code": "def subtract(a, b):\n    return a - b"
+}
+},
+{
+"task": "code",
+"messages": [
+{
+"role": "user",
+"content": "Could I have some Python which calculates the total of some numbers in a list?"
+}
+],
+"expect": {
+"code": "def total(items):\n    return sum(items)"
+}
+},
+{
+"task": "count",
+"messages": [
+{
+"role": "user",
+"content": "I want to hear 10 to 15 in order."
+}
+],
+"expect": {
+"ints": [
+10,
+11,
+12,
+13,
+14,
+15
+]
+}
+},
+{
+"task": "count",
+"messages": [
+{
+"role": "user",
+"content": "I want to hear 29 to 36 in order."
+}
+],
+"expect": {
+"ints": [
+29,
+30,
+31,
+32,
+33,
+34,
+35,
+36
+]
+}
+},
+{
+"task": "count",
+"messages": [
+{
+"role": "user",
+"content": "Go from 39 to 46 one number at a time."
+}
+],
+"expect": {
+"ints": [
+39,
+40,
+41,
+42,
+43,
+44,
+45,
+46
+]
+}
+},
+{
+"task": "count",
+"messages": [
+{
+"role": "user",
+"content": "Go from 10 to 15 one number at a time."
+}
+],
+"expect": {
+"ints": [
+10,
+11,
+12,
+13,
+14,
+15
+]
+}
+},
+{
+"task": "count",
+"messages": [
+{
+"role": "user",
+"content": "What numbers do I get going from 20 up to 23?"
+}
+],
+"expect": {
+"ints": [
+20,
+21,
+22,
+23
+]
+}
+},
+{
+"task": "count",
+"messages": [
+{
+"role": "user",
+"content": "I want to hear 20 to 26 in order."
+}
+],
+"expect": {
+"ints": [
+20,
+21,
+22,
+23,
+24,
+25,
+26
+]
+}
+},
+{
+"task": "count",
+"messages": [
+{
+"role": "user",
+"content": "Run through the numbers 38 to 40 for me."
+}
+],
+"expect": {
+"ints": [
+38,
+39,
+40
+]
+}
+},
+{
+"task": "count",
+"messages": [
+{
+"role": "user",
+"content": "Go from 8 to 14 one number at a time."
+}
+],
+"expect": {
+"ints": [
+8,
+9,
+10,
+11,
+12,
+13,
+14
+]
+}
+},
+{
+"task": "count",
+"messages": [
+{
+"role": "user",
+"content": "Run through the numbers 37 to 46 for me."
+}
+],
+"expect": {
+"ints": [
+37,
+38,
+39,
+40,
+41,
+42,
+43,
+44,
+45,
+46
+]
+}
+},
+{
+"task": "count",
+"messages": [
+{
+"role": "user",
+"content": "What numbers do I get going from 30 up to 34?"
+}
+],
+"expect": {
+"ints": [
+30,
+31,
+32,
+33,
+34
+]
+}
+},
+{
+"task": "count",
+"messages": [
+{
+"role": "user",
+"content": "Go from 5 to 12 one number at a time."
+}
+],
+"expect": {
+"ints": [
+5,
+6,
+7,
+8,
+9,
+10,
+11,
+12
+]
+}
+},
+{
+"task": "count",
+"messages": [
+{
+"role": "user",
+"content": "Go from 5 to 9 one number at a time."
+}
+],
+"expect": {
+"ints": [
+5,
+6,
+7,
+8,
+9
+]
+}
+},
+{
+"task": "count",
+"messages": [
+{
+"role": "user",
+"content": "I want to hear 36 to 42 in order."
+}
+],
+"expect": {
+"ints": [
+36,
+37,
+38,
+39,
+40,
+41,
+42
+]
+}
+},
+{
+"task": "count",
+"messages": [
+{
+"role": "user",
+"content": "Go from 14 to 22 one number at a time."
+}
+],
+"expect": {
+"ints": [
+14,
+15,
+16,
+17,
+18,
+19,
+20,
+21,
+22
+]
+}
+},
+{
+"task": "count",
+"messages": [
+{
+"role": "user",
+"content": "I want to hear 5 to 12 in order."
+}
+],
+"expect": {
+"ints": [
+5,
+6,
+7,
+8,
+9,
+10,
+11,
+12
+]
+}
+},
+{
+"task": "count",
+"messages": [
+{
+"role": "user",
+"content": "I want to hear 6 to 13 in order."
+}
+],
+"expect": {
+"ints": [
+6,
+7,
+8,
+9,
+10,
+11,
+12,
+13
+]
+}
+},
+{
+"task": "count",
+"messages": [
+{
+"role": "user",
+"content": "Go from 27 to 32 one number at a time."
+}
+],
+"expect": {
+"ints": [
+27,
+28,
+29,
+30,
+31,
+32
+]
+}
+},
+{
+"task": "count",
+"messages": [
+{
+"role": "user",
+"content": "Run through the numbers 36 to 42 for me."
+}
+],
+"expect": {
+"ints": [
+36,
+37,
+38,
+39,
+40,
+41,
+42
+]
+}
+},
+{
+"task": "count",
+"messages": [
+{
+"role": "user",
+"content": "Run through the numbers 28 to 34 for me."
+}
+],
+"expect": {
+"ints": [
+28,
+29,
+30,
+31,
+32,
+33,
+34
+]
+}
+},
+{
+"task": "count",
+"messages": [
+{
+"role": "user",
+"content": "Go from 35 to 40 one number at a time."
+}
+],
+"expect": {
+"ints": [
+35,
+36,
+37,
+38,
+39,
+40
+]
+}
+},
+{
+"task": "count",
+"messages": [
+{
+"role": "user",
+"content": "What numbers do I get going from 10 up to 15?"
+}
+],
+"expect": {
+"ints": [
+10,
+11,
+12,
+13,
+14,
+15
+]
+}
+},
+{
+"task": "count",
+"messages": [
+{
+"role": "user",
+"content": "Go from 4 to 9 one number at a time."
+}
+],
+"expect": {
+"ints": [
+4,
+5,
+6,
+7,
+8,
+9
+]
+}
+},
+{
+"task": "count",
+"messages": [
+{
+"role": "user",
+"content": "Go from 29 to 36 one number at a time."
+}
+],
+"expect": {
+"ints": [
+29,
+30,
+31,
+32,
+33,
+34,
+35,
+36
+]
+}
+},
+{
+"task": "count",
+"messages": [
+{
+"role": "user",
+"content": "What numbers do I get going from 8 up to 14?"
+}
+],
+"expect": {
+"ints": [
+8,
+9,
+10,
+11,
+12,
+13,
+14
+]
+}
+},
+{
+"task": "count",
+"messages": [
+{
+"role": "user",
+"content": "What numbers do I get going from 3 up to 11?"
+}
+],
+"expect": {
+"ints": [
+3,
+4,
+5,
+6,
+7,
+8,
+9,
+10,
+11
+]
+}
+},
+{
+"task": "count",
+"messages": [
+{
+"role": "user",
+"content": "What numbers do I get going from 4 up to 9?"
+}
+],
+"expect": {
+"ints": [
+4,
+5,
+6,
+7,
+8,
+9
+]
+}
+},
+{
+"task": "count",
+"messages": [
+{
+"role": "user",
+"content": "What numbers do I get going from 10 up to 14?"
+}
+],
+"expect": {
+"ints": [
+10,
+11,
+12,
+13,
+14
+]
+}
+},
+{
+"task": "count",
+"messages": [
+{
+"role": "user",
+"content": "Go from 1 to 4 one number at a time."
+}
+],
+"expect": {
+"ints": [
+1,
+2,
+3,
+4
+]
+}
+},
+{
+"task": "count",
+"messages": [
+{
+"role": "user",
+"content": "Go from 9 to 18 one number at a time."
+}
+],
+"expect": {
+"ints": [
+9,
+10,
+11,
+12,
+13,
+14,
+15,
+16,
+17,
+18
+]
+}
+},
+{
+"task": "count",
+"messages": [
+{
+"role": "user",
+"content": "I want to hear 3 to 12 in order."
+}
+],
+"expect": {
+"ints": [
+3,
+4,
+5,
+6,
+7,
+8,
+9,
+10,
+11,
+12
+]
+}
+},
+{
+"task": "count",
+"messages": [
+{
+"role": "user",
+"content": "What numbers do I get going from 7 up to 10?"
+}
+],
+"expect": {
+"ints": [
+7,
+8,
+9,
+10
+]
+}
+},
+{
+"task": "count",
+"messages": [
+{
+"role": "user",
+"content": "I want to hear 6 to 8 in order."
+}
+],
+"expect": {
+"ints": [
+6,
+7,
+8
+]
+}
+},
+{
+"task": "count",
+"messages": [
+{
+"role": "user",
+"content": "I want to hear 9 to 18 in order."
+}
+],
+"expect": {
+"ints": [
+9,
+10,
+11,
+12,
+13,
+14,
+15,
+16,
+17,
+18
+]
+}
+},
+{
+"task": "count",
+"messages": [
+{
+"role": "user",
+"content": "I want to hear 27 to 32 in order."
+}
+],
+"expect": {
+"ints": [
+27,
+28,
+29,
+30,
+31,
+32
+]
+}
+},
+{
+"task": "count",
+"messages": [
+{
+"role": "user",
+"content": "Go from 37 to 46 one number at a time."
+}
+],
+"expect": {
+"ints": [
+37,
+38,
+39,
+40,
+41,
+42,
+43,
+44,
+45,
+46
+]
+}
+},
+{
+"task": "count",
+"messages": [
+{
+"role": "user",
+"content": "Go from 32 to 38 one number at a time."
+}
+],
+"expect": {
+"ints": [
+32,
+33,
+34,
+35,
+36,
+37,
+38
+]
+}
+},
+{
+"task": "count",
+"messages": [
+{
+"role": "user",
+"content": "I want to hear 12 to 21 in order."
+}
+],
+"expect": {
+"ints": [
+12,
+13,
+14,
+15,
+16,
+17,
+18,
+19,
+20,
+21
+]
+}
+},
+{
+"task": "count",
+"messages": [
+{
+"role": "user",
+"content": "Run through the numbers 12 to 21 for me."
+}
+],
+"expect": {
+"ints": [
+12,
+13,
+14,
+15,
+16,
+17,
+18,
+19,
+20,
+21
+]
+}
+},
+{
+"task": "count",
+"messages": [
+{
+"role": "user",
+"content": "What numbers do I get going from 36 up to 42?"
+}
+],
+"expect": {
+"ints": [
+36,
+37,
+38,
+39,
+40,
+41,
+42
+]
+}
+},
+{
+"task": "count",
+"messages": [
+{
+"role": "user",
+"content": "Run through the numbers 35 to 40 for me."
+}
+],
+"expect": {
+"ints": [
+35,
+36,
+37,
+38,
+39,
+40
+]
+}
+}
+]

@@ -1,0 +1,193 @@
+{
+  "checkpoint": "C:\\ULTRON_DATA\\checkpoints\\micro_chat_v3\\best",
+  "step": 2750,
+  "model_sha256": "cab3212f3fa28e5ec811fbcc34ad9dffe2e9bfa729ada66c29716ff1f85425fe",
+  "params": 13767552,
+  "evaluated": "2026-12-09 05:20:55",
+  "loss": {
+    "tinystories": {
+      "val": {
+        "loss": 1.816,
+        "ppl": 6.15,
+        "tokens": 999936
+      },
+      "train": {
+        "loss": 1.8003,
+        "ppl": 6.05,
+        "tokens": 999936
+      },
+      "gap": 0.0157
+    },
+    "fineweb_edu": {
+      "val": {
+        "loss": 4.0899,
+        "ppl": 59.73,
+        "tokens": 613376
+      },
+      "train": {
+        "loss": 4.0964,
+        "ppl": 60.12,
+        "tokens": 613376
+      },
+      "gap": -0.0065
+    },
+    "wikipedia": {
+      "val": {
+        "loss": 3.8457,
+        "ppl": 46.79,
+        "tokens": 530944
+      },
+      "train": {
+        "loss": 3.7784,
+        "ppl": 43.75,
+        "tokens": 530944
+      },
+      "gap": 0.0673
+    }
+  },
+  "val_mean_loss": 3.2505,
+  "val_mean_ppl": 25.8,
+  "samples": [
+    {
+      "prompt": "Once upon a time",
+      "text": ", there was a little boy named Tim. Tim had a toy car that he loved to play with. One day, while playing with his car, it hit a big rock and broke. Tim felt sad because he knew he should be more careful.\nTim went to his mom and showed her the broken toy car. His mom said, \"Don't worry, we will fix it together.\" They worked hard and fixed the car with a new battery. When they were done, Tim saw that the car was not broken anymore. It was like a real car!\nThe next day, Tim and his mom"
+    },
+    {
+      "prompt": "The little girl was sad because",
+      "text": " she lost her things. She looked everywhere for them but could not find them.\nThen, her mom came to the store. She saw the big, shiny thing in the ground. She gave it to Lily and said, \"Here, you can find my things.\" Lily was very happy and thanked her mom.\nLily and her mom went home. They played with the toys and had a lot of fun. Lily's mom was proud of her for helping her find her things."
+    },
+    {
+      "prompt": "The history of",
+      "text": " computer programming, including the use of features such as a data set, a graphics system, and a few other high-quality compute features."
+    },
+    {
+      "prompt": "Water is",
+      "text": " the most common and well-known alternative to water."
+    },
+    {
+      "prompt": "In mathematics,",
+      "text": " a variety of factors affecting the scalar of the object's length, and the interval between the two factors."
+    },
+    {
+      "prompt": "Photosynthesis is the process",
+      "text": " of solving a series of twigs of fat, which is called a process."
+    }
+  ],
+  "copying": {
+    "8_token_runs": {
+      "found_in_training": 15,
+      "checked": 36
+    },
+    "16_token_runs": {
+      "found_in_training": 3,
+      "checked": 30
+    },
+    "32_token_runs": {
+      "found_in_training": 0,
+      "checked": 21
+    }
+  },
+  "probes": [
+    {
+      "category": "fact",
+      "prompt": "The capital of France is",
+      "output": " the capital of France. The capital of France is the capital",
+      "correct": false
+    },
+    {
+      "category": "fact",
+      "prompt": "The capital of Japan is",
+      "output": " the capital of Japan.",
+      "correct": false
+    },
+    {
+      "category": "fact",
+      "prompt": "The largest planet in the Solar System is",
+      "output": " the Balboa, a small planet with a small",
+      "correct": false
+    },
+    {
+      "category": "fact",
+      "prompt": "Water is made of hydrogen and",
+      "output": " helium. It is made of hydrogen and helium.",
+      "correct": false
+    },
+    {
+      "category": "fact",
+      "prompt": "The Earth orbits around the",
+      "output": " world. The Earth is the most well-known and most",
+      "correct": false
+    },
+    {
+      "category": "fact",
+      "prompt": "The first president of the United States was",
+      "output": " George Washington. The first president of the United States was George",
+      "correct": true
+    },
+    {
+      "category": "fact",
+      "prompt": "Romeo and Juliet was written by",
+      "output": " Sir Gertrande.",
+      "correct": false
+    },
+    {
+      "category": "fact",
+      "prompt": "World War II ended in",
+      "output": " 1993",
+      "correct": false
+    },
+    {
+      "category": "math",
+      "prompt": "2 + 2 =",
+      "output": " 10",
+      "correct": false
+    },
+    {
+      "category": "math",
+      "prompt": "7 + 5 =",
+      "output": " 10",
+      "correct": false
+    },
+    {
+      "category": "math",
+      "prompt": "10 - 3 =",
+      "output": " 10 - 3",
+      "correct": false
+    },
+    {
+      "category": "math",
+      "prompt": "Three plus four equals",
+      "output": " the same amount of time. The two plus four equ",
+      "correct": false
+    },
+    {
+      "category": "grammar",
+      "prompt": "She picked up the ball and threw",
+      "output": " it high into the air. The ball flew high into the",
+      "correct": true
+    },
+    {
+      "category": "grammar",
+      "prompt": "Yesterday, the children",
+      "output": " and the babies went to the park to play.",
+      "correct": false
+    },
+    {
+      "category": "grammar",
+      "prompt": "The boy was sad because he lost",
+      "output": " his toy. He looked everywhere for it, but he could",
+      "correct": true
+    },
+    {
+      "category": "grammar",
+      "prompt": "The dog is big, but the mouse is",
+      "output": " small. The mouse is small. The dog is small.",
+      "correct": true
+    }
+  ],
+  "probe_scores": {
+    "fact": "1/8",
+    "math": "0/4",
+    "grammar": "3/4"
+  }
+}

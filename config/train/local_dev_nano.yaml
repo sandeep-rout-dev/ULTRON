@@ -1,0 +1,19 @@
+﻿# Pipeline rehearsal: nano on local data, a few minutes.
+run_name: local_dev_nano
+tokenizer: config/tokenizers/pipeline-test-4096.json
+data_dir: C:/ULTRON_DATA/shards/local_dev
+out_dir: C:/ULTRON_DATA/checkpoints/local_dev_nano
+model: nano
+total_tokens: 2000000
+batch_size: 8
+grad_accum: 2
+lr: 0.002
+min_lr: 0.0002
+warmup_steps: 50
+eval_every: 100
+eval_batches: 10
+log_every: 25
+checkpoint_every: 100
+milestone_every: 500
+sample_every: 250
+sample_prompts: ["The Commission", "def "]

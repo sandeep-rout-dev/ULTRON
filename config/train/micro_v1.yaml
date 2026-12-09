@@ -1,0 +1,29 @@
+# ULTRON-micro, first real pretraining run.
+# Originally 150M tokens (9,155 steps); extended to 450M tokens at the user's request on 2026-12-06,
+# while the run was at step ~1,100: 450M / (8 x 512 x 4 = 16,384 tokens per step) = 27,465 steps.
+# At ~3,900 tokens/s that is ~32 hours in total.
+# 'latest' is saved every 250 steps (~17 min); stop any time with a STOP file or Ctrl+C, then rerun to resume.
+run_name: micro_v1
+tokenizer: config/tokenizers/ultron-8192-micro_v1.json
+data_dir: C:/ULTRON_DATA/shards/micro_v1_450m
+out_dir: C:/ULTRON_DATA/checkpoints/micro_v1
+model: micro
+total_tokens: 450000000
+batch_size: 8
+grad_accum: 4
+lr: 0.001
+min_lr: 0.0001
+warmup_steps: 300
+weight_decay: 0.1
+grad_clip: 1.0
+eval_every: 250
+eval_batches: 20
+log_every: 25
+checkpoint_every: 250
+milestone_every: 2000
+sample_every: 1000
+sample_prompts: ["Once upon a time", "The history of", "Water is", "In mathematics,"]
+threads: 16
+bf16: true
+fused_adamw: true        # enabled 2026-12-06 at step 1,437 after benchmarking (documentation/benchmarks/training_speed.jsonl)
+seed: 1337

@@ -1,0 +1,286 @@
+import json
+import os
+import threading
+import time
+
+import pytest
+import torch  # noqa: F401  (before Qt, see scripts/app.py)
+
+os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
+pytest.importorskip("PySide6")
+
+from PySide6.QtCore import QEventLoop, QObject, Qt, QTimer, Signal, Slot  # noqa: E402
+from PySide6.QtTest import QTest  # noqa: E402
+from PySide6.QtWidgets import QApplication, QLabel, QMessageBox  # noqa: E402
+
+from ultron.interface import data  # noqa: E402
+from ultron.interface.pages.training import nice_ticks  # noqa: E402
+from ultron.interface.window import Window  # noqa: E402
+
+
+class FakeBrain(QObject):
+    """Replies at once, without a model. Not a Brain: Qt runs a slot that a subclass overrides on the wrong thread."""
+    ready, piece, tool, finished, failed = Signal(dict), Signal(str), Signal(dict), Signal(bool), Signal(str)
+    asking = Signal(int, str)
+
+    def __init__(self):
+        super().__init__()
+        self.resets, self._stop, self.answers = 0, threading.Event(), []
+
+    def begin(self):
+        self._stop.clear()
+
+    def stop(self):
+        self._stop.set()
+
+    def answer(self, question, yes):
+        self.answers.append((question, yes))
+
+    @Slot()
+    def load(self):
+        self.ready.emit({"name": "test", "params": 1_000_000, "saved_at": "today", "tools": ["calculator"]})
+
+    @Slot(str)
+    def ask(self, text):
+        if text == "break":
+            self.failed.emit("Something went wrong: test")
+        elif text == "delete":
+            self.asking.emit(7, "Move <b>a.txt</b> to the Recycle Bin")
+            self.finished.emit(False)
+        elif text == "wait":
+            self.piece.emit("One ")
+            self.finished.emit(self._stop.wait(5))
+        else:
+            self.tool.emit({"role": "tool_call", "content": "calculator: 2 + 2"})
+            self.tool.emit({"role": "tool_result", "content": "4"})
+            self.piece.emit("It is <b>4</b>")
+            self.piece.emit(".")
+            self.finished.emit(False)
+
+    @Slot()
+    def reset(self):
+        self.resets += 1
+
+
+def wait(ms):
+    """Like QTest.qWait, which keeps Python's lock and so starves the other threads."""
+    loop = QEventLoop()
+    QTimer.singleShot(ms, loop.quit)
+    loop.exec()
+
+
+def until(test, seconds=5):
+    end = time.time() + seconds
+    while not test() and time.time() < end:
+        wait(10)
+    assert test()
+
+
+@pytest.fixture
+def window(tmp_path):
+    app = QApplication.instance() or QApplication([])
+    w = Window(memory=tmp_path / "m.db", runs=tmp_path / "runs", brain=FakeBrain(), log=tmp_path / "log.jsonl")
+    w.show()
+    until(lambda: w.chat.ready)
+    yield w
+    w.close()
+    app.processEvents()
+
+
+def said(w):
+    return [x.text() for x in w.chat.findChildren(QLabel) if x.objectName() in ("me", "ultron", "note")]
+
+
+def test_a_conversation(window):
+    w = window
+    w.chat.entry.setPlainText("what is 2 + 2?")
+    QTest.keyClick(w.chat.entry, Qt.Key_Return)
+    until(lambda: not w.chat.busy)
+    assert said(w) == ["what is 2 + 2?", "Calculator: 2 + 2 = 4", "It is <b>4</b>."]
+    bubbles = [x for x in w.chat.findChildren(QLabel) if x.objectName() in ("me", "ultron")]
+    assert all(x.textFormat() == Qt.PlainText for x in bubbles)      # replies cannot inject formatting
+    QTest.mouseClick(w.chat.new, Qt.LeftButton)
+    until(lambda: said(w) == [] and w.brain.resets == 1)
+
+
+def test_nothing_is_sent_twice_or_empty(window):
+    w, asked = window, []
+    w.chat.asked.connect(asked.append)
+    w.chat.entry.setPlainText("   ")
+    w.chat.send()
+    assert asked == []
+    w.chat.entry.setPlainText("wait")
+    w.chat.send()
+    w.chat.entry.setPlainText("again")
+    w.chat.send()                                        # still replying
+    assert asked == ["wait"] and w.chat.entry.toPlainText() == "again"
+    w.brain.stop()
+    until(lambda: not w.chat.busy)
+
+
+def test_stop_button(window):
+    w = window
+    w.chat.entry.setPlainText("wait")
+    w.chat.send()
+    until(lambda: "One " in said(w))
+    assert w.chat.button.text() == "Stop"
+    QTest.mouseClick(w.chat.button, Qt.LeftButton)
+    until(lambda: not w.chat.busy)
+    assert w.chat.button.text() == "Send" and said(w)[-1].startswith("Stopped")
+
+
+def test_an_error_is_shown_and_chat_goes_on(window):
+    w = window
+    w.chat.entry.setPlainText("break")
+    w.chat.send()
+    until(lambda: not w.chat.busy)
+    assert "Something went wrong: test" in said(w)
+    w.chat.entry.setPlainText("hi")
+    w.chat.send()
+    until(lambda: not w.chat.busy)
+    assert said(w)[-1].startswith("It is")
+
+
+def test_shift_enter_is_a_new_line(window):
+    e = window.chat.entry
+    e.setPlainText("")
+    QTest.keyClicks(e, "a")
+    QTest.keyClick(e, Qt.Key_Return, Qt.ShiftModifier)
+    QTest.keyClicks(e, "b")
+    assert e.toPlainText() == "a\nb"
+
+
+def test_memory_page(window, monkeypatch):
+    w = window
+    w.nav.button(1).click()
+    p = w.memory
+    p.entry.setText("Your name is Sam.")
+    p.add()
+    assert [p.list.item(i).text() for i in range(p.list.count())] == ["Your name is Sam."]
+    shown = []
+    monkeypatch.setattr(QMessageBox, "information", lambda *a: shown.append(a[2]))
+    p.entry.setText("Your password is 1234.")
+    p.add()
+    assert p.list.count() == 1 and "not saved" in shown[0]
+    p.list.setCurrentRow(0)
+    monkeypatch.setattr(QMessageBox, "question", lambda *a: QMessageBox.No)
+    p.delete()
+    assert p.list.count() == 1                           # nothing is deleted without a yes
+    monkeypatch.setattr(QMessageBox, "question", lambda *a: QMessageBox.Yes)
+    p.delete()
+    assert p.list.count() == 0 and p.store.all() == []
+
+
+def test_every_page_opens(window):
+    for i in range(4):
+        window.nav.button(i).click()
+        wait(20)
+        assert window.stack.currentIndex() == i
+        assert not window.grab().isNull()
+
+
+def make_run(root, name, steps=300, total=1000, summary=None):
+    d = root / name
+    d.mkdir(parents=True)
+    (d / "train_config.json").write_text("{}")
+    (d / "train_log.jsonl").write_text("".join(json.dumps({"step": s, "loss": 3 - s / 500}) + "\n" for s in range(25, steps + 1, 25)) + '{"st')
+    (d / "eval.jsonl").write_text('{"step": 0, "mean": 3.5}\n{"step": 250, "mean": 2.5}\n')
+    (d / "console.log").write_text(f"[x] step   {steps}/{total}  loss 2.4  lr 1e-4  gnorm 0.5  4,000 tok/s  ETA 1.50h\n")
+    if summary:
+        (d / "summary.json").write_text(json.dumps(summary))
+    return d
+
+
+def test_training_page(window, tmp_path):
+    make_run(tmp_path / "runs", "v9")
+    window.nav.button(3).click()
+    t = window.training
+    assert t.runs.currentText() == "v9" and t.bar.value() == 300
+    assert t.state.text() == "Running  ·  step 300 of 1,000  ·  about 1 h 30 min left"
+    assert t.table.rowCount() == 2 and t.table.item(0, 0).text() == "250"      # newest first
+    assert len(t.chart.points) == 12 and t.chart.nearest(60) == 1 and t.chart.nearest(1e9) == 11
+    t.chart.hover = 60
+    assert not t.chart.grab().isNull()
+
+
+def test_run_states(tmp_path):
+    done = data.read_run(make_run(tmp_path, "a", summary={"stopped_because": "finished", "max_steps": 1000}))
+    assert (done.state, done.step, done.eta_hours) == ("Finished", 1000, None)
+    d = make_run(tmp_path, "b")
+    for f in d.iterdir():
+        os.utime(f, (time.time() - 3600,) * 2)
+    assert data.read_run(d).state == "Stopped"
+    assert data.list_runs(tmp_path) == ["a", "b"]
+    assert data.list_runs(tmp_path / "none") == []
+
+
+def test_small_helpers():
+    assert data.smooth([(1, 2.0), (2, 4.0), (3, 6.0)], 2) == [(1, 2.0), (2, 3.0), (3, 5.0)]
+    assert data.hours(0.5) == "30 min" and data.hours(1.999) == "2 h 00 min"
+    assert nice_ticks(3.2) == [0, 1, 2, 3] and nice_ticks(4240, 5) == [0, 1000, 2000, 3000, 4000]
+    assert all(0 <= full <= 1 for _, _, full in data.system_status())
+
+
+def answer_box(press):
+    """Press a button in the question that is about to appear."""
+    seen = []
+
+    def go():
+        box = QApplication.activeModalWidget()
+        if not isinstance(box, QMessageBox):
+            QTimer.singleShot(20, go)
+            return
+        seen.append((box.text(), box.textFormat(), box.defaultButton().text()))
+        press(box)
+    QTimer.singleShot(20, go)
+    return seen
+
+
+@pytest.mark.parametrize("press, yes", [
+    (lambda box: next(b for b in box.buttons() if b.text() == "Allow once").click(), True),
+    (lambda box: next(b for b in box.buttons() if b.text() == "Don't allow").click(), False),
+    (lambda box: QTest.keyClick(box, Qt.Key_Escape), False)])
+def test_ultron_asks_first(window, press, yes):
+    seen = answer_box(press)
+    window.chat.entry.setPlainText("delete")
+    window.chat.send()
+    until(lambda: window.brain.answers)
+    assert window.brain.answers == [(7, yes)]
+    text, fmt, default = seen[0]
+    assert "<b>a.txt</b>" in text and fmt == Qt.PlainText and default == "Don't allow"
+
+
+def test_no_answer_means_no(tmp_path):
+    from ultron.interface.brain import Brain
+    from ultron.security.policy import Action, Level
+    act, b, got = Action("x", lambda: "", Level.HIGH_IMPACT), Brain(tmp_path, tmp_path), []
+
+    def ask(then):
+        b.begin()
+        t = threading.Thread(target=lambda: got.append(b._approve(act)))
+        t.start()
+        time.sleep(0.2)
+        then()
+        t.join(3)
+        assert not t.is_alive()
+        return got[-1]
+    assert ask(lambda: b.answer(1, True)) is True
+    assert ask(lambda: (b.answer(1, True), b.stop())) is False           # an answer to an older question
+    assert ask(lambda: b.answer(3, False)) is False
+    assert ask(b.stop) is False
+    assert ask(lambda: b.answer(5, True)) is True
+
+
+def test_activity(window, tmp_path):
+    from ultron.security.audit import AuditLog
+    log = AuditLog(tmp_path / "log.jsonl")
+    for event in ("started", "done"):
+        log.add(event, "write_file", "normal", "Create notes.txt", "saved")
+    log.add("refused", "delete_file", "high-impact", "Delete notes.txt")
+    window.stack.setCurrentWidget(window.activity)
+    texts = [window.activity.list.item(i).text() for i in range(window.activity.list.count())]
+    assert len(texts) == 2 and "You said no: Delete" in texts[0] and "Done: Create" in texts[1]
+    assert not window.activity.warning.isVisible()
+    log.path.write_text(log.path.read_text(encoding="utf-8").replace("Create", "Destroy"), encoding="utf-8")
+    window.activity.refresh()
+    assert window.activity.warning.isVisible()

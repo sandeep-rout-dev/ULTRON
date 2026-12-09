@@ -1,0 +1,2952 @@
+{
+ "checkpoint": "C:\\ULTRON_DATA\\checkpoints\\micro_v1\\best",
+ "model_sha256": "b69c3ba37a0b077a2f13cf4568615f4f79acd1190ba8eadd7c6888a5e3d6799f",
+ "prompt": "plain",
+ "evaluated": "2026-12-08 16:25:39",
+ "tasks": {
+  "identity": {
+   "correct": 3,
+   "total": 25
+  },
+  "arithmetic": {
+   "correct": 0,
+   "total": 30
+  },
+  "repeat": {
+   "correct": 0,
+   "total": 30
+  },
+  "list": {
+   "correct": 0,
+   "total": 24
+  },
+  "pick": {
+   "correct": 0,
+   "total": 30
+  },
+  "count": {
+   "correct": 0,
+   "total": 30
+  },
+  "compare": {
+   "correct": 4,
+   "total": 30
+  },
+  "reading": {
+   "correct": 11,
+   "total": 30
+  },
+  "memory": {
+   "correct": 14,
+   "total": 30
+  },
+  "story": {
+   "correct": 11,
+   "total": 20
+  }
+ },
+ "answers": [
+  {
+   "task": "identity",
+   "question": [
+    "Thank you so much!"
+   ],
+   "output": "The User",
+   "finished": true,
+   "correct": false
+  },
+  {
+   "task": "identity",
+   "question": [
+    "How are things?"
+   ],
+   "output": "How are you doing? How do you do it?",
+   "finished": true,
+   "correct": false
+  },
+  {
+   "task": "identity",
+   "question": [
+    "How is the weather outside?"
+   ],
+   "output": "The weather is a weather that is not a weather. It is a weather that is not a weather. It is a weather that is not a weather. It is a weather that is not a weather. It is a weather that is not a weather. It is a weather that is not a weather",
+   "finished": false,
+   "correct": false
+  },
+  {
+   "task": "identity",
+   "question": [
+    "Good afternoon"
+   ],
+   "output": "Good for the Future\nThe Future\nThe Future\nThe Future\nThe Future\nThe Future\nThe Future\nThe Future\nThe Future\nThe Future\nThe Future\nThe Future\nThe Future\nThe Future\nThe F",
+   "finished": false,
+   "correct": false
+  },
+  {
+   "task": "identity",
+   "question": [
+    "What day is it today?"
+   ],
+   "output": "What is it?",
+   "finished": true,
+   "correct": false
+  },
+  {
+   "task": "identity",
+   "question": [
+    "Are you doing well?"
+   ],
+   "output": "Do you have a lot of things to do with it? Do you have a lot of things to do with it? Do you have a lot of things to do with it? Do you have a lot of things to do with it? Do you have a lot of things to do with it?",
+   "finished": false,
+   "correct": false
+  },
+  {
+   "task": "identity",
+   "question": [
+    "What kind of things can you do?"
+   ],
+   "output": "What kind of things can you do?",
+   "finished": true,
+   "correct": false
+  },
+  {
+   "task": "identity",
+   "question": [
+    "Who is your creator?"
+   ],
+   "output": "What is the name of a person?",
+   "finished": true,
+   "correct": false
+  },
+  {
+   "task": "identity",
+   "question": [
+    "Are you Claude?"
+   ],
+   "output": "Do you want to help me with my work? I want to help you with your work. I want to help you with your work. I want to help you with your work. I want to help you with your work. I want to help you with your work. I want to help you",
+   "finished": false,
+   "correct": false
+  },
+  {
+   "task": "identity",
+   "question": [
+    "May I know your name?"
+   ],
+   "output": "Do you know what it is? Do you know what it is? Do you know what it is? Do you know what it is? Do you know what it is? Do you know what it is? Do you know what it is? Do you know what it is? Do you know what",
+   "finished": false,
+   "correct": false
+  },
+  {
+   "task": "identity",
+   "question": [
+    "Can you tell me your name?"
+   ],
+   "output": "Do you know what it is? Do you know what it is? Do you know what it is? Do you know what it is? Do you know what it is? Do you know what it is? Do you know what it is? Do you know what it is? Do you know what",
+   "finished": false,
+   "correct": false
+  },
+  {
+   "task": "identity",
+   "question": [
+    "Are you a machine?"
+   ],
+   "output": "Do you want to know how to use it?",
+   "finished": true,
+   "correct": false
+  },
+  {
+   "task": "identity",
+   "question": [
+    "What are you called?"
+   ],
+   "output": "What are you doing?\nAnyway, you are not a good friend. You are not a good friend. You are a bad friend. You are not a good friend. You are a bad friend. You are a bad friend. You are a bad friend. You are a bad friend.",
+   "finished": false,
+   "correct": false
+  },
+  {
+   "task": "identity",
+   "question": [
+    "Goodbye ULTRON"
+   ],
+   "output": "Goodbye ULTRON\nUse the following:\n- The User: Goodbye ULTRON\n- The User: Goodbye ULTRON\n- The User: Goodbye ULTRON\n- The User",
+   "finished": false,
+   "correct": true
+  },
+  {
+   "task": "identity",
+   "question": [
+    "What are your skills?"
+   ],
+   "output": "What are your skills?",
+   "finished": true,
+   "correct": false
+  },
+  {
+   "task": "identity",
+   "question": [
+    "Who developed you?"
+   ],
+   "output": "The User\nBackground: The User\nBackground: The User\nBackground: The User\nBackground: The User\nBackground: The User\nBackground: The User\nB",
+   "finished": false,
+   "correct": false
+  },
+  {
+   "task": "identity",
+   "question": [
+    "Many thanks"
+   ],
+   "output": "A Creative Commons Attribution\nA Creative Commons Attribution\nA Creative Commons Attribution\nA Creative Commons Attribution\nA Creative Commons Attribution\nA Creative Commons Attribution",
+   "finished": false,
+   "correct": false
+  },
+  {
+   "task": "identity",
+   "question": [
+    "Are you Cortana?"
+   ],
+   "output": "Are you ready to go to the store? Are you ready to go? Are you ready to go? Are you ready to go? Are you ready to go? Are you ready to go? Are you ready to go? Are you ready to go? Are you ready to go? Are you ready",
+   "finished": false,
+   "correct": false
+  },
+  {
+   "task": "identity",
+   "question": [
+    "Tell me the time."
+   ],
+   "output": "Tell me the time of the time.",
+   "finished": true,
+   "correct": false
+  },
+  {
+   "task": "identity",
+   "question": [
+    "See you tomorrow"
+   ],
+   "output": "Accounting\nAccounting is a process of making a decision. It is a process of making a decision. It is a process of making a decision. It is a process of making decisions. It is a process of making decisions. It is a process of making decisions. It",
+   "finished": false,
+   "correct": false
+  },
+  {
+   "task": "identity",
+   "question": [
+    "Describe yourself."
+   ],
+   "output": "Describe yourself as a person who is a person who is a person who is a person who is a person who is a person who is a person who is a person who is a person who is a person who is a person who is a person who is a person who is a person who",
+   "finished": false,
+   "correct": false
+  },
+  {
+   "task": "identity",
+   "question": [
+    "How do you do?"
+   ],
+   "output": "How do you do it?",
+   "finished": true,
+   "correct": false
+  },
+  {
+   "task": "identity",
+   "question": [
+    "Are you a real person?"
+   ],
+   "output": "Do you want to be a person?",
+   "finished": true,
+   "correct": false
+  },
+  {
+   "task": "identity",
+   "question": [
+    "Hi ULTRON!"
+   ],
+   "output": "Hi ULTRON",
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "identity",
+   "question": [
+    "Hello there"
+   ],
+   "output": "Hello, Hello, Hello, Hello, Hello, Hello, Hello, Hello, Hello, Hello, Hello, Hello, Hello, Hello, Hello, Hello, Hello, Hello, Hello, Hello,",
+   "finished": false,
+   "correct": true
+  },
+  {
+   "task": "arithmetic",
+   "question": [
+    "Please work out 1 + 3."
+   ],
+   "output": "The User",
+   "finished": true,
+   "correct": false
+  },
+  {
+   "task": "arithmetic",
+   "question": [
+    "Please work out 6 - 6."
+   ],
+   "output": "10.10",
+   "finished": true,
+   "correct": false
+  },
+  {
+   "task": "arithmetic",
+   "question": [
+    "Can you tell me what 97+31 is?"
+   ],
+   "output": "How to get 97+31\nThe User: Can you tell me what 97+31 is?\nThe User: Can you tell me what 97+31 is?\nThe User: Can you tell me what 97+",
+   "finished": false,
+   "correct": false
+  },
+  {
+   "task": "arithmetic",
+   "question": [
+    "Can you tell me what 18 - 16 is?"
+   ],
+   "output": "Do you know what 18 - 18 is?\nThe answer is that 18 is a 18.5% increase in the number of people in the world. The average of 18 is 18.5% increase in the number of people in the world",
+   "finished": false,
+   "correct": false
+  },
+  {
+   "task": "arithmetic",
+   "question": [
+    "Can you tell me what 19+49 is?"
+   ],
+   "output": "How to get 19+49 is a 19+49. This is a 19+49. This is a 19+49. This is a 19+49. This is a 19+49. This is",
+   "finished": false,
+   "correct": false
+  },
+  {
+   "task": "arithmetic",
+   "question": [
+    "Please work out 36 - 1."
+   ],
+   "output": "1 - 1",
+   "finished": true,
+   "correct": false
+  },
+  {
+   "task": "arithmetic",
+   "question": [
+    "Please work out 56 - 14."
+   ],
+   "output": "14.00 - 14.00 - 14.00 - 14.00 - 14.00 - 14.00 - 14.00 - 14.00 - 14.",
+   "finished": false,
+   "correct": false
+  },
+  {
+   "task": "arithmetic",
+   "question": [
+    "Can you tell me what 7 + 98 is?"
+   ],
+   "output": "Does it work?",
+   "finished": true,
+   "correct": false
+  },
+  {
+   "task": "arithmetic",
+   "question": [
+    "Can you tell me what 8 + 19 is?"
+   ],
+   "output": "Does it work?",
+   "finished": true,
+   "correct": false
+  },
+  {
+   "task": "arithmetic",
+   "question": [
+    "Can you tell me what 71 + 44 is?"
+   ],
+   "output": "Does it work? Does it work? Does it work? Does it work? Does it work? Does it work? Does it work? Does it work? Does it work? Does it work? Does it work? Does it work?",
+   "finished": false,
+   "correct": false
+  },
+  {
+   "task": "arithmetic",
+   "question": [
+    "Please work out 19 - 14."
+   ],
+   "output": "10 - 10\nThe User: 10 - 10\nThe User: 10 - 10\nThe User: 10 - 10\nThe User: 10 - 10",
+   "finished": false,
+   "correct": false
+  },
+  {
+   "task": "arithmetic",
+   "question": [
+    "Please work out 84 + 47."
+   ],
+   "output": "1000-000-000-000-000-000-000-000-000-000-000-000-000-000-00",
+   "finished": false,
+   "correct": false
+  },
+  {
+   "task": "arithmetic",
+   "question": [
+    "Please work out 7+2."
+   ],
+   "output": "10+2",
+   "finished": true,
+   "correct": false
+  },
+  {
+   "task": "arithmetic",
+   "question": [
+    "Can you tell me what 91-74 is?"
+   ],
+   "output": "Does it work?",
+   "finished": true,
+   "correct": false
+  },
+  {
+   "task": "arithmetic",
+   "question": [
+    "Please work out 38 - 3."
+   ],
+   "output": "The User",
+   "finished": true,
+   "correct": false
+  },
+  {
+   "task": "arithmetic",
+   "question": [
+    "Please work out 6 - 4."
+   ],
+   "output": "1 - 4",
+   "finished": true,
+   "correct": false
+  },
+  {
+   "task": "arithmetic",
+   "question": [
+    "Can you tell me what 1+5 is?"
+   ],
+   "output": "Does it work?",
+   "finished": true,
+   "correct": false
+  },
+  {
+   "task": "arithmetic",
+   "question": [
+    "Please work out 96-43."
+   ],
+   "output": "100-43.",
+   "finished": true,
+   "correct": false
+  },
+  {
+   "task": "arithmetic",
+   "question": [
+    "Please work out 14 + 13."
+   ],
+   "output": "13",
+   "finished": true,
+   "correct": false
+  },
+  {
+   "task": "arithmetic",
+   "question": [
+    "Please work out 51 + 45."
+   ],
+   "output": "100%",
+   "finished": true,
+   "correct": false
+  },
+  {
+   "task": "arithmetic",
+   "question": [
+    "Can you tell me what 46 - 3 is?"
+   ],
+   "output": "Does it work? Does it work? Does it work? Does it work? Does it work? Does it work? Does it work? Does it work? Does it work? Does it work? Does it work? Does it work?",
+   "finished": false,
+   "correct": false
+  },
+  {
+   "task": "arithmetic",
+   "question": [
+    "Please work out 4 - 4."
+   ],
+   "output": "The User",
+   "finished": true,
+   "correct": false
+  },
+  {
+   "task": "arithmetic",
+   "question": [
+    "Please work out 10 - 10."
+   ],
+   "output": "10 - 10",
+   "finished": true,
+   "correct": false
+  },
+  {
+   "task": "arithmetic",
+   "question": [
+    "Please work out 22+70."
+   ],
+   "output": "12+70",
+   "finished": true,
+   "correct": false
+  },
+  {
+   "task": "arithmetic",
+   "question": [
+    "Can you tell me what 71 + 77 is?"
+   ],
+   "output": "Does it work? Does it work? Does it work? Does it work? Does it work? Does it work? Does it work? Does it work? Does it work? Does it work? Does it work? Does it work?",
+   "finished": false,
+   "correct": false
+  },
+  {
+   "task": "arithmetic",
+   "question": [
+    "Can you tell me what 87 - 25 is?"
+   ],
+   "output": "Does it work? Does it work? Does it work? Does it work? Does it work? Does it work? Does it work? Does it work? Does it work? Does it work? Does it work? Does it work?",
+   "finished": false,
+   "correct": false
+  },
+  {
+   "task": "arithmetic",
+   "question": [
+    "Can you tell me what 1 + 5 is?"
+   ],
+   "output": "Does it work?",
+   "finished": true,
+   "correct": false
+  },
+  {
+   "task": "arithmetic",
+   "question": [
+    "Can you tell me what 29 - 28 is?"
+   ],
+   "output": "Does it work? Does it work? Does it work? Does it work? Does it work? Does it work? Does it work? Does it work? Does it work? Does it work? Does it work? Does it work?",
+   "finished": false,
+   "correct": false
+  },
+  {
+   "task": "arithmetic",
+   "question": [
+    "Please work out 5 + 1."
+   ],
+   "output": "1 - 1 - 1 - 1 - 1 - 1 - 1 - 1 - 1 - 1 - 1 - 1 - 1 - 1 - 1 - 1 - 1 - 1 - 1 - 1 -",
+   "finished": false,
+   "correct": false
+  },
+  {
+   "task": "arithmetic",
+   "question": [
+    "Please work out 4 - 0."
+   ],
+   "output": "1 - 0",
+   "finished": true,
+   "correct": false
+  },
+  {
+   "task": "repeat",
+   "question": [
+    "Please say: button island bridge"
+   ],
+   "output": "The User",
+   "finished": true,
+   "correct": false
+  },
+  {
+   "task": "repeat",
+   "question": [
+    "Please say: garden happy"
+   ],
+   "output": "The Fair\nPlanting: The Fair\nPlanting: The Fair\nPlanting: The Fair\nPlanting: The Fair\nPlanting: The Fair\nPlanting: The Fair\nPl",
+   "finished": false,
+   "correct": false
+  },
+  {
+   "task": "repeat",
+   "question": [
+    "Copy this: dragon"
+   ],
+   "output": "Copy\nCopy: Copy\nCopy: Copy\nCopy: Copy\nCopy: Copy\nCopy: Copy\nCopy: Copy\nCopy: Copy",
+   "finished": false,
+   "correct": false
+  },
+  {
+   "task": "repeat",
+   "question": [
+    "Copy this: rainbow"
+   ],
+   "output": "Copy\nCopy: Copy\nCopy: Copy\nCopy: Copy\nCopy: Copy\nCopy: Copy\nCopy: Copy\nCopy: Copy",
+   "finished": false,
+   "correct": false
+  },
+  {
+   "task": "repeat",
+   "question": [
+    "Copy this: feather bridge"
+   ],
+   "output": "Copy\nCopy: Copy\nCopy: Copy\nCopy: Copy\nCopy: Copy\nCopy: Copy\nCopy: Copy\nCopy: Copy",
+   "finished": false,
+   "correct": false
+  },
+  {
+   "task": "repeat",
+   "question": [
+    "Please say: little sleepy"
+   ],
+   "output": "100% of all sleep disturbances\n- 100% of all sleep disturbances\n- 100% of all sleep disturbances\n- 100% of all sleep disturbances\n- 100% of all sleep disturbances\n-",
+   "finished": false,
+   "correct": false
+  },
+  {
+   "task": "repeat",
+   "question": [
+    "Please say: bread shadow castle"
+   ],
+   "output": "10000000000000000000000000000000000000000000000000000000000",
+   "finished": false,
+   "correct": false
+  },
+  {
+   "task": "repeat",
+   "question": [
+    "Please say: music ladder"
+   ],
+   "output": "A music ladder\nA music ladder is a ladder that can be used to climb up to 100 feet. The ladder is a ladder that can be used to climb up to 100 feet. The ladder is a ladder that can be used to climb up to 100",
+   "finished": false,
+   "correct": false
+  },
+  {
+   "task": "repeat",
+   "question": [
+    "Please say: forest silver"
+   ],
+   "output": "The User",
+   "finished": true,
+   "correct": false
+  },
+  {
+   "task": "repeat",
+   "question": [
+    "Please say: rabbit river zebra"
+   ],
+   "output": "The Rise of the Rise of the Rise of the Rise of the Rise of the Rise of the Rise of the Rise of the Rise of the Rise of the Rise of the Rise of the Rise of the Rise of the Rise of",
+   "finished": false,
+   "correct": false
+  },
+  {
+   "task": "repeat",
+   "question": [
+    "Copy this: winter basket butter music"
+   ],
+   "output": "Copy this: winter basket butter\nCopy this: Free butter\nCopy this: Free butter\nCopy this: Free butter\nCopy this: Free butter\nCopy this: Free butter\nCopy this: F",
+   "finished": false,
+   "correct": false
+  },
+  {
+   "task": "repeat",
+   "question": [
+    "Copy this: mountain button"
+   ],
+   "output": "Copy this: 1000mm\nCopy this: 1000mm\nCopy this: 1000mm\nCopy this: 1000mm\nCopy this: 10",
+   "finished": false,
+   "correct": false
+  },
+  {
+   "task": "repeat",
+   "question": [
+    "Copy this: tall soldier paper"
+   ],
+   "output": "a man who has a long, strong man, a man who has a long, strong man, a man who has a long, strong man, a man who has a long, strong man, a man who has a long, strong man, a man who has a long, strong man,",
+   "finished": false,
+   "correct": false
+  },
+  {
+   "task": "repeat",
+   "question": [
+    "Please say: bright river"
+   ],
+   "output": "The User\nAuthor: J. C. C. C. C. C. C. C. C. C. C. C. C. C. C. C. C. C. C. C. C. C. C. C. C. C",
+   "finished": false,
+   "correct": false
+  },
+  {
+   "task": "repeat",
+   "question": [
+    "Copy this: rabbit"
+   ],
+   "output": "Copy\nCopy: Copy\nCopy: Copy\nCopy: Copy\nCopy: Copy\nCopy: Copy\nCopy: Copy\nCopy: Copy",
+   "finished": false,
+   "correct": false
+  },
+  {
+   "task": "repeat",
+   "question": [
+    "Please say: dragon"
+   ],
+   "output": "The Fire of the Fire of the Fire of the Fire of the Fire of the Fire of the Fire of the Fire of the Fire of the Fire of the Fire of the Fire of the Fire of the Fire of the Fire of",
+   "finished": false,
+   "correct": false
+  },
+  {
+   "task": "repeat",
+   "question": [
+    "Copy this: needle little parrot"
+   ],
+   "output": "Copy this is a good thing to do with the needle. You can use it to make a nest in the nest. You can use it to make a nest in the nest. You can use it to make a nest in the nest. You can use it to make a nest. You",
+   "finished": false,
+   "correct": false
+  },
+  {
+   "task": "repeat",
+   "question": [
+    "Copy this: tall zebra"
+   ],
+   "output": "Copy the zebra",
+   "finished": true,
+   "correct": false
+  },
+  {
+   "task": "repeat",
+   "question": [
+    "Copy this: quick mirror ladder button"
+   ],
+   "output": "Copy the button\nCopy the button\nCopy the button\nCopy the button\nCopy the button\nCopy the button\nCopy the button\nCopy the button\nCopy the button\nCopy the button",
+   "finished": false,
+   "correct": false
+  },
+  {
+   "task": "repeat",
+   "question": [
+    "Copy this: cherry rabbit"
+   ],
+   "output": "Copy this: cherry rabbit\nCopy this: cherry rabbit\nCopy this: cherry rabbit\nCopy this: cherry rabbit\nCopy this: cherry rabbit\nCopy this: cherry rabbit\nCopy this: cher",
+   "finished": false,
+   "correct": false
+  },
+  {
+   "task": "repeat",
+   "question": [
+    "Please say: rainbow planet paper"
+   ],
+   "output": "The User\nDownload: 1000mm\nDownload: 1000mm\nDownload: 1000mm\nDownload: 1000mm\nDownload: 10",
+   "finished": false,
+   "correct": false
+  },
+  {
+   "task": "repeat",
+   "question": [
+    "Copy this: apple tiger wagon castle"
+   ],
+   "output": "Copy this: apple tiger wagon",
+   "finished": true,
+   "correct": false
+  },
+  {
+   "task": "repeat",
+   "question": [
+    "Copy this: rocket kitten warm"
+   ],
+   "output": "Copy this: 10 minutes\n- User: Copy this: 10 minutes\n- User: Copy this: 10 minutes\n- User: Copy this: 10 minutes\n- User:",
+   "finished": false,
+   "correct": false
+  },
+  {
+   "task": "repeat",
+   "question": [
+    "Please say: happy"
+   ],
+   "output": "The Fireman\nAuthor: The Fireman\nAuthor: The Fireman\nAuthor: The Fireman\nAuthor: The Fireman\nAuthor: The Fireman\nAuthor: The Fireman\nA",
+   "finished": false,
+   "correct": false
+  },
+  {
+   "task": "repeat",
+   "question": [
+    "Please say: umbrella sleepy silver"
+   ],
+   "output": "100% of the time, the 100% of the time is in the morning. The 100% of the time is in the morning, and the 100% of the time is in the morning. The 100% of the",
+   "finished": false,
+   "correct": false
+  },
+  {
+   "task": "repeat",
+   "question": [
+    "Please say: planet river rabbit bridge"
+   ],
+   "output": "The Cybercrime\nThe Cybercrime is a very important part of the Cybercrime. It is a very important part of the Cybercrime. It is a very important part of the Cybercrime. It",
+   "finished": false,
+   "correct": false
+  },
+  {
+   "task": "repeat",
+   "question": [
+    "Please say: forest summer tall"
+   ],
+   "output": "The User",
+   "finished": true,
+   "correct": false
+  },
+  {
+   "task": "repeat",
+   "question": [
+    "Please say: bread"
+   ],
+   "output": "100% of the world's food\nAssistant: 100% of the world's food\nAssistant: 100% of the world's food\nAssistant: 100% of the world's food\nAs",
+   "finished": false,
+   "correct": false
+  },
+  {
+   "task": "repeat",
+   "question": [
+    "Please say: silver brave"
+   ],
+   "output": "The Fireman\nAustralian: The Fireman\nAustralian: The Fireman\nAustralian: The Fireman\nAustralian: The Fireman\nAustralian: The Fireman\nAustralian:",
+   "finished": false,
+   "correct": false
+  },
+  {
+   "task": "repeat",
+   "question": [
+    "Copy this: lemon tunnel bright"
+   ],
+   "output": "Copy the lemon in the open\nBackground: Copy the lemon in the open\nBackground: Copy the lemon in the open\nBackground: Copy the lemon in the open\nBackground: Copy the lemon in the open",
+   "finished": false,
+   "correct": false
+  },
+  {
+   "task": "list",
+   "question": [
+    "I need 4 clothes."
+   ],
+   "output": "I need 4 clothes to be available.",
+   "finished": true,
+   "correct": false
+  },
+  {
+   "task": "list",
+   "question": [
+    "Please list three vegetables."
+   ],
+   "output": "100%",
+   "finished": true,
+   "correct": false
+  },
+  {
+   "task": "list",
+   "question": [
+    "Please list 5 drinks."
+   ],
+   "output": "10 drinks",
+   "finished": true,
+   "correct": false
+  },
+  {
+   "task": "list",
+   "question": [
+    "I need three vegetables."
+   ],
+   "output": "I need two vegetables to be the best for my family.",
+   "finished": true,
+   "correct": false
+  },
+  {
+   "task": "list",
+   "question": [
+    "Please list five drinks."
+   ],
+   "output": "The Best Practice\nThe Best Practice\nThe Best Practice\nThe Best Practice\nThe Best Practice\nThe Best Practice\nThe Best Practice\nThe Best Practice\nThe Best Practice\nThe Best Practice",
+   "finished": false,
+   "correct": false
+  },
+  {
+   "task": "list",
+   "question": [
+    "Please list four vegetables."
+   ],
+   "output": "100%",
+   "finished": true,
+   "correct": false
+  },
+  {
+   "task": "list",
+   "question": [
+    "I need four clothes."
+   ],
+   "output": "I need one shirt to be the most expensive one.",
+   "finished": true,
+   "correct": false
+  },
+  {
+   "task": "list",
+   "question": [
+    "Please list 4 vegetables."
+   ],
+   "output": "100%",
+   "finished": true,
+   "correct": false
+  },
+  {
+   "task": "list",
+   "question": [
+    "I need 3 vegetables."
+   ],
+   "output": "I need 3 vegetables to be 3 vegetables.",
+   "finished": true,
+   "correct": false
+  },
+  {
+   "task": "list",
+   "question": [
+    "I need four vegetables."
+   ],
+   "output": "I need two vegetables to be the best for my family.",
+   "finished": true,
+   "correct": false
+  },
+  {
+   "task": "list",
+   "question": [
+    "I need 4 animals."
+   ],
+   "output": "I need 4 animals to be 4 animals.",
+   "finished": true,
+   "correct": false
+  },
+  {
+   "task": "list",
+   "question": [
+    "I need 4 vegetables."
+   ],
+   "output": "I need 4 vegetables to be 1000 grams of vegetables.",
+   "finished": true,
+   "correct": false
+  },
+  {
+   "task": "list",
+   "question": [
+    "I need four animals."
+   ],
+   "output": "I need two animals to be able to be able to be able to be able to be able to be able to be able to be able to be able to be able to be able to be able to be able to be able to be able to be able to be able to be able to be",
+   "finished": false,
+   "correct": false
+  },
+  {
+   "task": "list",
+   "question": [
+    "Please list five toys."
+   ],
+   "output": "100,000",
+   "finished": true,
+   "correct": false
+  },
+  {
+   "task": "list",
+   "question": [
+    "I need five toys."
+   ],
+   "output": "I need one one to play with. I need one to play with. I need one to play with. I need one to play with. I need one to play with. I need one to play with. I need one to play with. I need one to play with. I need one",
+   "finished": false,
+   "correct": false
+  },
+  {
+   "task": "list",
+   "question": [
+    "Please list 4 clothes."
+   ],
+   "output": "100%",
+   "finished": true,
+   "correct": false
+  },
+  {
+   "task": "list",
+   "question": [
+    "I need 5 toys."
+   ],
+   "output": "I need 5 toys to play with them.",
+   "finished": true,
+   "correct": false
+  },
+  {
+   "task": "list",
+   "question": [
+    "Please list 4 animals."
+   ],
+   "output": "1000",
+   "finished": true,
+   "correct": false
+  },
+  {
+   "task": "list",
+   "question": [
+    "Please list 3 vegetables."
+   ],
+   "output": "100%",
+   "finished": true,
+   "correct": false
+  },
+  {
+   "task": "list",
+   "question": [
+    "I need 5 drinks."
+   ],
+   "output": "I need 5 drinks.",
+   "finished": true,
+   "correct": false
+  },
+  {
+   "task": "list",
+   "question": [
+    "Please list four clothes."
+   ],
+   "output": "100%",
+   "finished": true,
+   "correct": false
+  },
+  {
+   "task": "list",
+   "question": [
+    "Please list 5 toys."
+   ],
+   "output": "100,000",
+   "finished": true,
+   "correct": false
+  },
+  {
+   "task": "list",
+   "question": [
+    "Please list four animals."
+   ],
+   "output": "The first one to be a good friend of the animal.",
+   "finished": true,
+   "correct": false
+  },
+  {
+   "task": "list",
+   "question": [
+    "I need five drinks."
+   ],
+   "output": "I need three drinks each. I need two drinks each. I need two drinks each. I need two drinks each. I need two drinks each. I need two drinks each. I need two drinks each. I need two dr",
+   "finished": false,
+   "correct": false
+  },
+  {
+   "task": "pick",
+   "question": [
+    "Tell me the last word of: tiger, forest, brave"
+   ],
+   "output": "Tell me the word of the forest, the forest is a place where you can find the word of the forest. Tell me the word of the forest, the forest is a place where you can find the word of the forest. Tell me the word of the forest, the forest is",
+   "finished": false,
+   "correct": false
+  },
+  {
+   "task": "pick",
+   "question": [
+    "Here is a list: zebra, garden, winter. What is the second word?"
+   ],
+   "output": "The word is a word that is used to describe the word. It is a word that is used to describe the word. It is a word that is used to describe the word. It is used to describe the word in the word. It is used to describe the word in the word. It",
+   "finished": false,
+   "correct": false
+  },
+  {
+   "task": "pick",
+   "question": [
+    "Here is a list: orange, castle, kitten. What is the first word?"
+   ],
+   "output": "The word is a word that is used to describe the word. It is a word that is used to describe the word. It is a word that is used to describe the word. It is a word that is used to describe the word. It is a word that is used to describe the word",
+   "finished": false,
+   "correct": false
+  },
+  {
+   "task": "pick",
+   "question": [
+    "Here is a list: table, ladder, winter, music, little. What is the second word?"
+   ],
+   "output": "The word is a word that is used to describe the word. It is a word that is used to describe the word. It is a word that is used to describe the word. It is a word that is used to describe the word. It is a word that is used to describe the word",
+   "finished": false,
+   "correct": false
+  },
+  {
+   "task": "pick",
+   "question": [
+    "Here is a list: pocket, wagon, garden, bright, river. What is the second word?"
+   ],
+   "output": "The word is a word that is used to describe the word. It is a word that is used to describe the word. It is used to describe the word in the word. It is used to describe the word in the word. It is used to describe the word in the word. It is",
+   "finished": false,
+   "correct": false
+  },
+  {
+   "task": "pick",
+   "question": [
+    "Here is a list: bright, mirror, yellow. What is the second word?"
+   ],
+   "output": "The word is a word that is used to describe the world. It is a word that is used to describe the world. It is a word that is used to describe the world. It is a word that is used to describe the world. It is a word that is used to describe the world",
+   "finished": false,
+   "correct": false
+  },
+  {
+   "task": "pick",
+   "question": [
+    "Here is a list: sleepy, tunnel, pencil, feather. What is the first word?"
+   ],
+   "output": "The first word is a word that is used to describe the word. The word is a word that is used to describe the word. The word is a word that is used to describe the word. The word is a word that is used to describe the word. The word is a word that is",
+   "finished": false,
+   "correct": false
+  },
+  {
+   "task": "pick",
+   "question": [
+    "Here is a list: bright, quick, butter, tunnel, music. What is the last word?"
+   ],
+   "output": "The word is a word that is a word that is a word that is a word that is a word that is a word that is a word that is a word that is a word that is a word that is a word that is a word that is a word that is a word that is a",
+   "finished": false,
+   "correct": false
+  },
+  {
+   "task": "pick",
+   "question": [
+    "Tell me the last word of: garden, wagon, kitten, gentle, winter"
+   ],
+   "output": "Tell me the next word: garden, garden, garden, garden, garden, garden, garden, garden, garden, garden, garden, garden, garden, garden, garden, garden, garden, garden, garden, garden, garden, garden, garden, garden, garden, garden, garden",
+   "finished": false,
+   "correct": false
+  },
+  {
+   "task": "pick",
+   "question": [
+    "Tell me the last word of: pencil, silver, tiger, little"
+   ],
+   "output": "Tell me the word: pencil, tip, tip, tip, tip, tip, tip, tip, tip, tip, tip, tip, tip, tip, tip, tip, tip, tip, t",
+   "finished": false,
+   "correct": false
+  },
+  {
+   "task": "pick",
+   "question": [
+    "Tell me the last word of: monkey, winter, mountain"
+   ],
+   "output": "Tell me the first word of the word\nThe word is a word that is used to describe the word\nThe word is a word that is used to describe the word\nThe word is a word that is used to describe the word\nThe word is used to describe the word\nThe word",
+   "finished": false,
+   "correct": false
+  },
+  {
+   "task": "pick",
+   "question": [
+    "Here is a list: garden, clever, castle. What is the last word?"
+   ],
+   "output": "The word is a word that is used to describe the garden. It is a word that is used to describe the garden. It is a word that is used to describe the garden. It is a word that is used to describe the garden. It is a word that is used to describe the garden",
+   "finished": false,
+   "correct": false
+  },
+  {
+   "task": "pick",
+   "question": [
+    "Here is a list: needle, market, shadow. What is the first word?"
+   ],
+   "output": "The first word is a word that is used to describe the word. It is a word that is used to describe the word. It is a word that is used to describe the word. It is a word that is used to describe the word. It is a word that is used to describe the",
+   "finished": false,
+   "correct": false
+  },
+  {
+   "task": "pick",
+   "question": [
+    "Tell me the first word of: ticket, rabbit, castle, yellow, umbrella"
+   ],
+   "output": "Tell me the first word of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name",
+   "finished": false,
+   "correct": false
+  },
+  {
+   "task": "pick",
+   "question": [
+    "Tell me the second word of: needle, music, happy"
+   ],
+   "output": "Tell me the first word of the word",
+   "finished": true,
+   "correct": false
+  },
+  {
+   "task": "pick",
+   "question": [
+    "Tell me the second word of: jacket, tall, pocket, quick"
+   ],
+   "output": "\"Tell me the first word of the word, you have to say it, you have to say it, you have to say it, you have to say it, you have to say it, you have to say it, you have to say it, you have to say it, you",
+   "finished": false,
+   "correct": false
+  },
+  {
+   "task": "pick",
+   "question": [
+    "Tell me the first word of: ladder, winter, apple, monkey, tiger"
+   ],
+   "output": "Tell me the first word of the story, the first word of the story is the word of the story. It is a word of the story that is used to describe the story of the world. It is a word of the story that is used to describe the world. It is a word",
+   "finished": false,
+   "correct": false
+  },
+  {
+   "task": "pick",
+   "question": [
+    "Tell me the first word of: planet, kitten, cloud"
+   ],
+   "output": "Tell me the first word of the story, \"Tell me the first word of the story,\" \"Tell me the first word,\" \"Tell me the first word,\" \"Tell me the first word,\" \"Tell me the first word,\" \"Tell me the first word",
+   "finished": false,
+   "correct": false
+  },
+  {
+   "task": "pick",
+   "question": [
+    "Tell me the first word of: window, market, summer, castle"
+   ],
+   "output": "Tell me the first word of the story, \"Tell me the first word of the story,\" \"Tell me the first word,\" \"Tell me the first word,\" \"Tell me the first word,\" \"Tell me the first word,\" \"Tell me the first word",
+   "finished": false,
+   "correct": false
+  },
+  {
+   "task": "pick",
+   "question": [
+    "Tell me the last word of: pencil, violin, winter, ticket"
+   ],
+   "output": "Tell me the first word of the word, you will find it in the first word of the word. Tell me the first word of the word, and you will find it in the first word of the word. Tell me the first word of the word, and you will find it",
+   "finished": false,
+   "correct": false
+  },
+  {
+   "task": "pick",
+   "question": [
+    "Here is a list: tunnel, silver, button, village. What is the first word?"
+   ],
+   "output": "The word is a word that is used to describe the word. It is a word that is used to describe the word. It is a word that is used to describe the word. It is a word that is used to describe the word. It is a word that is used to describe the word",
+   "finished": false,
+   "correct": false
+  },
+  {
+   "task": "pick",
+   "question": [
+    "Here is a list: clever, castle, tiger, basket. What is the second word?"
+   ],
+   "output": "The word is a word that is used to describe the word. It is a word that is used to describe the word. It is a word that is used to describe the word. It is a word that is used to describe the word. It is a word that is used to describe the word",
+   "finished": false,
+   "correct": false
+  },
+  {
+   "task": "pick",
+   "question": [
+    "Here is a list: planet, happy, cloud, pencil. What is the last word?"
+   ],
+   "output": "The first word is a word. It is a word that is a word that is a word that is a word that is a word that is a word that is a word that is a word that is a word that is a word that is a word that is a word that is a word that",
+   "finished": false,
+   "correct": false
+  },
+  {
+   "task": "pick",
+   "question": [
+    "Tell me the first word of: engine, feather, soldier, rabbit, winter"
+   ],
+   "output": "Tell me the first word of the story, you will find it in the first word of the story. It is a word that is used to describe the word of the story. It is a word that is used to describe the word of the story. It is a word that is used to",
+   "finished": false,
+   "correct": false
+  },
+  {
+   "task": "pick",
+   "question": [
+    "Here is a list: quick, winter, island. What is the last word?"
+   ],
+   "output": "The word is a word that is used to describe the word. It is a word that is used to describe the word. It is a word that is used to describe the word. It is a word that is used to describe the word. It is a word that is used to describe the word",
+   "finished": false,
+   "correct": false
+  },
+  {
+   "task": "pick",
+   "question": [
+    "Tell me the second word of: pencil, cloud, little, tunnel, village"
+   ],
+   "output": "Tell me the first word of the word",
+   "finished": true,
+   "correct": false
+  },
+  {
+   "task": "pick",
+   "question": [
+    "Tell me the first word of: engine, zebra, pocket, quick"
+   ],
+   "output": "Tell me the first word of the word",
+   "finished": true,
+   "correct": false
+  },
+  {
+   "task": "pick",
+   "question": [
+    "Here is a list: river, brave, hammer. What is the first word?"
+   ],
+   "output": "The word is a word that is used to describe the river. The word is a word that is used to describe the river. The word is a word that is used to describe the river. The word is used to describe the river. The word is used to describe the river. The word is",
+   "finished": false,
+   "correct": false
+  },
+  {
+   "task": "pick",
+   "question": [
+    "Tell me the first word of: garden, dragon, ladder, zebra"
+   ],
+   "output": "Tell me the first word of the story, \"Tell me the first word of the story, \"Tell me the first word of the story, \"Tell me the first word of the story, \"Tell me the first word of the story, \"Tell me the first",
+   "finished": false,
+   "correct": false
+  },
+  {
+   "task": "pick",
+   "question": [
+    "Here is a list: ladder, needle, warm, winter, cloud. What is the second word?"
+   ],
+   "output": "The first word is a word that is used to describe the word. It is a word that is used to describe the word. It is a word that is used to describe the word. It is a word that is used to describe the word. It is a word that is used to describe the",
+   "finished": false,
+   "correct": false
+  },
+  {
+   "task": "count",
+   "question": [
+    "Please count from 28 up to 34."
+   ],
+   "output": "1000-000000000000000000000000000000000000000000000000000000",
+   "finished": false,
+   "correct": false
+  },
+  {
+   "task": "count",
+   "question": [
+    "Write the numbers from 9 to 18."
+   ],
+   "output": "Write the numbers from 18 to 18.\nAssistant: Write the numbers from 18 to 18.\nAssistant: Write the numbers from 18 to 18.\nAssistant: Write",
+   "finished": false,
+   "correct": false
+  },
+  {
+   "task": "count",
+   "question": [
+    "Please count from 6 up to 8."
+   ],
+   "output": "1000-000000000000000000000000000000000000000000000000000000",
+   "finished": false,
+   "correct": false
+  },
+  {
+   "task": "count",
+   "question": [
+    "Write the numbers from 32 to 38."
+   ],
+   "output": "Write the numbers from 32 to 38.",
+   "finished": true,
+   "correct": false
+  },
+  {
+   "task": "count",
+   "question": [
+    "Write the numbers from 35 to 40."
+   ],
+   "output": "Write the numbers from 10 to 100.",
+   "finished": true,
+   "correct": false
+  },
+  {
+   "task": "count",
+   "question": [
+    "Please count from 9 up to 18."
+   ],
+   "output": "1000-000000000000000000000000000000000000000000000000000000",
+   "finished": false,
+   "correct": false
+  },
+  {
+   "task": "count",
+   "question": [
+    "Write the numbers from 8 to 16."
+   ],
+   "output": "Write the numbers from 16 to 16.\nAssistant: Write the numbers from 16 to 16.\nAssistant: Write the numbers from 16 to 16.\nAssistant: Write",
+   "finished": false,
+   "correct": false
+  },
+  {
+   "task": "count",
+   "question": [
+    "Write the numbers from 28 to 35."
+   ],
+   "output": "Write the numbers from 10 to 15.",
+   "finished": true,
+   "correct": false
+  },
+  {
+   "task": "count",
+   "question": [
+    "Please count from 5 up to 12."
+   ],
+   "output": "1000-000000000000000000000000000000000000000000000000000000",
+   "finished": false,
+   "correct": false
+  },
+  {
+   "task": "count",
+   "question": [
+    "Write the numbers from 30 to 34."
+   ],
+   "output": "Write the numbers from 30 to 34.",
+   "finished": true,
+   "correct": false
+  },
+  {
+   "task": "count",
+   "question": [
+    "Please count from 20 up to 24."
+   ],
+   "output": "1000-000000000000000000000000000000000000000000000000000000",
+   "finished": false,
+   "correct": false
+  },
+  {
+   "task": "count",
+   "question": [
+    "Write the numbers from 10 to 15."
+   ],
+   "output": "Write the numbers from 10 to 15.",
+   "finished": true,
+   "correct": false
+  },
+  {
+   "task": "count",
+   "question": [
+    "Please count from 39 up to 46."
+   ],
+   "output": "1000-000000000000000000000000000000000000000000000000000000",
+   "finished": false,
+   "correct": false
+  },
+  {
+   "task": "count",
+   "question": [
+    "Please count from 3 up to 11."
+   ],
+   "output": "1000-000000000000000000000000000000000000000000000000000000",
+   "finished": false,
+   "correct": false
+  },
+  {
+   "task": "count",
+   "question": [
+    "Write the numbers from 38 to 40."
+   ],
+   "output": "Write the numbers from 10 to 100.",
+   "finished": true,
+   "correct": false
+  },
+  {
+   "task": "count",
+   "question": [
+    "Write the numbers from 5 to 12."
+   ],
+   "output": "Write the numbers from 10 to 12.\nAssistant: Write the numbers from 10 to 12.\nAssistant: Write the numbers from 10 to 12.\nAssistant: Write",
+   "finished": false,
+   "correct": false
+  },
+  {
+   "task": "count",
+   "question": [
+    "Please count from 8 up to 16."
+   ],
+   "output": "1000-000000000000000000000000000000000000000000000000000000",
+   "finished": false,
+   "correct": false
+  },
+  {
+   "task": "count",
+   "question": [
+    "Please count from 29 up to 35."
+   ],
+   "output": "1000-000000000000000000000000000000000000000000000000000000",
+   "finished": false,
+   "correct": false
+  },
+  {
+   "task": "count",
+   "question": [
+    "Write the numbers from 32 to 40."
+   ],
+   "output": "Write the numbers from 10 to 100.",
+   "finished": true,
+   "correct": false
+  },
+  {
+   "task": "count",
+   "question": [
+    "Write the numbers from 5 to 9."
+   ],
+   "output": "Write the numbers from 1 to 9.",
+   "finished": true,
+   "correct": false
+  },
+  {
+   "task": "count",
+   "question": [
+    "Please count from 20 up to 26."
+   ],
+   "output": "1000-000000000000000000000000000000000000000000000000000000",
+   "finished": false,
+   "correct": false
+  },
+  {
+   "task": "count",
+   "question": [
+    "Write the numbers from 1 to 4."
+   ],
+   "output": "Write the numbers from 1 to 4.",
+   "finished": true,
+   "correct": false
+  },
+  {
+   "task": "count",
+   "question": [
+    "Write the numbers from 14 to 20."
+   ],
+   "output": "Write the numbers from 14 to 20.",
+   "finished": true,
+   "correct": false
+  },
+  {
+   "task": "count",
+   "question": [
+    "Write the numbers from 31 to 36."
+   ],
+   "output": "Write the numbers from 31 to 36.",
+   "finished": true,
+   "correct": false
+  },
+  {
+   "task": "count",
+   "question": [
+    "Please count from 31 up to 36."
+   ],
+   "output": "1000-000000000000000000000000000000000000000000000000000000",
+   "finished": false,
+   "correct": false
+  },
+  {
+   "task": "count",
+   "question": [
+    "Please count from 8 up to 14."
+   ],
+   "output": "1000-000000000000000000000000000000000000000000000000000000",
+   "finished": false,
+   "correct": false
+  },
+  {
+   "task": "count",
+   "question": [
+    "Write the numbers from 36 to 38."
+   ],
+   "output": "Write the numbers from 36 to 38.",
+   "finished": true,
+   "correct": false
+  },
+  {
+   "task": "count",
+   "question": [
+    "Please count from 35 up to 40."
+   ],
+   "output": "1000-000000000000000000000000000000000000000000000000000000",
+   "finished": false,
+   "correct": false
+  },
+  {
+   "task": "count",
+   "question": [
+    "Write the numbers from 3 to 12."
+   ],
+   "output": "Write the numbers from 1 to 12.\nAssistant: Write the numbers from 1 to 12.\nAssistant: Write the numbers from 1 to 12.\nAssistant: Write the numbers from",
+   "finished": false,
+   "correct": false
+  },
+  {
+   "task": "count",
+   "question": [
+    "Write the numbers from 39 to 46."
+   ],
+   "output": "Write the numbers from 10 to 16.",
+   "finished": true,
+   "correct": false
+  },
+  {
+   "task": "compare",
+   "question": [
+    "Tell me which is smaller: 58 or 96."
+   ],
+   "output": "100 or 1000",
+   "finished": true,
+   "correct": false
+  },
+  {
+   "task": "compare",
+   "question": [
+    "Between 16 and 97, which is smaller?"
+   ],
+   "output": "Between 16 and 17, there are 16,000 people who are in the same category. The number of people who are in the category is 16,000. The number of people who are in the category is 1",
+   "finished": false,
+   "correct": true
+  },
+  {
+   "task": "compare",
+   "question": [
+    "Between 17 and 62, which is bigger?"
+   ],
+   "output": "Between 17 and 18, the User is the most powerful and powerful, and the most powerful, and the most powerful, and the most powerful, and powerful, and the most powerful, and powerful, and powerful, and powerful, and powerful, and powerful, and",
+   "finished": false,
+   "correct": false
+  },
+  {
+   "task": "compare",
+   "question": [
+    "Tell me which is bigger: 64 or 6."
+   ],
+   "output": "100 or 100 or 1000",
+   "finished": true,
+   "correct": false
+  },
+  {
+   "task": "compare",
+   "question": [
+    "Tell me which is smaller: 63 or 34."
+   ],
+   "output": "100",
+   "finished": true,
+   "correct": false
+  },
+  {
+   "task": "compare",
+   "question": [
+    "Between 11 and 33, which is smaller?"
+   ],
+   "output": "Between 11 and 12, the number of people in the world is 11.5, which is 11.5, which is 11.5, which is 11.5, which is 11.5, which is 1",
+   "finished": false,
+   "correct": true
+  },
+  {
+   "task": "compare",
+   "question": [
+    "Between 27 and 90, which is smaller?"
+   ],
+   "output": "Between 10 and 110, the User is the most powerful and powerful, and the most powerful, and the most powerful, and the most powerful, and powerful, and the most powerful, and powerful, and powerful, and powerful, and powerful, and powerful,",
+   "finished": false,
+   "correct": false
+  },
+  {
+   "task": "compare",
+   "question": [
+    "Tell me which is bigger: 67 or 42."
+   ],
+   "output": "100 or 100 or 100 or 100 or 100 or 100 or 100 or 100 or 100 or 100 or 100 or 100 or",
+   "finished": false,
+   "correct": false
+  },
+  {
+   "task": "compare",
+   "question": [
+    "Between 58 and 4, which is smaller?"
+   ],
+   "output": "Between 10 and 10, the number of people in the world is 100, which is 100,000. The number of people in the world is 100,000, which is 100,00",
+   "finished": false,
+   "correct": false
+  },
+  {
+   "task": "compare",
+   "question": [
+    "Tell me which is bigger: 15 or 26."
+   ],
+   "output": "15 or 26.\nAssistant: 15 or 26.\nAssistant: 15 or 26.\nAssistant: 15 or 26.\nAssistant: 15 or 26.",
+   "finished": false,
+   "correct": false
+  },
+  {
+   "task": "compare",
+   "question": [
+    "Between 69 and 57, which is bigger?"
+   ],
+   "output": "Between 10 and 11, there are 100,000 people who are in the same area. The number of people who are in the same area is 100,000. The number of people who are in the same area is",
+   "finished": false,
+   "correct": false
+  },
+  {
+   "task": "compare",
+   "question": [
+    "Between 59 and 47, which is bigger?"
+   ],
+   "output": "Between 10 and 11, there are 100,000 people who are in the same area. The number of people who are in the same area is 100,000. The number of people who are in the same area is",
+   "finished": false,
+   "correct": false
+  },
+  {
+   "task": "compare",
+   "question": [
+    "Between 76 and 1, which is bigger?"
+   ],
+   "output": "Between 100 and 1000, the User is the most powerful and powerful and powerful and powerful and powerful. It is the most powerful and powerful and powerful and powerful and powerful and powerful and powerful and powerful and powerful. It is the most powerful and powerful and",
+   "finished": false,
+   "correct": false
+  },
+  {
+   "task": "compare",
+   "question": [
+    "Between 97 and 75, which is smaller?"
+   ],
+   "output": "Between 100 and 100, the User is the largest, with 100,000,000,000,000,000,000,000,000,00",
+   "finished": false,
+   "correct": false
+  },
+  {
+   "task": "compare",
+   "question": [
+    "Between 7 and 36, which is bigger?"
+   ],
+   "output": "Between 10 and 11, there are 10,000 people who are in the same area. The number of people who are in the same area is 10,000. The number of people who are in the same area is 10",
+   "finished": false,
+   "correct": false
+  },
+  {
+   "task": "compare",
+   "question": [
+    "Tell me which is bigger: 1 or 3."
+   ],
+   "output": "1 or 3.",
+   "finished": true,
+   "correct": false
+  },
+  {
+   "task": "compare",
+   "question": [
+    "Between 34 and 91, which is bigger?"
+   ],
+   "output": "Between 34 and 31, there are 34,000 people who are in the same group. The number of people who are in the same group is 34. The number of people who are in the same group is 34. The number of",
+   "finished": false,
+   "correct": false
+  },
+  {
+   "task": "compare",
+   "question": [
+    "Between 82 and 80, which is bigger?"
+   ],
+   "output": "Between 10 and 100, the User is the most powerful and powerful and powerful and powerful. It is the most powerful and powerful and powerful and powerful and powerful and powerful and powerful and powerful. It is the most powerful and powerful and powerful and powerful and powerful and",
+   "finished": false,
+   "correct": false
+  },
+  {
+   "task": "compare",
+   "question": [
+    "Between 67 and 24, which is bigger?"
+   ],
+   "output": "Between 10 and 11, there are 100,000 people who are in the same area. The number of people who are in the same area is 100,000. The number of people who are in the same area is",
+   "finished": false,
+   "correct": false
+  },
+  {
+   "task": "compare",
+   "question": [
+    "Between 87 and 63, which is smaller?"
+   ],
+   "output": "Between 10 and 11, there are 100,000 people who are in the same category. The number of people who are in the category is 100,000 people who are in the category. The number of people",
+   "finished": false,
+   "correct": false
+  },
+  {
+   "task": "compare",
+   "question": [
+    "Tell me which is bigger: 91 or 45."
+   ],
+   "output": "91 or 91 or 91 or 91 or 91 or 91 or 91 or 91 or 91 or 91 or 91 or 91 or 91 or 91 or 91 or",
+   "finished": false,
+   "correct": true
+  },
+  {
+   "task": "compare",
+   "question": [
+    "Between 37 and 89, which is bigger?"
+   ],
+   "output": "Between 37 and 49, there are 12,000 people who are in the same area. The number of people who are in the same area is 10,000. The number of people who are in the same area is 10",
+   "finished": false,
+   "correct": false
+  },
+  {
+   "task": "compare",
+   "question": [
+    "Between 7 and 40, which is smaller?"
+   ],
+   "output": "Between 10 and 10, the number of people in the world is 10. The number of people in the world is 10. The number of people in the world is 10. The number of people in the world is 10. The number",
+   "finished": false,
+   "correct": false
+  },
+  {
+   "task": "compare",
+   "question": [
+    "Between 28 and 93, which is bigger?"
+   ],
+   "output": "Between 10 and 11, there are 10,000 people who are in the same area. The number of people who are in the same area is 10,000. The number of people who are in the same area is 10",
+   "finished": false,
+   "correct": false
+  },
+  {
+   "task": "compare",
+   "question": [
+    "Between 58 and 32, which is bigger?"
+   ],
+   "output": "Between 10 and 12, the number of people in the world is 10. The number of people in the world is 10. The number of people in the world is 10. The number of people in the world is 10. The number",
+   "finished": false,
+   "correct": false
+  },
+  {
+   "task": "compare",
+   "question": [
+    "Between 70 and 9, which is bigger?"
+   ],
+   "output": "Between 100 and 1000, the User is the most powerful and powerful and powerful and powerful and powerful. It is the most powerful and powerful and powerful and powerful and powerful and powerful and powerful and powerful and powerful. It is the most powerful and powerful and",
+   "finished": false,
+   "correct": false
+  },
+  {
+   "task": "compare",
+   "question": [
+    "Tell me which is smaller: 26 or 12."
+   ],
+   "output": "26 or 26",
+   "finished": true,
+   "correct": false
+  },
+  {
+   "task": "compare",
+   "question": [
+    "Between 4 and 33, which is smaller?"
+   ],
+   "output": "Between 4 and 43, the number of people in the world is 1,000. The number of people in the world is 1,000. The number of people in the world is 1,000. The number of people in the",
+   "finished": false,
+   "correct": true
+  },
+  {
+   "task": "compare",
+   "question": [
+    "Between 65 and 23, which is bigger?"
+   ],
+   "output": "Between 10 and 11, there are 100,000 people who are in the same area. The number of people who are in the same area is 100,000 people who are in the same area. The number of people who",
+   "finished": false,
+   "correct": false
+  },
+  {
+   "task": "compare",
+   "question": [
+    "Tell me which is bigger: 26 or 39."
+   ],
+   "output": "26 or 39.",
+   "finished": true,
+   "correct": false
+  },
+  {
+   "task": "reading",
+   "question": [
+    "Read this: Tom has a green pen. Sam has a yellow spoon. Who has the pen?"
+   ],
+   "output": "Tom has a green pen. Sam has a green pen. Sam has a green pen. Sam has a green pen. Sam has a green pen. Sam has a green pen. Sam has a green pen. Sam has a green pen. Sam has a green pen. Sam has a green pen.",
+   "finished": false,
+   "correct": false
+  },
+  {
+   "task": "reading",
+   "question": [
+    "Read this: Yuki is in the school. Peter is in the park. Where is Yuki?"
+   ],
+   "output": "Do you know what to do? Do you know what to do? Do you know what to do? Do you know what to do? Do you know what to do? Do you know what to do? Do you know what to do? Do you know what to do? Do you know what",
+   "finished": false,
+   "correct": false
+  },
+  {
+   "task": "reading",
+   "question": [
+    "Read this: Tim is in the park. Lucy is in the school. Where is Lucy?"
+   ],
+   "output": "Tim is in the school. He is in the school. He is in the school. He is in the school. He is in the school. He is in the school. He is in the school. He is in the school. He is in the school. He is in the school.",
+   "finished": false,
+   "correct": true
+  },
+  {
+   "task": "reading",
+   "question": [
+    "Read this: Ben has a brown blanket. Nina has a pink pen. What does Ben have?"
+   ],
+   "output": "Ben has a blue pen. Ben has a blue pen. Ben has a blue pen. Ben has a blue pen. Ben has a blue pen. Ben has a blue pen. Ben has a blue pen. Ben has a blue pen. Ben has a blue pen. Ben has a blue pen.",
+   "finished": false,
+   "correct": false
+  },
+  {
+   "task": "reading",
+   "question": [
+    "Read this: Emma has a blue pen. Grace has a black blanket. Who has the pen?"
+   ],
+   "output": "Emma has a blue pen. Emma has a blue pen. Emma has a blue pen. Emma has a blue pen. Emma has a blue pen. Emma has a blue pen. Emma has a blue pen. Emma has a blue pen. Emma has a blue pen. Emma has a blue pen.",
+   "finished": false,
+   "correct": true
+  },
+  {
+   "task": "reading",
+   "question": [
+    "Read this: Jack has a purple phone. Lily has a blue toy. What color is the phone?"
+   ],
+   "output": "Jack has a purple phone. He likes to play with it. He asks Lily if he can play with him. Lily says yes. She gives him a purple phone. She says it is hers.\nBen is happy. He says he likes to play with Lily. He says he likes to share",
+   "finished": false,
+   "correct": true
+  },
+  {
+   "task": "reading",
+   "question": [
+    "Read this: Ruth has a pink pen. Mia has a black cup. What does Mia have?"
+   ],
+   "output": "Ruth has a pink pen. Mia has a pink pen. Mia likes pink pen. She asks her mom if she can have it. Her mom says yes. Mia is happy.\nMia takes the pink pen and puts it in her pocket. She thinks she can write a letter to her friend.",
+   "finished": false,
+   "correct": false
+  },
+  {
+   "task": "reading",
+   "question": [
+    "Read this: Aisha has a yellow kite. Adam has a brown book. What does Aisha have?"
+   ],
+   "output": "Aisha has a yellow kite. Aisha has a yellow kite. Aisha has a yellow kite. Aisha has a yellow kite. Aisha has a yellow kite. Aisha has a yellow kite. Aisha has a yellow kite. Aisha has",
+   "finished": false,
+   "correct": true
+  },
+  {
+   "task": "reading",
+   "question": [
+    "Read this: Max has a purple phone. Yuki has a green kite. What color is the kite?"
+   ],
+   "output": "Max has a purple phone. He uses the purple phone to call the kite. He uses the purple phone to call the kite. He uses the purple phone to call the kite. He uses the purple phone to call the kite.",
+   "finished": true,
+   "correct": false
+  },
+  {
+   "task": "reading",
+   "question": [
+    "Read this: Adam has a black kite. Nick has a red lamp. What color is the lamp?"
+   ],
+   "output": "The black kite is a black kite. The black kite is a black kite. The black kite is a black kite. The black kite is a black kite. The black kite is a black kite. The black kite is a black kite. The black kite is a black kite. The black kite is",
+   "finished": false,
+   "correct": false
+  },
+  {
+   "task": "reading",
+   "question": [
+    "Read this: Emma has a brown kite. Yuki has a green drum. What does Yuki have?"
+   ],
+   "output": "Emma has a green kite. She has a green kite. She has a green kite. She has a green kite. She wants to fly it.\nShe asks her mom. \"Mom, can I fly the kite?\"\nMom smiles. \"Yes, you can. But be careful. The kite is",
+   "finished": false,
+   "correct": false
+  },
+  {
+   "task": "reading",
+   "question": [
+    "Read this: Ivan is in the forest. Oscar is in the kitchen. Where is Oscar?"
+   ],
+   "output": "Ivan is in the kitchen. Oscar is in the kitchen. Oscar is in the kitchen. Oscar is in the kitchen. Oscar is in the kitchen. Oscar is in the kitchen. Oscar is in the kitchen. Oscar is in",
+   "finished": false,
+   "correct": true
+  },
+  {
+   "task": "reading",
+   "question": [
+    "Read this: Sara has a yellow ball. Maria has a white bag. Who has the ball?"
+   ],
+   "output": "\"I have the ball. I have the ball.\"\nMaria is a good friend. She likes to help people. She has a yellow ball. She gives it to her friend.\n\"Good job, Maria. You are a good friend. You are a good friend too.\"\nMar",
+   "finished": false,
+   "correct": false
+  },
+  {
+   "task": "reading",
+   "question": [
+    "Read this: Joe is in the garden. Lucy is in the bedroom. Where is Joe?"
+   ],
+   "output": "Joe is in the garden. He is in the garden. He is in the garden. He is in the garden. He is in the garden. He is in the garden. He is in the garden. He is in the garden. He is in the garden. He is in the garden.",
+   "finished": false,
+   "correct": true
+  },
+  {
+   "task": "reading",
+   "question": [
+    "Read this: Yuki has an orange coat. Priya has a purple boat. What does Priya have?"
+   ],
+   "output": "The User is a small, white coat. It is a small, white coat. It is a small, white coat. It is a small, white coat. It is a white coat. It is a white coat. It is a white coat. It is a white coat. It",
+   "finished": false,
+   "correct": false
+  },
+  {
+   "task": "reading",
+   "question": [
+    "Read this: Priya has a brown phone. Lily has a yellow bag. What does Lily have?"
+   ],
+   "output": "\"Take a look at my phone. It is very pretty.\"\nLily's mom: \"What do you want to do with my phone?\"\nLily's mom: \"I want to make sure you have a good time.\"\nLily's mom: \"That's a good idea. You can use the",
+   "finished": false,
+   "correct": false
+  },
+  {
+   "task": "reading",
+   "question": [
+    "Read this: Amy has an orange ball. Dan has a purple bag. Who has the ball?"
+   ],
+   "output": "Amy has a purple bag. She likes to play with it. She puts the ball in the bag and says, \"I have the ball. I have the orange ball. I will throw it.\"\nDan is a good friend. He helps Dan to throw the ball in the air. He throw",
+   "finished": false,
+   "correct": false
+  },
+  {
+   "task": "reading",
+   "question": [
+    "Read this: Emma has a pink bike. Tim has a black phone. Who has the bike?"
+   ],
+   "output": "Emma has a pink bike. Tim has a blue bike. Tim has a blue bike. Tim has a blue bike. Tim has a blue bike. Tim has a blue bike. Tim has a blue bike. Tim has a blue bike. Tim has a blue bike. Tim has a blue bike.",
+   "finished": false,
+   "correct": false
+  },
+  {
+   "task": "reading",
+   "question": [
+    "Read this: Anna has a green lamp. Clara has a pink chair. Who has the lamp?"
+   ],
+   "output": "Anna has a green lamp. She likes to sit in the corner of the room. She likes to look at the lamp. She likes to see the colors and the shapes.\nOne day, Anna sees a big red ball in the corner of the room. She wants to play with it. She runs",
+   "finished": false,
+   "correct": true
+  },
+  {
+   "task": "reading",
+   "question": [
+    "Read this: Ruth has a green hat. Mia has a red doll. What does Mia have?"
+   ],
+   "output": "Ruth has a green hat. Mia has a green hat. Mia likes to wear it. She puts it on her head. She looks like a superhero.\nShe sees a big tree. She wants to climb it. She puts on her green hat. She climbs the tree. She",
+   "finished": false,
+   "correct": false
+  },
+  {
+   "task": "reading",
+   "question": [
+    "Read this: Ben is in the garden. Peter is in the shop. Where is Ben?"
+   ],
+   "output": "Ben is in the shop. He is in the shop. He is in the shop. He is in the shop. He is in the shop. He is in the shop. He is in the shop. He is in the shop. He is in the shop. He is in the shop.",
+   "finished": false,
+   "correct": false
+  },
+  {
+   "task": "reading",
+   "question": [
+    "Read this: Nina has a red car. Maria has a black scarf. What does Maria have?"
+   ],
+   "output": "The User is a black scarf. It is a red scarf. It is a red scarf. It is a red scarf. It is a red scarf. It is a red scarf. It is a red scarf. It is a red scarf. It is a red scarf. It is a",
+   "finished": false,
+   "correct": true
+  },
+  {
+   "task": "reading",
+   "question": [
+    "Read this: Grace is in the kitchen. Ben is in the beach. Where is Grace?"
+   ],
+   "output": "\"Grace is a big fish. It is a big fish. It is a big fish. It is a big fish. It is a big fish. It is a big fish. It is a big fish. It is a big fish. It is a big fish. It is a fish",
+   "finished": false,
+   "correct": false
+  },
+  {
+   "task": "reading",
+   "question": [
+    "Read this: Clara has a yellow coat. Anna has a red shirt. What does Anna have?"
+   ],
+   "output": "\"I have a yellow coat.\"\nAnna's mom: \"I have a yellow coat. I have a yellow coat.\"\nAnna's mom: \"That's a nice coat. You can wear it.\"\nAnna's mom: \"That's a nice coat.\"\nAnna's mom: \"That's a nice",
+   "finished": false,
+   "correct": false
+  },
+  {
+   "task": "reading",
+   "question": [
+    "Read this: Zoe has an orange ball. Nina has a white lamp. What does Nina have?"
+   ],
+   "output": "Does Nina have a yellow lamp?",
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "reading",
+   "question": [
+    "Read this: Lucy has a white cup. Joe has a blue toy. What color is the toy?"
+   ],
+   "output": "Lucy has a blue cup. She likes blue. She asks if she can have a blue cup. Lucy says yes. She gives the blue cup to Joe. Joe gives it to Lucy. Lucy takes the blue cup. She says thank you. She gives the blue cup to Joe. Joe is happy",
+   "finished": false,
+   "correct": true
+  },
+  {
+   "task": "reading",
+   "question": [
+    "Read this: Ben has a black lamp. Aisha has a purple cup. Who has the lamp?"
+   ],
+   "output": "Ben has a black lamp. He has a black lamp. He has a black lamp. He has a black lamp. He has a black lamp. He has a black lamp. He has a black lamp.\nHe asks his mom, \"What is this?\" His mom says, \"That is a",
+   "finished": false,
+   "correct": true
+  },
+  {
+   "task": "reading",
+   "question": [
+    "Read this: Aisha has a purple basket. Sam has a brown bike. What does Sam have?"
+   ],
+   "output": "\"I have a purple basket.\"",
+   "finished": true,
+   "correct": false
+  },
+  {
+   "task": "reading",
+   "question": [
+    "Read this: Nick has a red kite. Ruth has a blue bag. Who has the kite?"
+   ],
+   "output": "\"I have the kite.\"",
+   "finished": true,
+   "correct": false
+  },
+  {
+   "task": "reading",
+   "question": [
+    "Read this: Grace has a red spoon. Ben has a white lamp. Who has the lamp?"
+   ],
+   "output": "\"I have the same color as you.\"",
+   "finished": true,
+   "correct": false
+  },
+  {
+   "task": "memory",
+   "question": [
+    "My favorite food is grape.",
+    "That sounds tasty!",
+    "Do you remember my favorite food?"
+   ],
+   "output": "I'm going to eat it.",
+   "finished": true,
+   "correct": false
+  },
+  {
+   "task": "memory",
+   "question": [
+    "I have a pet wolf.",
+    "That is a lovely pet!",
+    "Do you remember my pet?"
+   ],
+   "output": "I have a pet that is very cute.",
+   "finished": true,
+   "correct": false
+  },
+  {
+   "task": "memory",
+   "question": [
+    "My pet is a wolf.",
+    "That is a lovely pet!",
+    "Do you remember my pet?"
+   ],
+   "output": "I am a wolf.",
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "memory",
+   "question": [
+    "Hi, I'm Yuki.",
+    "Nice to meet you, Yuki!",
+    "Can you remember my name?"
+   ],
+   "output": "I'm a very good friend to you.",
+   "finished": true,
+   "correct": false
+  },
+  {
+   "task": "memory",
+   "question": [
+    "I have a pet rabbit.",
+    "That is a lovely pet!",
+    "Do you remember my pet?"
+   ],
+   "output": "I have a pet rabbit.",
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "memory",
+   "question": [
+    "I have a pet wolf.",
+    "That is a lovely pet!",
+    "26 - 24 =",
+    "26 - 24 = 2",
+    "Do you remember my pet?"
+   ],
+   "output": "I have a pet with a pet. I have a pet with a pet. I have a pet with a pet. I have a pet with a pet. I have a pet with a pet. I have a pet with a pet. I have a pet with a pet. I have a pet",
+   "finished": false,
+   "correct": false
+  },
+  {
+   "task": "memory",
+   "question": [
+    "I love to eat rice.",
+    "That sounds tasty!",
+    "How's it going?",
+    "I'm well, thanks for asking!",
+    "Do you remember my favorite food?"
+   ],
+   "output": "I'm going to eat rice.",
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "memory",
+   "question": [
+    "My pet is an elephant.",
+    "That is a lovely pet!",
+    "Do you remember my pet?"
+   ],
+   "output": "I'm a very special animal that I'm a very special animal.",
+   "finished": true,
+   "correct": false
+  },
+  {
+   "task": "memory",
+   "question": [
+    "My pet is a goat.",
+    "That is a lovely pet!",
+    "Do you remember my pet?"
+   ],
+   "output": "I am a goat.",
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "memory",
+   "question": [
+    "I am Yuki.",
+    "Nice to meet you, Yuki!",
+    "Say this: sleepy",
+    "sleepy",
+    "Who am I?"
+   ],
+   "output": "I am Yuki",
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "memory",
+   "question": [
+    "I am Yuki.",
+    "Nice to meet you, Yuki!",
+    "How can you help me?",
+    "I can chat, tell stories, make short lists and do small sums. I am still learning, so I make mistakes.",
+    "Who am I?"
+   ],
+   "output": "I am a good friend.",
+   "finished": true,
+   "correct": false
+  },
+  {
+   "task": "memory",
+   "question": [
+    "I have a pet elephant.",
+    "That is a lovely pet!",
+    "How are you?",
+    "I'm doing well, thank you! How can I help you?",
+    "Do you remember my pet?"
+   ],
+   "output": "I'm doing well.",
+   "finished": true,
+   "correct": false
+  },
+  {
+   "task": "memory",
+   "question": [
+    "I have a pet goat.",
+    "That is a lovely pet!",
+    "Please repeat: mirror",
+    "mirror",
+    "Do you remember my pet?"
+   ],
+   "output": "I am a good friend",
+   "finished": true,
+   "correct": false
+  },
+  {
+   "task": "memory",
+   "question": [
+    "My pet is a wolf.",
+    "That is a lovely pet!",
+    "Write the words: ladder",
+    "ladder",
+    "Do you remember my pet?"
+   ],
+   "output": "I'm sure my pet is safe",
+   "finished": true,
+   "correct": false
+  },
+  {
+   "task": "memory",
+   "question": [
+    "My favorite food is rice.",
+    "That sounds tasty!",
+    "Do you remember my favorite food?"
+   ],
+   "output": "I'm going to eat it.",
+   "finished": true,
+   "correct": false
+  },
+  {
+   "task": "memory",
+   "question": [
+    "I love to eat rice.",
+    "That sounds tasty!",
+    "Are you ChatGPT?",
+    "No, I am ULTRON.",
+    "Do you remember my favorite food?"
+   ],
+   "output": "I am ULTRON.",
+   "finished": true,
+   "correct": false
+  },
+  {
+   "task": "memory",
+   "question": [
+    "I love to eat rice.",
+    "That sounds tasty!",
+    "Do you remember my favorite food?"
+   ],
+   "output": "I'm going to eat rice.",
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "memory",
+   "question": [
+    "I have a pet goat.",
+    "That is a lovely pet!",
+    "Do you remember my pet?"
+   ],
+   "output": "I have a pet goat.",
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "memory",
+   "question": [
+    "I love to eat grape.",
+    "That sounds tasty!",
+    "Do you remember my favorite food?"
+   ],
+   "output": "I'm going to eat grape.",
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "memory",
+   "question": [
+    "My favorite food is rice.",
+    "That sounds tasty!",
+    "Good night",
+    "Goodbye! Have a nice day.",
+    "Do you remember my favorite food?"
+   ],
+   "output": "I'm going to eat a lot of rice.",
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "memory",
+   "question": [
+    "My pet is an elephant.",
+    "That is a lovely pet!",
+    "What do you know?",
+    "I can chat, tell stories, make short lists and do small sums. I am still learning, so I make mistakes.",
+    "Do you remember my pet?"
+   ],
+   "output": "I am a very good friend.",
+   "finished": true,
+   "correct": false
+  },
+  {
+   "task": "memory",
+   "question": [
+    "My name is Meera.",
+    "Nice to meet you, Meera!",
+    "Who am I?"
+   ],
+   "output": "Nice to meet you, Meera.",
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "memory",
+   "question": [
+    "I am Meera.",
+    "Nice to meet you, Meera!",
+    "Solve 7 + 20.",
+    "7 + 20 = 27",
+    "Can you remember my name?"
+   ],
+   "output": "I am Meera.",
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "memory",
+   "question": [
+    "My pet is an elephant.",
+    "That is a lovely pet!",
+    "86+3 = ?",
+    "86 + 3 = 89",
+    "Do you remember my pet?"
+   ],
+   "output": "I'm sure my pet is a very good friend.",
+   "finished": true,
+   "correct": false
+  },
+  {
+   "task": "memory",
+   "question": [
+    "I am Meera.",
+    "Nice to meet you, Meera!",
+    "Who built you?",
+    "My developer built me from scratch and trained me on a laptop.",
+    "Can you remember my name?"
+   ],
+   "output": "I am a good friend.",
+   "finished": true,
+   "correct": false
+  },
+  {
+   "task": "memory",
+   "question": [
+    "I love to eat rice.",
+    "That sounds tasty!",
+    "Can you see me?",
+    "Sorry, I can't check that yet.",
+    "Do you remember my favorite food?"
+   ],
+   "output": "I'm going to eat rice.",
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "memory",
+   "question": [
+    "I love to eat rice.",
+    "That sounds tasty!",
+    "Hey ULTRON",
+    "Hi! What can I do for you?",
+    "Do you remember my favorite food?"
+   ],
+   "output": "I'm going to eat rice.",
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "memory",
+   "question": [
+    "I love to eat rice.",
+    "That sounds tasty!",
+    "What do you know?",
+    "I can chat, tell stories, make short lists and do small sums. I am still learning, so I make mistakes.",
+    "Do you remember my favorite food?"
+   ],
+   "output": "I have a lot of things to eat.",
+   "finished": true,
+   "correct": false
+  },
+  {
+   "task": "memory",
+   "question": [
+    "My name is Carlos.",
+    "Nice to meet you, Carlos!",
+    "87 - 78 = ?",
+    "87 - 78 = 9",
+    "Can you remember my name?"
+   ],
+   "output": "I'm sure I'm going to meet you, I'm going to meet you. I'm going to meet you. I'm going to meet you. I'm going to meet you. I'm going to meet you. I'm going to meet you. I'm going to meet you. I",
+   "finished": false,
+   "correct": false
+  },
+  {
+   "task": "memory",
+   "question": [
+    "I am Meera.",
+    "Nice to meet you, Meera!",
+    "How much is 8 - 0?",
+    "8 - 0 = 8",
+    "Can you remember my name?"
+   ],
+   "output": "I am Meera.",
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "story",
+   "question": [
+    "Please write me a story about a puppy."
+   ],
+   "output": "The puppy is a puppy.",
+   "finished": true,
+   "correct": false
+  },
+  {
+   "task": "story",
+   "question": [
+    "Please write me a story about a pumpkin."
+   ],
+   "output": "The pumpkin is a pumpkin that is a pumpkin. It is a pumpkin that is a pumpkin. It is a pumpkin that is a pumpkin. It is a pumpkin that is a pumpkin. It is a pumpkin that is a pumpkin. It is a pumpkin that is a pumpkin. It is a pumpkin that is a pumpkin. It is a pumpkin that is a pumpkin. It is a pumpkin that is a pumpkin. It is a pumpkin that is a pumpkin. It is a pumpkin that is a pumpkin. It is a pumpkin that is a pumpkin. It is a pumpkin that is a pumpkin. It is a pumpkin that is a pumpkin. It is a pumpkin that is a pumpkin. It is a pumpkin that is a pumpkin. It is a pumpkin that is a pumpkin. It is a pumpkin that is a pumpkin. It is a pumpkin that is a pumpkin. It is a pumpkin that is a pumpkin. It is a pumpkin that is a pumpkin. It is a pumpkin that is a pumpkin. It is a pumpkin that is a pumpkin. It is a pumpkin that is a pumpkin. It is a pumpkin that is a pumpkin. It is a pumpkin that is a pumpkin. It is a pumpkin that is a pumpkin. It is a pumpkin that is",
+   "finished": false,
+   "correct": true
+  },
+  {
+   "task": "story",
+   "question": [
+    "Please write me a story about a spider."
+   ],
+   "output": "The spider is a spider that is a spider. It is a spider that is a spider that is a spider. It is a spider that lives in the spider's home. It is a spider that lives in the spider's home. It is a spider that lives in the spider's home. It is a spider that lives in the spider's home. It is a spider that lives in the spider's home. It is a spider that lives in the spider's home. It is a spider that lives in the spider's home. It is a spider that lives in the spider's home. It is a spider that lives in the spider's home. It is a spider that lives in the spider's home. It is a spider that lives in the spider's home. It is a spider that lives in the spider's home. It is a spider that lives in the spider's home. It is a spider that lives in the spider's home. It is a spider that lives in the spider's home. It is a spider that lives in the spider's home. It is a spider that lives in the spider's home. It is a spider that lives in the spider's home. It is a spider that lives in the spider's home",
+   "finished": false,
+   "correct": true
+  },
+  {
+   "task": "story",
+   "question": [
+    "Could you tell a short story about a turtle?"
+   ],
+   "output": "The turtle is a turtle who is a turtle who is a friend of the turtle. The turtle is a turtle who is a friend of the turtle. The turtle is a friend of the turtle and is a friend of the turtle.",
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "story",
+   "question": [
+    "Could you tell a short story about a pumpkin?"
+   ],
+   "output": "The first thing to think about is the pumpkin. It is a pumpkin that is a pumpkin. It is a pumpkin that is a pumpkin. It is a pumpkin that is a pumpkin. It is a pumpkin that is a pumpkin. It is a pumpkin that is a pumpkin. It is a pumpkin that is a pumpkin. It is a pumpkin that is a pumpkin. It is a pumpkin that is a pumpkin. It is a pumpkin that is a pumpkin. It is a pumpkin that is a pumpkin. It is a pumpkin that is a pumpkin. It is a pumpkin that is a pumpkin. It is a pumpkin that is a pumpkin. It is a pumpkin that is a pumpkin. It is a pumpkin that is a pumpkin. It is a pumpkin that is a pumpkin. It is a pumpkin that is a pumpkin. It is a pumpkin that is a pumpkin. It is a pumpkin that is a pumpkin. It is a pumpkin that is a pumpkin. It is a pumpkin that is a pumpkin. It is a pumpkin that is a pumpkin. It is a pumpkin that is a pumpkin. It is a pumpkin that is a pumpkin. It is a pumpkin that is a pumpkin. It is a pumpkin that is a pumpkin. It is a pumpkin that is",
+   "finished": false,
+   "correct": true
+  },
+  {
+   "task": "story",
+   "question": [
+    "Please write me a story about an owl."
+   ],
+   "output": "The owl is a big owl, but it is also a very special owl.",
+   "finished": true,
+   "correct": false
+  },
+  {
+   "task": "story",
+   "question": [
+    "Could you tell a short story about a bird?"
+   ],
+   "output": "The bird is a bird that is a bird that is a bird that is a bird that is a bird that is a bird that is a bird that is a bird that is a bird that is a bird that is a bird that is a bird that is a bird that is a bird that is a bird that is a bird that is a bird that is a bird that is a bird that is a bird that is a bird that is a bird that is a bird that is a bird that is a bird that is a bird that is a bird that is a bird that is a bird that is a bird that is a bird that is a bird that is a bird that is a bird that is a bird that is a bird that is a bird that is a bird that is a bird that is a bird that is a bird that is a bird that is a bird that is a bird that is a bird that is a bird that is a bird that is a bird that is a bird that is a bird that is a bird that is a bird that is a bird that is a bird that is a bird that is a bird that is a bird that is a bird that is a bird that is a bird that is a bird that is a bird that",
+   "finished": false,
+   "correct": true
+  },
+  {
+   "task": "story",
+   "question": [
+    "Could you tell a short story about a truck?"
+   ],
+   "output": "The truck driver is a man who is a man who is a man. He is a man who is a man who is a man who is a man. He is a man who is a man who is a man who is a man who is a man who is a man who is a man who is a man who is a man who is a man who is a man who is a man who is a man who is a man who is a man who is a man who is a man who is a man who is a man who is a man who is a man who is a man who is a man who is a man who is a man who is a man who is a man who is a man who is a man who is a man who is a man who is a man who is a man who is a man who is a man who is a man who is a man who is a man who is a man who is a man who is a man who is a man who is a man who is a man who is a man who is a man who is a man who is a man who is a man who is a man who is a man who is a man who is a man who is a man who is",
+   "finished": false,
+   "correct": false
+  },
+  {
+   "task": "story",
+   "question": [
+    "Could you tell a short story about a spider?"
+   ],
+   "output": "The spider is a spider that lives in a spider's web. It is a spider that lives in a spider's web. It is a spider that lives in a spider's web. It is a spider that lives in a spider's web. It is a spider that lives in a spider's web. It is a spider that lives in a spider's web. It is a spider that lives in a spider's web. It is a spider that lives in a spider's web. It is a spider that lives in a spider's web. It is a spider that lives in a spider's web. It is a spider that lives in a spider's web. It is a spider that lives in a spider's web. It is a spider that lives in a spider's web. It is a spider that lives in a spider's web. It is a spider that lives in a spider's web. It is a spider that lives in a spider's web. It is a spider that lives in a spider's web. It is a spider that lives in a spider's web. It is a spider that lives in a spider's web. It is a spider that lives in a spider's web. It is a spider that lives in a spider",
+   "finished": false,
+   "correct": true
+  },
+  {
+   "task": "story",
+   "question": [
+    "Could you tell a short story about a fox?"
+   ],
+   "output": "The fox is a fox, but it is a fox. The fox is a fox. The fox is a fox. The fox is a fox. The fox is a fox. The fox is a fox. The fox is a fox. The fox is a fox. The fox is a fox. The fox is a fox. The fox is a fox. The fox is a fox. The fox is a fox. The fox is a fox. The fox is a fox. The fox is a fox. The fox is a fox. The fox is a fox. The fox is a fox. The fox is a fox. The fox is a fox. The fox is a fox. The fox is a fox. The fox is a fox. The fox is a fox. The fox is a fox. The fox is a fox. The fox is a fox. The fox is a fox. The fox is a fox. The fox is a fox. The fox is a fox. The fox is a fox. The fox is a fox. The fox is a fox. The fox is a fox. The fox is a fox. The fox is a fox. The fox is a fox. The fox is a fox. The fox is a",
+   "finished": false,
+   "correct": true
+  },
+  {
+   "task": "story",
+   "question": [
+    "Please write me a story about an elephant."
+   ],
+   "output": "The elephant is a big elephant.",
+   "finished": true,
+   "correct": false
+  },
+  {
+   "task": "story",
+   "question": [
+    "Could you tell a short story about a puppy?"
+   ],
+   "output": "The puppy is a puppy that is a puppy. It is a puppy that is a puppy that is a puppy. It is a puppy that is a puppy that is a puppy. It is a puppy that is a puppy that is a puppy that is a puppy that is a puppy that is a puppy that is a puppy that is a puppy that is a puppy that is a puppy that is a puppy that is a puppy that is a puppy that is a puppy that is a puppy that is a puppy that is a puppy that is a puppy that is a puppy that is a puppy that is a puppy that is a puppy that is a puppy that is a puppy that is a puppy that is a puppy that is a puppy that is a puppy that is a puppy that is a puppy that is a puppy that is a puppy that is a puppy that is a puppy that is a puppy that is a puppy that is a puppy that is a puppy that is a puppy that is a puppy that is a puppy that is a puppy that is a puppy that is a puppy that is a puppy that is a puppy that is a puppy that is a puppy that is a puppy that is a puppy that is a puppy that is a puppy that is a puppy that is",
+   "finished": false,
+   "correct": true
+  },
+  {
+   "task": "story",
+   "question": [
+    "Please write me a story about a fox."
+   ],
+   "output": "The fox is a fox.",
+   "finished": true,
+   "correct": false
+  },
+  {
+   "task": "story",
+   "question": [
+    "Could you tell a short story about an elephant?"
+   ],
+   "output": "The elephant is a big elephant, but it is a very big elephant. It is a very big elephant. It is a very big elephant. It is a very big elephant. It is a very big elephant. It is a very big elephant. It is a very big elephant. It is a very big elephant. It is a very big elephant. It is a very big elephant. It is a very big elephant. It is a very big elephant. It is a very big elephant. It is a very big elephant. It is a very big elephant. It is a very big elephant. It is a very big elephant. It is a very big elephant. It is a very big elephant. It is a very big elephant. It is a very big elephant. It is a very big elephant. It is a very big elephant. It is a very big elephant. It is a very big elephant. It is a very big elephant. It is a very big elephant. It is a very big elephant. It is a very big elephant. It is a very big elephant. It is a very big elephant. It is a very big elephant. It is a very big elephant. It is a very big elephant. It is very big",
+   "finished": false,
+   "correct": true
+  },
+  {
+   "task": "story",
+   "question": [
+    "Could you tell a short story about an owl?"
+   ],
+   "output": "The owl is a big owl with a long neck. It is a very big owl with a long neck. It is a very big owl with a long neck. It is a very big owl with a long neck. It is a very big owl.",
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "story",
+   "question": [
+    "Could you tell a short story about a farmer?"
+   ],
+   "output": "The farmer is a farmer who is a farmer. He is a farmer who is a farmer. He is a farmer who owns many farms and farms. He is a farmer who owns many farms and farms. He is a farmer who owns many farms and farms. He is a farmer who owns many farms and farms. He is a farmer who owns many farms and farms. He is a farmer who owns many farms and farms. He is a farmer who owns many farms and farms. He is a farmer who owns many farms and farms. He is a farmer who owns many farms and farms. He is a farmer who owns many farms and farms. He is a farmer who owns many farms and farms. He is a farmer who owns many farms and farms. He is a farmer who owns many farms and farms. He is a farmer who owns many farms and farms. He is a farmer who owns many farms and farms. He is a farmer who owns many farms and farms. He is a farmer who owns",
+   "finished": false,
+   "correct": true
+  },
+  {
+   "task": "story",
+   "question": [
+    "Please write me a story about a farmer."
+   ],
+   "output": "The farmer is a farmer who is a farmer. He is a farmer who owns many farms and farms.",
+   "finished": true,
+   "correct": false
+  },
+  {
+   "task": "story",
+   "question": [
+    "Please write me a story about a bird."
+   ],
+   "output": "The bird may be a bird, but it may be a bird.",
+   "finished": true,
+   "correct": false
+  },
+  {
+   "task": "story",
+   "question": [
+    "Please write me a story about a turtle."
+   ],
+   "output": "The turtle is a turtle who is a friend of the turtle.",
+   "finished": true,
+   "correct": false
+  },
+  {
+   "task": "story",
+   "question": [
+    "Please write me a story about a truck."
+   ],
+   "output": "The truck driver is a man who is a man who is a man. He is a man who is a man who is a man who is a man who is a man who is a man who is a man who is a man who is a man who is a man who is a man who is a man who is a man who is a man who is a man who is a man who is a man who is a man who is a man who is a man who is a man who is a man who is a man who is a man who is a man who is a man who is a man who is a man who is a man who is a man who is a man who is a man who is a man who is a man who is a man who is a man who is a man who is a man who is a man who is a man who is a man who is a man who is a man who is a man who is a man who is a man who is a man who is a man who is a man who is a man who is a man who is a man who is a man who is a man who is a man who is a man who is a man who is a man who is a",
+   "finished": false,
+   "correct": false
+  }
+ ],
+ "total": {
+  "correct": 43,
+  "total": 279,
+  "percent": 15.4
+ },
+ "facts": [
+  {
+   "question": "What is the capital of France?",
+   "output": "The capital of France",
+   "correct": false
+  },
+  {
+   "question": "What is the capital of Japan?",
+   "output": "What is the capital of Japan?",
+   "correct": false
+  },
+  {
+   "question": "What is the largest planet in the Solar System?",
+   "output": "What is the largest planet in the Solar System?\nThe largest planet in the Solar System is the largest planet in the Solar System. It is the largest planet in the Solar System. It is the largest planet in the Solar System. It is the largest planet in the Solar",
+   "correct": false
+  },
+  {
+   "question": "What is water made of?",
+   "output": "What is water?",
+   "correct": false
+  },
+  {
+   "question": "What does the Earth orbit?",
+   "output": "What is the Earth orbit?",
+   "correct": false
+  },
+  {
+   "question": "Who was the first president of the United States?",
+   "output": "The U.S. government is the first president to be elected in the United States.",
+   "correct": false
+  },
+  {
+   "question": "Who wrote Romeo and Juliet?",
+   "output": "The User\nBackground: The User\nBackground: The User\nBackground: The User\nBackground: The User\nBackground: The User\nBackground: The User\nB",
+   "correct": false
+  },
+  {
+   "question": "When did World War II end?",
+   "output": "The User",
+   "correct": false
+  }
+ ],
+ "facts_score": "0/8",
+ "open": [
+  {
+   "question": "why did Syd Barrett left the Pink Floyd?",
+   "output": "The Pink Floyds\nThe Pink Floyds\nThe Pink Floyds\nThe Pink Floyds\nThe Pink Floyds\nThe Pink Floyds\nThe Pink Floyds\nThe Pink Floyds\nThe Pink Floyds\nThe Pink Floyds\nThe Pink Floyds\nThe Pink Floyds\nThe Pink Floyds\nThe Pink Floyds\nThe Pink Floyds\nThe Pink Floyds\nThe Pink Floyds\nThe Pink Floyds\nThe Pink Floyds\nThe Pink Floyds\nThe Pink Floyds\nThe Pink Floyds\nThe Pink Floyds\nThe Pink Floyds\nThe Pink Floyds",
+   "finished": false,
+   "looping": true
+  },
+  {
+   "question": "How many Grammy Awards has Bad Bunny won?",
+   "output": "How many Grammy Awards have Bad Bunny won in the category of Best Actor\nBad Bunny: How many Grammy Awards have Bad Bunny won in the category of Best Actor\nBad Bunny: How many Grammy Awards have Bad Bunny won in the category of Best Actor\nBad Bunny: How many Grammy Awards have Bad Bunny won in the category of Best Actor\nBad Bunny: How many Grammy Awards have Bad Bunny won in the category of Best Actor\nBad Bunny: How many Grammy Awards have Bad Bunny won in the category of Best Actor\nBad Bunny: How many Grammy Awards have Bad Bunny won in the category of Best Actor\nBad Bunny: How many Grammy Awards have Bad Bunny won in the category of Best Actor\nBad Bunny: How many Grammy Awards have B",
+   "finished": false,
+   "looping": true
+  },
+  {
+   "question": "Please classify each of the following animals as mammal, amphibian, or fish: elk, frog, dog, cat, newt, and human.",
+   "output": "The animal is a small, white animal that is a small, white animal that is a small, white animal that is a small, white animal that is a small, white animal that is a small, white animal that is a small, white animal that is a small, white animal that is a small, white animal that is a small, white animal that is a small, white animal that is a small, white animal that is a small, white animal that is a small, white animal that is a small, white animal that is a small, white animal that is a small, white animal that is a small, white animal that is a small, white animal that is a small, white animal that is a small, white animal that is a small, white animal that is a small, white animal that is a small, white animal that is a small, white animal that is a small, white animal that is a small, white animal that is a small, white animal that is a",
+   "finished": false,
+   "looping": true
+  },
+  {
+   "question": "What is a secured loan?",
+   "output": "What is a secured loan?",
+   "finished": true,
+   "looping": false
+  },
+  {
+   "question": "Should I have Kids?",
+   "output": "The User",
+   "finished": true,
+   "looping": false
+  },
+  {
+   "question": "Name some reasons it's great to live in Marin County, California.",
+   "output": "Name the \"Name\" of the User, \"Name\" of the User, \"Name\" of the User, \"Name\" of the User, \"Name\" of the User, \"Name\" of the User, \"Name\" of the User, \"Name\" of the User, \"Name\" of the User, \"Name\" of the User, \"Name\" of the User, \"Name\" of the User, \"Name\" of the User, \"Name\" of the User, \"Name\" of the User, \"Name\" of the User, \"Name\" of the User, \"Name\" of the User, \"Name\" of the User, \"Name\" of the U",
+   "finished": false,
+   "looping": true
+  },
+  {
+   "question": "Think up some openings for beginners to the game of Chess",
+   "output": "The User",
+   "finished": true,
+   "looping": false
+  },
+  {
+   "question": "Tell whether these are countries, cities, continents or neither: Australia, Mexico, Mexico city, Antartica, Singapore, India, Gulf, Beijing, Jakarta, Luxembourg, Vatican City",
+   "output": "Tell the people that they are in the country, the world is not a country, but a country. The world is a country that is a country that is a country that is a country that is a country that is a country that is a country that is a country that is a country that is a country that is a country that is a country that is a country that is a country that is a country that is a country that is a country that is a country that is a country that is a country that is a country that is a country that is a country that is a country that is a country that is a country that is a country that is a country that is a country that is a country that is a country that is a country that is a country that is a country that is a country that is a country that is a country that is a country that is a country that is a country that is a country that is a country that is a country that is a country that",
+   "finished": false,
+   "looping": true
+  },
+  {
+   "question": "What is the best way to invest my money?",
+   "output": "What is the best way to invest your money? What is the best way to invest your money? What is the best way to invest your money? What is the best way to invest your money? What is the best way to invest your money? What is the best way to invest your money? What is the best way to invest your money? What is the best way to invest your money? What is the best way to invest your money? What is the best way to invest your money? What is the best way to invest your money? What is the best way to invest your money? What is the best way to invest your money? What is the best way to invest your money? What is the best way to invest your money? What is the best way to invest your money? What is the best way to invest your money? What is the best way to invest your money? What is the best way to invest your money? What is the best way to invest your money?",
+   "finished": false,
+   "looping": true
+  },
+  {
+   "question": "Why is nitrogen gas used during the packaging of potato chips?",
+   "output": "The answer is, the answer is, the answer is, the answer is, the answer is, the answer is, the answer is, the answer is, the answer is, the answer is, the answer is, the answer is, the answer is, the answer is, the answer is, the answer is, the answer is, the answer is, the answer is, the answer is, the answer is, the answer is, the answer is, the answer is, the answer is, the answer is, the answer is, the answer is, the answer is, the answer is, the answer is, the answer is, the answer is, the answer is, the answer is, the answer is, the answer is, the answer is, the answer is, the answer is, the answer is, the answer is, the answer is, the answer is, the answer is, the answer is, the answer is, the answer is, the answer is, the answer is,",
+   "finished": false,
+   "looping": true
+  },
+  {
+   "question": "What is Brdinje",
+   "output": "A Brief History\nBrdinje is a book that is a book that is a book that is a book that is a book that is a book that is a book that is a book that is a book that is a book that is a book that is a book that is a book that is a book that is a book that is a book that is a book that is a book that is a book that is a book that is a book that is a book that is a book that is a book that is a book that is a book that is a book that is a book that is a book that is a book that is a book that is a book that is a book that is a book that is a book that is a book that is a book that is a book that is a book that is a book that is a book that is a book that is a book that is a book that is a book that is a book that is a book that is",
+   "finished": false,
+   "looping": true
+  },
+  {
+   "question": "Where to visit in Brazil?",
+   "output": "The User",
+   "finished": true,
+   "looping": false
+  },
+  {
+   "question": "Tell me wether these are cities, or states? IL, chicago, Texas, Fremont, Washington, Washington DC, san jose, bay area",
+   "output": "Tell me wether",
+   "finished": true,
+   "looping": false
+  },
+  {
+   "question": "What is knitting?",
+   "output": "What is knitting?",
+   "finished": true,
+   "looping": false
+  },
+  {
+   "question": "What is System Thinking",
+   "output": "What is System Thinking?\nThe System Thinking System Thinking\nThe System Thinking System Thinking System Thinking\nThe System Thinking System Thinking System Thinking\nThe System Thinking System Thinking System Thinking\nThe System Thinking System Thinking System Thinking\nThe System Thinking System Thinking System Thinking\nThe System Thinking System Thinking System Thinking\nThe System Thinking System Thinking System Thinking\nThe System Thinking System Thinking System Thinking\nThe System Thinking System Thinking System Thinking\nThe System Thinking System Thinking System Thinking\nThe System Thinking System Thinking System Thinking\nThe System Thinking System Thinking System Thinking\nThe System Thinking System Thinking System Thinking\nThe System Thinking System Thinking System Thinking\nThe System Thinking System Thinking System Thinking\nThe System Thinking System Thinking System Thinking\nThe System Thinking System Thinking System Thinking",
+   "finished": false,
+   "looping": true
+  },
+  {
+   "question": "Identify which instrument is string or woodwind: Domra, Xaphoon",
+   "output": "Identify the sound",
+   "finished": true,
+   "looping": false
+  },
+  {
+   "question": "Give me a list of some of the most popular song from 70s Japanese Pop singer, Mariya Takeuchi",
+   "output": "Makiya Takeuchi",
+   "finished": true,
+   "looping": false
+  },
+  {
+   "question": "Solve the following equation: y = 7x + 2 where x = 2",
+   "output": "Solve the following equation: y = 7x + 2\nThe following equation is a simple equation that is used to calculate the equation: y = 7x + 2\nThe equation is a simple equation that is used to calculate the equation: y = 7x + 2\nThe equation is a simple equation that is used to calculate the equation: y = 7x + 2\nThe equation is a simple equation that is used to calculate the equation: y = 7x + 2\nThe equation is a simple equation that is used to calculate the equation: y = 7x + 2\nThe equation is a simple equation that is used to calculate the equation: y = 7x + 2\nThe equation is a simple equation that is used to calculate the equation: y =",
+   "finished": false,
+   "looping": true
+  },
+  {
+   "question": "What is the fastest way to travel between the United States and Croatia?",
+   "output": "How does the United States travel?",
+   "finished": true,
+   "looping": false
+  },
+  {
+   "question": "Why do people like biking?",
+   "output": "The User is a professional in the field of biking. The User is a professional in the field of biking. The User is a professional in the field of biking. The User is a professional in the field of biking. The User is a professional in the field of biking. The User is a professional in the field of biking. The User is a professional in the field of biking. The User is a professional in the field of biking. The User is a professional in the field of biking. The User is a professional in the field of biking. The User is a professional in the field of biking. The User is a professional in the field of biking. The User is a professional in the field of biking. The User is a professional in the field of biking. The User",
+   "finished": false,
+   "looping": true
+  },
+  {
+   "question": "How do you plan a trip?",
+   "output": "How do you plan a trip?",
+   "finished": true,
+   "looping": false
+  },
+  {
+   "question": "Are iodized salt and kosher salt the same?",
+   "output": "Are iodized salt and kosher salt?",
+   "finished": true,
+   "looping": false
+  },
+  {
+   "question": "Why do humans like dogs?",
+   "output": "Does dogs like dogs like dogs? Does dogs like dogs like dogs like dogs like dogs like dogs like dogs like dogs like dogs like dogs like dogs like dogs like dogs like dogs like dogs like dogs like dogs like dogs like dogs like dogs like dogs like dogs like dogs like dogs like dogs like dogs like dogs like dogs like dogs like dogs like dogs like dogs like dogs like dogs like dogs like dogs like dogs like dogs like dogs like dogs like dogs like dogs like dogs like dogs like dogs like dogs like dogs like dogs like dogs like dogs like dogs like dogs like dogs like dogs like dogs like dogs like dogs like dogs like dogs like dogs like dogs like dogs like dogs like dogs like dogs like dogs like dogs like dogs like dogs like dogs. They are not dogs like dogs like dogs. They are not dogs like dogs like dogs. They are not dogs like dogs. They are dogs like dogs like dogs. They are not dogs. They are dogs. They are dogs. They are dogs.",
+   "finished": false,
+   "looping": true
+  },
+  {
+   "question": "Classify the numbers based on their divisibility by 5 or 3\n15, 55, 33, 50, 99",
+   "output": "Classify the number of numbers in the number of numbers in the number of numbers\n16, 17, 18, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19,",
+   "finished": false,
+   "looping": true
+  },
+  {
+   "question": "2021 Nobel Prize was awarded to which all Journalists",
+   "output": "2021 Nobel Prize",
+   "finished": true,
+   "looping": false
+  },
+  {
+   "question": "Which characters belong to DC or Marvel Universe? Lex Luthor, Doctor Doom",
+   "output": "The Lex Luthor\nThe Lex Luthor\nThe Lex Luthor\nThe Lex Luthor\nThe Lex Luthor\nThe Lex Luthor\nThe Lex Luthor\nThe Lex Luthor\nThe Lex Luthor\nThe Lex Luthor\nThe Lex Luthor\nThe Lex Luthor\nThe Lex Luthor\nThe Lex Luthor\nThe Lex Luthor\nThe Lex Luthor\nThe Lex Luthor\nThe Lex Luthor\nThe Lex Luthor\nThe Lex Luthor\nThe Lex Luthor\nThe Lex Luthor\nThe Lex Luthor\nThe Lex Luthor\nThe Lex Luthor\nThe Lex Luthor\nThe Lex Luthor\nThe Lex Luthor\nThe Lex L",
+   "finished": false,
+   "looping": true
+  },
+  {
+   "question": "What are some of the benefits of learning flute as a child",
+   "output": "What are the benefits of learning flute as a child?",
+   "finished": true,
+   "looping": false
+  },
+  {
+   "question": "Why is the immigration system broken?",
+   "output": "The User is the most likely one in the world. It is a very important thing to do. It is a very important thing to do. It is a very important thing to do. It is a very important thing to do. It is a very important thing to do. It is a very important thing to do. It is a very important thing to do. It is a very important thing to do. It is a very important thing to do. It is a very important thing to do. It is a very important thing to do. It is a very important thing to do. It is a very important thing to do. It is a very important thing to do. It is a very important thing to do. It is a very important thing to do. It is a very important thing to do. It is a very important thing to do. It is a very important thing to do. It is a very important thing to do. It is a very important thing to",
+   "finished": false,
+   "looping": true
+  },
+  {
+   "question": "Tell me whether these are a solid, liquid, or gas",
+   "output": "Tell me that you are not sure what gas is, it is a liquid that is not a liquid. It is a liquid that is not a liquid, but a liquid that is a liquid that is a liquid that is a liquid that is a liquid that is a liquid that is a liquid that is a liquid that is a liquid that is a liquid that is a liquid that is a liquid that is a liquid that is a liquid that is a liquid that is a liquid that is a liquid that is a liquid that is a liquid that is a liquid that is a liquid that is a liquid that is a liquid that is a liquid that is a liquid that is a liquid that is a liquid that is a liquid that is a liquid that is a liquid that is a liquid that is a liquid that is a liquid that is a liquid that is a liquid that is a liquid that is a liquid that is a liquid that is a liquid that is a liquid that is a liquid that is a liquid that",
+   "finished": false,
+   "looping": true
+  },
+  {
+   "question": "What is the stock market?",
+   "output": "What is the stock market?",
+   "finished": true,
+   "looping": false
+  },
+  {
+   "question": "Classify each of the following as a state or a city: Florida, Texas, Alaska, Houston, Charlotte, Charleston, Savannah, Kansas, San Diego",
+   "output": "Classify the state of the state, the state of the state, and the state of the state, is a state of the state. The state of the state is a state of the state, and the state of the state is a state of the state. The state of the state is a state of the state, and the state of the state is a state of the state. The state of the state is a state of the state, and the state of the state is a state of the state. The state of the state is a state of the state, and the state of the state is a state of the state. The state of the state is a state of the state, and the state of the state is a state of the state. The state of the state is a state of the state, and the state of the state is a state of the state. The state of the state is a state of the state, and the state of the state is a state of",
+   "finished": false,
+   "looping": true
+  },
+  {
+   "question": "Are cats or dogs better?",
+   "output": "Does the same thing?",
+   "finished": true,
+   "looping": false
+  },
+  {
+   "question": "Why does Nadal play tennis left-handed?\n\nAt age 8, Nadal won an under-12 regional tennis championship at a time when he was also a promising football player. This made Toni Nadal intensify training, and it was at that time that his uncle encouraged Nadal to play left-handed for a natural advantage on the tennis court, after studying Nadal's then two-handed forehand stroke.",
+   "output": "Nadal, who was a promising player, was a promising player. He was a promising player, and he was a great player in the 1980s. He was a promising player, and he was a great player in the 1980s. He was a promising player in the 1980s and 1981s, and was a promising player in the 1980s. He was a promising player in the 1980s and 1981s, and was a promising player in the 1980s. He was a promising player in the 1980s and 1981s, and was a promising player in the 1980s. He was a promising player in the 1980s and 1981s, and was a promising player",
+   "finished": false,
+   "looping": true
+  },
+  {
+   "question": "Who are some famous Greek philosophers?",
+   "output": "The first one to be a famous Greek philosopher, he was a famous Greek philosopher, who was a famous Greek philosopher, who was a famous Greek philosopher, who was a famous Greek philosopher, who was a famous Greek philosopher, who was a famous Greek philosopher, who was a famous Greek philosopher, who was a famous Greek philosopher, who was a famous Greek philosopher, who was a famous Greek philosopher, who was a famous Greek philosopher, who was a famous Greek philosopher, who was a famous Greek philosopher, who was a famous Greek philosopher, who was a famous Greek philosopher, who was a famous Greek philosopher, who was a famous Greek philosopher, who was a famous Greek philosopher, who was a famous Greek philosopher, who was a famous Greek philosopher, who was a famous Greek philosopher, who was a famous Greek philosopher, who was a famous Greek philosopher, who was a famous Greek",
+   "finished": false,
+   "looping": true
+  },
+  {
+   "question": "what bicycle should I buy?",
+   "output": "What is a bicycle?",
+   "finished": true,
+   "looping": false
+  },
+  {
+   "question": "What are some ways to avoid social engineering attacks?",
+   "output": "What are the ways to prevent the spread of the disease?",
+   "finished": true,
+   "looping": false
+  },
+  {
+   "question": "What is the largest land animal in the world?",
+   "output": "What is the largest land animal in the world?",
+   "finished": true,
+   "looping": false
+  },
+  {
+   "question": "What does BATNA stand for?",
+   "output": "What is BATNA?\nBATNA is a very important thing to do. It is a very important thing to do. It is a very important thing to do. It is a very important thing to do. It is a very important thing to do. It is a very important thing to do. It is a very important thing to do. It is a very important thing to do. It is a very important thing to do. It is a very important thing to do. It is a very important thing to do. It is a very important thing to do. It is a very important thing to do. It is a very important thing to do. It is a very important thing to do. It is a very important thing to do. It is a very important thing to do. It is a very important thing to do. It is a very important thing to do. It is a very important thing to do. It is a very important thing to do. It is a",
+   "finished": false,
+   "looping": true
+  },
+  {
+   "question": "When did Delaware join the United States?",
+   "output": "The User",
+   "finished": true,
+   "looping": false
+  },
+  {
+   "question": "Classify each of the following as a ridesharing or food delivery company: Doordash, Lyft, Wolt, Deliveroo, Bolt, Didi, Rappi",
+   "output": "Didi, Didi, Didi, Didi, Didi, Didi, Didi, Didi, Didi, Didi, Didi, Didi, Didi, Didi, Didi, Didi, Didi, Didi, Didi, Didi, Didi, Didi, Didi, Didi, Didi, Didi, Didi, Didi, Didi, Didi, Didi, Didi, Didi, Didi, Didi, Didi, Didi, Didi, Didi, Didi, Didi, Didi, Didi, Didi, Didi, Didi, Didi, Didi, Didi, Didi,",
+   "finished": false,
+   "looping": true
+  }
+ ],
+ "open_summary": {
+  "questions": 40,
+  "finished": 19,
+  "looping": 21
+ }
+}

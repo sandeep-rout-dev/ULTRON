@@ -1,0 +1,14 @@
+# Phase 8: long-term memory, plus far more varied wording for maths. Starts from the Phase 5 model, which is only read.
+run_name: micro_chat_v4
+tokenizer: config/tokenizers/ultron-8192-micro_v1.json
+base_checkpoint: C:/ULTRON_DATA/checkpoints/micro_v1/best
+data_dir: C:/ULTRON_DATA/shards/chat_v4
+out_dir: C:/ULTRON_DATA/checkpoints/micro_chat_v4
+epochs: 2               # v3's best point came before the end of its second epoch
+batch_tokens: 4096
+grad_accum: 2
+lr: 0.0003
+min_lr: 0.00003
+warmup_steps: 100
+eval_every: 250
+checkpoint_every: 50    # about every 2-3 minutes, so an interruption loses little

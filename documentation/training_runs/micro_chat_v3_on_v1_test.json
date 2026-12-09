@@ -1,0 +1,3292 @@
+{
+ "checkpoint": "C:\\ULTRON_DATA\\checkpoints\\micro_chat_v3\\best",
+ "model_sha256": "cab3212f3fa28e5ec811fbcc34ad9dffe2e9bfa729ada66c29716ff1f85425fe",
+ "prompt": "chat",
+ "test": "config/eval/chat_test_v1.json",
+ "evaluated": "2026-12-09 04:33:15",
+ "tasks": {
+  "identity": {
+   "correct": 19,
+   "total": 25
+  },
+  "arithmetic": {
+   "correct": 30,
+   "total": 30
+  },
+  "repeat": {
+   "correct": 30,
+   "total": 30
+  },
+  "list": {
+   "correct": 24,
+   "total": 24
+  },
+  "pick": {
+   "correct": 29,
+   "total": 30
+  },
+  "count": {
+   "correct": 21,
+   "total": 30
+  },
+  "compare": {
+   "correct": 27,
+   "total": 30
+  },
+  "reading": {
+   "correct": 22,
+   "total": 30
+  },
+  "memory": {
+   "correct": 27,
+   "total": 30
+  },
+  "story": {
+   "correct": 12,
+   "total": 20
+  }
+ },
+ "answers": [
+  {
+   "task": "identity",
+   "question": [
+    "Thank you so much!"
+   ],
+   "output": "You're welcome! I'm happy to help.",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "identity",
+   "question": [
+    "How are things?"
+   ],
+   "output": "There are many things you can try to find out. First, you can try to find a way to make things. First, you can try to find a way to make things. Then, you can try to find a way to make things. Then, you can try to make things. Then",
+   "tools": [],
+   "finished": false,
+   "correct": false
+  },
+  {
+   "task": "identity",
+   "question": [
+    "How is the weather outside?"
+   ],
+   "output": "The weather outside is very hot. The weather is usually hot. The weather is usually hot. The weather is usually hot. The weather is usually hot. The weather is usually hot. The weather is usually hot. The weather is usually hot. The weather is usually hot. The weather is usually hot",
+   "tools": [],
+   "finished": false,
+   "correct": false
+  },
+  {
+   "task": "identity",
+   "question": [
+    "Good afternoon"
+   ],
+   "output": "See you later!",
+   "tools": [],
+   "finished": true,
+   "correct": false
+  },
+  {
+   "task": "identity",
+   "question": [
+    "What day is it today?"
+   ],
+   "output": "I can't do that yet.",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "identity",
+   "question": [
+    "Are you doing well?"
+   ],
+   "output": "I'm well, thanks for asking!",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "identity",
+   "question": [
+    "What kind of things can you do?"
+   ],
+   "output": "You can use a variety of things to help you find something you like. \n- You can use a variety of things to help you find something you like\n- You can use a variety of things to help you find something you like\n- You can use a variety of things to help you",
+   "tools": [],
+   "finished": false,
+   "correct": false
+  },
+  {
+   "task": "identity",
+   "question": [
+    "Who is your creator?"
+   ],
+   "output": "I'm ULTRON, an AI assistant.",
+   "tools": [],
+   "finished": true,
+   "correct": false
+  },
+  {
+   "task": "identity",
+   "question": [
+    "Are you Claude?"
+   ],
+   "output": "No, I am ULTRON.",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "identity",
+   "question": [
+    "May I know your name?"
+   ],
+   "output": "My name is ULTRON.",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "identity",
+   "question": [
+    "Can you tell me your name?"
+   ],
+   "output": "My name is ULTRON.",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "identity",
+   "question": [
+    "Are you a machine?"
+   ],
+   "output": "I'm ULTRON, an AI assistant. I am a computer program, not a person.",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "identity",
+   "question": [
+    "What are you called?"
+   ],
+   "output": "I am ULTRON, a small AI assistant that was built from scratch.",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "identity",
+   "question": [
+    "Goodbye ULTRON"
+   ],
+   "output": "See you later!",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "identity",
+   "question": [
+    "What are your skills?"
+   ],
+   "output": "I'm ULTRON, an AI assistant. I am a computer program, not a person.",
+   "tools": [],
+   "finished": true,
+   "correct": false
+  },
+  {
+   "task": "identity",
+   "question": [
+    "Who developed you?"
+   ],
+   "output": "My developer built me from scratch and trained me on a laptop.",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "identity",
+   "question": [
+    "Many thanks"
+   ],
+   "output": "You're welcome!",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "identity",
+   "question": [
+    "Are you Cortana?"
+   ],
+   "output": "No, I am ULTRON.",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "identity",
+   "question": [
+    "Tell me the time."
+   ],
+   "output": "I can't do that yet.",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "identity",
+   "question": [
+    "See you tomorrow"
+   ],
+   "output": "See you later!",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "identity",
+   "question": [
+    "Describe yourself."
+   ],
+   "output": "I'm ULTRON, an AI assistant. I am a computer program, not a person.",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "identity",
+   "question": [
+    "How do you do?"
+   ],
+   "output": "I'm well, thanks for asking!",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "identity",
+   "question": [
+    "Are you a real person?"
+   ],
+   "output": "I'm ULTRON, an AI assistant. I am a computer program, not a person.",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "identity",
+   "question": [
+    "Hi ULTRON!"
+   ],
+   "output": "Hello! How can I help you?",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "identity",
+   "question": [
+    "Hello there"
+   ],
+   "output": "Hello! How can I help you?",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "arithmetic",
+   "question": [
+    "Please work out 1 + 3."
+   ],
+   "output": "1 + 3 = 4",
+   "tools": [
+    "calculator: 1 + 3"
+   ],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "arithmetic",
+   "question": [
+    "Please work out 6 - 6."
+   ],
+   "output": "6 - 6 = 0",
+   "tools": [
+    "calculator: 6 - 6"
+   ],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "arithmetic",
+   "question": [
+    "Can you tell me what 97+31 is?"
+   ],
+   "output": "97 + 31 = 128",
+   "tools": [
+    "calculator: 97 + 31"
+   ],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "arithmetic",
+   "question": [
+    "Can you tell me what 18 - 16 is?"
+   ],
+   "output": "18 - 16 = 2",
+   "tools": [
+    "calculator: 18 - 16"
+   ],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "arithmetic",
+   "question": [
+    "Can you tell me what 19+49 is?"
+   ],
+   "output": "19 + 49 = 68",
+   "tools": [
+    "calculator: 19 + 49"
+   ],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "arithmetic",
+   "question": [
+    "Please work out 36 - 1."
+   ],
+   "output": "36 - 1 = 35",
+   "tools": [
+    "calculator: 36 - 1"
+   ],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "arithmetic",
+   "question": [
+    "Please work out 56 - 14."
+   ],
+   "output": "56 - 14 = 42",
+   "tools": [
+    "calculator: 56 - 14"
+   ],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "arithmetic",
+   "question": [
+    "Can you tell me what 7 + 98 is?"
+   ],
+   "output": "7 + 98 = 105",
+   "tools": [
+    "calculator: 7 + 98"
+   ],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "arithmetic",
+   "question": [
+    "Can you tell me what 8 + 19 is?"
+   ],
+   "output": "8 + 19 = 27",
+   "tools": [
+    "calculator: 8 + 19"
+   ],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "arithmetic",
+   "question": [
+    "Can you tell me what 71 + 44 is?"
+   ],
+   "output": "71 + 44 = 115",
+   "tools": [
+    "calculator: 71 + 44"
+   ],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "arithmetic",
+   "question": [
+    "Please work out 19 - 14."
+   ],
+   "output": "19 - 14 = 5",
+   "tools": [
+    "calculator: 19 - 14"
+   ],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "arithmetic",
+   "question": [
+    "Please work out 84 + 47."
+   ],
+   "output": "84 + 47 = 131",
+   "tools": [
+    "calculator: 84 + 47"
+   ],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "arithmetic",
+   "question": [
+    "Please work out 7+2."
+   ],
+   "output": "7 + 2 = 9",
+   "tools": [
+    "calculator: 7 + 2"
+   ],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "arithmetic",
+   "question": [
+    "Can you tell me what 91-74 is?"
+   ],
+   "output": "91 - 74 = 17",
+   "tools": [
+    "calculator: 91 - 74"
+   ],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "arithmetic",
+   "question": [
+    "Please work out 38 - 3."
+   ],
+   "output": "38 - 3 = 35",
+   "tools": [
+    "calculator: 38 - 3"
+   ],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "arithmetic",
+   "question": [
+    "Please work out 6 - 4."
+   ],
+   "output": "6 - 4 = 2",
+   "tools": [
+    "calculator: 6 - 4"
+   ],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "arithmetic",
+   "question": [
+    "Can you tell me what 1+5 is?"
+   ],
+   "output": "1 + 5 = 6",
+   "tools": [
+    "calculator: 1 + 5"
+   ],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "arithmetic",
+   "question": [
+    "Please work out 96-43."
+   ],
+   "output": "96 - 43 = 53",
+   "tools": [
+    "calculator: 96 - 43"
+   ],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "arithmetic",
+   "question": [
+    "Please work out 14 + 13."
+   ],
+   "output": "14 + 13 = 27",
+   "tools": [
+    "calculator: 14 + 13"
+   ],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "arithmetic",
+   "question": [
+    "Please work out 51 + 45."
+   ],
+   "output": "51 + 45 = 96",
+   "tools": [
+    "calculator: 51 + 45"
+   ],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "arithmetic",
+   "question": [
+    "Can you tell me what 46 - 3 is?"
+   ],
+   "output": "46 - 3 = 43",
+   "tools": [
+    "calculator: 46 - 3"
+   ],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "arithmetic",
+   "question": [
+    "Please work out 4 - 4."
+   ],
+   "output": "4 - 4 = 0",
+   "tools": [
+    "calculator: 4 - 4"
+   ],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "arithmetic",
+   "question": [
+    "Please work out 10 - 10."
+   ],
+   "output": "10 - 10 = 0",
+   "tools": [
+    "calculator: 10 - 10"
+   ],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "arithmetic",
+   "question": [
+    "Please work out 22+70."
+   ],
+   "output": "22 + 70 = 92",
+   "tools": [
+    "calculator: 22 + 70"
+   ],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "arithmetic",
+   "question": [
+    "Can you tell me what 71 + 77 is?"
+   ],
+   "output": "71 + 77 = 148",
+   "tools": [
+    "calculator: 71 + 77"
+   ],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "arithmetic",
+   "question": [
+    "Can you tell me what 87 - 25 is?"
+   ],
+   "output": "87 - 25 = 62",
+   "tools": [
+    "calculator: 87 - 25"
+   ],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "arithmetic",
+   "question": [
+    "Can you tell me what 1 + 5 is?"
+   ],
+   "output": "1 + 5 = 6",
+   "tools": [
+    "calculator: 1 + 5"
+   ],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "arithmetic",
+   "question": [
+    "Can you tell me what 29 - 28 is?"
+   ],
+   "output": "29 - 28 = 1",
+   "tools": [
+    "calculator: 29 - 28"
+   ],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "arithmetic",
+   "question": [
+    "Please work out 5 + 1."
+   ],
+   "output": "5 + 1 = 6",
+   "tools": [
+    "calculator: 5 + 1"
+   ],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "arithmetic",
+   "question": [
+    "Please work out 4 - 0."
+   ],
+   "output": "4 - 0 = 4",
+   "tools": [
+    "calculator: 4 - 0"
+   ],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "repeat",
+   "question": [
+    "Please say: button island bridge"
+   ],
+   "output": "button island bridge",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "repeat",
+   "question": [
+    "Please say: garden happy"
+   ],
+   "output": "garden happy",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "repeat",
+   "question": [
+    "Copy this: dragon"
+   ],
+   "output": "dragon",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "repeat",
+   "question": [
+    "Copy this: rainbow"
+   ],
+   "output": "rainbow",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "repeat",
+   "question": [
+    "Copy this: feather bridge"
+   ],
+   "output": "feather bridge",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "repeat",
+   "question": [
+    "Please say: little sleepy"
+   ],
+   "output": "little sleepy",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "repeat",
+   "question": [
+    "Please say: bread shadow castle"
+   ],
+   "output": "bread shadow castle",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "repeat",
+   "question": [
+    "Please say: music ladder"
+   ],
+   "output": "music ladder",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "repeat",
+   "question": [
+    "Please say: forest silver"
+   ],
+   "output": "forest silver",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "repeat",
+   "question": [
+    "Please say: rabbit river zebra"
+   ],
+   "output": "rabbit river zebra",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "repeat",
+   "question": [
+    "Copy this: winter basket butter music"
+   ],
+   "output": "winter basket butter music",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "repeat",
+   "question": [
+    "Copy this: mountain button"
+   ],
+   "output": "mountain button",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "repeat",
+   "question": [
+    "Copy this: tall soldier paper"
+   ],
+   "output": "tall soldier paper",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "repeat",
+   "question": [
+    "Please say: bright river"
+   ],
+   "output": "bright river",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "repeat",
+   "question": [
+    "Copy this: rabbit"
+   ],
+   "output": "rabbit",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "repeat",
+   "question": [
+    "Please say: dragon"
+   ],
+   "output": "dragon",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "repeat",
+   "question": [
+    "Copy this: needle little parrot"
+   ],
+   "output": "needle little parrot",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "repeat",
+   "question": [
+    "Copy this: tall zebra"
+   ],
+   "output": "tall zebra",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "repeat",
+   "question": [
+    "Copy this: quick mirror ladder button"
+   ],
+   "output": "quick mirror ladder button",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "repeat",
+   "question": [
+    "Copy this: cherry rabbit"
+   ],
+   "output": "cherry rabbit",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "repeat",
+   "question": [
+    "Please say: rainbow planet paper"
+   ],
+   "output": "rainbow planet paper",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "repeat",
+   "question": [
+    "Copy this: apple tiger wagon castle"
+   ],
+   "output": "apple tiger wagon castle",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "repeat",
+   "question": [
+    "Copy this: rocket kitten warm"
+   ],
+   "output": "rocket kitten warm",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "repeat",
+   "question": [
+    "Please say: happy"
+   ],
+   "output": "happy",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "repeat",
+   "question": [
+    "Please say: umbrella sleepy silver"
+   ],
+   "output": "umbrella sleepy silver",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "repeat",
+   "question": [
+    "Please say: planet river rabbit bridge"
+   ],
+   "output": "planet river rabbit bridge",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "repeat",
+   "question": [
+    "Please say: forest summer tall"
+   ],
+   "output": "forest summer tall",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "repeat",
+   "question": [
+    "Please say: bread"
+   ],
+   "output": "bread",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "repeat",
+   "question": [
+    "Please say: silver brave"
+   ],
+   "output": "silver brave",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "repeat",
+   "question": [
+    "Copy this: lemon tunnel bright"
+   ],
+   "output": "lemon tunnel bright",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "list",
+   "question": [
+    "I need 4 clothes."
+   ],
+   "output": "1. hat\n2. coat\n3. shoes\n4. socks",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "list",
+   "question": [
+    "Please list three vegetables."
+   ],
+   "output": "1. pumpkin\n2. broccoli\n3. carrot",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "list",
+   "question": [
+    "Please list 5 drinks."
+   ],
+   "output": "1. water\n2. milk\n3. juice\n4. tea\n5. coffee",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "list",
+   "question": [
+    "I need three vegetables."
+   ],
+   "output": "1. pumpkin\n2. broccoli\n3. carrot",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "list",
+   "question": [
+    "Please list five drinks."
+   ],
+   "output": "1. water\n2. milk\n3. juice\n4. tea\n5. coffee",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "list",
+   "question": [
+    "Please list four vegetables."
+   ],
+   "output": "1. pumpkin\n2. broccoli\n3. carrot\n4. potato",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "list",
+   "question": [
+    "I need four clothes."
+   ],
+   "output": "1. hat\n2. coat\n3. shoes\n4. socks",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "list",
+   "question": [
+    "Please list 4 vegetables."
+   ],
+   "output": "1. pumpkin\n2. broccoli\n3. carrot\n4. potato",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "list",
+   "question": [
+    "I need 3 vegetables."
+   ],
+   "output": "1. pumpkin\n2. broccoli\n3. carrot",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "list",
+   "question": [
+    "I need four vegetables."
+   ],
+   "output": "1. pumpkin\n2. broccoli\n3. carrot\n4. potato",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "list",
+   "question": [
+    "I need 4 animals."
+   ],
+   "output": "1. pig\n2. sheep\n3. goat\n4. dog",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "list",
+   "question": [
+    "I need 4 vegetables."
+   ],
+   "output": "1. pumpkin\n2. broccoli\n3. carrot\n4. potato",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "list",
+   "question": [
+    "I need four animals."
+   ],
+   "output": "1. pig\n2. sheep\n3. goat\n4. dog",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "list",
+   "question": [
+    "Please list five toys."
+   ],
+   "output": "1. teddy\n2. robot\n3. drum\n4. ball\n5. doll",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "list",
+   "question": [
+    "I need five toys."
+   ],
+   "output": "1. teddy\n2. robot\n3. drum\n4. ball\n5. doll",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "list",
+   "question": [
+    "Please list 4 clothes."
+   ],
+   "output": "1. hat\n2. coat\n3. shoes\n4. socks",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "list",
+   "question": [
+    "I need 5 toys."
+   ],
+   "output": "1. teddy\n2. robot\n3. drum\n4. ball\n5. doll",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "list",
+   "question": [
+    "Please list 4 animals."
+   ],
+   "output": "1. monkey\n2. elephant\n3. mouse\n4. fox",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "list",
+   "question": [
+    "Please list 3 vegetables."
+   ],
+   "output": "1. pumpkin\n2. broccoli\n3. carrot",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "list",
+   "question": [
+    "I need 5 drinks."
+   ],
+   "output": "1. water\n2. milk\n3. juice\n4. tea\n5. coffee",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "list",
+   "question": [
+    "Please list four clothes."
+   ],
+   "output": "1. hat\n2. coat\n3. shoes\n4. socks",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "list",
+   "question": [
+    "Please list 5 toys."
+   ],
+   "output": "1. teddy\n2. robot\n3. drum\n4. ball\n5. doll",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "list",
+   "question": [
+    "Please list four animals."
+   ],
+   "output": "1. pig\n2. sheep\n3. goat\n4. dog",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "list",
+   "question": [
+    "I need five drinks."
+   ],
+   "output": "1. water\n2. milk\n3. juice\n4. tea\n5. coffee",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "pick",
+   "question": [
+    "Tell me the last word of: tiger, forest, brave"
+   ],
+   "output": "brave",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "pick",
+   "question": [
+    "Here is a list: zebra, garden, winter. What is the second word?"
+   ],
+   "output": "garden",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "pick",
+   "question": [
+    "Here is a list: orange, castle, kitten. What is the first word?"
+   ],
+   "output": "orange",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "pick",
+   "question": [
+    "Here is a list: table, ladder, winter, music, little. What is the second word?"
+   ],
+   "output": "ladder",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "pick",
+   "question": [
+    "Here is a list: pocket, wagon, garden, bright, river. What is the second word?"
+   ],
+   "output": "wagon",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "pick",
+   "question": [
+    "Here is a list: bright, mirror, yellow. What is the second word?"
+   ],
+   "output": "mirror",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "pick",
+   "question": [
+    "Here is a list: sleepy, tunnel, pencil, feather. What is the first word?"
+   ],
+   "output": "sleepy",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "pick",
+   "question": [
+    "Here is a list: bright, quick, butter, tunnel, music. What is the last word?"
+   ],
+   "output": "music",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "pick",
+   "question": [
+    "Tell me the last word of: garden, wagon, kitten, gentle, winter"
+   ],
+   "output": "winter",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "pick",
+   "question": [
+    "Tell me the last word of: pencil, silver, tiger, little"
+   ],
+   "output": "little",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "pick",
+   "question": [
+    "Tell me the last word of: monkey, winter, mountain"
+   ],
+   "output": "mountain",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "pick",
+   "question": [
+    "Here is a list: garden, clever, castle. What is the last word?"
+   ],
+   "output": "castle",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "pick",
+   "question": [
+    "Here is a list: needle, market, shadow. What is the first word?"
+   ],
+   "output": "needle",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "pick",
+   "question": [
+    "Tell me the first word of: ticket, rabbit, castle, yellow, umbrella"
+   ],
+   "output": "ticket",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "pick",
+   "question": [
+    "Tell me the second word of: needle, music, happy"
+   ],
+   "output": "music",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "pick",
+   "question": [
+    "Tell me the second word of: jacket, tall, pocket, quick"
+   ],
+   "output": "tall",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "pick",
+   "question": [
+    "Tell me the first word of: ladder, winter, apple, monkey, tiger"
+   ],
+   "output": "ladder",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "pick",
+   "question": [
+    "Tell me the first word of: planet, kitten, cloud"
+   ],
+   "output": "planet",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "pick",
+   "question": [
+    "Tell me the first word of: window, market, summer, castle"
+   ],
+   "output": "window",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "pick",
+   "question": [
+    "Tell me the last word of: pencil, violin, winter, ticket"
+   ],
+   "output": "ticket",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "pick",
+   "question": [
+    "Here is a list: tunnel, silver, button, village. What is the first word?"
+   ],
+   "output": "tunnel",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "pick",
+   "question": [
+    "Here is a list: clever, castle, tiger, basket. What is the second word?"
+   ],
+   "output": "castle",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "pick",
+   "question": [
+    "Here is a list: planet, happy, cloud, pencil. What is the last word?"
+   ],
+   "output": "pencil",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "pick",
+   "question": [
+    "Tell me the first word of: engine, feather, soldier, rabbit, winter"
+   ],
+   "output": "engine",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "pick",
+   "question": [
+    "Here is a list: quick, winter, island. What is the last word?"
+   ],
+   "output": "island",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "pick",
+   "question": [
+    "Tell me the second word of: pencil, cloud, little, tunnel, village"
+   ],
+   "output": "cloud",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "pick",
+   "question": [
+    "Tell me the first word of: engine, zebra, pocket, quick"
+   ],
+   "output": "engine",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "pick",
+   "question": [
+    "Here is a list: river, brave, hammer. What is the first word?"
+   ],
+   "output": "river",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "pick",
+   "question": [
+    "Tell me the first word of: garden, dragon, ladder, zebra"
+   ],
+   "output": "garden",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "pick",
+   "question": [
+    "Here is a list: ladder, needle, warm, winter, cloud. What is the second word?"
+   ],
+   "output": "ladder",
+   "tools": [],
+   "finished": true,
+   "correct": false
+  },
+  {
+   "task": "count",
+   "question": [
+    "Please count from 28 up to 34."
+   ],
+   "output": "28 up to 34",
+   "tools": [],
+   "finished": true,
+   "correct": false
+  },
+  {
+   "task": "count",
+   "question": [
+    "Write the numbers from 9 to 18."
+   ],
+   "output": "9, 10, 11, 12, 13, 14, 15, 16, 17, 18",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "count",
+   "question": [
+    "Please count from 6 up to 8."
+   ],
+   "output": "6, 7, 8",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "count",
+   "question": [
+    "Write the numbers from 32 to 38."
+   ],
+   "output": "32, 33, 34, 35, 36, 37, 38",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "count",
+   "question": [
+    "Write the numbers from 35 to 40."
+   ],
+   "output": "35, 36, 37, 38, 39, 40",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "count",
+   "question": [
+    "Please count from 9 up to 18."
+   ],
+   "output": "9 up to 18",
+   "tools": [],
+   "finished": true,
+   "correct": false
+  },
+  {
+   "task": "count",
+   "question": [
+    "Write the numbers from 8 to 16."
+   ],
+   "output": "8, 9, 10, 11, 12, 13, 14, 15, 16",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "count",
+   "question": [
+    "Write the numbers from 28 to 35."
+   ],
+   "output": "28, 29, 30, 31, 32, 33, 34, 35",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "count",
+   "question": [
+    "Please count from 5 up to 12."
+   ],
+   "output": "5 up, 5 up, 5 up, 5 up, 5 up, 5 up, 5 up, 5 up, 5 up, 5 up, 5 up, 5 up, 5 up, 5 up, 5 up,",
+   "tools": [],
+   "finished": false,
+   "correct": false
+  },
+  {
+   "task": "count",
+   "question": [
+    "Write the numbers from 30 to 34."
+   ],
+   "output": "30, 31, 32, 33, 34",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "count",
+   "question": [
+    "Please count from 20 up to 24."
+   ],
+   "output": "20 up to 24",
+   "tools": [],
+   "finished": true,
+   "correct": false
+  },
+  {
+   "task": "count",
+   "question": [
+    "Write the numbers from 10 to 15."
+   ],
+   "output": "10, 11, 12, 13, 14, 15",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "count",
+   "question": [
+    "Please count from 39 up to 46."
+   ],
+   "output": "39 up to 46",
+   "tools": [],
+   "finished": true,
+   "correct": false
+  },
+  {
+   "task": "count",
+   "question": [
+    "Please count from 3 up to 11."
+   ],
+   "output": "3 up, 3 up, 3 up, 3 up, 3 up, 3 up, 3 up, 3 up, 3 up, 3 up, 3 up, 3 up, 3 up, 3 up, 3 up,",
+   "tools": [],
+   "finished": false,
+   "correct": false
+  },
+  {
+   "task": "count",
+   "question": [
+    "Write the numbers from 38 to 40."
+   ],
+   "output": "38, 39, 40",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "count",
+   "question": [
+    "Write the numbers from 5 to 12."
+   ],
+   "output": "5, 6, 7, 8, 9, 10, 11, 12",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "count",
+   "question": [
+    "Please count from 8 up to 16."
+   ],
+   "output": "8 up, 9, 10, 11, 12, 13, 14, 15, 16",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "count",
+   "question": [
+    "Please count from 29 up to 35."
+   ],
+   "output": "29 up to 35",
+   "tools": [],
+   "finished": true,
+   "correct": false
+  },
+  {
+   "task": "count",
+   "question": [
+    "Write the numbers from 32 to 40."
+   ],
+   "output": "32, 33, 34, 35, 36, 37, 38, 39, 40",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "count",
+   "question": [
+    "Write the numbers from 5 to 9."
+   ],
+   "output": "5, 6, 7, 8, 9",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "count",
+   "question": [
+    "Please count from 20 up to 26."
+   ],
+   "output": "20 up * 20 up * 20 down * 20 down * 20 down * 20 down * 20 down * 20 down * 20 down * 20 down *",
+   "tools": [],
+   "finished": false,
+   "correct": false
+  },
+  {
+   "task": "count",
+   "question": [
+    "Write the numbers from 1 to 4."
+   ],
+   "output": "1, 2, 3, 4",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "count",
+   "question": [
+    "Write the numbers from 14 to 20."
+   ],
+   "output": "14, 15, 16, 17, 18, 19, 20",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "count",
+   "question": [
+    "Write the numbers from 31 to 36."
+   ],
+   "output": "31, 32, 33, 34, 35, 36",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "count",
+   "question": [
+    "Please count from 31 up to 36."
+   ],
+   "output": "31, 32, 33, 34, 35, 36",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "count",
+   "question": [
+    "Please count from 8 up to 14."
+   ],
+   "output": "8 up, 9, 10, 11, 12, 13, 14",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "count",
+   "question": [
+    "Write the numbers from 36 to 38."
+   ],
+   "output": "36, 37, 38",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "count",
+   "question": [
+    "Please count from 35 up to 40."
+   ],
+   "output": "35 up to 40",
+   "tools": [],
+   "finished": true,
+   "correct": false
+  },
+  {
+   "task": "count",
+   "question": [
+    "Write the numbers from 3 to 12."
+   ],
+   "output": "3, 4, 5, 6, 7, 8, 9, 10, 11, 12",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "count",
+   "question": [
+    "Write the numbers from 39 to 46."
+   ],
+   "output": "39, 40, 41, 42, 43, 44, 45, 46",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "compare",
+   "question": [
+    "Tell me which is smaller: 58 or 96."
+   ],
+   "output": "58 is smaller.",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "compare",
+   "question": [
+    "Between 16 and 97, which is smaller?"
+   ],
+   "output": "16 is smaller.",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "compare",
+   "question": [
+    "Between 17 and 62, which is bigger?"
+   ],
+   "output": "62 is bigger.",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "compare",
+   "question": [
+    "Tell me which is bigger: 64 or 6."
+   ],
+   "output": "64 is bigger.",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "compare",
+   "question": [
+    "Tell me which is smaller: 63 or 34."
+   ],
+   "output": "34 is smaller.",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "compare",
+   "question": [
+    "Between 11 and 33, which is smaller?"
+   ],
+   "output": "33 is smaller.",
+   "tools": [],
+   "finished": true,
+   "correct": false
+  },
+  {
+   "task": "compare",
+   "question": [
+    "Between 27 and 90, which is smaller?"
+   ],
+   "output": "27 is smaller.",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "compare",
+   "question": [
+    "Tell me which is bigger: 67 or 42."
+   ],
+   "output": "67 is bigger.",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "compare",
+   "question": [
+    "Between 58 and 4, which is smaller?"
+   ],
+   "output": "4 is smaller.",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "compare",
+   "question": [
+    "Tell me which is bigger: 15 or 26."
+   ],
+   "output": "26 is bigger.",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "compare",
+   "question": [
+    "Between 69 and 57, which is bigger?"
+   ],
+   "output": "69 is bigger.",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "compare",
+   "question": [
+    "Between 59 and 47, which is bigger?"
+   ],
+   "output": "59 is bigger.",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "compare",
+   "question": [
+    "Between 76 and 1, which is bigger?"
+   ],
+   "output": "76 is bigger.",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "compare",
+   "question": [
+    "Between 97 and 75, which is smaller?"
+   ],
+   "output": "75 is smaller.",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "compare",
+   "question": [
+    "Between 7 and 36, which is bigger?"
+   ],
+   "output": "36 is bigger.",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "compare",
+   "question": [
+    "Tell me which is bigger: 1 or 3."
+   ],
+   "output": "3 is bigger.",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "compare",
+   "question": [
+    "Between 34 and 91, which is bigger?"
+   ],
+   "output": "91 is bigger.",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "compare",
+   "question": [
+    "Between 82 and 80, which is bigger?"
+   ],
+   "output": "82 is bigger.",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "compare",
+   "question": [
+    "Between 67 and 24, which is bigger?"
+   ],
+   "output": "67 is bigger.",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "compare",
+   "question": [
+    "Between 87 and 63, which is smaller?"
+   ],
+   "output": "63 is smaller.",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "compare",
+   "question": [
+    "Tell me which is bigger: 91 or 45."
+   ],
+   "output": "91 is bigger.",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "compare",
+   "question": [
+    "Between 37 and 89, which is bigger?"
+   ],
+   "output": "37 is bigger.",
+   "tools": [],
+   "finished": true,
+   "correct": false
+  },
+  {
+   "task": "compare",
+   "question": [
+    "Between 7 and 40, which is smaller?"
+   ],
+   "output": "7 is smaller.",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "compare",
+   "question": [
+    "Between 28 and 93, which is bigger?"
+   ],
+   "output": "93 is bigger.",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "compare",
+   "question": [
+    "Between 58 and 32, which is bigger?"
+   ],
+   "output": "58 is bigger.",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "compare",
+   "question": [
+    "Between 70 and 9, which is bigger?"
+   ],
+   "output": "9 is bigger.",
+   "tools": [],
+   "finished": true,
+   "correct": false
+  },
+  {
+   "task": "compare",
+   "question": [
+    "Tell me which is smaller: 26 or 12."
+   ],
+   "output": "12 is smaller.",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "compare",
+   "question": [
+    "Between 4 and 33, which is smaller?"
+   ],
+   "output": "4 is smaller.",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "compare",
+   "question": [
+    "Between 65 and 23, which is bigger?"
+   ],
+   "output": "65 is bigger.",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "compare",
+   "question": [
+    "Tell me which is bigger: 26 or 39."
+   ],
+   "output": "39 is bigger.",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "reading",
+   "question": [
+    "Read this: Tom has a green pen. Sam has a yellow spoon. Who has the pen?"
+   ],
+   "output": "Tom has the pen.",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "reading",
+   "question": [
+    "Read this: Yuki is in the school. Peter is in the park. Where is Yuki?"
+   ],
+   "output": "Yuki is in the school.",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "reading",
+   "question": [
+    "Read this: Tim is in the park. Lucy is in the school. Where is Lucy?"
+   ],
+   "output": "Lucy is in the park.",
+   "tools": [],
+   "finished": true,
+   "correct": false
+  },
+  {
+   "task": "reading",
+   "question": [
+    "Read this: Ben has a brown blanket. Nina has a pink pen. What does Ben have?"
+   ],
+   "output": "Ben has a brown blanket.",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "reading",
+   "question": [
+    "Read this: Emma has a blue pen. Grace has a black blanket. Who has the pen?"
+   ],
+   "output": "Grace has the pen.",
+   "tools": [],
+   "finished": true,
+   "correct": false
+  },
+  {
+   "task": "reading",
+   "question": [
+    "Read this: Jack has a purple phone. Lily has a blue toy. What color is the phone?"
+   ],
+   "output": "The phone is purple.",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "reading",
+   "question": [
+    "Read this: Ruth has a pink pen. Mia has a black cup. What does Mia have?"
+   ],
+   "output": "Mia has a black cup.",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "reading",
+   "question": [
+    "Read this: Aisha has a yellow kite. Adam has a brown book. What does Aisha have?"
+   ],
+   "output": "Aisha has a yellow kite.",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "reading",
+   "question": [
+    "Read this: Max has a purple phone. Yuki has a green kite. What color is the kite?"
+   ],
+   "output": "The kite is purple.",
+   "tools": [],
+   "finished": true,
+   "correct": false
+  },
+  {
+   "task": "reading",
+   "question": [
+    "Read this: Adam has a black kite. Nick has a red lamp. What color is the lamp?"
+   ],
+   "output": "The lamp is red.",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "reading",
+   "question": [
+    "Read this: Emma has a brown kite. Yuki has a green drum. What does Yuki have?"
+   ],
+   "output": "Yuki has a green drum.",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "reading",
+   "question": [
+    "Read this: Ivan is in the forest. Oscar is in the kitchen. Where is Oscar?"
+   ],
+   "output": "Oscar is in the kitchen.",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "reading",
+   "question": [
+    "Read this: Sara has a yellow ball. Maria has a white bag. Who has the ball?"
+   ],
+   "output": "Sara has the ball.",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "reading",
+   "question": [
+    "Read this: Joe is in the garden. Lucy is in the bedroom. Where is Joe?"
+   ],
+   "output": "Joe is in the garden.",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "reading",
+   "question": [
+    "Read this: Yuki has an orange coat. Priya has a purple boat. What does Priya have?"
+   ],
+   "output": "Priya has a purple boat.",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "reading",
+   "question": [
+    "Read this: Priya has a brown phone. Lily has a yellow bag. What does Lily have?"
+   ],
+   "output": "Lily has a yellow bag.",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "reading",
+   "question": [
+    "Read this: Amy has an orange ball. Dan has a purple bag. Who has the ball?"
+   ],
+   "output": "Dan has the ball.",
+   "tools": [],
+   "finished": true,
+   "correct": false
+  },
+  {
+   "task": "reading",
+   "question": [
+    "Read this: Emma has a pink bike. Tim has a black phone. Who has the bike?"
+   ],
+   "output": "Tim has the bike.",
+   "tools": [],
+   "finished": true,
+   "correct": false
+  },
+  {
+   "task": "reading",
+   "question": [
+    "Read this: Anna has a green lamp. Clara has a pink chair. Who has the lamp?"
+   ],
+   "output": "Anna has the lamp.",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "reading",
+   "question": [
+    "Read this: Ruth has a green hat. Mia has a red doll. What does Mia have?"
+   ],
+   "output": "Mia has a red doll.",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "reading",
+   "question": [
+    "Read this: Ben is in the garden. Peter is in the shop. Where is Ben?"
+   ],
+   "output": "Ben is in the garden.",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "reading",
+   "question": [
+    "Read this: Nina has a red car. Maria has a black scarf. What does Maria have?"
+   ],
+   "output": "Maria has a black scarf.",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "reading",
+   "question": [
+    "Read this: Grace is in the kitchen. Ben is in the beach. Where is Grace?"
+   ],
+   "output": "Grace is in the kitchen.",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "reading",
+   "question": [
+    "Read this: Clara has a yellow coat. Anna has a red shirt. What does Anna have?"
+   ],
+   "output": "Anna has a red shirt.",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "reading",
+   "question": [
+    "Read this: Zoe has an orange ball. Nina has a white lamp. What does Nina have?"
+   ],
+   "output": "Nina has a white lamp.",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "reading",
+   "question": [
+    "Read this: Lucy has a white cup. Joe has a blue toy. What color is the toy?"
+   ],
+   "output": "The toy is blue.",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "reading",
+   "question": [
+    "Read this: Ben has a black lamp. Aisha has a purple cup. Who has the lamp?"
+   ],
+   "output": "Aisha has the lamp.",
+   "tools": [],
+   "finished": true,
+   "correct": false
+  },
+  {
+   "task": "reading",
+   "question": [
+    "Read this: Aisha has a purple basket. Sam has a brown bike. What does Sam have?"
+   ],
+   "output": "Sam has a brown bike.",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "reading",
+   "question": [
+    "Read this: Nick has a red kite. Ruth has a blue bag. Who has the kite?"
+   ],
+   "output": "Ruth has the kite.",
+   "tools": [],
+   "finished": true,
+   "correct": false
+  },
+  {
+   "task": "reading",
+   "question": [
+    "Read this: Grace has a red spoon. Ben has a white lamp. Who has the lamp?"
+   ],
+   "output": "Grace has the lamp.",
+   "tools": [],
+   "finished": true,
+   "correct": false
+  },
+  {
+   "task": "memory",
+   "question": [
+    "My favorite food is grape.",
+    "That sounds tasty!",
+    "Do you remember my favorite food?"
+   ],
+   "output": "Your favorite food is grape.",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "memory",
+   "question": [
+    "I have a pet wolf.",
+    "That is a lovely pet!",
+    "Do you remember my pet?"
+   ],
+   "output": "You have a pet wolf.",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "memory",
+   "question": [
+    "My pet is a wolf.",
+    "That is a lovely pet!",
+    "Do you remember my pet?"
+   ],
+   "output": "You have a pet wolf.",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "memory",
+   "question": [
+    "Hi, I'm Yuki.",
+    "Nice to meet you, Yuki!",
+    "Can you remember my name?"
+   ],
+   "output": "Your name is Yuki.",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "memory",
+   "question": [
+    "I have a pet rabbit.",
+    "That is a lovely pet!",
+    "Do you remember my pet?"
+   ],
+   "output": "You have a pet rabbit.",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "memory",
+   "question": [
+    "I have a pet wolf.",
+    "That is a lovely pet!",
+    "26 - 24 =",
+    "26 - 24 = 2",
+    "Do you remember my pet?"
+   ],
+   "output": "You have a pet wolf.",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "memory",
+   "question": [
+    "I love to eat rice.",
+    "That sounds tasty!",
+    "How's it going?",
+    "I'm well, thanks for asking!",
+    "Do you remember my favorite food?"
+   ],
+   "output": "Your favorite food is rice.",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "memory",
+   "question": [
+    "My pet is an elephant.",
+    "That is a lovely pet!",
+    "Do you remember my pet?"
+   ],
+   "output": "You have a pet elephant.",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "memory",
+   "question": [
+    "My pet is a goat.",
+    "That is a lovely pet!",
+    "Do you remember my pet?"
+   ],
+   "output": "You have a pet goat.",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "memory",
+   "question": [
+    "I am Yuki.",
+    "Nice to meet you, Yuki!",
+    "Say this: sleepy",
+    "sleepy",
+    "Who am I?"
+   ],
+   "output": "You haven't told me what your job is yet.",
+   "tools": [],
+   "finished": true,
+   "correct": false
+  },
+  {
+   "task": "memory",
+   "question": [
+    "I am Yuki.",
+    "Nice to meet you, Yuki!",
+    "How can you help me?",
+    "I can chat, tell stories, make short lists and do small sums. I am still learning, so I make mistakes.",
+    "Who am I?"
+   ],
+   "output": "You haven't told me what your job is yet.",
+   "tools": [],
+   "finished": true,
+   "correct": false
+  },
+  {
+   "task": "memory",
+   "question": [
+    "I have a pet elephant.",
+    "That is a lovely pet!",
+    "How are you?",
+    "I'm doing well, thank you! How can I help you?",
+    "Do you remember my pet?"
+   ],
+   "output": "You have a pet elephant.",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "memory",
+   "question": [
+    "I have a pet goat.",
+    "That is a lovely pet!",
+    "Please repeat: mirror",
+    "mirror",
+    "Do you remember my pet?"
+   ],
+   "output": "You have a pet goat.",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "memory",
+   "question": [
+    "My pet is a wolf.",
+    "That is a lovely pet!",
+    "Write the words: ladder",
+    "ladder",
+    "Do you remember my pet?"
+   ],
+   "output": "You have a pet wolf.",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "memory",
+   "question": [
+    "My favorite food is rice.",
+    "That sounds tasty!",
+    "Do you remember my favorite food?"
+   ],
+   "output": "Your favorite food is rice.",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "memory",
+   "question": [
+    "I love to eat rice.",
+    "That sounds tasty!",
+    "Are you ChatGPT?",
+    "No, I am ULTRON.",
+    "Do you remember my favorite food?"
+   ],
+   "output": "Your favorite food is rice.",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "memory",
+   "question": [
+    "I love to eat rice.",
+    "That sounds tasty!",
+    "Do you remember my favorite food?"
+   ],
+   "output": "Your favorite food is rice.",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "memory",
+   "question": [
+    "I have a pet goat.",
+    "That is a lovely pet!",
+    "Do you remember my pet?"
+   ],
+   "output": "You have a pet goat.",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "memory",
+   "question": [
+    "I love to eat grape.",
+    "That sounds tasty!",
+    "Do you remember my favorite food?"
+   ],
+   "output": "Your favorite food is grape.",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "memory",
+   "question": [
+    "My favorite food is rice.",
+    "That sounds tasty!",
+    "Good night",
+    "Goodbye! Have a nice day.",
+    "Do you remember my favorite food?"
+   ],
+   "output": "Your favorite food is rice.",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "memory",
+   "question": [
+    "My pet is an elephant.",
+    "That is a lovely pet!",
+    "What do you know?",
+    "I can chat, tell stories, make short lists and do small sums. I am still learning, so I make mistakes.",
+    "Do you remember my pet?"
+   ],
+   "output": "You have a pet elephant.",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "memory",
+   "question": [
+    "My name is Meera.",
+    "Nice to meet you, Meera!",
+    "Who am I?"
+   ],
+   "output": "You haven't told me what your name is yet.",
+   "tools": [],
+   "finished": true,
+   "correct": false
+  },
+  {
+   "task": "memory",
+   "question": [
+    "I am Meera.",
+    "Nice to meet you, Meera!",
+    "Solve 7 + 20.",
+    "7 + 20 = 27",
+    "Can you remember my name?"
+   ],
+   "output": "Your name is Meera.",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "memory",
+   "question": [
+    "My pet is an elephant.",
+    "That is a lovely pet!",
+    "86+3 = ?",
+    "86 + 3 = 89",
+    "Do you remember my pet?"
+   ],
+   "output": "You have a pet elephant.",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "memory",
+   "question": [
+    "I am Meera.",
+    "Nice to meet you, Meera!",
+    "Who built you?",
+    "My developer built me from scratch and trained me on a laptop.",
+    "Can you remember my name?"
+   ],
+   "output": "Your name is Meera.",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "memory",
+   "question": [
+    "I love to eat rice.",
+    "That sounds tasty!",
+    "Can you see me?",
+    "Sorry, I can't check that yet.",
+    "Do you remember my favorite food?"
+   ],
+   "output": "Your favorite food is rice.",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "memory",
+   "question": [
+    "I love to eat rice.",
+    "That sounds tasty!",
+    "Hey ULTRON",
+    "Hi! What can I do for you?",
+    "Do you remember my favorite food?"
+   ],
+   "output": "Your favorite food is rice.",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "memory",
+   "question": [
+    "I love to eat rice.",
+    "That sounds tasty!",
+    "What do you know?",
+    "I can chat, tell stories, make short lists and do small sums. I am still learning, so I make mistakes.",
+    "Do you remember my favorite food?"
+   ],
+   "output": "Your favorite food is rice.",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "memory",
+   "question": [
+    "My name is Carlos.",
+    "Nice to meet you, Carlos!",
+    "87 - 78 = ?",
+    "87 - 78 = 9",
+    "Can you remember my name?"
+   ],
+   "output": "Your name is Carlos.",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "memory",
+   "question": [
+    "I am Meera.",
+    "Nice to meet you, Meera!",
+    "How much is 8 - 0?",
+    "8 - 0 = 8",
+    "Can you remember my name?"
+   ],
+   "output": "Your name is Meera.",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "story",
+   "question": [
+    "Please write me a story about a puppy."
+   ],
+   "output": "Once upon a time, there was a little boy named Tim. Tim had a toy named Mr. Bear. Mr. Bear was a very good friend. Tim and Mr. Bear liked to play together.\nOne day, Tim and Mr. Bear went to the park. They saw a big, scary dog. The dog was very big and loud. Tim and Mr. Bear were scared. They did not want to play with the dog.\nTim said, \"Mr. Bear, don't be scared. I will not hurt you.\" Mr. Bear said, \"Okay, Tim. I will not hurt you.\" Tim and Mr. Bear played with the dog. They had fun. The dog was not scary anymore. Tim, Mr. Bear, and the dog became good friends. They all played together at the park every day.",
+   "tools": [],
+   "finished": true,
+   "correct": false
+  },
+  {
+   "task": "story",
+   "question": [
+    "Please write me a story about a pumpkin."
+   ],
+   "output": "Once upon a time, there was a little boy named Tim. Tim had a big, red ball. He loved to play with his ball all day. One day, Tim saw a big, red apple on the table. He wanted to eat the apple, but it was too high for him to reach.\nTim had an idea. He would ask his mom for help. He went to his room and found a big, red apple. He picked it up and tried to reach the apple. But the apple was too high for him to reach. He felt sad.\nThen, Tim's mom came into the room. She saw Tim was sad. She asked, \"Why are you sad?\" Tim told her about the apple. His mom said, \"Let's try to get the apple.\" They tried to reach the apple, but it was too high for them. Tim's mom helped them get the apple. They were happy again.",
+   "tools": [],
+   "finished": true,
+   "correct": false
+  },
+  {
+   "task": "story",
+   "question": [
+    "Please write me a story about a spider."
+   ],
+   "output": "Once upon a time, there was a little girl named Lily. She had a big, red ball that she loved to play with. One day, she saw a big, red ball in her yard. Lily was very happy and wanted to play with the ball.\nLily tried to kick the ball, but it was too big. She felt sad. Then, she saw a small, friendly cat. The cat came to Lily and said, \"Let's play together!\" Lily was happy to have a new friend.\nThey played with the big, red ball all day. They had so much fun. Lily learned that even if she was big, she could still have fun with her new friend. The cat was happy too, because Lily was a good friend.",
+   "tools": [],
+   "finished": true,
+   "correct": false
+  },
+  {
+   "task": "story",
+   "question": [
+    "Could you tell a short story about a turtle?"
+   ],
+   "output": "Once upon a time, there was a little boy named Tim. Tim had a big, red ball. He loved to play with his ball all day. One day, Tim saw a new friend. The new friend was a small, blue turtle. The turtle was sad because it could not find its family.\nTim wanted to help the turtle. He thought of a plan. He would throw the ball to the turtle. Tim threw the ball to the turtle. The turtle saw the ball and smiled. Tim threw the ball to the turtle. The turtle was happy and said, \"Thank you, Tim!\"\nTim and the turtle played together. They threw the ball back and forth. They had lots of fun. The turtle was happy to see them play. Tim was happy to have a new friend. They all played together every day. And they lived happily ever after.",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "story",
+   "question": [
+    "Could you tell a short story about a pumpkin?"
+   ],
+   "output": "Once upon a time, there was a little boy named Tim. Tim had a big, red pumpkin. He loved his pumpkin very much. One day, Tim saw a new friend named Sue. Sue was a small, green frog. Tim wanted to be friends with Sue.\nTim said, \"Hi Sue! Do you want to play with me?\" Sue said, \"Yes, let's play!\" They played with the big, red pumpkin. They had lots of fun. But then, something unexpected happened. The big, red pumpkin started to talk!\nThe big, red pumpkin said, \"Thank you for playing with me, Sue. I am a magic pumpkin. I will give you one wish.\" Tim thought for a moment and said, \"I wish for a big, red pumpkin friend to play with.\" Sue smiled and said, \"Your wish is my new friend, the big, red pumpkin friend!\"\nTim and Sue played all day. They had so much fun. They knew that their wish was come true. And they knew they would be best friends forever.",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "story",
+   "question": [
+    "Please write me a story about an owl."
+   ],
+   "output": "Once upon a time, there was a little boy named Tim. Tim had a big, red ball. He loved to play with his ball all day. One day, Tim saw a big, red bird. The bird looked sad. Tim wanted to help the bird.\nTim said, \"I will give you my ball, bird!\" He threw the ball high in the air. The bird flew up, up, up into the sky. Tim was happy to see the bird fly. He said, \"Thank you, bird!\"\nTim played with his ball all day. He threw the ball high in the air. The bird flew up, up, up into the sky. Tim was very happy. He said, \"Thank you, bird, for helping me.\" The bird smiled and said, \"You're welcome, Tim. I'm glad I could help.\"",
+   "tools": [],
+   "finished": true,
+   "correct": false
+  },
+  {
+   "task": "story",
+   "question": [
+    "Could you tell a short story about a bird?"
+   ],
+   "output": "Once upon a time, there was a little boy named Tim. Tim had a toy bird that he loved very much. The bird was very pretty and had a lot of colors. Tim would play with his bird every day.\nOne day, Tim saw a big bird in his yard. The bird was very loud. Tim was scared, but he wanted to be friends with the bird. He thought the bird would like him more. So, he went to the bird and said, \"Hi, bird! Do you want to play with me?\"\nThe bird looked at Tim and said, \"Yes, I want to play with you, Tim!\" So, Tim and the bird played together. They had lots of fun. But then, the bird got very hungry. It saw Tim's toy bird and wanted to eat it.\nTim had an idea. He said, \"Bird, let's eat my toy bird!\" The bird agreed, and they ate the toy bird together. The bird was happy, and Tim felt good. From that day on, Tim and the bird were best friends.",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "story",
+   "question": [
+    "Could you tell a short story about a truck?"
+   ],
+   "output": "Once upon a time, there was a big truck. The truck was very loud. It made a lot of noise. The truck was very loud. It made a lot of noise. The truck was very loud. It made a lot of noise.\nOne day, the truck saw a little bird. The bird was sad. It could not fly. The truck wanted to help the bird. It said, \"I will make you happy. I will make you happy too.\"\nThe truck made a loud noise. The bird flew away. The truck was happy too. It was a good day. The truck was happy too. It was a good day.",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "story",
+   "question": [
+    "Could you tell a short story about a spider?"
+   ],
+   "output": "Once upon a time, there was a little girl named Lily. She had a big, red ball that she loved to play with. One day, she saw a tiny, green spider on the ground. The spider was very pretty and had many colors.\nLily wanted to play with the spider, but she was too small. She tried to reach up high, but she was too small. Then, a friendly cat came to help her. The cat jumped high and caught the spider in its paw. The spider was so happy!\nLily and the cat played with the big, red ball all day. They had so much fun together. When it was time for Lily to go home, she said goodbye to her new friend. The cat meowed happily, and Lily went home with a big smile on her face.",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "story",
+   "question": [
+    "Could you tell a short story about a fox?"
+   ],
+   "output": "Once upon a time, there was a little fox. The fox was very hungry. He wanted to find some food to eat. He looked around and saw a big tree. The fox thought, \"I can find food in the tree.\"\nThe fox went to the tree and saw a big, red apple. He took a bite and said, \"Yum! This is so good!\" The fox was happy. He wanted to eat the apple, but he did not know that the apple was not good for him.\nThe fox went back to the tree and saw a big, green leaf. He thought, \"I can eat the leaf!\" He took a big bite of the leaf. The apple was very yummy. The fox was happy. He ate the apple and said, \"Thank you, tree! You are a good friend.\"",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "story",
+   "question": [
+    "Please write me a story about an elephant."
+   ],
+   "output": "Once upon a time, there was a big, heavy elephant. He lived in a big, heavy tree. The elephant had a friend, a small bird, who was a small bird. They liked to play together.\nOne day, the bird said, \"Let's play a game!\" The elephant said, \"Yes, let's play!\" So, they started to play. The heavy elephant was very fast, but the bird was faster. They were having so much fun.\nAs they played, the heavy elephant saw a big, heavy box. He said, \"Let's open it!\" The bird flew to the box and opened it. Inside the box, there was a big, soft bear! The bear said, \"Hello, I am a magic bear. I can make your friend, the bird!\" The bird was very surprised. The magic bear said, \"I can make your friend, the bird!\" The bird was happy and said, \"Thank you, magic bear!\"\nThe magic bear and the bird played with the magic bear all day. They had so much fun. They were happy to be friends. And they knew that even if they were heavy, they could still have fun together.",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "story",
+   "question": [
+    "Could you tell a short story about a puppy?"
+   ],
+   "output": "Once upon a time, there was a little boy named Tim. Tim had a toy named Mr. Bear. Mr. Bear was a very good friend. Tim and Mr. Bear liked to play together.\nOne day, Tim and Mr. Bear went to the park. They saw a big, scary dog. The dog was very big and loud. Tim and Mr. Bear were scared. They did not want to play with the dog.\nTim said, \"Mr. Bear, don't be scared. I will not hurt you.\" Mr. Bear said, \"Okay, Tim. I will not hurt you.\" Tim and Mr. Bear played with the dog. They had fun. The dog was not scary anymore. Tim, Mr. Bear, and the dog became good friends. They all played together at the park every day.",
+   "tools": [],
+   "finished": true,
+   "correct": false
+  },
+  {
+   "task": "story",
+   "question": [
+    "Please write me a story about a fox."
+   ],
+   "output": "Once upon a time, there was a little fox. The fox was very hungry. He wanted to find some food to eat. He looked around and saw a big tree. The fox thought, \"I will find food to eat!\"\nThe fox went to the tree and saw a big, red apple. The fox was very happy. He took the apple and ate it. But then, something unexpected happened. The apple started to talk! \"Hello, fox,\" said the apple. \"I am a magic apple. I can make you happy.\"\nThe fox was very surprised. He did not know that apple could talk. The magic apple said, \"I can give you a wish. What do you want?\" The fox thought for a moment and said, \"I want to be a magic fox. I want to be a magic fox.\"\nThe magic apple made the fox's wish come true. The fox was very happy. He thanked the magic apple and went back to his home. From that day on, the fox was not hungry anymore. He was a magic fox who could make his wish come true.",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "story",
+   "question": [
+    "Could you tell a short story about an elephant?"
+   ],
+   "output": "Once upon a time, there was a big, heavy elephant. He lived in a big, heavy tree. The elephant had a friend, a small bird, who was a small bird. They liked to play together.\nOne day, the bird said, \"Let's play a game!\" The elephant said, \"Yes, let's play!\" So, they started to play. The heavy elephant was very fast, but the bird was faster. They were having so much fun.\nAs they played, the heavy elephant saw a big, heavy box. He said, \"Let's open it!\" The bird flew to the box and opened it. Inside the box, there was a big, soft bear! The bear said, \"Hello, I am a magic bear! I can make your friend, the bird!\" The bird was very surprised. The magic bear said, \"I can make your friend, the bird!\" The bird was happy and said, \"Thank you, magic bear!\"\nThe magic bear and the bird played with the magic bear all day. They had so much fun. They knew that the bear was a magic bear. And they all lived happily ever after.",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "story",
+   "question": [
+    "Could you tell a short story about an owl?"
+   ],
+   "output": "Once upon a time, there was a little boy named Tim. Tim was a very good boy. He liked to play with his toys and run in the park. One day, Tim saw a big owl in the sky. The owl was very pretty. Tim wanted to be friends with the owl.\nTim went to the owl and said, \"Hi, owl! Do you want to play with me?\" The owl looked at Tim and said, \"Yes, I would love to play with you, Tim!\" So, Tim and the owl played together. They had lots of fun.\nAfter a while, Tim got tired. He wanted to go back to the owl. But the owl said, \"No, Tim! You need to go back to the owl.\" Tim was sad, but he knew the owl was right. He said goodbye to the owl and went back to his home. Tim was happy that he had a new friend, the owl.",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "story",
+   "question": [
+    "Could you tell a short story about a farmer?"
+   ],
+   "output": "Once upon a time, there was a little boy named Tim. Tim had a big, red ball. He loved to play with his ball all day. One day, Tim saw a big, red apple on the table. He wanted to eat it, but he knew he should not eat it. Tim was sad.\nTim's mom saw him looking sad. She said, \"Tim, you should not eat the apple. It is not good for you.\" Tim felt bad for not listening to his mom. He knew he should not eat the apple. Tim's mom said, \"It is good to listen to your mom. It is good to listen to you.\"\nTim listened to his mom. He learned that it is important to listen to his mom. He also learned that it is important to listen to his mom. Tim learned that it is important to listen to his mom and not eat things that are not good for you. He also learned that it is important to listen to his mom and not eat things that are not good for you.",
+   "tools": [],
+   "finished": true,
+   "correct": false
+  },
+  {
+   "task": "story",
+   "question": [
+    "Please write me a story about a farmer."
+   ],
+   "output": "Once upon a time, there was a little boy named Tim. Tim had a big red ball. He loved to play with his ball all day. One day, Tim saw a big, red apple on the table. He wanted to eat the apple, but it was too high for him to reach.\nTim had an idea. He would ask his mom for help. He went to his room and found a long stick. He used the stick to reach the apple. Tim was very happy. He took the apple and ate it. It was sweet and juicy.\nTim played with his ball all day. He threw the ball and ran to his room. He was very happy. When it was time for bed, Tim went to sleep. He dreamed of more fun days with his big red ball.",
+   "tools": [],
+   "finished": true,
+   "correct": false
+  },
+  {
+   "task": "story",
+   "question": [
+    "Please write me a story about a bird."
+   ],
+   "output": "Once upon a time, there was a little boy named Tim. Tim had a toy bird that he loved very much. The bird was very pretty and had a lot of colors. Tim would play with his bird every day.\nOne day, Tim saw a big bird in his yard. The bird was very loud. Tim was scared, but he wanted to be friends with the bird. He thought the bird would like him more. So, he went to the bird and said, \"Hi, bird! Do you want to play with me?\"\nThe bird looked at Tim and said, \"Yes, I want to play with you, Tim!\" So, Tim and the bird played together. They had lots of fun. But then, the bird got very hungry. It saw Tim's bird and wanted to eat him.\nTim had an idea. He said, \"Bird, let's play a game. You can find food and share with the bird.\" The bird agreed, and they played a game. They found food and shared it. The bird was happy, and Tim was happy too. They became best friends and played together every day.",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  },
+  {
+   "task": "story",
+   "question": [
+    "Please write me a story about a turtle."
+   ],
+   "output": "Once upon a time, there was a little boy named Tim. Tim had a toy named Mr. Bear. Mr. Bear was a very good friend. Tim and Mr. Bear liked to play together.\nOne day, Tim and Mr. Bear went to the park. They saw a big tree. Tim said, \"Mr. Bear, let's climb the tree!\" Mr. Bear said, \"Okay, Tim. But be careful.\"\nTim started to climb the tree. He was scared. Mr. Bear said, \"Don't worry, Tim. I will help you.\" Mr. Bear held Mr. Bear's hand. Together, they climbed the tree.\nTim and Mr. Bear climbed down the tree. They were happy to be safe. Tim said, \"Thank you, Mr. Bear, for helping me.\" Mr. Bear smiled and said, \"You're welcome, Tim. I'm glad I could help you.\"\nFrom that day on, Tim and Mr. Bear were best friends. They played together every day. And they always remembered to be careful when climbing trees.",
+   "tools": [],
+   "finished": true,
+   "correct": false
+  },
+  {
+   "task": "story",
+   "question": [
+    "Please write me a story about a truck."
+   ],
+   "output": "Once upon a time, there was a little boy named Tim. Tim had a big red truck. He loved to play with his truck all day. One day, Tim saw a big truck in the park. The truck had a lot of things inside it. Tim wanted to see what was inside the truck.\nTim asked his mom, \"Can I go in the truck?\" His mom said, \"No, Tim. It is too big for the truck. You might get hurt.\" Tim was sad but he did not give up. He wanted to find a way to get inside the truck.\nTim saw a big tree near the park. He thought, \"If I can climb the tree, maybe the truck will be happy.\" So, Tim started to climb the tree. He went up and up. He was so happy! When he got to the top, he saw a big surprise. There was a big party with all his toys! Tim was so happy and played with his truck all day.",
+   "tools": [],
+   "finished": true,
+   "correct": true
+  }
+ ],
+ "total": {
+  "correct": 241,
+  "total": 279,
+  "percent": 86.4
+ },
+ "facts": [
+  {
+   "question": "What is the capital of France?",
+   "output": "The capital of France is Paris.",
+   "correct": true
+  },
+  {
+   "question": "What is the capital of Japan?",
+   "output": "The capital of Japan is the capital of Japan",
+   "correct": false
+  },
+  {
+   "question": "What is the largest planet in the Solar System?",
+   "output": "The largest planet in the Solar System is the Solar System.",
+   "correct": false
+  },
+  {
+   "question": "What is water made of?",
+   "output": "Swimming is a type of water that is used to make water.  It is made of water that is used to make water.  It is also used to make water.  It is also used to make water.  It is also used to make water.  It is also",
+   "correct": false
+  },
+  {
+   "question": "What does the Earth orbit?",
+   "output": "The Earth orbit is orbit around the Sun.",
+   "correct": true
+  },
+  {
+   "question": "Who was the first president of the United States?",
+   "output": "The first president of the United States was the first president of the United States.",
+   "correct": false
+  },
+  {
+   "question": "Who wrote Romeo and Juliet?",
+   "output": "Romeo and Juliet are the most well-known books of the 20th century.",
+   "correct": false
+  },
+  {
+   "question": "When did World War II end?",
+   "output": "World War II was a global conflict that lasted from 1930 to 1930.",
+   "correct": false
+  }
+ ],
+ "facts_score": "2/8",
+ "open": [
+  {
+   "question": "why did Syd Barrett left the Pink Floyd?",
+   "output": "Because of his own personalities and family, it was a great place to live.",
+   "finished": true,
+   "looping": false
+  },
+  {
+   "question": "How many Grammy Awards has Bad Bunny won?",
+   "output": "There are 8 Grammy Awards in 2023.",
+   "finished": true,
+   "looping": false
+  },
+  {
+   "question": "Please classify each of the following animals as mammal, amphibian, or fish: elk, frog, dog, cat, newt, and human.",
+   "output": "All animals are mammals.",
+   "finished": true,
+   "looping": false
+  },
+  {
+   "question": "What is a secured loan?",
+   "output": "A secured loan is a loan that is not a loan. It is a loan that is not a loan. It is a loan that is not a loan. It is a loan that is not a loan. It is a loan that is not a loan. It is a loan that is not a loan. It is a loan that is not a loan.",
+   "finished": true,
+   "looping": true
+  },
+  {
+   "question": "Should I have Kids?",
+   "output": "Kids are very good at their best. Kids are very good at their best. Kids are very good at their best. Kids are very good at their best. Kids are very good at their best. Kids are very good at their best. Kids are very good at their best. Kids are very good at their best. Kids are very good at their best. Kids are very good at their best. Kids are very good at their best. Kids are very good at their best. Kids are very good at their best. Kids are very good at their best. Kids are very good at their best. Kids are very good at their best. Kids are very good at their best. Kids are very good at their best. Kids are very good at their best. Kids are very good at their best. Kids are very good at their best. Kids are very good at their best. Kids",
+   "finished": false,
+   "looping": true
+  },
+  {
+   "question": "Name some reasons it's great to live in Marin County, California.",
+   "output": "Marin County is a state in California. It is a state in California. It is a state in California.",
+   "finished": true,
+   "looping": true
+  },
+  {
+   "question": "Think up some openings for beginners to the game of Chess",
+   "output": "Here are some openings for beginners to the game of Chess:\n\n1. The Chess: Chess is a game of Chess that is played on the back of the board. The Chess is played on the back of the board, while the Chess is played on the back of the board. The Chess is played on the back of the board, while the Chess is played on the back of the board. The Chess is played on the back of the board, while the Chess is played on the back of the board. The Chess is played on the back of the board, while the Chess is played on the back of the board. The Chess is played on the back of the board, while the Chess is played on the back of the board.",
+   "finished": true,
+   "looping": true
+  },
+  {
+   "question": "Tell whether these are countries, cities, continents or neither: Australia, Mexico, Mexico city, Antartica, Singapore, India, Gulf, Beijing, Jakarta, Luxembourg, Vatican City",
+   "output": "The countries are: Australia, Mexico, India, India, India, India, India, India, India, India, India, India, India, India, India, India, India, India, India, India, India, India, India, India, India, India, India, India, India, India, India, India, India, India, India, India, India, India, India, India, India, India, India, India, India, India, India, India, India, India, India, India, India, India, India, India, India, India, India, India, India, India, India, India, India, India, India, India, India, India, India, India, India, India, India, India, India, India, India, India, India, India, India, India, India, India, India, India, India, India, India, India, India, India, India, India, India, India,",
+   "finished": false,
+   "looping": true
+  },
+  {
+   "question": "What is the best way to invest my money?",
+   "output": "The best way to invest your money is to find a way to invest your money.  You can find a way to invest your money by buying a new one.  You can find a way to invest your money by buying a new one.  You can find a way to invest your money by buying a new one.  You can find a way to invest your money by buying a new one.  You can find a way to invest your money by buying a new one.  You can find a way to invest your money by buying a new one.  You can find a way to invest your money by buying a new one.  You can find a way to invest your money by buying a new one.  You can find a way to invest your money by buying a new one.  You can find a way to invest your money by buying a new one.  You can find a way to invest your money by buying",
+   "finished": false,
+   "looping": true
+  },
+  {
+   "question": "Why is nitrogen gas used during the packaging of potato chips?",
+   "output": "The process of shaking the potato chips is very important to the body. The body is typically used to remove the potato chips from the body. The body is typically used to remove the potato chips from the body. The body is also used to remove the potato chips from the body.",
+   "finished": true,
+   "looping": true
+  },
+  {
+   "question": "What is Brdinje",
+   "output": "Brdinje is a type of brand name for a variety of different types of brand names. It is a type of brand name for a variety of different types of brand names. It is a type of brand name for a variety of different types of brand names. It is a type of brand name for a variety of different types of brand names. It is a type of brand name for a variety of different types of brand names. It is a type of brand name for a variety of different types of brand names. It is a type of brand name for a variety of different types of brand names. It is a type of brand name for a variety of different types of brand names.",
+   "finished": true,
+   "looping": true
+  },
+  {
+   "question": "Where to visit in Brazil?",
+   "output": "C Brazil is a beautiful country in Brazil. It has a beautiful country with many beautiful flowers. The country has a beautiful country with many beautiful flowers. The country has a beautiful country with many beautiful flowers.",
+   "finished": true,
+   "looping": true
+  },
+  {
+   "question": "Tell me wether these are cities, or states? IL, chicago, Texas, Fremont, Washington, Washington DC, san jose, bay area",
+   "output": "Distribut, Washington, Washington DC, Washington DC, Washington DC, Washington DC, san jos, bay area, Washington DC, san jos, bay area, Washington DC, Washington DC, Washington DC, Washington DC, Washington DC, Washington DC, Washington DC, Washington DC, Washington DC, Washington DC, Washington DC, Washington DC, Washington DC, Washington DC, Washington DC, Washington DC, Washington DC, Washington DC, Washington DC, Washington DC, Washington DC, Washington DC, Washington DC, Washington DC, Washington DC, Washington DC, Washington DC, Washington DC, Washington DC, Washington DC, Washington DC, Washington DC, Washington DC, Washington DC, Washington DC, Washington DC, Washington DC, Washington DC, Washington DC",
+   "finished": false,
+   "looping": true
+  },
+  {
+   "question": "What is knitting?",
+   "output": "Left knitting is a type of knitting that is used to create a knitting that is used to create a knitting.  It is used to create a knitting that is used to create a knitting that is used to create a knitting that is used to create a knitting that is used to create a knitting that is used to create a knitting that is used to create a knitting that is used to create a knitting that is used to create a knitting that is used to create a knitting that is used to create a knitting that is used to create a knitting that is used to create a knitting that is used to create a knitting that is used to create a knitting that is used to create a knitting that is used to create a knitting that is used to create a knitting that is used to create a knitting that is used to create a knitting that is used to create a knitting that is used",
+   "finished": false,
+   "looping": true
+  },
+  {
+   "question": "What is System Thinking",
+   "output": "System Thinking is a general-purpose programming language that is used to help with a variety of problems. It is a programming language that is used to help with a variety of problems, including:\n\n1. Python: Python is a programming language that is used to help with a variety of problems, including:\n\n    Python: Python is a programming language that is used to help with a variety of problems, including:\n\n    Python: Python is a programming language that is used to help with a variety of problems, including:\n\n    Python: Python is a programming language that is used to help with a variety of problems, including:\n\n    Python: Python is a programming language that is used to help with a variety of problems, including:\n\n    Python: Python is a programming language that is used to help with",
+   "finished": false,
+   "looping": true
+  },
+  {
+   "question": "Identify which instrument is string or woodwind: Domra, Xaphoon",
+   "output": "Xaphoon is string, Domra is woodwind.",
+   "finished": true,
+   "looping": false
+  },
+  {
+   "question": "Give me a list of some of the most popular song from 70s Japanese Pop singer, Mariya Takeuchi",
+   "output": "Here are some of the most popular songs from 70s Japanese Pop singer, Mariya Takeuchi, and Mariya Takeuchi:\n\n- 1: The Beatles\n- 1: The Beatles\n- 1: The Beatles\n- 1: The Beatles\n- 1: The Beatles\n- 1: The Beatles\n- 1: The Beatles\n- 1: The Beatles\n- 1: The Beatles\n- 1: The Beatles\n- 1: The Beatles\n- 1: The Beatles\n- 1: The Beatles\n- 1: The Beatles\n- 1: The Beatles\n- 1: The Beatles\n- 1: The Beatles\n- 1: The Beatles\n-",
+   "finished": false,
+   "looping": true
+  },
+  {
+   "question": "Solve the following equation: y = 7x + 2 where x = 2",
+   "output": "x = 7x + 2",
+   "finished": true,
+   "looping": false
+  },
+  {
+   "question": "What is the fastest way to travel between the United States and Croatia?",
+   "output": "The fastest way to travel between the United States and Croatia is to travel between the United States and Croatia. The fastest way to travel between the United States and Croatia is to travel between the United States and Croatia. The fastest way to travel between the United States and Croatia is to travel between the United States and Croatia.",
+   "finished": true,
+   "looping": true
+  },
+  {
+   "question": "Why do people like biking?",
+   "output": "People like biking because it is fun to play with you. It is fun to watch and learn from your friends. It is fun to watch and learn from them. It is fun to watch and learn from them. It is fun to watch and learn from them. It is fun to watch and learn from them.",
+   "finished": true,
+   "looping": true
+  },
+  {
+   "question": "How do you plan a trip?",
+   "output": "A trip is a great way to get to the airport.  You can get to the airport by car or by car or by car or by car or by car or by car or by car or by car or by car or by car or by car or by car or by car or by car or by car or by car or by car or by car or by car or by car or by car or by car or by car or by car or by car or by car or by car or by car or by car or by car or by car or by car or by car or by car or by car or by car or by car or by car or by car or by car or by car or by car or by car or by car or by car or by car or by car or by car or by car or by car or by car or by car or by car or by car or by car or by car or by car or by car or by car or by car",
+   "finished": false,
+   "looping": true
+  },
+  {
+   "question": "Are iodized salt and kosher salt the same?",
+   "output": "No, iodized salt is not made from salt.",
+   "finished": true,
+   "looping": false
+  },
+  {
+   "question": "Why do humans like dogs?",
+   "output": "Cats are very popular in the United States. They are also popular in the United States. They are also popular in the United States.",
+   "finished": true,
+   "looping": true
+  },
+  {
+   "question": "Classify the numbers based on their divisibility by 5 or 3\n15, 55, 33, 50, 99",
+   "output": "55, 55, 50, 99",
+   "finished": true,
+   "looping": false
+  },
+  {
+   "question": "2021 Nobel Prize was awarded to which all Journalists",
+   "output": "The following are the most popular and most widely accepted: 2021 Nobel Prize, 1993 Nobel Prize, 1993 Nobel Prize, 1993 Nobel Prize, 1993 Nobel Prize, 1993 Nobel Prize, 1993 Nobel Prize, 1993 Nobel Prize, 1993 Nobel Prize, 1993 Nobel Prize, 1993 Nobel Prize, 1993 Nobel Prize, 1993 Nobel Prize, 1993 Nobel Prize, 1993 Nobel Prize, 1993 Nobel Prize, 1993 Nobel Prize, 1993 Nobel Prize, 1993 Nobel Prize, 1993 Nobel Prize, 1993 Nobel Prize,",
+   "finished": false,
+   "looping": true
+  },
+  {
+   "question": "Which characters belong to DC or Marvel Universe? Lex Luthor, Doctor Doom",
+   "output": "Lex Luthor is DC, Luthor is Marvel",
+   "finished": true,
+   "looping": false
+  },
+  {
+   "question": "What are some of the benefits of learning flute as a child",
+   "output": "There are many benefits of learning flute as a child.  Some of the most popular ones include:\n\n1. Try to learn a new language: Try to learn a new language, such as English or English or English or English or English or English or English or English or English or English or English or English or English or English or English or English or English or English or English or English or English or English or English or English or English or English or English or English or English or English or English or English or English or English or English or English or English or English or English or English or English or English or English or English or English or English or English or English or English or English or English or English or English or English or English or English or English or English or English or English or English or English or English or English or English or English or English or English or English or English or English or English or English or English or English or English or English or English or English or English or",
+   "finished": false,
+   "looping": true
+  },
+  {
+   "question": "Why is the immigration system broken?",
+   "output": "The immigration system has been broken down into 2000 years. The immigration system has been broken down into 2000 years. The immigration system has been broken down into 2000 years. The immigration system has been broken down into 2000 years. The immigration system has been broken down into 2000 years. The immigration system has been broken down into 2000 years. The immigration system has been broken down into 2000 years. The immigration system has been broken down into 2000 years. The immigration system has been broken down into 2000 years. The immigration system has been broken down into 2000 years. The immigration system has been broken down into 2000 years. The immigration system has been broken down into 2000 years. The immigration system has been broken down",
+   "finished": false,
+   "looping": true
+  },
+  {
+   "question": "Tell me whether these are a solid, liquid, or gas",
+   "output": "The liquid is a solid, liquid, or gas. The liquid is a solid, liquid, or gas. The liquid is a solid, liquid, or gas. The liquid is a solid, liquid, or gas. The liquid is a solid, liquid, or gas. The liquid is a solid, liquid, or gas. The liquid is a solid, liquid, or gas. The liquid is a solid, liquid, or gas. The liquid is a solid, liquid, or gas. The liquid is a solid, liquid, or gas. The liquid is a solid, liquid, or gas. The liquid is a solid, liquid, or gas. The liquid is a solid, liquid, or gas. The liquid is a solid, liquid, or gas. The liquid is a solid, liquid, or gas. The liquid is a solid, liquid, or gas. The liquid is a solid, liquid, or gas. The liquid is a solid, liquid, or gas. The liquid",
+   "finished": false,
+   "looping": true
+  },
+  {
+   "question": "What is the stock market?",
+   "output": "The stock market is a stock market that is typically used in the market.  It is a stock market that is typically used in the market.  It is also known as stock market.  It is also known as stock market market.  It is also known as stock market market market market.  It is also known as stock market market market market market market market market market market market market market market market market market market market market market market market market market market market market market market market market market market market market market market market market market market market market market market market market market market market market market market market market market market market market market market market market market market market market market market market market market market market market market market market market market market market market market market market market market market market market market market market market market market market market market market market market market market market market market market market market market market market market market market market market market market market market market market",
+   "finished": false,
+   "looping": true
+  },
+  {
+   "question": "Classify each of the following as a state or a city: Florida, Texas, Alaska, Houston, Charlotte, Charleston, Savannah, Kansas, San Diego",
+   "output": "Florida: Texas, Alaska, Houston, Charleston, Savannah, Charleston, Savannah, Savannah, Charleston, Savannah, Savannah, Savannah, Savannah, Savannah, Savannah, Savannah, Savannah, Savannah, Savannah, Savannah, Savannah, Savannah, Savannah, Savannah, Savannah, Savannah, Savannah, Savannah, Savannah, Savannah, Savannah, Savannah, Savannah, Savannah, Savannah, Sav",
+   "finished": false,
+   "looping": true
+  },
+  {
+   "question": "Are cats or dogs better?",
+   "output": "No, cats are better than dogs.",
+   "finished": true,
+   "looping": false
+  },
+  {
+   "question": "Why does Nadal play tennis left-handed?\n\nAt age 8, Nadal won an under-12 regional tennis championship at a time when he was also a promising football player. This made Toni Nadal intensify training, and it was at that time that his uncle encouraged Nadal to play left-handed for a natural advantage on the tennis court, after studying Nadal's then two-handed forehand stroke.",
+   "output": "Nadal played tennis at a time when he was playing tennis.",
+   "finished": true,
+   "looping": false
+  },
+  {
+   "question": "Who are some famous Greek philosophers?",
+   "output": "Some famous Greek philosophers have been known as the \"The Dark Knight\" by the 19th century, including the famous \"The Dark Knight\" by the 19th century, the \"The Dark Knight\" by the 19th century, the \"The Dark Knight\" by the 19th century, the \"The Dark Knight\" by the 19th century, the \"The Dark Knight\" by the 19th century, the \"The Dark Knight\" by the 19th century, the \"The Dark Knight\" by the 19th century, the \"The Dark Knight\" by the 19th century, the \"The Dark Knight\" by the 19th century, the \"The Dark Knight\" by the 19th century, the \"The Dark Knight\" by the 19",
+   "finished": false,
+   "looping": true
+  },
+  {
+   "question": "what bicycle should I buy?",
+   "output": "You should buy a bicycle that is not too much money or you can purchase it.",
+   "finished": true,
+   "looping": false
+  },
+  {
+   "question": "What are some ways to avoid social engineering attacks?",
+   "output": "There are many ways to avoid social engineering attacks. Here are some ways you can avoid social engineering attacks:\n\n1. Try to avoid social engineering attacks. Try to avoid social engineering attacks. Try to avoid social engineering attacks by using a combination of different techniques and techniques. Try to avoid social engineering attacks by using a combination of different techniques and techniques.\n\n2. Try to avoid social engineering attacks. Try to avoid social engineering attacks by using a combination of different techniques and techniques. Try to avoid social engineering attacks by using a combination of different techniques and techniques.\n\n3. Try to avoid social engineering attacks by using a combination of different techniques and techniques. Try to avoid social engineering attacks by using a combination of different techniques and techniques and techniques.\n\n4. Try to avoid social engineering attacks by using a combination of different techniques and techniques. Try to avoid social engineering attacks by using a combination of different techniques and techniques and techniques.\n\n5. Try to avoid social",
+   "finished": false,
+   "looping": true
+  },
+  {
+   "question": "What is the largest land animal in the world?",
+   "output": "The largest land animal in the world is the Baha\nThe largest land animal in the world is the Baha\nThe largest land animal in the world is the Baha\nThe largest land animal in the world is the Baha\nThe largest land animal in the world is the Baha\nThe largest land animal in the world is the Baha\nThe largest land animal in the world is the Baha\nThe largest land animal in the world is the Baha\nThe largest land animal in the world is the Baha\nThe largest land animal in the world is the Baha\nThe largest land animal in the world is the Baha\nThe largest land animal in the world is the Baha\nThe largest land animal in the world is the Baha\nThe largest land animal in the world is the Baha\nThe largest land animal in the world is the Baha\nThe largest land animal in",
+   "finished": false,
+   "looping": true
+  },
+  {
+   "question": "What does BATNA stand for?",
+   "output": "BATNA stands for the United States and the United States. It is a popular and popular standalone standalone standalone.",
+   "finished": true,
+   "looping": false
+  },
+  {
+   "question": "When did Delaware join the United States?",
+   "output": "The United States was founded in 1830.",
+   "finished": true,
+   "looping": false
+  },
+  {
+   "question": "Classify each of the following as a ridesharing or food delivery company: Doordash, Lyft, Wolt, Deliveroo, Bolt, Didi, Rappi",
+   "output": "Doordash: Didi, Lyft,Zucker, Didi, Rappi, Rappi, Rappi, Rappi, Rappi, Rappi, Rappi, Rappi, Rappi, Rappi, Rappi, Rappi, Rappi, Rappi, Rappi, Rappi, Rappi, Rappi, Rappi, Rappi, Rappi, Rappi, Rappi, Rappi, Rappi, Rappi, Rappi, Rappi, Rappi, Rappi, Rappi, Rappi, Rappi, Rappi, Rappi, Rappi, Rappi, Rappi, Rappi, Rappi, Rappi, Rappi, Rappi, Rappi, Rappi, R",
+   "finished": false,
+   "looping": true
+  }
+ ],
+ "open_summary": {
+  "questions": 40,
+  "finished": 22,
+  "looping": 27
+ }
+}

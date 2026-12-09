@@ -1,0 +1,1445 @@
+[
+{
+"task": "capital",
+"messages": [
+{
+"role": "user",
+"content": "What is the capital of China?"
+}
+],
+"expect": {
+"any": [
+"Beijing"
+]
+}
+},
+{
+"task": "capital",
+"messages": [
+{
+"role": "user",
+"content": "Which city is the capital of Mexico?"
+}
+],
+"expect": {
+"any": [
+"Mexico City"
+]
+}
+},
+{
+"task": "capital",
+"messages": [
+{
+"role": "user",
+"content": "Tell me the capital of Turkey."
+}
+],
+"expect": {
+"any": [
+"Ankara"
+]
+}
+},
+{
+"task": "capital",
+"messages": [
+{
+"role": "user",
+"content": "What's Poland's capital?"
+}
+],
+"expect": {
+"any": [
+"Warsaw"
+]
+}
+},
+{
+"task": "capital",
+"messages": [
+{
+"role": "user",
+"content": "capital of ireland"
+}
+],
+"expect": {
+"any": [
+"Dublin"
+]
+}
+},
+{
+"task": "capital",
+"messages": [
+{
+"role": "user",
+"content": "Which city is Austria's capital?"
+}
+],
+"expect": {
+"any": [
+"Vienna"
+]
+}
+},
+{
+"task": "capital",
+"messages": [
+{
+"role": "user",
+"content": "Do you know the capital of Indonesia?"
+}
+],
+"expect": {
+"any": [
+"Jakarta"
+]
+}
+},
+{
+"task": "capital",
+"messages": [
+{
+"role": "user",
+"content": "What is the capital city of Nigeria?"
+}
+],
+"expect": {
+"any": [
+"Abuja"
+]
+}
+},
+{
+"task": "capital",
+"messages": [
+{
+"role": "user",
+"content": "Name the capital of Chile."
+}
+],
+"expect": {
+"any": [
+"Santiago"
+]
+}
+},
+{
+"task": "capital",
+"messages": [
+{
+"role": "user",
+"content": "What city is the capital of Pakistan?"
+}
+],
+"expect": {
+"any": [
+"Islamabad"
+]
+}
+},
+{
+"task": "capital",
+"messages": [
+{
+"role": "user",
+"content": "What is the capital of Vietnam?"
+}
+],
+"expect": {
+"any": [
+"Hanoi"
+]
+}
+},
+{
+"task": "capital",
+"messages": [
+{
+"role": "user",
+"content": "Which city is the capital of Colombia?"
+}
+],
+"expect": {
+"any": [
+"Bogotá",
+"Bogota"
+]
+}
+},
+{
+"task": "capital",
+"messages": [
+{
+"role": "user",
+"content": "capital of finland?"
+}
+],
+"expect": {
+"any": [
+"Helsinki"
+]
+}
+},
+{
+"task": "capital",
+"messages": [
+{
+"role": "user",
+"content": "What is Hungary's capital city?"
+}
+],
+"expect": {
+"any": [
+"Budapest"
+]
+}
+},
+{
+"task": "capital",
+"messages": [
+{
+"role": "user",
+"content": "Tell me the capital of Iran"
+}
+],
+"expect": {
+"any": [
+"Tehran"
+]
+}
+},
+{
+"task": "capital",
+"messages": [
+{
+"role": "user",
+"content": "What's the capital of Cuba?"
+}
+],
+"expect": {
+"any": [
+"Havana"
+]
+}
+},
+{
+"task": "capital",
+"messages": [
+{
+"role": "user",
+"content": "Which city is the capital of Denmark?"
+}
+],
+"expect": {
+"any": [
+"Copenhagen"
+]
+}
+},
+{
+"task": "capital",
+"messages": [
+{
+"role": "user",
+"content": "What is the capital of the Philippines?"
+}
+],
+"expect": {
+"any": [
+"Manila"
+]
+}
+},
+{
+"task": "capital",
+"messages": [
+{
+"role": "user",
+"content": "Name Bangladesh's capital."
+}
+],
+"expect": {
+"any": [
+"Dhaka"
+]
+}
+},
+{
+"task": "capital",
+"messages": [
+{
+"role": "user",
+"content": "What is the capital of Ukraine?"
+}
+],
+"expect": {
+"any": [
+"Kyiv",
+"Kiev"
+]
+}
+},
+{
+"task": "space and science",
+"messages": [
+{
+"role": "user",
+"content": "Which planet is farthest from the Sun?"
+}
+],
+"expect": {
+"any": [
+"Neptune"
+]
+}
+},
+{
+"task": "space and science",
+"messages": [
+{
+"role": "user",
+"content": "What is the smallest planet in the Solar System?"
+}
+],
+"expect": {
+"any": [
+"Mercury"
+]
+}
+},
+{
+"task": "space and science",
+"messages": [
+{
+"role": "user",
+"content": "What is the chemical symbol for iron?"
+}
+],
+"expect": {
+"any": [
+"Fe"
+]
+}
+},
+{
+"task": "space and science",
+"messages": [
+{
+"role": "user",
+"content": "What gas do humans breathe out?"
+}
+],
+"expect": {
+"any": [
+"carbon dioxide"
+]
+}
+},
+{
+"task": "space and science",
+"messages": [
+{
+"role": "user",
+"content": "What is the boiling point of water in Fahrenheit?"
+}
+],
+"expect": {
+"any": [
+"212"
+]
+}
+},
+{
+"task": "space and science",
+"messages": [
+{
+"role": "user",
+"content": "Which organ do we use to breathe?"
+}
+],
+"expect": {
+"any": [
+"lung"
+]
+}
+},
+{
+"task": "space and science",
+"messages": [
+{
+"role": "user",
+"content": "How many bones are in the adult human body?"
+}
+],
+"expect": {
+"any": [
+"206"
+]
+}
+},
+{
+"task": "space and science",
+"messages": [
+{
+"role": "user",
+"content": "What is the chemical symbol for sodium?"
+}
+],
+"expect": {
+"any": [
+"Na"
+]
+}
+},
+{
+"task": "space and science",
+"messages": [
+{
+"role": "user",
+"content": "What part of the plant takes in water from the soil?"
+}
+],
+"expect": {
+"any": [
+"root"
+]
+}
+},
+{
+"task": "space and science",
+"messages": [
+{
+"role": "user",
+"content": "What is the largest organ of the human body?"
+}
+],
+"expect": {
+"any": [
+"skin"
+]
+}
+},
+{
+"task": "space and science",
+"messages": [
+{
+"role": "user",
+"content": "What kind of animal is a frog?"
+}
+],
+"expect": {
+"any": [
+"amphibian"
+]
+}
+},
+{
+"task": "space and science",
+"messages": [
+{
+"role": "user",
+"content": "Which planet is the hottest?"
+}
+],
+"expect": {
+"any": [
+"Venus"
+]
+}
+},
+{
+"task": "space and science",
+"messages": [
+{
+"role": "user",
+"content": "What is the speed of light, roughly, in kilometres per second?"
+}
+],
+"expect": {
+"any": [
+"300,000",
+"300000",
+"299"
+]
+}
+},
+{
+"task": "space and science",
+"messages": [
+{
+"role": "user",
+"content": "What does DNA stand for?"
+}
+],
+"expect": {
+"any": [
+"deoxyribonucleic"
+]
+}
+},
+{
+"task": "space and science",
+"messages": [
+{
+"role": "user",
+"content": "What is the study of earthquakes called?"
+}
+],
+"expect": {
+"any": [
+"seismology"
+]
+}
+},
+{
+"task": "space and science",
+"messages": [
+{
+"role": "user",
+"content": "Which blood cells fight infection?"
+}
+],
+"expect": {
+"any": [
+"white"
+]
+}
+},
+{
+"task": "space and science",
+"messages": [
+{
+"role": "user",
+"content": "What metal is liquid at room temperature?"
+}
+],
+"expect": {
+"any": [
+"mercury"
+]
+}
+},
+{
+"task": "space and science",
+"messages": [
+{
+"role": "user",
+"content": "What is the closest planet to Earth?"
+}
+],
+"expect": {
+"any": [
+"Venus",
+"Mercury"
+]
+}
+},
+{
+"task": "space and science",
+"messages": [
+{
+"role": "user",
+"content": "What is a light-year a measure of?"
+}
+],
+"expect": {
+"any": [
+"distance"
+]
+}
+},
+{
+"task": "space and science",
+"messages": [
+{
+"role": "user",
+"content": "What gas makes up most of the air?"
+}
+],
+"expect": {
+"any": [
+"nitrogen"
+]
+}
+},
+{
+"task": "people",
+"messages": [
+{
+"role": "user",
+"content": "Who wrote Hamlet?"
+}
+],
+"expect": {
+"any": [
+"Shakespeare"
+]
+}
+},
+{
+"task": "people",
+"messages": [
+{
+"role": "user",
+"content": "Who painted the ceiling of the Sistine Chapel?"
+}
+],
+"expect": {
+"any": [
+"Michelangelo"
+]
+}
+},
+{
+"task": "people",
+"messages": [
+{
+"role": "user",
+"content": "Who invented the light bulb?"
+}
+],
+"expect": {
+"any": [
+"Edison",
+"Swan"
+]
+}
+},
+{
+"task": "people",
+"messages": [
+{
+"role": "user",
+"content": "Who was the first man in space?"
+}
+],
+"expect": {
+"any": [
+"Gagarin"
+]
+}
+},
+{
+"task": "people",
+"messages": [
+{
+"role": "user",
+"content": "Who wrote War and Peace?"
+}
+],
+"expect": {
+"any": [
+"Tolstoy"
+]
+}
+},
+{
+"task": "people",
+"messages": [
+{
+"role": "user",
+"content": "Who discovered gravity when an apple fell?"
+}
+],
+"expect": {
+"any": [
+"Newton"
+]
+}
+},
+{
+"task": "people",
+"messages": [
+{
+"role": "user",
+"content": "Who was Abraham Lincoln?"
+}
+],
+"expect": {
+"any": [
+"president",
+"United States"
+]
+}
+},
+{
+"task": "people",
+"messages": [
+{
+"role": "user",
+"content": "Who wrote The Adventures of Tom Sawyer?"
+}
+],
+"expect": {
+"any": [
+"Twain"
+]
+}
+},
+{
+"task": "people",
+"messages": [
+{
+"role": "user",
+"content": "Who founded Apple with Steve Wozniak?"
+}
+],
+"expect": {
+"any": [
+"Jobs"
+]
+}
+},
+{
+"task": "people",
+"messages": [
+{
+"role": "user",
+"content": "Who was Napoleon?"
+}
+],
+"expect": {
+"any": [
+"France",
+"French",
+"emperor"
+]
+}
+},
+{
+"task": "people",
+"messages": [
+{
+"role": "user",
+"content": "Who invented the World Wide Web?"
+}
+],
+"expect": {
+"any": [
+"Berners-Lee",
+"Berners"
+]
+}
+},
+{
+"task": "people",
+"messages": [
+{
+"role": "user",
+"content": "Who composed The Magic Flute?"
+}
+],
+"expect": {
+"any": [
+"Mozart"
+]
+}
+},
+{
+"task": "people",
+"messages": [
+{
+"role": "user",
+"content": "Who was Galileo Galilei?"
+}
+],
+"expect": {
+"any": [
+"astronomer",
+"physicist",
+"scientist",
+"Italian"
+]
+}
+},
+{
+"task": "people",
+"messages": [
+{
+"role": "user",
+"content": "Who painted Guernica?"
+}
+],
+"expect": {
+"any": [
+"Picasso"
+]
+}
+},
+{
+"task": "people",
+"messages": [
+{
+"role": "user",
+"content": "Who wrote Oliver Twist?"
+}
+],
+"expect": {
+"any": [
+"Dickens"
+]
+}
+},
+{
+"task": "people",
+"messages": [
+{
+"role": "user",
+"content": "Who was Martin Luther King Jr.?"
+}
+],
+"expect": {
+"any": [
+"civil rights",
+"minister",
+"activist"
+]
+}
+},
+{
+"task": "people",
+"messages": [
+{
+"role": "user",
+"content": "Who was the first woman to win a Nobel Prize?"
+}
+],
+"expect": {
+"any": [
+"Curie"
+]
+}
+},
+{
+"task": "people",
+"messages": [
+{
+"role": "user",
+"content": "Who wrote The Divine Comedy?"
+}
+],
+"expect": {
+"any": [
+"Dante"
+]
+}
+},
+{
+"task": "people",
+"messages": [
+{
+"role": "user",
+"content": "Who was Queen Victoria?"
+}
+],
+"expect": {
+"any": [
+"United Kingdom",
+"queen",
+"Britain",
+"British"
+]
+}
+},
+{
+"task": "people",
+"messages": [
+{
+"role": "user",
+"content": "Who wrote Don Quixote?"
+}
+],
+"expect": {
+"any": [
+"Cervantes"
+]
+}
+},
+{
+"task": "places",
+"messages": [
+{
+"role": "user",
+"content": "What is the largest ocean between Africa and Australia?"
+}
+],
+"expect": {
+"any": [
+"Indian"
+]
+}
+},
+{
+"task": "places",
+"messages": [
+{
+"role": "user",
+"content": "Which country has the city of Barcelona?"
+}
+],
+"expect": {
+"any": [
+"Spain"
+]
+}
+},
+{
+"task": "places",
+"messages": [
+{
+"role": "user",
+"content": "What is the highest waterfall in the world?"
+}
+],
+"expect": {
+"any": [
+"Angel"
+]
+}
+},
+{
+"task": "places",
+"messages": [
+{
+"role": "user",
+"content": "On which continent is Kenya?"
+}
+],
+"expect": {
+"any": [
+"Africa"
+]
+}
+},
+{
+"task": "places",
+"messages": [
+{
+"role": "user",
+"content": "What is the largest lake in Africa?"
+}
+],
+"expect": {
+"any": [
+"Victoria"
+]
+}
+},
+{
+"task": "places",
+"messages": [
+{
+"role": "user",
+"content": "Which country is Mount Fuji in?"
+}
+],
+"expect": {
+"any": [
+"Japan"
+]
+}
+},
+{
+"task": "places",
+"messages": [
+{
+"role": "user",
+"content": "What is the longest river in Europe?"
+}
+],
+"expect": {
+"any": [
+"Volga"
+]
+}
+},
+{
+"task": "places",
+"messages": [
+{
+"role": "user",
+"content": "Where is the Colosseum?"
+}
+],
+"expect": {
+"any": [
+"Rome",
+"Italy"
+]
+}
+},
+{
+"task": "places",
+"messages": [
+{
+"role": "user",
+"content": "Which country is Machu Picchu in?"
+}
+],
+"expect": {
+"any": [
+"Peru"
+]
+}
+},
+{
+"task": "places",
+"messages": [
+{
+"role": "user",
+"content": "What is the largest island in the world?"
+}
+],
+"expect": {
+"any": [
+"Greenland"
+]
+}
+},
+{
+"task": "places",
+"messages": [
+{
+"role": "user",
+"content": "Which sea is the saltiest place where you can float easily?"
+}
+],
+"expect": {
+"any": [
+"Dead Sea",
+"Dead"
+]
+}
+},
+{
+"task": "places",
+"messages": [
+{
+"role": "user",
+"content": "Where is the Statue of Liberty?"
+}
+],
+"expect": {
+"any": [
+"New York"
+]
+}
+},
+{
+"task": "places",
+"messages": [
+{
+"role": "user",
+"content": "What is the largest country in South America?"
+}
+],
+"expect": {
+"any": [
+"Brazil"
+]
+}
+},
+{
+"task": "places",
+"messages": [
+{
+"role": "user",
+"content": "Which mountains separate Europe and Asia?"
+}
+],
+"expect": {
+"any": [
+"Ural"
+]
+}
+},
+{
+"task": "places",
+"messages": [
+{
+"role": "user",
+"content": "Which continent is Argentina in?"
+}
+],
+"expect": {
+"any": [
+"South America"
+]
+}
+},
+{
+"task": "history",
+"messages": [
+{
+"role": "user",
+"content": "When did the French Revolution begin?"
+}
+],
+"expect": {
+"any": [
+"1789"
+]
+}
+},
+{
+"task": "history",
+"messages": [
+{
+"role": "user",
+"content": "When did the Soviet Union break up?"
+}
+],
+"expect": {
+"any": [
+"1991"
+]
+}
+},
+{
+"task": "history",
+"messages": [
+{
+"role": "user",
+"content": "In which year did the American Civil War end?"
+}
+],
+"expect": {
+"any": [
+"1865"
+]
+}
+},
+{
+"task": "history",
+"messages": [
+{
+"role": "user",
+"content": "When was the printing press invented by Gutenberg?"
+}
+],
+"expect": {
+"any": [
+"1440",
+"1450"
+]
+}
+},
+{
+"task": "history",
+"messages": [
+{
+"role": "user",
+"content": "What year did the Second World War begin?"
+}
+],
+"expect": {
+"any": [
+"1939"
+]
+}
+},
+{
+"task": "history",
+"messages": [
+{
+"role": "user",
+"content": "When did Queen Elizabeth II become queen?"
+}
+],
+"expect": {
+"any": [
+"1952"
+]
+}
+},
+{
+"task": "history",
+"messages": [
+{
+"role": "user",
+"content": "What was the Renaissance?"
+}
+],
+"expect": {
+"any": [
+"art",
+"culture",
+"Europe",
+"rebirth"
+]
+}
+},
+{
+"task": "history",
+"messages": [
+{
+"role": "user",
+"content": "When was the United Nations founded?"
+}
+],
+"expect": {
+"any": [
+"1945"
+]
+}
+},
+{
+"task": "history",
+"messages": [
+{
+"role": "user",
+"content": "What was the Industrial Revolution?"
+}
+],
+"expect": {
+"any": [
+"machine",
+"factories",
+"industry",
+"manufactur"
+]
+}
+},
+{
+"task": "history",
+"messages": [
+{
+"role": "user",
+"content": "When did the first airplane flight by the Wright brothers happen?"
+}
+],
+"expect": {
+"any": [
+"1903"
+]
+}
+},
+{
+"task": "things",
+"messages": [
+{
+"role": "user",
+"content": "What is a hurricane?"
+}
+],
+"expect": {
+"any": [
+"storm",
+"wind",
+"cyclone"
+]
+}
+},
+{
+"task": "things",
+"messages": [
+{
+"role": "user",
+"content": "What is gravity?"
+}
+],
+"expect": {
+"any": [
+"force",
+"attract",
+"mass"
+]
+}
+},
+{
+"task": "things",
+"messages": [
+{
+"role": "user",
+"content": "What is an atom?"
+}
+],
+"expect": {
+"any": [
+"matter",
+"particle",
+"smallest",
+"element"
+]
+}
+},
+{
+"task": "things",
+"messages": [
+{
+"role": "user",
+"content": "What language is spoken in Argentina?"
+}
+],
+"expect": {
+"any": [
+"Spanish"
+]
+}
+},
+{
+"task": "things",
+"messages": [
+{
+"role": "user",
+"content": "What is the currency of the United Kingdom?"
+}
+],
+"expect": {
+"any": [
+"pound"
+]
+}
+},
+{
+"task": "things",
+"messages": [
+{
+"role": "user",
+"content": "What is the main language of Egypt?"
+}
+],
+"expect": {
+"any": [
+"Arabic"
+]
+}
+},
+{
+"task": "things",
+"messages": [
+{
+"role": "user",
+"content": "What is football?"
+}
+],
+"expect": {
+"any": [
+"sport",
+"game",
+"ball"
+]
+}
+},
+{
+"task": "things",
+"messages": [
+{
+"role": "user",
+"content": "What is a piano?"
+}
+],
+"expect": {
+"any": [
+"instrument",
+"keys",
+"music"
+]
+}
+},
+{
+"task": "things",
+"messages": [
+{
+"role": "user",
+"content": "What animal is known as the king of the jungle?"
+}
+],
+"expect": {
+"any": [
+"lion"
+]
+}
+},
+{
+"task": "things",
+"messages": [
+{
+"role": "user",
+"content": "What is an owl?"
+}
+],
+"expect": {
+"any": [
+"bird"
+]
+}
+},
+{
+"task": "things",
+"messages": [
+{
+"role": "user",
+"content": "What is a shark?"
+}
+],
+"expect": {
+"any": [
+"fish"
+]
+}
+},
+{
+"task": "things",
+"messages": [
+{
+"role": "user",
+"content": "What is a glacier?"
+}
+],
+"expect": {
+"any": [
+"ice"
+]
+}
+},
+{
+"task": "things",
+"messages": [
+{
+"role": "user",
+"content": "What is the currency of India?"
+}
+],
+"expect": {
+"any": [
+"rupee"
+]
+}
+},
+{
+"task": "things",
+"messages": [
+{
+"role": "user",
+"content": "What is a desert?"
+}
+],
+"expect": {
+"any": [
+"dry",
+"little rain",
+"rain",
+"sand"
+]
+}
+},
+{
+"task": "things",
+"messages": [
+{
+"role": "user",
+"content": "What is a bicycle?"
+}
+],
+"expect": {
+"any": [
+"wheel",
+"pedal",
+"vehicle"
+]
+}
+}
+]

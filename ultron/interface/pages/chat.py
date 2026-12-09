@@ -1,0 +1,174 @@
+from PySide6.QtCore import Qt, QTimer, Signal
+from PySide6.QtWidgets import QHBoxLayout, QLabel, QPlainTextEdit, QPushButton, QScrollArea, QVBoxLayout, QWidget
+
+from .common import Page, label
+
+
+class Entry(QPlainTextEdit):
+    """Enter sends, Shift+Enter starts a new line."""
+    sent = Signal()
+
+    def keyPressEvent(self, e):
+        if e.key() in (Qt.Key_Return, Qt.Key_Enter) and not e.modifiers() & Qt.ShiftModifier:
+            self.sent.emit()
+        else:
+            super().keyPressEvent(e)
+
+
+class ChatPage(Page):
+    asked = Signal(str)
+    stopped = Signal()
+    cleared = Signal()
+
+    def __init__(self):
+        super().__init__()
+        top = QHBoxLayout()
+        top.addWidget(label("Chat", "title"))
+        top.addStretch()
+        self.new = QPushButton("New conversation")
+        self.new.clicked.connect(self.clear)
+        top.addWidget(self.new)
+        self.box.addLayout(top)
+
+        feed = QWidget()
+        feed.setObjectName("feed")
+        self.list = QVBoxLayout(feed)
+        self.list.setSpacing(8)
+        self.list.addStretch()
+        self.scroll = QScrollArea()
+        self.scroll.setWidgetResizable(True)
+        self.scroll.setHorizontalScrollBarPolicy(Qt.ScrollBarAlwaysOff)
+        self.scroll.setWidget(feed)
+        self.box.addWidget(self.scroll, 1)
+
+        row = QHBoxLayout()
+        self.entry = Entry()
+        self.entry.setPlaceholderText("Message ULTRON")
+        self.entry.setFixedHeight(64)
+        self.entry.setTabChangesFocus(True)
+        self.entry.sent.connect(self.send)
+        self.button = QPushButton("Send")
+        self.button.setObjectName("main")
+        self.button.setFixedSize(96, 64)
+        self.button.clicked.connect(self._pressed)
+        row.addWidget(self.entry, 1)
+        row.addWidget(self.button)
+        self.box.addLayout(row)
+
+        self.bubble: QLabel | None = None                # the reply being written
+        self.call = ("", "")                             # the tool being used
+        self.ready = self.busy = False
+        self._buttons()
+
+    # ---------------------------------------------------------------- what is on screen
+    def _add(self, text: str, name: str) -> QLabel:
+        w = label(text, name, wrap=True)
+        w.setTextFormat(Qt.PlainText)                    # what is said is never treated as formatting or links
+        w.setTextInteractionFlags(Qt.TextSelectableByMouse)
+        holder = QWidget()
+        row = QHBoxLayout(holder)
+        row.setContentsMargins(0, 0, 0, 0)
+        if name == "me":
+            row.addStretch(1)
+            row.addWidget(w)
+        else:
+            row.addWidget(w)
+            row.addStretch(1)
+        self.list.addWidget(holder)
+        self._fit(w)
+        self._to_end()
+        return w
+
+    def _fit(self, w: QLabel):
+        """As wide as its longest line, up to most of the window."""
+        w.ensurePolished()
+        line = max((w.fontMetrics().horizontalAdvance(x) for x in w.text().splitlines()), default=0)
+        w.setFixedWidth(min(line + 40, int(self.scroll.viewport().width() * 0.8)))
+
+    def resizeEvent(self, e):
+        super().resizeEvent(e)
+        for w in self.findChildren(QLabel):
+            if w.objectName() in ("me", "ultron", "note"):
+                self._fit(w)
+
+    def note(self, text: str):
+        self._add(text, "note")
+
+    def _to_end(self):
+        bar = self.scroll.verticalScrollBar()
+        QTimer.singleShot(0, lambda: bar.setValue(bar.maximum()))
+
+    def _buttons(self):
+        self.button.setText("Stop" if self.busy else "Send")
+        self.button.setEnabled(self.ready)
+        self.new.setEnabled(self.ready and not self.busy)
+
+    def _done(self):
+        self.busy = False
+        self._buttons()
+        self.entry.setFocus()
+
+    # ---------------------------------------------------------------- the user
+    def _pressed(self):
+        if self.busy:
+            self.stopped.emit()
+        else:
+            self.send()
+
+    def send(self):
+        text = self.entry.toPlainText().strip()
+        if not text or self.busy or not self.ready:
+            return
+        self.entry.clear()
+        self._add(text, "me")
+        self.busy, self.bubble = True, None
+        self._buttons()
+        self.asked.emit(text)
+
+    def clear(self):
+        while self.list.count() > 1:
+            self.list.takeAt(1).widget().deleteLater()
+        self.bubble = None
+        self.cleared.emit()
+        self.entry.setFocus()
+
+    # ---------------------------------------------------------------- ULTRON
+    def on_ready(self):
+        self.ready = True
+        self._done()
+
+    def on_piece(self, text: str):
+        if self.bubble is None:
+            text = text.lstrip()
+            if not text:
+                return
+            self.bubble = self._add("", "ultron")
+        self.bubble.setText(self.bubble.text() + text)
+        self._fit(self.bubble)
+        self._to_end()
+
+    def on_tool(self, m: dict):
+        """Every tool ULTRON uses is shown."""
+        if m["role"] == "tool_call":
+            name, _, rest = m["content"].partition(":")
+            self.call = name.strip(), rest.strip()
+            return
+        (name, rest), result = self.call, m["content"]
+        title = name.replace("_", " ").capitalize()
+        if result.startswith("error"):
+            self.note(f"{title} did not work for “{rest}” ({result.removeprefix('error').strip(': ')}).")
+        elif name == "remember":
+            self.note(f"Saved to memory: {rest}")
+        else:
+            self.note(f"{title}: {rest} {'=' if name == 'calculator' else '→'} {result}")
+
+    def on_finished(self, stopped: bool):
+        if stopped:
+            self.note("Stopped. ULTRON will not remember this message.")
+        elif self.bubble is None:
+            self.note("ULTRON had no answer.")
+        self._done()
+
+    def on_failed(self, why: str):
+        self.note(why)
+        self._done()

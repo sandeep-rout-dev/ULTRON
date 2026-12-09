@@ -1,0 +1,161 @@
+"""Dataset registry, downloader and document readers.
+
+Every source ULTRON trains on is declared here with its licence. Nothing is
+downloaded implicitly: `download()` is only called by scripts/download_data.py,
+which the user runs (or approves) explicitly. Each download records its
+size and SHA-256 in a manifest next to the file.
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+import time
+import urllib.request
+from dataclasses import dataclass
+from pathlib import Path
+from typing import Iterator
+
+HF = "https://huggingface.co/datasets"
+
+
+@dataclass(frozen=True)
+class DatasetSource:
+    name: str
+    license: str
+    kind: str                       # "txt" | "parquet" | "jsonl"
+    files: tuple[str, ...]          # URLs (remote) or absolute paths (local)
+    description: str = ""
+    separator: str | None = None    # for txt: string between documents
+    text_field: str = "text"        # for parquet / jsonl
+    llm_generated: bool = False     # written by another AI model (see decision D2)
+    local: bool = False
+
+
+REGISTRY: dict[str, DatasetSource] = {
+    "tinystories": DatasetSource(
+        name="tinystories", license="CDLA-Sharing-1.0", kind="txt",
+        files=(f"{HF}/roneneldan/TinyStories/resolve/main/TinyStoriesV2-GPT4-train.txt",
+               f"{HF}/roneneldan/TinyStories/resolve/main/TinyStoriesV2-GPT4-valid.txt"),
+        separator="<|endoftext|>", llm_generated=True,
+        description="Short children's stories in simple English, written by GPT-4 (approved by user 2026-12-06)."),
+    "wikipedia": DatasetSource(
+        name="wikipedia", license="CC BY-SA 3.0 / GFDL", kind="parquet",
+        files=(f"{HF}/wikimedia/wikipedia/resolve/main/20231101.en/train-00000-of-00041.parquet",),
+        description="English Wikipedia, 2023-11-01 dump, first of 41 shards."),
+    "fineweb_edu": DatasetSource(
+        name="fineweb_edu", license="ODC-BY", kind="parquet",
+        files=(f"{HF}/HuggingFaceFW/fineweb-edu/resolve/main/sample/10BT/000_00000.parquet",),
+        description="Educational web pages filtered for quality, 10BT sample, first shard."),
+    # Chat data for instruction tuning (read by training/instruction_tuning/sources.py)
+    "dolly": DatasetSource(
+        name="dolly", license="CC BY-SA 3.0", kind="jsonl", text_field="response",
+        files=(f"{HF}/databricks/databricks-dolly-15k/resolve/main/databricks-dolly-15k.jsonl",),
+        description="15k instructions and answers written by Databricks employees (approved by user 2026-12-08)."),
+    "oasst1": DatasetSource(
+        name="oasst1", license="Apache-2.0", kind="parquet",
+        files=(f"{HF}/OpenAssistant/oasst1/resolve/main/data/train-00000-of-00001-b42a775f407cee45.parquet",
+               f"{HF}/OpenAssistant/oasst1/resolve/main/data/validation-00000-of-00001-134b8fd0c89408b6.parquet"),
+        description="Human-written multi-turn conversations with quality rankings (approved by user 2026-12-08)."),
+    # Local development sources (already on this machine; used to test the pipeline)
+    "local_dev": DatasetSource(
+        name="local_dev", license="Europarl (no known restrictions) + PSF", kind="jsonl",
+        files=("C:/ULTRON_DATA/datasets/tokenizer_dev/train.jsonl",), local=True,
+        description="Europarl English sample + CPython stdlib (pipeline testing only)."),
+    "local_dev_heldout": DatasetSource(
+        name="local_dev_heldout", license="Europarl (no known restrictions) + PSF", kind="jsonl",
+        files=("C:/ULTRON_DATA/datasets/tokenizer_dev/heldout.jsonl",), local=True,
+        description="Held-out part of local_dev."),
+}
+
+
+def local_path(source: DatasetSource, file: str, root: Path) -> Path:
+    if source.local:
+        return Path(file)
+    return root / source.name / file.rsplit("/", 1)[-1]
+
+
+def _sha256(path: Path) -> str:
+    h = hashlib.sha256()
+    with path.open("rb") as f:
+        for chunk in iter(lambda: f.read(1 << 22), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def download(source: DatasetSource, root: Path, log=print) -> list[Path]:
+    """Download (or resume) every file of a source. Returns local paths."""
+    out = []
+    for url in source.files:
+        dest = local_path(source, url, root)
+        if source.local:
+            out.append(dest)
+            continue
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        manifest = dest.with_suffix(dest.suffix + ".manifest.json")
+        if manifest.exists() and dest.exists():
+            log(f"already downloaded: {dest.name}")
+            out.append(dest)
+            continue
+        part = dest.with_suffix(dest.suffix + ".part")
+        have = part.stat().st_size if part.exists() else 0
+        req = urllib.request.Request(url, headers={"User-Agent": "ultron-data-pipeline"})
+        if have:
+            req.add_header("Range", f"bytes={have}-")
+        t0 = time.time()
+        with urllib.request.urlopen(req, timeout=60) as resp:
+            total = have + int(resp.headers.get("Content-Length", 0))
+            mode = "ab" if have and resp.status == 206 else "wb"
+            done = have if mode == "ab" else 0
+            last = 0.0
+            with part.open(mode) as f:
+                for chunk in iter(lambda: resp.read(1 << 20), b""):
+                    f.write(chunk)
+                    done += len(chunk)
+                    if time.time() - last > 10:
+                        last = time.time()
+                        rate = (done - have) / max(1e-6, last - t0) / 1e6
+                        log(f"  {dest.name}: {done / 1e6:,.0f} / {total / 1e6:,.0f} MB  ({rate:.1f} MB/s)")
+        part.rename(dest)
+        info = {"source": source.name, "url": url, "license": source.license, "bytes": dest.stat().st_size,
+                "sha256": _sha256(dest), "downloaded_at": time.strftime("%Y-%m-%d %H:%M:%S"),
+                "llm_generated": source.llm_generated}
+        manifest.write_text(json.dumps(info, indent=2))
+        log(f"downloaded {dest.name}: {info['bytes'] / 1e6:,.1f} MB in {time.time() - t0:,.0f}s")
+        out.append(dest)
+    return out
+
+
+def iter_documents(source: DatasetSource, root: Path, files: list[str] | None = None) -> Iterator[str]:
+    """Yield raw document texts, streaming (never the whole file in memory)."""
+    for url in files or source.files:
+        path = local_path(source, url, root)
+        if not path.exists():
+            raise FileNotFoundError(f"{path} not found; run scripts/download_data.py {source.name}")
+        if source.kind == "txt":
+            yield from _iter_txt(path, source.separator)
+        elif source.kind == "jsonl":
+            with path.open(encoding="utf-8") as fh:
+                for line in fh:
+                    yield json.loads(line)[source.text_field]
+        elif source.kind == "parquet":
+            import pyarrow.parquet as pq
+            pf = pq.ParquetFile(path)
+            for batch in pf.iter_batches(batch_size=1000, columns=[source.text_field]):
+                yield from batch.column(0).to_pylist()
+        else:
+            raise ValueError(f"unknown kind {source.kind}")
+
+
+def _iter_txt(path: Path, separator: str | None) -> Iterator[str]:
+    if separator is None:
+        yield path.read_text(encoding="utf-8", errors="replace")
+        return
+    buf = ""
+    with path.open(encoding="utf-8", errors="replace") as fh:
+        for block in iter(lambda: fh.read(1 << 20), ""):
+            buf += block
+            parts = buf.split(separator)
+            buf = parts.pop()
+            yield from parts
+    if buf.strip():
+        yield buf

@@ -1,0 +1,10 @@
+# Selected by the Phase 1 benchmark (documentation/HARDWARE_REPORT.md §5).
+training:
+  device: cpu
+  threads: 16                 # all logical cores; measured faster than 8
+  precision: bf16-autocast    # weights and optimizer state stay fp32
+  python_env: "C:/ULTRON_DATA/envs/cpu"      # Python 3.12.8, torch 2.15.0+cpu
+
+inference_experimental:
+  device: dml                 # Radeon 780M via torch-directml; fp32/fp16 only, no bf16
+  python_env: "C:/ULTRON_DATA/envs/dml"      # Python 3.12.8, torch 2.4.1 + torch-directml

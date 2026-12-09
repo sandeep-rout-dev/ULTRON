@@ -1,0 +1,14 @@
+{
+ "v1 + unseen": 155,
+ "v1 + train-side": 171,
+ "v1 - unseen": 123,
+ "v1 - train-side": 128,
+ "v1 x-x unseen": "6/12",
+ "v1 x-x train-side": "61/88",
+ "v2 + unseen": 169,
+ "v2 + train-side": 187,
+ "v2 - unseen": 175,
+ "v2 - train-side": 179,
+ "v2 x-x unseen": "3/12",
+ "v2 x-x train-side": "40/88"
+}

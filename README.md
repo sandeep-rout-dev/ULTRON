@@ -1,0 +1,35 @@
+# ULTRON
+
+An independent AI system built from the ground up. It has its own tokenizer, its own Transformer, its own training pipeline, and weights trained from random initialization. Around that model sit a memory system, an agent framework and a Windows desktop control centre.
+
+> **Status:** Phases 1–9 complete (417 tests), plus a first desktop window. Phase 13 (using the computer) has its tools, approvals and action log working; the chat model that learned them (v7) missed its pass mark, so the model in use is still v5 ([v7 report](documentation/training_runs/micro_chat_v7.md)). ULTRON-micro (13.8M parameters) was trained from random weights on 450M tokens, then taught to chat, reason a little, remember what you tell it, and use tools: files in its own folder, a to-do list, a fixed list of programs, a calculator and a sandbox for code. Deleting, replacing and closing always ask you first, and every action is logged. It is not reliable for facts, open questions, longer word problems or commands worded in ways it never practised. See the [pretraining report](documentation/training_runs/micro_v1.md), [latest chat report](documentation/training_runs/micro_chat_v5.md) and [PROGRESS.md](PROGRESS.md).
+
+## What makes it ULTRON's own
+- No hosted AI APIs (OpenAI, Claude, Gemini…), no Ollama, no pretrained LLM weights.
+- PyTorch is used only as a tensor/autograd library. Every model component is written in this repo.
+- Each external model (speech, OCR) and dataset is listed with its license in [REQUIREMENTS.md](REQUIREMENTS.md).
+
+## Chat with it
+Double-click `ULTRON.bat`.
+
+![ULTRON's chat window](documentation/images/app_chat.png)
+
+Or in a terminal:
+```
+C:/ULTRON_DATA/envs/cpu/Scripts/python.exe scripts/chat.py
+```
+`/new` starts a new conversation, `/memory` and `/forget` manage what ULTRON remembers, and `/quit` leaves.
+
+## Documents
+- [ARCHITECTURE.md](ARCHITECTURE.md): system design, model, training, agent, security
+- [DEVELOPMENT_ROADMAP.md](DEVELOPMENT_ROADMAP.md): phases and gates
+- [REQUIREMENTS.md](REQUIREMENTS.md): rules, functional requirements, dependencies, datasets
+- [PROGRESS.md](PROGRESS.md): status and open decisions
+- [CHANGELOG.md](CHANGELOG.md)
+- [documentation/HARDWARE_REPORT.md](documentation/HARDWARE_REPORT.md): hardware, model sizing, storage
+- [documentation/TOKENIZER_REPORT.md](documentation/TOKENIZER_REPORT.md), [documentation/COMPONENTS.md](documentation/COMPONENTS.md), [documentation/LANGUAGE_MODEL.md](documentation/LANGUAGE_MODEL.md): phase reports
+
+## Layout
+`ultron/` is the Python package (core model, training, memory, agents, voice, vision, interface, security). `config/` holds YAML configs, `scripts/` CLI entry points, `tests/` pytest, and `documentation/` reports.
+
+Datasets and checkpoints live in `C:\ULTRON_DATA\`, outside this OneDrive-synced repo.

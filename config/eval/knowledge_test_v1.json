@@ -1,0 +1,1442 @@
+[
+ {
+  "task": "capital",
+  "messages": [
+   {
+    "role": "user",
+    "content": "What is the capital of Japan?"
+   }
+  ],
+  "expect": {
+   "any": [
+    "Tokyo"
+   ]
+  }
+ },
+ {
+  "task": "capital",
+  "messages": [
+   {
+    "role": "user",
+    "content": "Which city is the capital of France?"
+   }
+  ],
+  "expect": {
+   "any": [
+    "Paris"
+   ]
+  }
+ },
+ {
+  "task": "capital",
+  "messages": [
+   {
+    "role": "user",
+    "content": "Tell me the capital of Italy."
+   }
+  ],
+  "expect": {
+   "any": [
+    "Rome"
+   ]
+  }
+ },
+ {
+  "task": "capital",
+  "messages": [
+   {
+    "role": "user",
+    "content": "What's Germany's capital?"
+   }
+  ],
+  "expect": {
+   "any": [
+    "Berlin"
+   ]
+  }
+ },
+ {
+  "task": "capital",
+  "messages": [
+   {
+    "role": "user",
+    "content": "capital of spain"
+   }
+  ],
+  "expect": {
+   "any": [
+    "Madrid"
+   ]
+  }
+ },
+ {
+  "task": "capital",
+  "messages": [
+   {
+    "role": "user",
+    "content": "Which city is Egypt's capital?"
+   }
+  ],
+  "expect": {
+   "any": [
+    "Cairo"
+   ]
+  }
+ },
+ {
+  "task": "capital",
+  "messages": [
+   {
+    "role": "user",
+    "content": "Do you know the capital of Russia?"
+   }
+  ],
+  "expect": {
+   "any": [
+    "Moscow"
+   ]
+  }
+ },
+ {
+  "task": "capital",
+  "messages": [
+   {
+    "role": "user",
+    "content": "What is the capital city of Canada?"
+   }
+  ],
+  "expect": {
+   "any": [
+    "Ottawa"
+   ]
+  }
+ },
+ {
+  "task": "capital",
+  "messages": [
+   {
+    "role": "user",
+    "content": "Name the capital of Australia."
+   }
+  ],
+  "expect": {
+   "any": [
+    "Canberra"
+   ]
+  }
+ },
+ {
+  "task": "capital",
+  "messages": [
+   {
+    "role": "user",
+    "content": "What city is the capital of India?"
+   }
+  ],
+  "expect": {
+   "any": [
+    "New Delhi",
+    "Delhi"
+   ]
+  }
+ },
+ {
+  "task": "capital",
+  "messages": [
+   {
+    "role": "user",
+    "content": "Where is the government of Kenya based? Which city?"
+   }
+  ],
+  "expect": {
+   "any": [
+    "Nairobi"
+   ]
+  }
+ },
+ {
+  "task": "capital",
+  "messages": [
+   {
+    "role": "user",
+    "content": "What is the capital of Brazil?"
+   }
+  ],
+  "expect": {
+   "any": [
+    "Brasília",
+    "Brasilia"
+   ]
+  }
+ },
+ {
+  "task": "capital",
+  "messages": [
+   {
+    "role": "user",
+    "content": "Which city is the capital of Argentina?"
+   }
+  ],
+  "expect": {
+   "any": [
+    "Buenos Aires"
+   ]
+  }
+ },
+ {
+  "task": "capital",
+  "messages": [
+   {
+    "role": "user",
+    "content": "capital of norway?"
+   }
+  ],
+  "expect": {
+   "any": [
+    "Oslo"
+   ]
+  }
+ },
+ {
+  "task": "capital",
+  "messages": [
+   {
+    "role": "user",
+    "content": "What is Greece's capital city?"
+   }
+  ],
+  "expect": {
+   "any": [
+    "Athens"
+   ]
+  }
+ },
+ {
+  "task": "capital",
+  "messages": [
+   {
+    "role": "user",
+    "content": "Tell me the capital of Thailand"
+   }
+  ],
+  "expect": {
+   "any": [
+    "Bangkok"
+   ]
+  }
+ },
+ {
+  "task": "capital",
+  "messages": [
+   {
+    "role": "user",
+    "content": "What's the capital of Peru?"
+   }
+  ],
+  "expect": {
+   "any": [
+    "Lima"
+   ]
+  }
+ },
+ {
+  "task": "capital",
+  "messages": [
+   {
+    "role": "user",
+    "content": "Which city is the capital of Portugal?"
+   }
+  ],
+  "expect": {
+   "any": [
+    "Lisbon"
+   ]
+  }
+ },
+ {
+  "task": "capital",
+  "messages": [
+   {
+    "role": "user",
+    "content": "What is the capital of South Korea?"
+   }
+  ],
+  "expect": {
+   "any": [
+    "Seoul"
+   ]
+  }
+ },
+ {
+  "task": "capital",
+  "messages": [
+   {
+    "role": "user",
+    "content": "Name Sweden's capital."
+   }
+  ],
+  "expect": {
+   "any": [
+    "Stockholm"
+   ]
+  }
+ },
+ {
+  "task": "space and science",
+  "messages": [
+   {
+    "role": "user",
+    "content": "What is the largest planet in the Solar System?"
+   }
+  ],
+  "expect": {
+   "any": [
+    "Jupiter"
+   ]
+  }
+ },
+ {
+  "task": "space and science",
+  "messages": [
+   {
+    "role": "user",
+    "content": "Which planet is closest to the Sun?"
+   }
+  ],
+  "expect": {
+   "any": [
+    "Mercury"
+   ]
+  }
+ },
+ {
+  "task": "space and science",
+  "messages": [
+   {
+    "role": "user",
+    "content": "Which planet is known as the Red Planet?"
+   }
+  ],
+  "expect": {
+   "any": [
+    "Mars"
+   ]
+  }
+ },
+ {
+  "task": "space and science",
+  "messages": [
+   {
+    "role": "user",
+    "content": "What does the Earth orbit?"
+   }
+  ],
+  "expect": {
+   "any": [
+    "Sun"
+   ]
+  }
+ },
+ {
+  "task": "space and science",
+  "messages": [
+   {
+    "role": "user",
+    "content": "What is the natural satellite of the Earth called?"
+   }
+  ],
+  "expect": {
+   "any": [
+    "Moon"
+   ]
+  }
+ },
+ {
+  "task": "space and science",
+  "messages": [
+   {
+    "role": "user",
+    "content": "What is water made of?"
+   }
+  ],
+  "expect": {
+   "any": [
+    "hydrogen"
+   ]
+  }
+ },
+ {
+  "task": "space and science",
+  "messages": [
+   {
+    "role": "user",
+    "content": "What gas do plants take in from the air?"
+   }
+  ],
+  "expect": {
+   "any": [
+    "carbon dioxide"
+   ]
+  }
+ },
+ {
+  "task": "space and science",
+  "messages": [
+   {
+    "role": "user",
+    "content": "What is the chemical symbol for gold?"
+   }
+  ],
+  "expect": {
+   "any": [
+    "Au"
+   ]
+  }
+ },
+ {
+  "task": "space and science",
+  "messages": [
+   {
+    "role": "user",
+    "content": "What is the hardest natural material?"
+   }
+  ],
+  "expect": {
+   "any": [
+    "diamond"
+   ]
+  }
+ },
+ {
+  "task": "space and science",
+  "messages": [
+   {
+    "role": "user",
+    "content": "At what temperature does water boil in Celsius?"
+   }
+  ],
+  "expect": {
+   "any": [
+    "100"
+   ]
+  }
+ },
+ {
+  "task": "space and science",
+  "messages": [
+   {
+    "role": "user",
+    "content": "What is the center of an atom called?"
+   }
+  ],
+  "expect": {
+   "any": [
+    "nucleus"
+   ]
+  }
+ },
+ {
+  "task": "space and science",
+  "messages": [
+   {
+    "role": "user",
+    "content": "Which organ pumps blood around the body?"
+   }
+  ],
+  "expect": {
+   "any": [
+    "heart"
+   ]
+  }
+ },
+ {
+  "task": "space and science",
+  "messages": [
+   {
+    "role": "user",
+    "content": "How many legs does a spider have?"
+   }
+  ],
+  "expect": {
+   "any": [
+    "eight",
+    "8"
+   ]
+  }
+ },
+ {
+  "task": "space and science",
+  "messages": [
+   {
+    "role": "user",
+    "content": "What is the biggest ocean on Earth?"
+   }
+  ],
+  "expect": {
+   "any": [
+    "Pacific"
+   ]
+  }
+ },
+ {
+  "task": "space and science",
+  "messages": [
+   {
+    "role": "user",
+    "content": "What is the closest star to the Earth?"
+   }
+  ],
+  "expect": {
+   "any": [
+    "Sun"
+   ]
+  }
+ },
+ {
+  "task": "space and science",
+  "messages": [
+   {
+    "role": "user",
+    "content": "What force pulls things toward the ground?"
+   }
+  ],
+  "expect": {
+   "any": [
+    "gravity"
+   ]
+  }
+ },
+ {
+  "task": "space and science",
+  "messages": [
+   {
+    "role": "user",
+    "content": "Which planet has the most famous rings?"
+   }
+  ],
+  "expect": {
+   "any": [
+    "Saturn"
+   ]
+  }
+ },
+ {
+  "task": "space and science",
+  "messages": [
+   {
+    "role": "user",
+    "content": "What is the frozen form of water called?"
+   }
+  ],
+  "expect": {
+   "any": [
+    "ice"
+   ]
+  }
+ },
+ {
+  "task": "space and science",
+  "messages": [
+   {
+    "role": "user",
+    "content": "What do bees make?"
+   }
+  ],
+  "expect": {
+   "any": [
+    "honey"
+   ]
+  }
+ },
+ {
+  "task": "space and science",
+  "messages": [
+   {
+    "role": "user",
+    "content": "What is the largest mammal?"
+   }
+  ],
+  "expect": {
+   "any": [
+    "blue whale"
+   ]
+  }
+ },
+ {
+  "task": "people",
+  "messages": [
+   {
+    "role": "user",
+    "content": "Who wrote Romeo and Juliet?"
+   }
+  ],
+  "expect": {
+   "any": [
+    "Shakespeare"
+   ]
+  }
+ },
+ {
+  "task": "people",
+  "messages": [
+   {
+    "role": "user",
+    "content": "Who was the first president of the United States?"
+   }
+  ],
+  "expect": {
+   "any": [
+    "Washington"
+   ]
+  }
+ },
+ {
+  "task": "people",
+  "messages": [
+   {
+    "role": "user",
+    "content": "Who painted the Mona Lisa?"
+   }
+  ],
+  "expect": {
+   "any": [
+    "Leonardo",
+    "da Vinci"
+   ]
+  }
+ },
+ {
+  "task": "people",
+  "messages": [
+   {
+    "role": "user",
+    "content": "Who came up with the theory of relativity?"
+   }
+  ],
+  "expect": {
+   "any": [
+    "Einstein"
+   ]
+  }
+ },
+ {
+  "task": "people",
+  "messages": [
+   {
+    "role": "user",
+    "content": "Who invented the telephone?"
+   }
+  ],
+  "expect": {
+   "any": [
+    "Bell"
+   ]
+  }
+ },
+ {
+  "task": "people",
+  "messages": [
+   {
+    "role": "user",
+    "content": "Who was the first person to walk on the Moon?"
+   }
+  ],
+  "expect": {
+   "any": [
+    "Armstrong"
+   ]
+  }
+ },
+ {
+  "task": "people",
+  "messages": [
+   {
+    "role": "user",
+    "content": "Who wrote Harry Potter?"
+   }
+  ],
+  "expect": {
+   "any": [
+    "Rowling"
+   ]
+  }
+ },
+ {
+  "task": "people",
+  "messages": [
+   {
+    "role": "user",
+    "content": "Who discovered penicillin?"
+   }
+  ],
+  "expect": {
+   "any": [
+    "Fleming"
+   ]
+  }
+ },
+ {
+  "task": "people",
+  "messages": [
+   {
+    "role": "user",
+    "content": "Who was Mahatma Gandhi?"
+   }
+  ],
+  "expect": {
+   "any": [
+    "India",
+    "Indian"
+   ]
+  }
+ },
+ {
+  "task": "people",
+  "messages": [
+   {
+    "role": "user",
+    "content": "Who was Isaac Newton?"
+   }
+  ],
+  "expect": {
+   "any": [
+    "physicist",
+    "mathematician",
+    "scientist",
+    "gravity"
+   ]
+  }
+ },
+ {
+  "task": "people",
+  "messages": [
+   {
+    "role": "user",
+    "content": "Who composed the Fifth Symphony, the famous one, Ludwig van who?"
+   }
+  ],
+  "expect": {
+   "any": [
+    "Beethoven"
+   ]
+  }
+ },
+ {
+  "task": "people",
+  "messages": [
+   {
+    "role": "user",
+    "content": "Who was Cleopatra?"
+   }
+  ],
+  "expect": {
+   "any": [
+    "Egypt"
+   ]
+  }
+ },
+ {
+  "task": "people",
+  "messages": [
+   {
+    "role": "user",
+    "content": "Who wrote Pride and Prejudice?"
+   }
+  ],
+  "expect": {
+   "any": [
+    "Austen"
+   ]
+  }
+ },
+ {
+  "task": "people",
+  "messages": [
+   {
+    "role": "user",
+    "content": "Who founded Microsoft with Paul Allen?"
+   }
+  ],
+  "expect": {
+   "any": [
+    "Gates"
+   ]
+  }
+ },
+ {
+  "task": "people",
+  "messages": [
+   {
+    "role": "user",
+    "content": "Who was Marie Curie?"
+   }
+  ],
+  "expect": {
+   "any": [
+    "physicist",
+    "chemist",
+    "scientist",
+    "radioactiv"
+   ]
+  }
+ },
+ {
+  "task": "people",
+  "messages": [
+   {
+    "role": "user",
+    "content": "Who developed the theory of evolution by natural selection?"
+   }
+  ],
+  "expect": {
+   "any": [
+    "Darwin"
+   ]
+  }
+ },
+ {
+  "task": "people",
+  "messages": [
+   {
+    "role": "user",
+    "content": "Who was Nelson Mandela?"
+   }
+  ],
+  "expect": {
+   "any": [
+    "South Africa"
+   ]
+  }
+ },
+ {
+  "task": "people",
+  "messages": [
+   {
+    "role": "user",
+    "content": "Who painted The Starry Night?"
+   }
+  ],
+  "expect": {
+   "any": [
+    "Van Gogh",
+    "Gogh"
+   ]
+  }
+ },
+ {
+  "task": "people",
+  "messages": [
+   {
+    "role": "user",
+    "content": "Who wrote The Odyssey?"
+   }
+  ],
+  "expect": {
+   "any": [
+    "Homer"
+   ]
+  }
+ },
+ {
+  "task": "people",
+  "messages": [
+   {
+    "role": "user",
+    "content": "Who was Albert Einstein?"
+   }
+  ],
+  "expect": {
+   "any": [
+    "physicist",
+    "scientist",
+    "relativity"
+   ]
+  }
+ },
+ {
+  "task": "places",
+  "messages": [
+   {
+    "role": "user",
+    "content": "What is the longest river in the world?"
+   }
+  ],
+  "expect": {
+   "any": [
+    "Nile",
+    "Amazon"
+   ]
+  }
+ },
+ {
+  "task": "places",
+  "messages": [
+   {
+    "role": "user",
+    "content": "What is the tallest mountain on Earth?"
+   }
+  ],
+  "expect": {
+   "any": [
+    "Everest"
+   ]
+  }
+ },
+ {
+  "task": "places",
+  "messages": [
+   {
+    "role": "user",
+    "content": "What is the largest desert in Africa?"
+   }
+  ],
+  "expect": {
+   "any": [
+    "Sahara"
+   ]
+  }
+ },
+ {
+  "task": "places",
+  "messages": [
+   {
+    "role": "user",
+    "content": "On which continent is Brazil?"
+   }
+  ],
+  "expect": {
+   "any": [
+    "South America"
+   ]
+  }
+ },
+ {
+  "task": "places",
+  "messages": [
+   {
+    "role": "user",
+    "content": "Which country has the most people?"
+   }
+  ],
+  "expect": {
+   "any": [
+    "India",
+    "China"
+   ]
+  }
+ },
+ {
+  "task": "places",
+  "messages": [
+   {
+    "role": "user",
+    "content": "What is the largest country by area?"
+   }
+  ],
+  "expect": {
+   "any": [
+    "Russia"
+   ]
+  }
+ },
+ {
+  "task": "places",
+  "messages": [
+   {
+    "role": "user",
+    "content": "Which continent is Egypt in?"
+   }
+  ],
+  "expect": {
+   "any": [
+    "Africa"
+   ]
+  }
+ },
+ {
+  "task": "places",
+  "messages": [
+   {
+    "role": "user",
+    "content": "Where is the Eiffel Tower?"
+   }
+  ],
+  "expect": {
+   "any": [
+    "Paris"
+   ]
+  }
+ },
+ {
+  "task": "places",
+  "messages": [
+   {
+    "role": "user",
+    "content": "In which country is the Great Wall?"
+   }
+  ],
+  "expect": {
+   "any": [
+    "China"
+   ]
+  }
+ },
+ {
+  "task": "places",
+  "messages": [
+   {
+    "role": "user",
+    "content": "Where is the Taj Mahal?"
+   }
+  ],
+  "expect": {
+   "any": [
+    "India",
+    "Agra"
+   ]
+  }
+ },
+ {
+  "task": "places",
+  "messages": [
+   {
+    "role": "user",
+    "content": "What ocean is between Europe and North America?"
+   }
+  ],
+  "expect": {
+   "any": [
+    "Atlantic"
+   ]
+  }
+ },
+ {
+  "task": "places",
+  "messages": [
+   {
+    "role": "user",
+    "content": "Which country is Kyoto in?"
+   }
+  ],
+  "expect": {
+   "any": [
+    "Japan"
+   ]
+  }
+ },
+ {
+  "task": "places",
+  "messages": [
+   {
+    "role": "user",
+    "content": "What is the smallest continent?"
+   }
+  ],
+  "expect": {
+   "any": [
+    "Australia",
+    "Oceania"
+   ]
+  }
+ },
+ {
+  "task": "places",
+  "messages": [
+   {
+    "role": "user",
+    "content": "Where are the pyramids of Giza?"
+   }
+  ],
+  "expect": {
+   "any": [
+    "Egypt"
+   ]
+  }
+ },
+ {
+  "task": "places",
+  "messages": [
+   {
+    "role": "user",
+    "content": "Which country is shaped like a boot?"
+   }
+  ],
+  "expect": {
+   "any": [
+    "Italy"
+   ]
+  }
+ },
+ {
+  "task": "history",
+  "messages": [
+   {
+    "role": "user",
+    "content": "When did World War II end?"
+   }
+  ],
+  "expect": {
+   "any": [
+    "1945"
+   ]
+  }
+ },
+ {
+  "task": "history",
+  "messages": [
+   {
+    "role": "user",
+    "content": "When did World War I begin?"
+   }
+  ],
+  "expect": {
+   "any": [
+    "1914"
+   ]
+  }
+ },
+ {
+  "task": "history",
+  "messages": [
+   {
+    "role": "user",
+    "content": "In which year did humans first land on the Moon?"
+   }
+  ],
+  "expect": {
+   "any": [
+    "1969"
+   ]
+  }
+ },
+ {
+  "task": "history",
+  "messages": [
+   {
+    "role": "user",
+    "content": "When did India become independent?"
+   }
+  ],
+  "expect": {
+   "any": [
+    "1947"
+   ]
+  }
+ },
+ {
+  "task": "history",
+  "messages": [
+   {
+    "role": "user",
+    "content": "What year did Christopher Columbus first reach the Americas?"
+   }
+  ],
+  "expect": {
+   "any": [
+    "1492"
+   ]
+  }
+ },
+ {
+  "task": "history",
+  "messages": [
+   {
+    "role": "user",
+    "content": "When did the Titanic sink?"
+   }
+  ],
+  "expect": {
+   "any": [
+    "1912"
+   ]
+  }
+ },
+ {
+  "task": "history",
+  "messages": [
+   {
+    "role": "user",
+    "content": "When did the Berlin Wall fall?"
+   }
+  ],
+  "expect": {
+   "any": [
+    "1989"
+   ]
+  }
+ },
+ {
+  "task": "history",
+  "messages": [
+   {
+    "role": "user",
+    "content": "What was the Roman Empire?"
+   }
+  ],
+  "expect": {
+   "any": [
+    "Rome",
+    "Roman"
+   ]
+  }
+ },
+ {
+  "task": "history",
+  "messages": [
+   {
+    "role": "user",
+    "content": "When was the United States Declaration of Independence signed?"
+   }
+  ],
+  "expect": {
+   "any": [
+    "1776"
+   ]
+  }
+ },
+ {
+  "task": "history",
+  "messages": [
+   {
+    "role": "user",
+    "content": "What was the Cold War?"
+   }
+  ],
+  "expect": {
+   "any": [
+    "Soviet",
+    "United States",
+    "USSR"
+   ]
+  }
+ },
+ {
+  "task": "things",
+  "messages": [
+   {
+    "role": "user",
+    "content": "What is a volcano?"
+   }
+  ],
+  "expect": {
+   "any": [
+    "magma",
+    "lava",
+    "mountain",
+    "opening"
+   ]
+  }
+ },
+ {
+  "task": "things",
+  "messages": [
+   {
+    "role": "user",
+    "content": "What is a computer?"
+   }
+  ],
+  "expect": {
+   "any": [
+    "machine",
+    "device",
+    "electronic"
+   ]
+  }
+ },
+ {
+  "task": "things",
+  "messages": [
+   {
+    "role": "user",
+    "content": "What is photosynthesis?"
+   }
+  ],
+  "expect": {
+   "any": [
+    "plants",
+    "light",
+    "sunlight"
+   ]
+  }
+ },
+ {
+  "task": "things",
+  "messages": [
+   {
+    "role": "user",
+    "content": "What is the Internet?"
+   }
+  ],
+  "expect": {
+   "any": [
+    "network",
+    "computers"
+   ]
+  }
+ },
+ {
+  "task": "things",
+  "messages": [
+   {
+    "role": "user",
+    "content": "What is democracy?"
+   }
+  ],
+  "expect": {
+   "any": [
+    "government",
+    "people",
+    "vote"
+   ]
+  }
+ },
+ {
+  "task": "things",
+  "messages": [
+   {
+    "role": "user",
+    "content": "What is a mammal?"
+   }
+  ],
+  "expect": {
+   "any": [
+    "milk",
+    "animal"
+   ]
+  }
+ },
+ {
+  "task": "things",
+  "messages": [
+   {
+    "role": "user",
+    "content": "What is an earthquake?"
+   }
+  ],
+  "expect": {
+   "any": [
+    "shaking",
+    "ground",
+    "Earth"
+   ]
+  }
+ },
+ {
+  "task": "things",
+  "messages": [
+   {
+    "role": "user",
+    "content": "What language is spoken in Brazil?"
+   }
+  ],
+  "expect": {
+   "any": [
+    "Portuguese"
+   ]
+  }
+ },
+ {
+  "task": "things",
+  "messages": [
+   {
+    "role": "user",
+    "content": "What is the currency of Japan?"
+   }
+  ],
+  "expect": {
+   "any": [
+    "yen"
+   ]
+  }
+ },
+ {
+  "task": "things",
+  "messages": [
+   {
+    "role": "user",
+    "content": "What is the main language of Mexico?"
+   }
+  ],
+  "expect": {
+   "any": [
+    "Spanish"
+   ]
+  }
+ },
+ {
+  "task": "things",
+  "messages": [
+   {
+    "role": "user",
+    "content": "What is cricket?"
+   }
+  ],
+  "expect": {
+   "any": [
+    "sport",
+    "game",
+    "bat"
+   ]
+  }
+ },
+ {
+  "task": "things",
+  "messages": [
+   {
+    "role": "user",
+    "content": "What is chess?"
+   }
+  ],
+  "expect": {
+   "any": [
+    "game",
+    "board"
+   ]
+  }
+ },
+ {
+  "task": "things",
+  "messages": [
+   {
+    "role": "user",
+    "content": "What animal is the largest cat?"
+   }
+  ],
+  "expect": {
+   "any": [
+    "tiger"
+   ]
+  }
+ },
+ {
+  "task": "things",
+  "messages": [
+   {
+    "role": "user",
+    "content": "What is a penguin?"
+   }
+  ],
+  "expect": {
+   "any": [
+    "bird"
+   ]
+  }
+ },
+ {
+  "task": "things",
+  "messages": [
+   {
+    "role": "user",
+    "content": "What is a dolphin?"
+   }
+  ],
+  "expect": {
+   "any": [
+    "mammal",
+    "whale",
+    "marine",
+    "sea"
+   ]
+  }
+ }
+]

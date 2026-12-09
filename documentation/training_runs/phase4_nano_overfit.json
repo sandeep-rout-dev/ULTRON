@@ -1,0 +1,50 @@
+{
+ "date": "2026-12-06 01:52:28",
+ "model": "nano",
+ "params": 1377408,
+ "tokenizer": "ultron-dev-4096.json",
+ "tokenizer_fingerprint": "0a53e0ea0406082e",
+ "text_tokens": 139,
+ "steps": 160,
+ "train_seconds": 3.5,
+ "loss_curve": [
+  {
+   "step": 1,
+   "loss": 8.36542
+  },
+  {
+   "step": 25,
+   "loss": 1.51419
+  },
+  {
+   "step": 50,
+   "loss": 0.07502
+  },
+  {
+   "step": 75,
+   "loss": 0.01572
+  },
+  {
+   "step": 100,
+   "loss": 0.00925
+  },
+  {
+   "step": 125,
+   "loss": 0.00683
+  },
+  {
+   "step": 150,
+   "loss": 0.00543
+  },
+  {
+   "step": 160,
+   "loss": 0.005
+  }
+ ],
+ "prompt": "ULTRON is",
+ "greedy_output": " an artificial intelligence system built from the ground up. Its tokenizer, its neural network and its training pipeline were written by hand, and every weight began as a random number. Nothing was borrowed from another model. It learns by predicting the next token, one step at a time, and it improves only when the evidence shows that it has. Version 0.4.0 was tested on 6 December 2026 with 115 tests passing.",
+ "exact_reproduction": true,
+ "exact_after_reload": true,
+ "sampled_output_t0.8": " an artificial intelligence system built from the ground up. Its tokenizer, its neural network and its training pipeline were written by hand, and every weight began as a random number. Nothing was borrowed from another model. It learns by predicting the next token, one step at a time, and it improves only when the evidence shows that it has. Version 0.4.0 was tested on 6 December 2026 with 115 tests passing.",
+ "checkpoint": "C:\\ULTRON_DATA\\checkpoints\\phase4-nano-overfit"
+}

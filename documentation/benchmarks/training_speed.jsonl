@@ -1,0 +1,5 @@
+{"time": "2026-12-06 04:05:09", "label": "default-power", "base": 3995, "b16a2": 3554, "b4a8": 4043, "fused": 4086, "b16a2_fused": 3528, "t12": 2974}
+{"time": "2026-12-06 04:06:52", "label": "best-performance", "base": 2673, "fused": 2720, "b4a8": 2584}
+{"time": "2026-12-06 04:08:01", "label": "balanced-recheck", "base": 2405, "fused": 2615}
+{"time": "2026-12-06 04:09:13", "label": "clock-probe", "fused": 2686}
+{"time": "2026-12-06 04:10:30", "label": "core-probe", "fused": 3545}

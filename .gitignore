@@ -1,0 +1,18 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Never commit data, weights or logs
+*.pt
+*.pth
+*.bin
+*.safetensors
+*.sqlite3
+*.parquet
+*.arrow
+data/
+checkpoints/
+logs/
+runs/

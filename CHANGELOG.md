@@ -1,0 +1,119 @@
+# Changelog
+
+## [0.10.0] - 2026-12-09 (knowledge and Phase 13: using the computer)
+### Added
+- Offline encyclopedia (`ultron/knowledge/`): Simple English Wikipedia (CC BY-SA 4.0) indexed in SQLite; the `lookup` tool returns the best sentence. Frozen tests `config/eval/knowledge_test_v1.json` and `knowledge_test_v2.json`; `scripts/evaluate_knowledge.py`.
+- Loop guard (`ultron/core/inference/chat.py`): a reply that starts repeating the same words is stopped, with a note that ULTRON is not sure.
+- Computer tools (`ultron/agents/tools/`): open anything in the Start menu, check the computer (OS, uptime, network, GPU, busiest programs, open windows), is it installed, end a program; read a window, press, type and close in it (`windows.py`, never in password boxes or ULTRON's own window); run PowerShell commands (`commands.py`: a fixed list of look-only commands runs freely, anything else asks first, and some are always refused); install with winget (`installs.py`); user environment variables and Windows services (`settings.py`); coding projects: new, set up, run, test, add a package, open in VS Code, git, local web server (`projects.py`).
+- Administrator rights only through Windows' own UAC prompt (`ultron/security/elevation.py`); background jobs with "Stop everything ULTRON started" on the Activity page (`jobs.py`).
+- Computer practice made by running the real tools on a stand-in computer, frozen `config/eval/computer_test_v1.json`, `scripts/evaluate_computer.py`, and a real run in a throwaway folder (`scripts/phase13_real_run.py`, 20 of 20 checks).
+- Chat models v6 (encyclopedia) and v7 (computer tools). Both missed one pass mark; **v5 stays the default.** Reports: `documentation/training_runs/micro_chat_v6.md`, `micro_chat_v7.md`.
+- 81 tests (417 total).
+### Fixed
+- The encyclopedia read `largest_city = capital` as a city called "capital", and did not read "Germany's" as Germany.
+### Measured
+- Knowledge: v5 5%, v6 28% (test v1); v7 36% (test v2). The lookup alone: 71 of 100 on test v2.
+- Computer test: v6 2.9%, v7 54.3% (needed 60%). Agent test v7 72.6% (v5 65.9%).
+
+## [0.9.0] - 2026-12-09 (Phases 8 and 9: memory and getting things done)
+### Added
+- Toolbox (`ultron/agents/toolbox.py`): one door for every tool. Files in ULTRON's own folder, to-do list, a fixed list of programs, the computer's state, the calculator, memory, and code in a Windows AppContainer sandbox with no network and no files (`ultron/agents/tools/`).
+- Permission levels (`ultron/security/policy.py`): deleting, replacing and closing always ask. One yes is for one action, and no answer means no. Deleted files go to the Recycle Bin.
+- Action log (`ultron/security/audit.py`): every action is written down, hash-chained so changes are noticed. If an action can't be logged, it doesn't happen. Secrets are hidden.
+- Only what the user said can be remembered (`ultron/memory/grounded.py`).
+- Desktop window: "Allow once / Don't allow" box and an Activity page.
+- Memory and agent practice, frozen tests `config/eval/memory_test_v1.json` and `agent_test_v1.json`, and `scripts/evaluate_memory.py` and `evaluate_agent.py` (real tools in a throwaway folder).
+- Chat model v4 (memory practice; missed its chat pass mark, never the default) and **chat model v5, now the default**. Reports: `documentation/training_runs/micro_chat_v4.md`, `micro_chat_v5.md`.
+- Sandbox runtime: Python 3.12.10 embeddable from python.org, signature checked.
+- 66 tests (336 total).
+### Fixed
+- The memory rule refused "my sister's name is Priya" saved as "Your sister is called Priya": "sister's" now counts as "sister", and curly apostrophes are read too.
+### Measured
+- v3 to v5: agent test 6.1% (v4) to 65.9%; memory 31.5% to 87.1% (48 of 60 complete runs across conversations); reasoning 53.0% to 84.3%; chat test 81.3% to 86.4%. SVAMP 8.2% to 12.2%, GSM8K 1.1% to 2.4%. Facts 0/8 (v4: 3/8).
+- Close and delete in wordings never practised: 0 of 35.
+
+## [0.7.0] - 2026-12-09 (Phase 7, and the first desktop window)
+### Added
+- Calculator: ULTRON asks for it while replying (`ultron.agents.tools`, own parser, exact, no `eval`).
+- Reasoning practice and the frozen `config/eval/reasoning_test_v1.json`; `scripts/evaluate_reasoning.py`, also for GSM8K and SVAMP.
+- Chat model v3, now the default; `documentation/training_runs/micro_chat_v3.md`.
+- Desktop window (`ULTRON.bat`, `scripts/app.py`): chat, memory, training, status.
+- Long-term memory store with search, replacement and real deletion (`ultron.memory`); `/memory` and `/forget` in `scripts/chat.py`. The model does not use it by itself yet.
+- 106 tests (270 total).
+### Measured
+- Reasoning test: v2 49/485 (10.1%), v3 257/485 (53.0%). Chat test: 72.6% to 81.3%, all of it from counting. SVAMP 1.4% to 8.2%. GSM8K 0.8% to 1.1%.
+
+## [0.6.1] - 2026-12-09 (Phase 6, round 2)
+### Added
+- Chat model v2, now the default in `scripts/chat.py`; `documentation/training_runs/micro_chat_v2.md`.
+- Practice data: more wordings, mixed conversations, and "You haven't told me … yet." answers.
+- Frozen tests `config/eval/chat_test_v1.json` and `chat_test_v2.json`.
+- 5 tests (164 total), including checks that test wordings stay out of training.
+### Changed
+- `evaluate_chat.py` needs `--test` or `--trained-phrasing`; `prepare_chat.py` needs `--out`.
+### Fixed
+- A blank line no longer quits `scripts/chat.py`.
+### Measured
+- New test: v1 158/632 (25.0%), v2 459/632 (72.6%). First test: 63.1% to 85.7%. Facts and open questions did not improve; counting in new wordings scores 0/60.
+
+## [0.6.0] - 2026-12-08 (Phase 6)
+### Added
+- `ultron.core.inference.chat`: chat format, streaming replies and multi-turn sessions. Typed text cannot forge a speaker's turn.
+- `ultron.training.instruction_tuning`: Dolly and OASST1 conversations, ULTRON's own generated and automatically marked tasks, and a trainer that learns only from assistant replies.
+- `scripts/prepare_chat.py`, `sft.py`, `chat.py` and `evaluate_chat.py` (`--trained-phrasing` separates skill from wording).
+- 28 tests (159 total); `documentation/training_runs/micro_chat_v1.md`.
+### Measured
+- Fixed instruction test: 43/279 (15.4%) before, 176/279 (63.1%) after 1.08 h of chat training. Facts and open questions did not meaningfully improve.
+
+## [0.5.0] - 2026-12-07 (Phase 5)
+### Added
+- `ultron.training`: licensed dataset registry with resumable downloads, cleaning, exact + MinHash dedup, parallel tokenization to shards, deterministic loader, and a trainer with bf16, gradient accumulation, warmup + cosine LR, per-source validation, exact resume and verified backups.
+- `scripts/download_data.py`, `prepare_data.py`, `pretrain.py`, `benchmark_training.py`, and `evaluate_checkpoint.py` (independent check of a trained model).
+- Fused AdamW option; the training process opts out of Windows power throttling.
+- 16 tests (131 total); `documentation/training_runs/micro_v1.md`.
+### Measured
+- ULTRON-micro (13.8M params) trained from random weights on 450M tokens in 33.1 h: validation perplexity 14.5 (a random model scores ~8,192).
+
+## [0.4.0] - 2026-12-06 (Phase 4)
+### Added
+- `ultron.core.language_model`: `ModelConfig` with nano/micro/small/base presets, `UltronLM` decoder-only Transformer with next-token loss and ignore-index, atomic checksummed checkpoints with tokenizer lock, exact training resume and verified backups.
+- `ultron.core.inference`: temperature, top-k, top-p, repetition penalty, seeded sampling, KV-cache generation with sliding context window, stop tokens, streaming text.
+- `scripts/overfit_check.py` (Phase 4 gate), `scripts/generate.py` (CLI).
+- 40 tests (115 total); `documentation/LANGUAGE_MODEL.md`.
+### Measured
+- Gate: nano (1.38M params) memorised a 138-token paragraph in 160 steps / 3.5 s and reproduced it exactly, before and after reload.
+
+## [0.3.0] - 2026-12-06 (Phase 3)
+### Added
+- `ultron.core.neural_network`: Linear, Embedding, LayerNorm, RMSNorm, GELU, SiLU, softmax, MLP and SwiGLU feed-forward networks, residual init scaling.
+- `ultron.core.transformer`: sinusoidal and rotary (RoPE) positions, step-by-step and fused causal attention, multi-head attention with grouped-query option, KV cache, padding-safe masks, pre-norm Transformer block, LM head with weight tying.
+- 38 tests including gradient checks, causality, KV-cache equivalence, padding safety, bf16 and a memorisation test.
+- `documentation/COMPONENTS.md`.
+### Fixed
+- Norms, attention and RoPE no longer downcast float64 inputs to float32 (caught by gradcheck).
+### Measured
+- Micro-sized stack: ~4,000 tokens/s training (bf16, 16 threads). Fused attention is 2.2× faster than step-by-step.
+
+## [0.2.0] - 2026-12-06 (Phase 2)
+### Added
+- `ultron.core.tokenizer`: byte-level BPE tokenizer written from scratch: normalizer, pre-tokenizer (digit-by-digit), incremental BPE trainer, encoder/decoder, 10 special tokens with forgery protection, JSON save/load with fingerprint.
+- `scripts/build_tokenizer_corpus.py`, `scripts/train_tokenizer.py`, `scripts/evaluate_tokenizer.py`.
+- Development vocabularies (4k/8k/16k) trained on Europarl English + CPython stdlib.
+- 37 pytest tests; `documentation/TOKENIZER_REPORT.md`.
+### Measured
+- 8k vocab on held-out text: English 4.39 bytes/token (1.37 tokens/word), code 3.47 bytes/token, exact round-trip everywhere.
+
+## [0.1.0] - 2026-12-06 (Phase 1)
+### Added
+- `C:\ULTRON_DATA\` data root and two Python 3.12 environments: `cpu` (torch 2.15 CPU) and `dml` (torch-directml for the Radeon 780M). Exact versions are in `config/requirements-*.lock.txt`.
+- `scripts/benchmark_hardware.py`: matmul and training-step benchmark covering CPU threads, bf16 autocast, DirectML, and a basic-ops AdamW.
+- `config/hardware.yaml`: the selected training backend.
+### Measured
+- Training backend chosen: CPU, 16 threads, bf16 autocast. micro (14M) trains at 4,958 tokens/s and small (34M) at 1,853 tokens/s.
+- DirectML on the 780M trained no faster than CPU fp32 and does not support bf16.
+
+## [0.0.1] - 2026-12-05
+### Added
+- Hardware inspection report (Ryzen 7 8840HS, Radeon 780M iGPU, 28 GB RAM, no CUDA).
+- Architecture design, requirements, development roadmap, progress tracker.
+- `ultron` package skeleton (empty modules), `config/paths.yaml`, `.gitignore` for data and checkpoints.
