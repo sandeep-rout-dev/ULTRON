@@ -120,7 +120,10 @@ ASK_ANY = ["ULTRON, ", "Hey, ", "Okay, ", "Now, ", "So, ", "Next: ", "Hey ULTRON
 ASK_FOR = ["Please ", "Can you ", "Could you ", "Can you please ", "Would you ", "I want you to ", "Now ",
            "Could you please ", "I'd like you to "]
 VERBS = set("calculate solve work find do tell compute answer help add take subtract say repeat write type name list "
-            "give pick choose count compare make introduce look".split())
+            "give pick choose count compare make introduce look "
+            # chat v8: the computer's verbs too, so "Can you press OK in Paint?" is practised as well
+            "open start launch press click hit install run close end kill push commit check show read enter set "
+            "change stop".split())
 
 
 def wording_key(t: str) -> str:

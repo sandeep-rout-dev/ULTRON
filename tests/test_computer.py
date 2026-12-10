@@ -505,3 +505,21 @@ def test_computer_practice_keeps_the_agent_test_unseen():
         for t in w["train"]:
             assert T.wording_key(t) not in T.BLOCKED, t
             assert w is C.START or not any(p in t.lower() for p in A.HELD_OUT_PHRASES), t
+
+
+def _trigrams(t: str) -> set[tuple[str, ...]]:
+    from ultron.training.instruction_tuning import tasks as T
+    w = T.wording_key(t).split()
+    return {tuple(w[i:i + 3]) for i in range(len(w) - 2)}
+
+
+def test_v8_wordings_share_no_three_words_with_the_test():
+    """Chat v8's extra practice wordings never share three words in a row with a test wording of the same
+    command (placeholders like {p} count as words), so the computer test still asks in unseen words."""
+    from ultron.training.instruction_tuning import computer_tasks as C
+    for name, more in C.EXTRA.items():
+        w = C.FACTS[name[5:]][0] if name.startswith("FACT:") else getattr(C, name)
+        held = set().union(*(_trigrams(t) for t in w["test"]))
+        for t in more.split("|"):
+            assert t in w["train"], t
+            assert not _trigrams(t) & held, (name, t, _trigrams(t) & held)

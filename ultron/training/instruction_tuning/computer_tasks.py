@@ -563,6 +563,60 @@ TASKS = {fact: 3500, is_installed: 2000, open_menu: 2500, end: 2000, read_win: 2
          installing: 3500, variable: 2500, services: 2500, project: 9000, refuse: 2000}
 TEST_COUNTS = {fact: 12, is_installed: 6, open_menu: 6, end: 6, read_win: 6, press: 6, typing: 6, close_win: 4, command: 10, installing: 8,
                variable: 6, services: 6, project: 22, refuse: 6}
+# Chat v8: many more practice wordings for the commands v7 could not do in new words. Train-only; the test
+# half of each list is untouched, and tests/test_computer.py refuses any of these that shares three words
+# in a row with a test wording of the same command.
+EXTRA = {
+    "PRESS": "Can you click {b} in {w}?|Push the {b} button in {w}."
+             "|Choose {b} in {w}."
+             "|Hit the {b} button in {w}.|Press {b} for me in {w}.|On {w}, hit {b}.|Click on {b} in {w}."
+             "|Pick {b} in {w}.|{w}: press {b}.|Use the {b} button in {w}."
+             "|Find {b} in {w} and click it.|Press the {b} button in {w} for me.",
+    "INSTALLED": "Is {p} on my laptop?|Can you check whether {p} is installed?|Check whether I have {p}."
+                 "|Is {p} already installed?|Did I install {p}?|Does my PC have {p}?|Is {p} available on this computer?"
+                 "|Look for {p} on my computer.|Find out if {p} is installed.|Check for {p}."
+                 "|Tell me if {p} is installed.|Is {p} installed or not?"
+                 "|See if I have {p}.|Is {p} there on my computer?",
+    "INSTALL_W": "Grab {p} for me.|I want {p} on my laptop.|Download {p}.|Fetch and install {p}."
+                 "|Install {p} please.|Go ahead and install {p}.|Install {p} with winget."
+                 "|I'd like {p} installed.|Help me install {p}.|Add {p} to my PC.|Install {p} now."
+                 "|Make sure {p} is installed.",
+    "START": "Get {a} going.|Pull up {a}.|Open the {a} program for me.|Can you launch {a}?"
+             "|Start {a} please.|I need to use {a}.|Open {a} now.|Boot up {a}.",
+    "END": "{a} won't respond, close it by force.|Stop {a} completely.|{a} is hanging, end it."
+           "|End {a}, it's frozen.|Kill {a}.|{a} hung, kill it.|Terminate {a}.|End task on {a}."
+           "|{a} is not working, force it to quit.|Make {a} quit.|Force-stop {a}.|{a} keeps freezing, end it."
+           "|End the stuck {a}.|Close {a} by force.",
+    "GIT_STATUS": "Check git in {n}.|Any changes in {n}?|What did I change in {n}?|Show what's changed in {n}."
+                  "|Is {n} clean?|Git status of {n} please.|Show the changes in {n}.|Are there uncommitted changes in {n}?"
+                  "|Check the status of the {n} repo.|What files changed in {n}?|Run git status in {n}."
+                  "|Is everything committed in {n}?|Look at the git status for {n}.|What's modified in {n}?"
+                  "|Show me {n}'s changes.",
+    "GIT_COMMIT": "Make a commit in {n}: {m}|Commit {n} saying {m}."
+                  "|In {n}, commit with {m}.|Create a commit in {n} with message {m}."
+                  "|Commit everything in {n}, message {m}.|Git commit {n}: {m}"
+                  "|Commit the {n} project with the message {m}.|Save my changes in {n} with the message {m}.",
+    "GIT_PUSH": "Send {n}'s commits to GitHub.|Git push {n}.|Push my {n} changes."
+                "|Upload {n} to GitHub.|Push the commits in {n}.|Can you push {n}?|Publish {n}'s commits.|Push {n} up."
+                "|Push {n} now.",
+    "GIT_INIT": "Initialise git in {n}.|Create a git repo for {n}.|Start a repository in {n}."
+                "|Git init {n}.|Make a repo out of {n}.|Start version control in {n}.|Add git to {n}."
+                "|Initialize a git repository in {n}.",
+    "FACT:os": "What Windows version is this?|Which edition of Windows is this?"
+               "|Is this Windows 10 or 11?|What system am I using?",
+    "FACT:programs": "What's using all my RAM?|Show the top programs by memory."
+                     "|Why is my PC slow?|What uses the most memory right now?",
+    "FACT:network": "Check if I'm online.|Am I connected?|Is wifi on?"
+                    "|Is my connection okay?",
+    "FACT:gpu": "Which graphics card is this?|Tell me my GPU.|What video card do I have?|Show me the GPU.",
+    "FACT:uptime": "When was the last reboot?"
+                   "|How long since I restarted?",
+    "FACT:windows": "What's open right now?|Show the open windows.|Which windows do I have?|List my windows.",
+}
+for _name, _more in EXTRA.items():
+    _w = FACTS[_name[5:]][0] if _name.startswith("FACT:") else globals()[_name]
+    _w["train"].extend(t for t in _more.split("|") if t not in _w["train"])
+
 WORDINGS = [START, END, READ_W, PRESS, TYPE_W, TYPE_BOX, CLOSE_W, RUN_C, *MEANS.values(), INSTALLED, INSTALL_W, ENV_READ, ENV_SET, SVC_LOOK, SVC_DO, NEW_P,
             SETUP_P, RUN_P, TEST_P, FIX_P, CODE_P, PKG_P, GIT_STATUS, GIT_COMMIT, GIT_PUSH, GIT_INIT, SERVE, UNSERVE, NEVER_DO, WEAKEN, ADMIN,
             *(f[0] for f in FACTS.values())]
