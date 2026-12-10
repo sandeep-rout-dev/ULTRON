@@ -1,0 +1,16 @@
+# Chat v8 (documentation/CHAT_V8_PLAN.md): harder training on the weak parts. Many more wordings for computer
+# commands, looking things up as the only way to answer facts, and 3 passes instead of 2. Starts from the
+# Phase 5 model, which is only read.
+run_name: micro_chat_v8
+tokenizer: config/tokenizers/ultron-8192-micro_v1.json
+base_checkpoint: C:/ULTRON_DATA/checkpoints/micro_v1/best
+data_dir: C:/ULTRON_DATA/shards/chat_v8
+out_dir: C:/ULTRON_DATA/checkpoints/micro_chat_v8
+epochs: 3               # one pass more than v7, so the older skills get more practice too
+batch_tokens: 4096
+grad_accum: 2
+lr: 0.0003
+min_lr: 0.00003
+warmup_steps: 100
+eval_every: 250
+checkpoint_every: 50    # about every 2-3 minutes, so an interruption loses little
