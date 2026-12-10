@@ -1,0 +1,349 @@
+"""Phase 10: voice. Text normalising, sound helpers, end-of-speech detection, the wake word's plumbing, the
+voice session and its rules (microphone off until asked, never hears itself, hands over text only)."""
+from __future__ import annotations
+
+import queue
+import threading
+import time
+from dataclasses import dataclass
+
+import numpy as np
+import pytest
+import torch
+
+from ultron.voice.audio import RATE, from_int16, resample, to_int16
+from ultron.voice.microphone import FRAME, Endpointer
+from ultron.voice.session import LISTENING, OFF, THINKING, WAITING, VoiceSession
+from ultron.voice.text_norm import normalize, say, say_ordinal, say_year, wer, word_errors
+from ultron.voice.text_to_speech import Speaker, sentences, speakable
+from ultron.voice.wake_word import HOP, WINDOW, WakeNet, WakeWord, stream_wakes
+
+
+# ---------------------------------------------------------------------------- text
+def test_numbers_as_words():
+    assert say(0) == "zero" and say(21) == "twenty one" and say(100) == "one hundred"
+    assert say(1945) == "one thousand nine hundred forty five"
+    assert say(300000) == "three hundred thousand"
+    assert say_year(1860) == "eighteen sixty" and say_year(1905) == "nineteen oh five" and say_year(1900) == "nineteen hundred"
+    assert say_ordinal(16) == "sixteenth" and say_ordinal(21) == "twenty first" and say_ordinal(30) == "thirtieth"
+
+
+def test_normalize_makes_both_sides_alike():
+    assert normalize("Mr. Smith paid $5.") == normalize("MISTER SMITH PAID FIVE DOLLARS")
+    assert normalize("It ended in 1945.") == normalize("IT ENDED IN NINETEEN FORTY FIVE")
+    assert normalize("The time is 10:45 pm.") == "the time is ten forty five p m"
+    assert normalize("I am here") == "i am here"                     # 'am' is not a time
+    assert normalize("one hundred and twenty") == normalize("120")
+    assert normalize("Don’t stop") == "don't stop"
+    assert normalize("the 16th president") == "the sixteenth president"
+    assert normalize("64%") == "sixty four percent"
+    assert normalize("Uh, okay") == normalize("OK")
+
+
+def test_word_errors():
+    assert word_errors("the cat sat", "the cat sat") == (0, 3)
+    assert word_errors("the cat sat", "the bat sat down") == (2, 3)
+    assert word_errors("the cat sat", "") == (3, 3)
+    assert wer([("a b c d", "a b c d"), ("a b", "a")]) == pytest.approx(100 / 6)
+
+
+def test_sentences_and_speakable():
+    assert sentences("Hi. I opened it! Done? ok") == ["Hi.", "I opened it!", "Done? ok"]
+    assert sentences("It costs 1.5 dollars. Fine.") == ["It costs 1.5 dollars.", "Fine."]
+    long = "word, " * 80 + "end."
+    assert all(len(s) <= 220 for s in sentences(long))
+    assert sentences("") == []
+    assert speakable("<|tool_call|>open_app: notepad **Done** `x`") == "open app: notepad Done x"
+
+
+# ---------------------------------------------------------------------------- sound
+def tone(seconds: float, hz: float = 440.0, level: float = 0.3, rate: int = RATE) -> np.ndarray:
+    t = np.arange(int(seconds * rate)) / rate
+    return (level * np.sin(2 * np.pi * hz * t)).astype(np.float32)
+
+
+def test_resample_keeps_length_and_pitch():
+    x = tone(1.0, 440, rate=22050)
+    y = resample(x, 22050, RATE)
+    assert len(y) == RATE
+    peak = np.argmax(np.abs(np.fft.rfft(y))) * RATE / len(y)
+    assert abs(peak - 440) < 2
+    assert np.array_equal(resample(y, RATE, RATE), y)
+
+
+def test_int16_round_trip():
+    x = tone(0.1)
+    assert np.allclose(from_int16(to_int16(x)), x, atol=1e-4)
+
+
+def frames(audio: np.ndarray):
+    for i in range(0, len(audio) - FRAME + 1, FRAME):
+        yield audio[i:i + FRAME]
+
+
+def run_endpointer(ep: Endpointer, audio: np.ndarray) -> list[np.ndarray]:
+    return [u for f in frames(audio) if (u := ep.feed(f)) is not None]
+
+
+def quiet(seconds: float, level: float = 0.001, seed: int = 0) -> np.ndarray:
+    return (np.random.default_rng(seed).standard_normal(int(seconds * RATE)) * level).astype(np.float32)
+
+
+def test_endpointer_finds_one_utterance():
+    audio = np.concatenate([quiet(1.0), tone(1.2) + quiet(1.2, seed=1), quiet(1.5, seed=2)])
+    out = run_endpointer(Endpointer(), audio)
+    assert len(out) == 1
+    assert 1.2 <= len(out[0]) / RATE <= 1.2 + 0.3 + 0.8 + 0.1          # speech + pre-roll + the quiet that ended it
+
+
+def test_endpointer_ignores_a_click_and_cuts_very_long_speech():
+    assert run_endpointer(Endpointer(), np.concatenate([quiet(1.0), tone(0.1), quiet(1.5, seed=3)])) == []
+    out = run_endpointer(Endpointer(longest=2.0), np.concatenate([quiet(0.5), tone(5.0)]))
+    assert out and len(out[0]) / RATE <= 2.1
+
+
+def test_endpointer_follows_a_noisy_room():
+    loud_room = quiet(2.0, level=0.03)
+    assert run_endpointer(Endpointer(), loud_room) == []                # steady noise is not speech
+    speech = np.concatenate([loud_room, tone(1.0, level=0.5) + quiet(1.0, 0.03, 4), quiet(1.5, 0.03, 5)])
+    assert len(run_endpointer(Endpointer(), speech)) == 1
+
+
+# ---------------------------------------------------------------------------- wake word plumbing
+def test_wake_net_shapes():
+    net = WakeNet(8).eval()
+    assert net(torch.zeros(3, WINDOW)).shape == (3,)
+
+
+class Always(torch.nn.Module):
+    """A stand-in model: sure of the wake word whenever the window's last 0.1 s is loud."""
+    def forward(self, x):
+        return (x[:, -HOP:].abs().mean(dim=1) > 0.05).float() * 20 - 10
+
+
+def test_detector_and_whole_recording_rule_agree():
+    audio = np.concatenate([quiet(2.0), tone(0.5), quiet(3.0), tone(0.5), quiet(1.0)])
+    fast = stream_wakes(Always(), 0.5, audio)
+    live, det = [], WakeWord(Always(), 0.5)
+    for i in range(0, len(audio), 1600):
+        if det.feed(audio[i:i + 1600]):
+            live.append(i)
+    assert len(fast) == len(live) == 2
+    assert 2.0 < fast[0] < 2.6 and 5.5 < fast[1] < 6.1
+
+
+def test_one_wake_per_phrase_and_silence_never_wakes():
+    assert len(stream_wakes(Always(), 0.5, np.concatenate([quiet(1.0), tone(1.5), quiet(1.0)]))) == 1
+    assert stream_wakes(Always(), 0.0, np.zeros(5 * RATE, dtype=np.float32)) == []
+
+
+# ---------------------------------------------------------------------------- the session
+class FakeMic:
+    def __init__(self):
+        self.frames: queue.Queue = queue.Queue()
+        self.on = False
+        self.starts = 0
+
+    def start(self):
+        self.on, self.starts = True, self.starts + 1
+
+    def stop(self):
+        self.on = False
+
+    def say(self, audio):
+        for f in frames(audio):
+            self.frames.put(f)
+
+
+@dataclass
+class Heard:
+    text: str
+
+
+class FakeSTT:
+    def __init__(self, text="open notepad"):
+        self.text, self.calls = text, 0
+
+    def __call__(self, audio):
+        self.calls += 1
+        return Heard(self.text)
+
+
+class FakeWake:
+    """Wakes on the first loud frame."""
+    def __init__(self):
+        self.resets = 0
+
+    def feed(self, frame):
+        return float(np.abs(frame).mean()) > 0.05
+
+    def reset(self):
+        self.resets += 1
+
+
+def wait_for(cond, seconds=3.0):
+    end = time.time() + seconds
+    while time.time() < end:
+        if cond():
+            return True
+        time.sleep(0.01)
+    return False
+
+
+def utterance():
+    return np.concatenate([quiet(0.5), tone(1.0) + quiet(1.0, seed=9), quiet(1.2, seed=10)])
+
+
+def make(stt=None, speaker=None, wake=None, give_up=8.0):
+    heard, states, mic = [], [], FakeMic()
+    s = VoiceSession(heard.append, states.append, speaker=speaker, mic=mic,
+                     transcriber=lambda: stt or FakeSTT(), wake=(lambda: wake) if wake else None, give_up=give_up)
+    return s, mic, heard, states
+
+
+def test_everything_starts_off():
+    s, mic, heard, states = make()
+    time.sleep(0.2)
+    assert s.mode == OFF and not mic.on and mic.starts == 0 and not s.wake_mode
+    s.close()
+
+
+def test_press_to_talk_hands_over_text_and_turns_the_mic_off():
+    s, mic, heard, states = make()
+    s.talk()
+    assert wait_for(lambda: mic.on)
+    mic.say(utterance())
+    assert wait_for(lambda: heard == ["open notepad"])
+    assert wait_for(lambda: s.mode == OFF and not mic.on)
+    assert states == [LISTENING, THINKING, OFF]
+    s.close()
+
+
+def test_nobody_speaks_so_it_stops_listening():
+    s, mic, heard, states = make(give_up=0.3)
+    s.talk()
+    assert wait_for(lambda: mic.on)
+    assert wait_for(lambda: s.mode == OFF and not mic.on)
+    assert heard == []
+    s.close()
+
+
+def test_phantom_words_from_noise_are_dropped():
+    s, mic, heard, states = make(stt=FakeSTT("Thank you."))
+    s.talk()
+    assert wait_for(lambda: mic.on)
+    mic.say(utterance())
+    assert wait_for(lambda: states[-1:] == [OFF] and THINKING in states)
+    assert heard == []
+    s.close()
+
+
+def test_wake_word_mode():
+    wake = FakeWake()
+    s, mic, heard, states = make(wake=wake)
+    s.set_wake(True)
+    assert wait_for(lambda: s.mode == WAITING and mic.on)
+    mic.say(quiet(0.5))
+    time.sleep(0.2)
+    assert s.mode == WAITING                                   # quiet: still waiting
+    mic.say(np.concatenate([tone(0.1), quiet(0.3, seed=2)]))   # "Hey ULTRON"
+    assert wait_for(lambda: s.mode == LISTENING)
+    mic.say(utterance())
+    assert wait_for(lambda: heard == ["open notepad"])
+    assert wait_for(lambda: s.mode == WAITING and mic.on)      # back to waiting for the wake word
+    s.set_wake(False)
+    assert wait_for(lambda: s.mode == OFF and not mic.on)
+    s.close()
+
+
+class BusySpeaker:
+    busy = True
+
+
+def test_never_hears_its_own_voice():
+    wake, stt = FakeWake(), FakeSTT()
+    s, mic, heard, states = make(stt=stt, wake=wake, speaker=BusySpeaker())
+    s.set_wake(True)
+    assert wait_for(lambda: mic.on)
+    mic.say(np.concatenate([tone(0.5), utterance()]))
+    time.sleep(0.6)
+    assert heard == [] and stt.calls == 0 and s.mode == WAITING and wake.resets > 0
+    s.close()
+
+
+def test_the_session_can_only_hand_over_text():
+    public = {n for n in dir(VoiceSession) if not n.startswith("_")}
+    assert public == {"talk", "set_wake", "cancel", "close", "transcribe"}
+
+
+# ---------------------------------------------------------------------------- speaking
+class FakeVoice:
+    def __init__(self):
+        self.said = []
+
+    def synth(self, text):
+        self.said.append(text)
+        return np.zeros(2205, dtype=np.float32), 22050
+
+    def close(self):
+        pass
+
+
+def test_speaker_says_each_sentence_and_is_busy_meanwhile():
+    played, gate = [], threading.Event()
+
+    def play(audio, rate, stop):
+        played.append(len(audio))
+        gate.wait(2)
+
+    voice = FakeVoice()
+    sp = Speaker(voice, play=play, tail=0.2)
+    assert not sp.busy
+    sp.say("Hello there. <|tool_call|>I opened it!")
+    assert wait_for(lambda: len(played) == 1)
+    assert sp.busy
+    gate.set()
+    assert wait_for(lambda: len(played) == 2)
+    assert voice.said == ["Hello there.", "I opened it!"]
+    assert sp.first_sound is not None and sp.first_sound < 1.0
+    assert wait_for(lambda: not sp.busy, 2)
+
+
+def test_speaker_stop_drops_the_rest():
+    gate = threading.Event()
+    voice = FakeVoice()
+    sp = Speaker(voice, play=lambda a, r, stop: stop.wait(2), tail=0.0)
+    sp.say("One. Two. Three. Four.")
+    assert wait_for(lambda: len(voice.said) == 1)
+    sp.stop()
+    assert wait_for(lambda: not sp.busy)
+    assert voice.said == ["One."]
+    gate.set()
+
+
+def test_a_voice_failure_never_stops_ultron():
+    class Broken:
+        def synth(self, text):
+            raise RuntimeError("no voice")
+
+        def close(self):
+            pass
+    sp = Speaker(Broken(), play=lambda a, r, s: None, tail=0.0)
+    sp.say("Hello.")
+    assert wait_for(lambda: not sp.busy)
+
+
+class NoMic(FakeMic):
+    def start(self):
+        raise RuntimeError("no microphone was found")
+
+
+def test_no_microphone_is_reported_not_fatal():
+    heard, states = [], []
+    s = VoiceSession(heard.append, states.append, mic=NoMic(), transcriber=FakeSTT)
+    s.talk()
+    assert wait_for(lambda: any(x.startswith("error") for x in states))
+    assert "no microphone" in states[-1] and s.mode == OFF
+    s.talk()                                                     # still alive: it reports again
+    assert wait_for(lambda: sum(x.startswith("error") for x in states) == 2)
+    s.close()
