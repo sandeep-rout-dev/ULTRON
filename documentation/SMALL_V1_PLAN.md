@@ -17,12 +17,12 @@ ULTRON-micro has 13.8M parameters. Every new skill taught in chat training pushe
 ## The data (1B tokens)
 | Source | micro_v1 (450M) | **small_v1 (1B)** | License |
 |---|---|---|---|
-| FineWeb-Edu (educational web pages) | 135M | **520M** | ODC-BY |
+| FineWeb-Edu (educational web pages) | 135M | **550M** | ODC-BY |
 | English Wikipedia | 90M | **300M** | CC BY-SA 3.0 / GFDL |
-| Simple English Wikipedia, whole articles (new) | – | **~80M** (about all of it) | CC BY-SA 4.0 |
+| Simple English Wikipedia, whole articles (new) | – | **~50M** (all of it: 207,777 articles) | CC BY-SA 4.0 |
 | TinyStories (simple stories, written by GPT-4, approved in D2) | 225M | **100M** | CDLA-Sharing-1.0 |
 
-Weighted towards facts (the user asked for facts to be strengthened): about 380M tokens of encyclopedia text instead of 90M, plus Simple English Wikipedia, which states facts in the plain sentences a small model learns best. Less of the simple stories, which micro already writes well. More FineWeb-Edu and Wikipedia shards are downloaded for this (SHA-256 recorded like every download); Simple English Wikipedia comes from the dump already used for the encyclopedia (`scripts/export_simplewiki.py`). Same cleaning, de-duplication and train/validation split as micro_v1.
+Weighted towards facts (the user asked for facts to be strengthened): about 350M tokens of encyclopedia text instead of 90M, plus Simple English Wikipedia, which states facts in the plain sentences a small model learns best. Less of the simple stories, which micro already writes well. More FineWeb-Edu and Wikipedia shards are downloaded for this (SHA-256 recorded like every download); Simple English Wikipedia comes from the dump already used for the encyclopedia (`scripts/export_simplewiki.py`). Same cleaning, de-duplication and train/validation split as micro_v1.
 
 Encyclopedia text covers everything, including subjects the knowledge tests ask about. That is ordinary world knowledge, as English Wikipedia already was for micro; no test question or answer is ever added to the data.
 
