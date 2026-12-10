@@ -1,0 +1,21 @@
+# First real pretraining mix for ULTRON-micro (~14M params): 150M training tokens.
+name: micro_v1
+tokenizer: config/tokenizers/ultron-8192-micro_v1.json
+train_tokenizer: true            # trained on a 30 MB cleaned sample of this mix, proportional to budgets
+vocab_size: 8192
+tokenizer_sample_mb: 30
+out_dir: C:/ULTRON_DATA/shards/micro_v1
+val_fraction: 0.005
+val_max_tokens_per_source: 1000000
+workers: 8
+sources:
+  tinystories:                   # simple, fluent English: teaches grammar and narrative (GPT-4-written, approved)
+    train_tokens: 75000000
+    dedup: exact
+    clean: {min_chars: 50, min_words: 8}
+  fineweb_edu:                   # educational web text: explanations, facts, varied vocabulary
+    train_tokens: 45000000
+    dedup: minhash
+  wikipedia:                     # encyclopedic knowledge
+    train_tokens: 30000000
+    dedup: minhash

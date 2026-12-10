@@ -1,0 +1,24 @@
+# Data for ULTRON-small v1 (documentation/SMALL_V1_PLAN.md): 1B tokens, weighted towards facts and real-world text.
+# Same tokenizer, cleaning, de-duplication and deterministic train/val split as micro_mix_450m.yaml.
+name: small_v1_1b
+tokenizer: config/tokenizers/ultron-8192-micro_v1.json   # reused, not retrained
+train_tokenizer: false
+vocab_size: 8192
+out_dir: C:/ULTRON_DATA/shards/small_v1_1b
+val_fraction: 0.005
+val_max_tokens_per_source: 1000000
+workers: 6
+sources:
+  fineweb_edu:
+    train_tokens: 520000000
+    dedup: minhash
+  wikipedia:
+    train_tokens: 300000000
+    dedup: minhash
+  simplewiki:
+    train_tokens: 80000000      # about all of it
+    dedup: minhash
+  tinystories:
+    train_tokens: 100000000
+    dedup: exact
+    clean: {min_chars: 50, min_words: 8}

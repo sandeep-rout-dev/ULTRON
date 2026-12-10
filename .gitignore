@@ -31,3 +31,6 @@ runs/
 *.log
 *.tar.gz
 *.zip
+
+# data-mix configs are small text files, not data
+!config/data/

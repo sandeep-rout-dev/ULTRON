@@ -1,0 +1,15 @@
+# Pipeline rehearsal on data already on this laptop (Europarl English + CPython stdlib).
+name: local_dev
+tokenizer: config/tokenizers/pipeline-test-4096.json
+train_tokenizer: true
+vocab_size: 4096
+tokenizer_sample_mb: 3
+out_dir: C:/ULTRON_DATA/shards/local_dev
+val_fraction: 0.05
+val_max_tokens_per_source: 200000
+workers: 8
+sources:
+  local_dev:
+    train_tokens: 5000000          # more than exists: takes everything
+    dedup: minhash
+    clean: {min_alpha_ratio: 0.35, max_chars: 500000}

@@ -1,0 +1,22 @@
+# Extended mix for ULTRON-micro: 3x the original 150M tokens (user decision 2026-12-06).
+# Same sources, proportions, tokenizer and deterministic train/val split as micro_mix.yaml,
+# so the original 150M tokens are a prefix of this data and validation documents never enter training.
+name: micro_v1_450m
+tokenizer: config/tokenizers/ultron-8192-micro_v1.json   # reused, not retrained
+train_tokenizer: false
+vocab_size: 8192
+out_dir: C:/ULTRON_DATA/shards/micro_v1_450m
+val_fraction: 0.005
+val_max_tokens_per_source: 1000000
+workers: 6                       # leaves cores for the training run that is still going
+sources:
+  tinystories:
+    train_tokens: 225000000
+    dedup: exact
+    clean: {min_chars: 50, min_words: 8}
+  fineweb_edu:
+    train_tokens: 135000000
+    dedup: minhash
+  wikipedia:
+    train_tokens: 90000000
+    dedup: minhash
