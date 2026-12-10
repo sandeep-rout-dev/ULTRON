@@ -1,0 +1,225 @@
+"""Train ULTRON's own "Hey ULTRON" model from random weights.
+
+Practice: the libritts_r practice speakers (scripts/make_wake_data.py), minus 100 kept for choosing the threshold;
+real speech, noise and babble from LibriSpeech dev-clean (30 speakers practice, 10 kept for the threshold).
+Nothing from LibriSpeech test-clean, the CMU arctic voices or Windows' voices is used.
+
+The threshold is the lowest one with at most 0.5 false wakes per hour on the kept dev-clean speakers
+(stricter than the pass mark's 1 per hour), using the same "2 checks in a row" rule as the live detector.
+Usage: python scripts/train_wake_word.py [--steps 6000]
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import random
+import sys
+import time
+from pathlib import Path
+
+import numpy as np
+import torch
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
+from scripts.make_voice_tests import librispeech  # noqa: E402
+from ultron.paths import DATA, LIBRISPEECH, WAKE_WORD  # noqa: E402
+from ultron.voice.audio import RATE, load  # noqa: E402
+from ultron.voice.wake_word import WINDOW, WakeNet, stream_wakes  # noqa: E402
+
+DATASET = DATA / "datasets" / "wake_word"
+
+
+def trim(x: np.ndarray, level: float = 0.02) -> np.ndarray:
+    """Cut silence at both ends."""
+    loud = np.flatnonzero(np.abs(x) > level * np.abs(x).max())
+    return x[max(loud[0] - 800, 0): loud[-1] + 800] if len(loud) else x
+
+
+def read_tts(ids: list[int]) -> tuple[list[np.ndarray], list[np.ndarray]]:
+    wake, other = [], []
+    for sid in ids:
+        f = DATASET / f"{sid}.npz"
+        if not f.exists():
+            continue
+        z = np.load(f)
+        for i, k in enumerate(z["kinds"]):
+            clip = trim(z[f"clip{i}"].astype(np.float32) / 32768)
+            (wake if k == "wake" else other).append(clip)
+    return wake, other
+
+
+def pink(n: int, rng: np.random.Generator) -> np.ndarray:
+    spec = np.fft.rfft(rng.standard_normal(n))
+    spec /= np.sqrt(np.arange(1, len(spec) + 1))
+    x = np.fft.irfft(spec, n)
+    return (x / (np.abs(x).max() + 1e-9)).astype(np.float32)
+
+
+def noise(n: int, rng: np.random.Generator, speech: list[np.ndarray]) -> np.ndarray:
+    kind = rng.integers(4)
+    if kind == 0:
+        x = rng.standard_normal(n).astype(np.float32)
+    elif kind == 1:
+        x = pink(n, rng)
+    elif kind == 2:
+        x = np.cumsum(rng.standard_normal(n)).astype(np.float32)
+        x -= np.linspace(x[0], x[-1], n, dtype=np.float32)
+    else:                                                      # babble: three people talking at once
+        x = sum(crop(speech[rng.integers(len(speech))], n, rng) for _ in range(3))
+    return x / (np.sqrt(np.mean(x ** 2)) + 1e-9)
+
+
+def crop(x: np.ndarray, n: int, rng: np.random.Generator) -> np.ndarray:
+    if len(x) <= n:
+        out = np.zeros(n, dtype=np.float32)
+        s = rng.integers(0, n - len(x) + 1)
+        out[s:s + len(x)] = x
+        return out
+    s = rng.integers(0, len(x) - n + 1)
+    return x[s:s + n].astype(np.float32)
+
+
+def reverb(x: np.ndarray, rng: np.random.Generator) -> np.ndarray:
+    t = np.arange(int(RATE * rng.uniform(0.1, 0.4))) / RATE
+    ir = rng.standard_normal(len(t)) * np.exp(-t * rng.uniform(10, 30))
+    ir[0] = 1.0
+    y = np.convolve(x, ir)[: len(x)]
+    return (y / (np.abs(y).max() + 1e-9) * np.abs(x).max()).astype(np.float32)
+
+
+def speed(x: np.ndarray, rng: np.random.Generator) -> np.ndarray:
+    f = rng.uniform(0.9, 1.1)
+    idx = np.arange(0, len(x) - 1, f)
+    return np.interp(idx, np.arange(len(x)), x).astype(np.float32)
+
+
+def place(clip: np.ndarray, rng: np.random.Generator, end_gap: tuple[float, float]) -> np.ndarray:
+    """Put `clip` in a WINDOW so that it ends `end_gap` seconds before the window ends."""
+    clip = clip[-WINDOW:]
+    out = np.zeros(WINDOW, dtype=np.float32)
+    end = WINDOW - int(rng.uniform(*end_gap) * RATE)
+    start = max(end - len(clip), 0)
+    out[start:end] = clip[len(clip) - (end - start):]
+    return out
+
+
+def mix(fg: np.ndarray, rng: np.random.Generator, speech: list[np.ndarray]) -> np.ndarray:
+    if rng.random() < 0.85:
+        n = noise(WINDOW, rng, speech)
+        fg_rms = np.sqrt(np.mean(fg ** 2)) + 1e-9
+        snr = rng.uniform(0, 30)
+        fg = fg + n * fg_rms / (10 ** (snr / 20))
+    return (fg * 10 ** (rng.uniform(-35, -3) / 20) / (np.abs(fg).max() + 1e-9)).astype(np.float32)
+
+
+def batch(rng, wake, other, speech, size: int) -> tuple[torch.Tensor, torch.Tensor]:
+    xs, ys = [], []
+    for _ in range(size):
+        r = rng.random()
+        if r < 0.3:                                            # the wake phrase, just finished
+            c = wake[rng.integers(len(wake))]
+            c = speed(c, rng) if rng.random() < 0.3 else c
+            c = reverb(c, rng) if rng.random() < 0.3 else c
+            x, y = place(c, rng, (0.02, 0.45)), 1.0
+        elif r < 0.38:                                         # the wake phrase cut off: not yet
+            c = wake[rng.integers(len(wake))]
+            c = c[: int(len(c) * rng.uniform(0.3, 0.7))]
+            x, y = place(c, rng, (0.0, 0.3)), 0.0
+        elif r < 0.55:                                         # other phrases by the same voices
+            c = other[rng.integers(len(other))]
+            c = reverb(c, rng) if rng.random() < 0.3 else c
+            x, y = place(c, rng, (0.0, 0.6)), 0.0
+        elif r < 0.9:                                          # real people talking
+            x, y = crop(speech[rng.integers(len(speech))], WINDOW, rng), 0.0
+        else:                                                  # only noise
+            x, y = noise(WINDOW, rng, speech) * 0.1, 0.0
+        xs.append(mix(x, rng, speech))
+        ys.append(y)
+    return torch.from_numpy(np.stack(xs)), torch.tensor(ys)
+
+
+def detection(net, threshold, clips, rng, speech) -> float:
+    """Each kept "Hey Ultron" in a 3 s stream with noise: woke at most 1 s after it ended?"""
+    hit = 0
+    for c in clips:
+        stream = np.zeros(3 * RATE, dtype=np.float32)
+        s = RATE // 2
+        stream[s:s + len(c)] = c[: 3 * RATE - s]
+        n = noise(len(stream), rng, speech)
+        stream = stream + n * np.sqrt(np.mean(c ** 2)) / 10 ** (rng.uniform(10, 25) / 20)
+        stream *= 0.3 / (np.abs(stream).max() + 1e-9)
+        end = (s + len(c)) / RATE
+        hit += any(end - 0.2 <= t <= end + 1.0 for t in stream_wakes(net, threshold, stream))
+    return hit / max(len(clips), 1)
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--steps", type=int, default=6000)
+    ap.add_argument("--batch", type=int, default=128)
+    ap.add_argument("--width", type=int, default=32)
+    ap.add_argument("--threads", type=int, default=12)
+    ap.add_argument("--out", default=str(WAKE_WORD))
+    args = ap.parse_args()
+    torch.manual_seed(0)
+    torch.set_num_threads(args.threads)
+    rng = np.random.default_rng(0)
+
+    speakers = sorted(int(f.stem) for f in DATASET.glob("*.npz"))
+    random.Random(7).shuffle(speakers)
+    keep_ids, train_ids = speakers[:100], speakers[100:]
+    wake, other = read_tts(train_ids)
+    keep_wake, _ = read_tts(keep_ids)
+    dev = librispeech("dev-clean")
+    dev_speakers = sorted({it["id"].split("-")[0] for it in dev})
+    random.Random(8).shuffle(dev_speakers)
+    kept_dev = set(dev_speakers[:10])
+    speech = [load(LIBRISPEECH / it["path"]) for it in dev if it["id"].split("-")[0] not in kept_dev]
+    kept_speech = [load(LIBRISPEECH / it["path"]) for it in dev if it["id"].split("-")[0] in kept_dev]
+    print(f"practice: {len(wake)} wake, {len(other)} other, {len(speech)} real recordings; "
+          f"kept: {len(keep_wake)} wake, {len(kept_speech)} real recordings", flush=True)
+
+    net = WakeNet(args.width)
+    opt = torch.optim.AdamW(net.parameters(), lr=2e-3, weight_decay=1e-2)
+    sched = torch.optim.lr_scheduler.OneCycleLR(opt, max_lr=2e-3, total_steps=args.steps, pct_start=0.1)
+    lossf = torch.nn.BCEWithLogitsLoss()
+    start = time.time()
+    for step in range(1, args.steps + 1):
+        net.train()
+        x, y = batch(rng, wake, other, speech, args.batch)
+        loss = lossf(net(x), y)
+        opt.zero_grad()
+        loss.backward()
+        opt.step()
+        sched.step()
+        if step % 250 == 0:
+            print(f"step {step}/{args.steps} loss {loss.item():.4f} {time.time() - start:.0f}s", flush=True)
+
+    net.eval()
+    hours = sum(len(a) for a in kept_speech) / RATE / 3600
+    stream = np.concatenate(kept_speech)
+    chosen = None
+    table = []
+    for th in [0.5, 0.6, 0.7, 0.8, 0.85, 0.9, 0.93, 0.95, 0.97, 0.98, 0.99, 0.995]:
+        false = len(stream_wakes(net, th, stream)) / hours
+        det = detection(net, th, keep_wake, np.random.default_rng(1), kept_speech)
+        table.append({"threshold": th, "false_per_hour": round(false, 2), "detected": round(det, 3)})
+        print(table[-1], flush=True)
+        if chosen is None and false <= 0.5:
+            chosen = th
+    chosen = chosen or 0.995
+    out = Path(args.out)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    torch.save({"state": net.state_dict(), "width": args.width, "threshold": chosen}, out)
+    (out.parent / "train_report.json").write_text(json.dumps({
+        "steps": args.steps, "batch": args.batch, "width": args.width,
+        "parameters": sum(p.numel() for p in net.parameters()),
+        "practice_speakers": len(train_ids), "kept_speakers": len(keep_ids), "kept_dev_hours": round(hours, 2),
+        "thresholds": table, "chosen": chosen, "minutes": round((time.time() - start) / 60, 1)}, indent=1), encoding="utf-8")
+    print("threshold", chosen, "saved", out)
+
+
+if __name__ == "__main__":
+    main()
