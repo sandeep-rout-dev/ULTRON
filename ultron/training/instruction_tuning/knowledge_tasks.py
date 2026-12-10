@@ -47,6 +47,25 @@ FACT_SENTENCE = re.compile(r"The (" + "|".join(sorted(FACT, key=len, reverse=Tru
 PERSON = re.compile(r"\b(?:was|is) an? [^.]{0,60}?\b(?:singer|actor|actress|writer|politician|player|footballer|musician|painter|"
                     r"scientist|king|queen|poet|author|composer|rapper|president|emperor|philosopher|inventor|engineer|athlete|"
                     r"director|chemist|physicist|mathematician|businessman|businesswoman|leader|general|explorer)\b")
+# Chat v8: more question shapes and everyday openings, so any way of asking for a fact leads to a lookup.
+DEFINE += ["What does {t} mean?", "Give me a short summary of {t}.", "What is {t} known for?", "Teach me about {t}.",
+           "Info on {t}?", "Say something about {t}.", "I've heard of {t}. What is it?", "Explain what {t} is."]
+WHO += ["Who's {t}?", "What was {t} famous for?", "Why is {t} famous?", "What is {t} known for?",
+        "Tell me who {t} was.", "Who exactly was {t}?"]
+FACT["capital"] += ["{x} has which capital?", "And the capital of {x}?", "Capital city of {x}, please."]
+FACT["author"] += ["Which writer wrote {x}?", "Whose book is {x}?"]
+FACT["location"] += ["In which part of the world is {x}?", "Tell me where {x} is."]
+OPENINGS = ["Quick question: ", "I was wondering, ", "Hey ULTRON, ", "Random question: ", "Help me out: ", "I forgot, ",
+            "Tell me this: ", "Do you know this one? "]
+
+
+def everyday(rng, q: str) -> str:
+    """Sometimes start the way people do in chat. The lookup is made from the question itself."""
+    if rng.random() < 0.25:
+        return rng.choice(OPENINGS) + (q if q[:1].isupper() and q.split()[0] in ("I", "ULTRON") else q[:1].lower() + q[1:])
+    return q
+
+
 NOT_FOUND = ["I couldn't find anything about {x}.", "My encyclopedia has nothing about {x}.", "I looked, but I found nothing about {x}."]
 
 
@@ -91,11 +110,12 @@ def _ask(book, q: str):
 
 
 def define(book, rng, title: str, body: str) -> Example | None:
-    q = dress(rng, rng.choice(WHO if PERSON.search(body[:300]) else DEFINE).format(t=title))
-    result = _ask(book, q)
+    core = dress(rng, rng.choice(WHO if PERSON.search(body[:300]) else DEFINE).format(t=title))
+    q = everyday(rng, core)
+    result = _ask(book, core)
     if not result or result.split(": ", 1)[0] != title:
         return None
-    return Example("lookup", user(q), restate(result), {}, [call_for(q)], [result])
+    return Example("lookup", user(q), restate(result), {}, [call_for(core)], [result])
 
 
 def fact(book, rng, title: str, body: str) -> Example | None:
@@ -105,11 +125,12 @@ def fact(book, rng, title: str, body: str) -> Example | None:
     label, x, value = rng.choice(found).groups()
     if blocked(value):
         return None
-    q = dress(rng, rng.choice(FACT[label]).format(x=x))
-    result = _ask(book, q)
+    core = dress(rng, rng.choice(FACT[label]).format(x=x))
+    q = everyday(rng, core)
+    result = _ask(book, core)
     if not result or value.lower() not in result.lower():
         return None
-    return Example("lookup", user(q), restate(result), {}, [call_for(q)], [result])
+    return Example("lookup", user(q), restate(result), {}, [call_for(core)], [result])
 
 
 def nothing(book, rng) -> Example | None:
@@ -130,25 +151,30 @@ YEAR = re.compile(r"\b1?[0-9]{3}\b|\b20[0-9]{2}\b")
 SUPERLATIVE = re.compile(r"\bis the ((?:largest|biggest|tallest|longest|smallest|fastest|highest|oldest|deepest|hottest|coldest|"
                          r"most populous|busiest|heaviest) [^,.;()\[]{3,50}?)(?:[,.;(]|$)")
 BEST = ["What is the {s}?", "Which is the {s}?", "Tell me the {s}.", "Do you know the {s}?", "What's the {s}?", "Name the {s}."]
+# chat v8
+WHEN += ["When exactly was {t}?", "Which year did {t} happen in?"]
+BEST += ["Which one is the {s}?", "Tell me which is the {s}."]
 
 
 def when(book, rng, title: str, body: str) -> Example | None:
-    q = dress(rng, rng.choice(WHEN).format(t=title))
-    result = _ask(book, q)
+    core = dress(rng, rng.choice(WHEN).format(t=title))
+    q = everyday(rng, core)
+    result = _ask(book, core)
     if not result or result.split(": ", 1)[0] != title or not YEAR.search(result.split(": ", 1)[1]):
         return None
-    return Example("lookup", user(q), restate(result), {}, [call_for(q)], [result])
+    return Example("lookup", user(q), restate(result), {}, [call_for(core)], [result])
 
 
 def best(book, rng, title: str, body: str) -> Example | None:
     m = SUPERLATIVE.search(body)
     if not m or blocked(m.group(1)):
         return None
-    q = dress(rng, rng.choice(BEST).format(s=m.group(1).strip()))
-    result = _ask(book, q)
+    core = dress(rng, rng.choice(BEST).format(s=m.group(1).strip()))
+    q = everyday(rng, core)
+    result = _ask(book, core)
     if not result or result.split(": ", 1)[0] != title:
         return None
-    return Example("lookup", user(q), restate(result), {}, [call_for(q)], [result])
+    return Example("lookup", user(q), restate(result), {}, [call_for(core)], [result])
 
 
 def pools(book) -> dict[str, list[int]]:

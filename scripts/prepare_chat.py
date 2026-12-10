@@ -73,7 +73,8 @@ def main():
 
     stats = {n: Counter() for n in ("dolly", "oasst1")}
     streams = {
-        "dolly": split(sources.dolly_conversations(DATA_ROOT, stats["dolly"])),
+        "dolly": split(sources.dolly_conversations(DATA_ROOT, stats["dolly"],
+                                                  ("open_qa", "general_qa") if args.no_fact_qa else ())),
         # OASST1 comes with its own validation file
         "oasst1": (x for s in ("train", "validation") for x in
                    (("train" if s == "train" else "val", c)

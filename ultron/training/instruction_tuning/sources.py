@@ -19,14 +19,18 @@ CITATION = re.compile(r"\[\d+\]")
 LINK_OR_CODE = re.compile(r"https?://|```")
 
 
-def dolly_conversations(root: Path, stats: Counter) -> Iterator[list[dict]]:
+def dolly_conversations(root: Path, stats: Counter, skip: tuple[str, ...] = ()) -> Iterator[list[dict]]:
+    """Dolly-15k conversations. `skip` leaves out whole categories (chat v8 leaves out open_qa and general_qa:
+    facts answered from memory, which a model this small should look up instead)."""
     src = REGISTRY["dolly"]
     with local_path(src, src.files[0], root).open(encoding="utf-8") as fh:
         for line in fh:
             r = json.loads(line)
             stats["seen"] += 1
             q, c, a = (CITATION.sub("", r[k]).strip() for k in ("instruction", "context", "response"))
-            if not q or not a:
+            if r.get("category") in skip:
+                stats["reject_category"] += 1
+            elif not q or not a:
                 stats["reject_empty"] += 1
             elif OTHER_IDENTITY.search(q + a):
                 stats["reject_other_identity"] += 1
