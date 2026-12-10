@@ -66,6 +66,8 @@ def main():
     ap.add_argument("--agent", action="store_true", help="also practise using the computer (chat v5 and later)")
     ap.add_argument("--knowledge", help="encyclopedia-lookup practice from scripts/make_knowledge_practice.py (chat v6 and later)")
     ap.add_argument("--computer", help="computer-control practice from scripts/make_computer_practice.py (chat v7 and later)")
+    ap.add_argument("--no-fact-qa", action="store_true",
+                    help="leave out Dolly's open_qa and general_qa: facts answered from memory (chat v8 and later)")
     args = ap.parse_args()
     tasks.SAVE_FACTS, tasks.AGENT = args.memory, args.agent
     sys.stdout.reconfigure(encoding="utf-8")
