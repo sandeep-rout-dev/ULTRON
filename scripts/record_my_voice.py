@@ -36,14 +36,36 @@ SENTENCES = [
 ]
 
 
-def record(seconds: float):
+def record(longest: float):
+    """One take. Windows takes most of a second to start the microphone and sends silence meanwhile, so
+    "speak now" appears only once real sound arrives. The take ends 0.8 s after you stop talking.
+    -> (audio, cut_off)."""
+    import numpy as np
     import sounddevice as sd
     from ultron.voice.audio import RATE
-    print("   \u25cf recording...", end="", flush=True)
-    audio = sd.rec(int(seconds * RATE), samplerate=RATE, channels=1, dtype="float32")
-    sd.wait()
-    print(" done (microphone off)")
-    return audio[:, 0]
+    from ultron.voice.microphone import FRAME, Endpointer
+    with sd.InputStream(samplerate=RATE, channels=1, dtype="float32", blocksize=FRAME) as stream:
+        start = time.time()
+        while time.time() - start < 3:                        # wait for the microphone to really start
+            frame, _ = stream.read(FRAME)
+            if np.abs(frame).max() > 1e-4:
+                break
+        for _ in range(10):                                   # a moment of the room, to measure its noise
+            stream.read(FRAME)
+        print("   \u25cf microphone on: speak now", flush=True)
+        ep, heard, took = Endpointer(calibrate=0.0, quiet=0.8, shortest=0.2, longest=longest), [], 0
+        ep.noise = max(-60.0, float(20 * np.log10(np.sqrt(np.mean(frame ** 2)) + 1e-5)))
+        while took < longest + 3:
+            frame, _ = stream.read(FRAME)
+            frame = frame[:, 0].copy()
+            heard.append(frame)
+            took += FRAME / RATE
+            utterance = ep.feed(frame)
+            if utterance is not None:
+                print("   microphone off")
+                return utterance, len(utterance) / RATE >= longest - 0.05
+    print("   microphone off")
+    return np.concatenate(heard), True
 
 
 def save(path: Path, audio) -> None:
@@ -61,25 +83,43 @@ def main() -> None:
         print("Your recordings are deleted.")
         return
     from ultron.voice.audio import db
-    FOLDER.mkdir(parents=True, exist_ok=True)
     print(__doc__)
+    if FOLDER.exists():
+        print("Recording again replaces the recordings you made before.")
     if input("Start recording? (y/n) ").strip().lower() != "y":
         return
+    if FOLDER.exists():                              # a fresh set each time
+        shutil.rmtree(FOLDER)
+    FOLDER.mkdir(parents=True, exist_ok=True)
+
+    def take(prompt: str, longest: float):
+        for attempt in range(3):
+            input(prompt if attempt == 0 else "   Press Enter to try that one again. ")
+            audio, cut = record(longest)
+            if db(audio) < -45:
+                print("   That was too quiet to use. Speak a little louder or come closer.")
+            elif cut:
+                print("   That one ran past the end. Wait for 'speak now', then say it once.")
+            else:
+                return audio
+        return None
+
     kept = []
     for i in range(30):
         way = WAYS[i % len(WAYS)]
-        input(f"\n[{i + 1}/30] Press Enter, then say \"Hey ULTRON\" {way}. ")
-        audio = record(2.5)
-        if db(audio) < -50:
-            print("   That was very quiet. Check the microphone, and try once more.")
-            audio = record(2.5)
+        audio = take(f"\n[{i + 1}/30] Press Enter, wait for 'speak now', then say \"Hey ULTRON\" {way}. ", 4.0)
+        if audio is None:
+            print("   Skipped.")
+            continue
         path = FOLDER / f"wake_{i:02d}.wav"
         save(path, audio)
         kept.append({"file": path.name, "kind": "wake", "way": way, "test": i % 4 == 3})
     print("\nNow read each sentence in your normal voice.")
     for i, s in enumerate(SENTENCES):
-        input(f"\n[{i + 1}/{len(SENTENCES)}] Press Enter, then read: {s}\n")
-        audio = record(4.0)
+        audio = take(f"\n[{i + 1}/{len(SENTENCES)}] Press Enter, wait for 'speak now', then read: {s}\n", 7.0)
+        if audio is None:
+            print("   Skipped.")
+            continue
         path = FOLDER / f"other_{i:02d}.wav"
         save(path, audio)
         kept.append({"file": path.name, "kind": "other", "text": s, "test": i % 4 == 3})
