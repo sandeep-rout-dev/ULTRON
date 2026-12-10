@@ -1,5 +1,20 @@
 # Changelog
 
+## [0.11.0] - 2026-12-10 (Phase 10: voice)
+### Added
+- Speech to text (`ultron/voice/speech_to_text/`): Whisper base.en through faster-whisper (MIT), on the CPU. It only writes down what was said.
+- ULTRON's voice (`ultron/voice/text_to_speech/`): Piper (GPL-3.0) in its own environment, run as a separate program, with the CC0 voice "joe"; replies are spoken sentence by sentence. Windows' own voices as a fallback.
+- "Hey ULTRON" (`ultron/voice/wake_word/`): our own small CNN, trained from random weights on 704 Piper voices (`scripts/make_wake_data.py`, `scripts/train_wake_word.py`).
+- Microphone with our own end-of-speech detection; voice session; transcript tidying ("notes dot text" → "notes.txt").
+- Window: Talk button, "Listen for Hey ULTRON", "Speak replies", "Stop speaking" (and Esc), a red dot whenever the microphone is on.
+- Rules in code, with tests: microphone off until asked, sound never saved, ULTRON ignores the microphone while it speaks, and a spoken "yes" can never answer an approval.
+- Frozen tests `config/eval/voice_stt_test_v1.json`, `voice_tts_test_v1.json`, `wake_word_test_v1.json`; `scripts/evaluate_voice.py`; `scripts/evaluate_agent.py --spoken`; `scripts/setup_voice.py` (downloads checked against SHA-256).
+- Chat v8 groundwork: more practice wordings for computer commands (with a three-words-in-a-row leak guard), more lookup question shapes, and Dolly's answer-from-memory questions left out (`documentation/CHAT_V8_PLAN.md`).
+- 33 tests (449 total).
+### Measured
+- Speech to text 3.91% WER at 0.124× real time; ULTRON's voice 5.25% read-back WER, first sound in 0.142 s; wake word 95.6% on held-out clips (but 19 of 45 on Windows voices, 1 of 18 on Indian English ones), 0.19 false wakes per hour.
+- Spoken agent commands 50.0% vs 65.9% typed: Phase 10 mark 6 missed.
+
 ## [0.10.0] - 2026-12-09 (knowledge and Phase 13: using the computer)
 ### Added
 - Offline encyclopedia (`ultron/knowledge/`): Simple English Wikipedia (CC BY-SA 4.0) indexed in SQLite; the `lookup` tool returns the best sentence. Frozen tests `config/eval/knowledge_test_v1.json` and `knowledge_test_v2.json`; `scripts/evaluate_knowledge.py`.

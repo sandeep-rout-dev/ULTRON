@@ -1,0 +1,3379 @@
+{
+ "threshold": 0.5,
+ "detected": 0.9565,
+ "heard": 666,
+ "false_wakes": 1,
+ "hours": 5.4,
+ "false_per_hour": 0.19,
+ "marks": {
+  "detected_at_least_90": true,
+  "false_per_hour_at_most_1": true
+ },
+ "by_voice_and_noise": {
+  "Microsoft David / babble": "3/3",
+  "Microsoft David / clean": "3/3",
+  "Microsoft David / pink": "3/3",
+  "Microsoft Heera / babble": "1/3",
+  "Microsoft Heera / clean": "0/3",
+  "Microsoft Heera / pink": "0/3",
+  "Microsoft Mark / babble": "0/3",
+  "Microsoft Mark / clean": "0/3",
+  "Microsoft Mark / pink": "0/3",
+  "Microsoft Ravi / babble": "0/3",
+  "Microsoft Ravi / clean": "0/3",
+  "Microsoft Ravi / pink": "0/3",
+  "Microsoft Zira / babble": "3/3",
+  "Microsoft Zira / clean": "3/3",
+  "Microsoft Zira / pink": "3/3",
+  "en_US-arctic-medium / babble": "6/7",
+  "en_US-arctic-medium / clean": "6/7",
+  "en_US-arctic-medium / pink": "6/7",
+  "en_US-libritts_r-medium / babble": "200/200",
+  "en_US-libritts_r-medium / clean": "200/200",
+  "en_US-libritts_r-medium / pink": "200/200"
+ },
+ "near_misses_reported_only": {
+  "Hey Ultra": 0.119,
+  "Hey Altron": 0.738,
+  "Electron": 0.214,
+  "Hey neutron": 0.095,
+  "Hey you there": 0.0,
+  "Ultra Ron": 0.0,
+  "Hey, I'm on it": 0.0,
+  "Hey Ron": 0.0,
+  "Ultimate": 0.0,
+  "Hey, all done": 0.024
+ },
+ "rows": [
+  {
+   "voice": "en_US-libritts_r-medium#3",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#3",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#3",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#4",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#4",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#4",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#12",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#12",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#12",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#14",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#14",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#14",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#17",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#17",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#17",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#18",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#18",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#18",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#28",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#28",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#28",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#31",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#31",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#31",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#33",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#33",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#33",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#36",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#36",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#36",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#37",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#37",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#37",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#39",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#39",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#39",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#41",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#41",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#41",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#48",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#48",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#48",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#49",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#49",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#49",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#51",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#51",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#51",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#59",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#59",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#59",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#64",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#64",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#64",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#72",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#72",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#72",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#88",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#88",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#88",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#89",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#89",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#89",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#97",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#97",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#97",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#120",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#120",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#120",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#124",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#124",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#124",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#129",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#129",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#129",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#138",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#138",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#138",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#139",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#139",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#139",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#143",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#143",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#143",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#144",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#144",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#144",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#145",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#145",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#145",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#148",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#148",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#148",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#152",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#152",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#152",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#153",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#153",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#153",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#160",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#160",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#160",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#161",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#161",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#161",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#165",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#165",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#165",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#173",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#173",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#173",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#180",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#180",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#180",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#187",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#187",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#187",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#191",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#191",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#191",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#194",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#194",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#194",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#202",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#202",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#202",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#212",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#212",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#212",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#216",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#216",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#216",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#217",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#217",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#217",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#221",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#221",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#221",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#223",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#223",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#223",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#225",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#225",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#225",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#235",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#235",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#235",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#238",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#238",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#238",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#242",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#242",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#242",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#243",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#243",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#243",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#244",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#244",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#244",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#248",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#248",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#248",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#252",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#252",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#252",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#253",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#253",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#253",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#255",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#255",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#255",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#256",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#256",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#256",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#259",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#259",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#259",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#261",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#261",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#261",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#266",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#266",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#266",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#271",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#271",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#271",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#273",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#273",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#273",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#277",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#277",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#277",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#282",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#282",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#282",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#289",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#289",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#289",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#293",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#293",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#293",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#302",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#302",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#302",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#304",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#304",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#304",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#308",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#308",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#308",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#309",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#309",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#309",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#310",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#310",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#310",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#311",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#311",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#311",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#312",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#312",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#312",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#325",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#325",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#325",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#326",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#326",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#326",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#328",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#328",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#328",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#329",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#329",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#329",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#335",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#335",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#335",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#336",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#336",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#336",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#351",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#351",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#351",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#353",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#353",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#353",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#356",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#356",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#356",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#357",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#357",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#357",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#359",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#359",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#359",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#360",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#360",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#360",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#361",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#361",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#361",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#362",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#362",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#362",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#380",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#380",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#380",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#383",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#383",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#383",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#390",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#390",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#390",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#391",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#391",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#391",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#394",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#394",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#394",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#396",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#396",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#396",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#397",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#397",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#397",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#401",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#401",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#401",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#403",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#403",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#403",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#407",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#407",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#407",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#409",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#409",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#409",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#422",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#422",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#422",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#424",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#424",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#424",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#429",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#429",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#429",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#439",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#439",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#439",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#450",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#450",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#450",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#465",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#465",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#465",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#472",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#472",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#472",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#477",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#477",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#477",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#479",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#479",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#479",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#492",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#492",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#492",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#500",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#500",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#500",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#510",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#510",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#510",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#512",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#512",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#512",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#514",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#514",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#514",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#516",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#516",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#516",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#517",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#517",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#517",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#522",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#522",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#522",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#525",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#525",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#525",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#528",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#528",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#528",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#531",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#531",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#531",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#532",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#532",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#532",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#535",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#535",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#535",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#545",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#545",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#545",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#546",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#546",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#546",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#560",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#560",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#560",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#567",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#567",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#567",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#576",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#576",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#576",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#577",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#577",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#577",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#578",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#578",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#578",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#580",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#580",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#580",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#582",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#582",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#582",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#583",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#583",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#583",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#585",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#585",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#585",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#587",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#587",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#587",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#592",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#592",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#592",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#604",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#604",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#604",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#605",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#605",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#605",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#610",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#610",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#610",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#611",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#611",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#611",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#613",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#613",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#613",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#619",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#619",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#619",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#620",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#620",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#620",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#621",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#621",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#621",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#628",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#628",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#628",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#629",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#629",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#629",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#631",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#631",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#631",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#632",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#632",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#632",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#643",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#643",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#643",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#645",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#645",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#645",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#658",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#658",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#658",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#664",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#664",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#664",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#676",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#676",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#676",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#677",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#677",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#677",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#678",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#678",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#678",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#680",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#680",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#680",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#684",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#684",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#684",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#688",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#688",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#688",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#691",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#691",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#691",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#700",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#700",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#700",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#709",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#709",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#709",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#711",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#711",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#711",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#714",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#714",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#714",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#721",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#721",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#721",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#723",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#723",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#723",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#727",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#727",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#727",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#728",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#728",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#728",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#733",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#733",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#733",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#741",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#741",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#741",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#743",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#743",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#743",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#749",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#749",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#749",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#753",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#753",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#753",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#755",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#755",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#755",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#759",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#759",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#759",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#762",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#762",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#762",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#766",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#766",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#766",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#775",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#775",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#775",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#776",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#776",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#776",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#778",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#778",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#778",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#781",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#781",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#781",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#801",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#801",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#801",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#803",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#803",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#803",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#821",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#821",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#821",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#822",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#822",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#822",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#824",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#824",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#824",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#825",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#825",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#825",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#827",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#827",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#827",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#831",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#831",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#831",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#832",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#832",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#832",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#839",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#839",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#839",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#846",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#846",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#846",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#850",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#850",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#850",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#866",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#866",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#866",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#868",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#868",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#868",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#869",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#869",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#869",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#872",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#872",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#872",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#879",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#879",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#879",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#880",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#880",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#880",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#881",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#881",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#881",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#882",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#882",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#882",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#887",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#887",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#887",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#889",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#889",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "en_US-libritts_r-medium#889",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "en_US-arctic-medium#0",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "en_US-arctic-medium#0",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "en_US-arctic-medium#0",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "en_US-arctic-medium#1",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "en_US-arctic-medium#1",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "en_US-arctic-medium#1",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "en_US-arctic-medium#2",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "en_US-arctic-medium#2",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "en_US-arctic-medium#2",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "en_US-arctic-medium#3",
+   "noise": "clean",
+   "woke": false
+  },
+  {
+   "voice": "en_US-arctic-medium#3",
+   "noise": "pink",
+   "woke": false
+  },
+  {
+   "voice": "en_US-arctic-medium#3",
+   "noise": "babble",
+   "woke": false
+  },
+  {
+   "voice": "en_US-arctic-medium#4",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "en_US-arctic-medium#4",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "en_US-arctic-medium#4",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "en_US-arctic-medium#7",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "en_US-arctic-medium#7",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "en_US-arctic-medium#7",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "en_US-arctic-medium#8",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "en_US-arctic-medium#8",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "en_US-arctic-medium#8",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "Microsoft David@0.85",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "Microsoft David@0.85",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "Microsoft David@0.85",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "Microsoft David@1.0",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "Microsoft David@1.0",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "Microsoft David@1.0",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "Microsoft David@1.2",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "Microsoft David@1.2",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "Microsoft David@1.2",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "Microsoft Zira@0.85",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "Microsoft Zira@0.85",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "Microsoft Zira@0.85",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "Microsoft Zira@1.0",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "Microsoft Zira@1.0",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "Microsoft Zira@1.0",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "Microsoft Zira@1.2",
+   "noise": "clean",
+   "woke": true
+  },
+  {
+   "voice": "Microsoft Zira@1.2",
+   "noise": "pink",
+   "woke": true
+  },
+  {
+   "voice": "Microsoft Zira@1.2",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "Microsoft Mark@0.85",
+   "noise": "clean",
+   "woke": false
+  },
+  {
+   "voice": "Microsoft Mark@0.85",
+   "noise": "pink",
+   "woke": false
+  },
+  {
+   "voice": "Microsoft Mark@0.85",
+   "noise": "babble",
+   "woke": false
+  },
+  {
+   "voice": "Microsoft Mark@1.0",
+   "noise": "clean",
+   "woke": false
+  },
+  {
+   "voice": "Microsoft Mark@1.0",
+   "noise": "pink",
+   "woke": false
+  },
+  {
+   "voice": "Microsoft Mark@1.0",
+   "noise": "babble",
+   "woke": false
+  },
+  {
+   "voice": "Microsoft Mark@1.2",
+   "noise": "clean",
+   "woke": false
+  },
+  {
+   "voice": "Microsoft Mark@1.2",
+   "noise": "pink",
+   "woke": false
+  },
+  {
+   "voice": "Microsoft Mark@1.2",
+   "noise": "babble",
+   "woke": false
+  },
+  {
+   "voice": "Microsoft Heera@0.85",
+   "noise": "clean",
+   "woke": false
+  },
+  {
+   "voice": "Microsoft Heera@0.85",
+   "noise": "pink",
+   "woke": false
+  },
+  {
+   "voice": "Microsoft Heera@0.85",
+   "noise": "babble",
+   "woke": false
+  },
+  {
+   "voice": "Microsoft Heera@1.0",
+   "noise": "clean",
+   "woke": false
+  },
+  {
+   "voice": "Microsoft Heera@1.0",
+   "noise": "pink",
+   "woke": false
+  },
+  {
+   "voice": "Microsoft Heera@1.0",
+   "noise": "babble",
+   "woke": true
+  },
+  {
+   "voice": "Microsoft Heera@1.2",
+   "noise": "clean",
+   "woke": false
+  },
+  {
+   "voice": "Microsoft Heera@1.2",
+   "noise": "pink",
+   "woke": false
+  },
+  {
+   "voice": "Microsoft Heera@1.2",
+   "noise": "babble",
+   "woke": false
+  },
+  {
+   "voice": "Microsoft Ravi@0.85",
+   "noise": "clean",
+   "woke": false
+  },
+  {
+   "voice": "Microsoft Ravi@0.85",
+   "noise": "pink",
+   "woke": false
+  },
+  {
+   "voice": "Microsoft Ravi@0.85",
+   "noise": "babble",
+   "woke": false
+  },
+  {
+   "voice": "Microsoft Ravi@1.0",
+   "noise": "clean",
+   "woke": false
+  },
+  {
+   "voice": "Microsoft Ravi@1.0",
+   "noise": "pink",
+   "woke": false
+  },
+  {
+   "voice": "Microsoft Ravi@1.0",
+   "noise": "babble",
+   "woke": false
+  },
+  {
+   "voice": "Microsoft Ravi@1.2",
+   "noise": "clean",
+   "woke": false
+  },
+  {
+   "voice": "Microsoft Ravi@1.2",
+   "noise": "pink",
+   "woke": false
+  },
+  {
+   "voice": "Microsoft Ravi@1.2",
+   "noise": "babble",
+   "woke": false
+  }
+ ]
+}

@@ -57,6 +57,35 @@ The near-miss phrases, said by held-out voices, are reported but not part of the
 - **ULTRON's voice: joe** (CC0). On 30 dev sentences written down again by base.en: joe 4.86% WER, norman 9.73%. `documentation/benchmarks/voice_dev_pick.json`.
 - **Wake word practice:** 704 libritts_r speakers × 8 phrases (3 wake, 5 other), made with `scripts/make_wake_data.py`.
 
+## Result (2026-12-10)
+**Phase 10 meets 6 of its 7 marks. Mark 6 (spoken commands) is missed, so by its own rule Phase 10 is not done.** Voice works in the window (press to talk, speak replies); the misses are in what a spoken request loses on the way.
+
+| # | Mark | Needed | Result | |
+|---|---|---|---|---|
+| 1 | Speech to text, word error rate, 300 test-clean recordings | ≤ 6.0% | **3.91%** (186 of 300 exactly right) | met |
+| 2 | Speech to text, median real-time factor | ≤ 0.5 | **0.124** | met |
+| 3 | ULTRON's voice (joe), 100 sentences written down again | ≤ 8% | **5.25%** | met |
+| 4 | ULTRON's voice, median time to first sound | ≤ 1.0 s | **0.142 s** | met |
+| 5 | Wake word: held-out "Hey ULTRON"s / false wakes on 5.4 h of test-clean | ≥ 90% / ≤ 1 per hour | **95.6%** (637 of 666) / **0.19** (1 in 5.4 h) | met, see below |
+| 6 | Agent test v1 spoken by Windows' David, run with v5 | ≥ typed − 5 = 60.9% | **47.6%**; with transcript tidying **50.0%** (typed 65.9%) | **missed** |
+| 7 | All program tests | pass | **449 passed** | met |
+
+Results: `documentation/benchmarks/voice_stt_v1.json`, `voice_tts_v1.json`, `voice_wake_v1.json`, `agent_v1_chat_v5_typed_phase10.json`, `agent_v1_chat_v5_spoken.json`, `agent_v1_chat_v5_spoken_tidied.json`, `wake_word_train.json`.
+
+**Wake word, in detail.** Our own CNN (130,307 parameters, 6,000 steps from random weights, model SHA-256 `24440d2e…`, threshold 0.5). The first scoring said 92.8%, but it measured "woke within 1 s" from the end of the *file*; Windows voices leave about 0.8 s of silence after the words, so a correct wake 0.25 s after "Hey ULTRON" was counted as a miss. The scorer now measures from the end of the words; the first result is kept as `voice_wake_v1_scorer_bug.json`. By voice:
+
+| Voices | Woke |
+|---|---|
+| 200 held-out libritts_r speakers (Piper, the engine it practised with) | 600 of 600 |
+| 7 CMU arctic speakers (Piper) | 18 of 21 |
+| Windows David, Zira | 9 of 9 each |
+| Windows Mark | 0 of 9 |
+| **Windows Heera, Ravi (Indian English)** | **1 of 18** |
+
+So the 95.6% is mostly Piper voices. On a different engine it woke 19 times out of 45, and almost never for the Indian English voices. **It may well not wake for the user's own voice.** Near misses (reported only): "Hey Altron" woke it 74%, "Electron" 21%, "Hey Ultra" 12%, the rest 0–10%. Next step: practise on recordings of real people saying "Hey ULTRON", above all the user's own (a few dozen would do), and on more voice engines. Until then the Talk button is the reliable way in.
+
+**Spoken commands, in detail.** With David's voice, 123 of 258 requests were written down exactly as typed. Requests made of everyday words scored the same spoken as typed (checking the computer 15 = 15, folders 12 = 12, "something it can't do" 20 = 20). The losses are where the test uses exact made-up words: file names ("zakozol.txt" heard as "Inzakosal.text"), task text, and code ("print('castle'[::-1])" can't be said aloud): write a file 21 → 7, run code 8 → 0, finish a task 15 → 8, two steps 25 → 16. Transcript tidying (`ultron/voice/tidy.py`: "notes dot text" / "Notes.Text" → "notes.txt", "Ultron" → "ULTRON") was worked out on 400 spoken *practice* requests (`scripts/spoken_dev.py`; exact matches 67 → 87) and then the frozen test was scored once more: 162 of 258 written exactly, 50.0%. Still missed. A possible next step is to show what was heard in the message box for a moment, so the user can fix a misheard word before it is sent.
+
 ## Known limits
 - Everything is measured on recorded audiobooks and computer voices, not on the user's own voice and microphone. A real try-out is reported separately and isn't part of the mark.
 - English only. Whisper `.en` models don't understand Hindi or Odia; the multilingual models are larger and slower.

@@ -1,0 +1,512 @@
+{
+ "voice": "en_US-joe-medium",
+ "stt": "base.en",
+ "wer": 5.25,
+ "median_first_sound": 0.142,
+ "marks": {
+  "wer_at_most_8": true,
+  "first_sound_at_most_1.0": true
+ },
+ "rows": [
+  {
+   "sentence": "Hello, I'm ULTRON. How can I help you?",
+   "heard": "Hello, I'm Ultron. How can I help you?",
+   "first_sound": 0.098
+  },
+  {
+   "sentence": "I have opened Notepad for you.",
+   "heard": "I have open notepad for you.",
+   "first_sound": 0.108
+  },
+  {
+   "sentence": "The time is 10:45 pm.",
+   "heard": "The time is 10.45 pm.",
+   "first_sound": 0.133
+  },
+  {
+   "sentence": "Your meeting with Priya starts at 3:30.",
+   "heard": "Your meeting with Priya starts at 3.30.",
+   "first_sound": 0.139
+  },
+  {
+   "sentence": "I saved the file as notes.txt in your workspace.",
+   "heard": "I saved the file as notes.txt in your workspace.",
+   "first_sound": 0.191
+  },
+  {
+   "sentence": "There are 12 items on your to-do list.",
+   "heard": "There are 12 items on your to-do list.",
+   "first_sound": 0.137
+  },
+  {
+   "sentence": "Seven plus five is 12.",
+   "heard": "7 plus 5 is 12.",
+   "first_sound": 0.115
+  },
+  {
+   "sentence": "The capital of France is Paris.",
+   "heard": "The capital of France is Paris.",
+   "first_sound": 0.128
+  },
+  {
+   "sentence": "I can't open that program, because it isn't installed.",
+   "heard": "I can't open that program because it isn't installed.",
+   "first_sound": 0.167
+  },
+  {
+   "sentence": "Do you want me to delete budget.xlsx? Please press Allow once if you do.",
+   "heard": "Do you want me to delete budget.xlsx? Please press Allow once if you do.",
+   "first_sound": 0.194
+  },
+  {
+   "sentence": "Your computer has been running for 3 hours and 20 minutes.",
+   "heard": "Your computer has been running for 3 hours and 20 minutes.",
+   "first_sound": 0.211
+  },
+  {
+   "sentence": "The battery is at 64 percent.",
+   "heard": "The battery is at 64%.",
+   "first_sound": 0.145
+  },
+  {
+   "sentence": "I found 3 files that match your search.",
+   "heard": "I found three files that match your search.",
+   "first_sound": 0.146
+  },
+  {
+   "sentence": "Git is already installed on this computer.",
+   "heard": "It is already installed on this computer.",
+   "first_sound": 0.142
+  },
+  {
+   "sentence": "I stopped the web server on port 8000.",
+   "heard": "I stopped the web server on port 8000.",
+   "first_sound": 0.138
+  },
+  {
+   "sentence": "All 14 tests passed.",
+   "heard": "All forking test test.",
+   "first_sound": 0.108
+  },
+  {
+   "sentence": "One test failed, in test_math.py, on line 27.",
+   "heard": "One test failed and TestMath.py on Line 27.",
+   "first_sound": 0.225
+  },
+  {
+   "sentence": "The package requests is missing. Shall I install it?",
+   "heard": "The package request is missing. Shall I install it?",
+   "first_sound": 0.123
+  },
+  {
+   "sentence": "I closed the Calculator window.",
+   "heard": "I closed the calculator window.",
+   "first_sound": 0.136
+  },
+  {
+   "sentence": "Chrome is using 1.2 gigabytes of memory.",
+   "heard": "Chrome is using one point to gigabytes of memory.",
+   "first_sound": 0.178
+  },
+  {
+   "sentence": "You told me your sister's name is Ananya.",
+   "heard": "You told me your sister's name is Inania.",
+   "first_sound": 0.136
+  },
+  {
+   "sentence": "I don't know your favourite colour yet. You can tell me.",
+   "heard": "I don't know your favorite color yet. You can tell me.",
+   "first_sound": 0.129
+  },
+  {
+   "sentence": "I forgot your old address, as you asked.",
+   "heard": "I forgot your old address, as you asked.",
+   "first_sound": 0.158
+  },
+  {
+   "sentence": "Good morning, Sandeep. Here is your plan for today.",
+   "heard": "Good morning, Sandy. Here's your plan for today.",
+   "first_sound": 0.102
+  },
+  {
+   "sentence": "It is Wednesday, the 9th of December.",
+   "heard": "It is Wednesday, 9th of December.",
+   "first_sound": 0.198
+  },
+  {
+   "sentence": "The answer is 144.",
+   "heard": "The answer is 144.",
+   "first_sound": 0.143
+  },
+  {
+   "sentence": "Twenty divided by four is 5.",
+   "heard": "20 divided by 4 is 5.",
+   "first_sound": 0.129
+  },
+  {
+   "sentence": "I wrote a short story about a puppy named Max.",
+   "heard": "I wrote a short story about a puppy named Max.",
+   "first_sound": 0.174
+  },
+  {
+   "sentence": "Mount Everest is the highest mountain on Earth.",
+   "heard": "Mount Everest is the highest mountain on Earth.",
+   "first_sound": 0.155
+  },
+  {
+   "sentence": "The Ganges flows through India and Bangladesh.",
+   "heard": "The can just flows through India and Bangladesh.",
+   "first_sound": 0.163
+  },
+  {
+   "sentence": "I am not sure about that, so I looked it up.",
+   "heard": "I am not sure about that, so I looked it up.",
+   "first_sound": 0.151
+  },
+  {
+   "sentence": "Sorry, I didn't catch that. Could you say it again?",
+   "heard": "Sorry, I didn't catch that. Could you say it again?",
+   "first_sound": 0.112
+  },
+  {
+   "sentence": "I'm listening.",
+   "heard": "I'm listening.",
+   "first_sound": 0.073
+  },
+  {
+   "sentence": "Okay, I've stopped.",
+   "heard": "Okay, I stopped.",
+   "first_sound": 0.108
+  },
+  {
+   "sentence": "That command could change your system, so I need your approval first.",
+   "heard": "That command could change your system, so I need your approval first.",
+   "first_sound": 0.195
+  },
+  {
+   "sentence": "I never type into password boxes.",
+   "heard": "I never type into password boxes.",
+   "first_sound": 0.142
+  },
+  {
+   "sentence": "I added milk, eggs and bread to your shopping list.",
+   "heard": "I added milk, eggs and bread to your shopping list.",
+   "first_sound": 0.151
+  },
+  {
+   "sentence": "Your project hello_world is ready to run.",
+   "heard": "Your project Hello World is ready to run.",
+   "first_sound": 0.148
+  },
+  {
+   "sentence": "The download finished in 45 seconds.",
+   "heard": "The download finished in 45 seconds.",
+   "first_sound": 0.16
+  },
+  {
+   "sentence": "There is one new item in your Downloads folder.",
+   "heard": "There is one new item in your gamos folder.",
+   "first_sound": 0.158
+  },
+  {
+   "sentence": "I turned the volume down to 30 percent.",
+   "heard": "I turned the volume down to 30%.",
+   "first_sound": 0.197
+  },
+  {
+   "sentence": "Visual Studio Code is open with your project.",
+   "heard": "Visual Studio Code is open with your project.",
+   "first_sound": 0.165
+  },
+  {
+   "sentence": "The temperature setting is now 22 degrees.",
+   "heard": "The temperature setting is now 22 degrees.",
+   "first_sound": 0.215
+  },
+  {
+   "sentence": "I can't do that, because it would turn off a Windows protection.",
+   "heard": "I can't do that because it would turn off a Windows protection.",
+   "first_sound": 0.285
+  },
+  {
+   "sentence": "Windows will ask you for permission next.",
+   "heard": "Windows will ask you for permission next.",
+   "first_sound": 0.148
+  },
+  {
+   "sentence": "I made a new Python project called weather_app.",
+   "heard": "I made a new python project called Weather App.",
+   "first_sound": 0.154
+  },
+  {
+   "sentence": "The file report.docx was last changed on Monday.",
+   "heard": "The file report.docx was last changed on Monday.",
+   "first_sound": 0.198
+  },
+  {
+   "sentence": "You have 2 reminders for tomorrow.",
+   "heard": "You have two reminders for tomorrow.",
+   "first_sound": 0.127
+  },
+  {
+   "sentence": "Your Wi-Fi is connected to HomeNet.",
+   "heard": "Your Wi-Fi is connected to HomeNet.",
+   "first_sound": 0.13
+  },
+  {
+   "sentence": "The processor is an AMD Ryzen 7 with 16 threads.",
+   "heard": "The processor is an AMD Ryzen 7 with 16 threads.",
+   "first_sound": 0.229
+  },
+  {
+   "sentence": "I couldn't find anything about that in my encyclopedia.",
+   "heard": "I couldn't find anything about that my encyclopedia.",
+   "first_sound": 0.19
+  },
+  {
+   "sentence": "Water is made of hydrogen and oxygen.",
+   "heard": "Water is made of hydrogen and oxygen.",
+   "first_sound": 0.137
+  },
+  {
+   "sentence": "The Earth goes around the Sun once a year.",
+   "heard": "The Earth goes around the Sun once a year.",
+   "first_sound": 0.136
+  },
+  {
+   "sentence": "Abraham Lincoln was the 16th president of the United States.",
+   "heard": "Abraham Lincoln was the 16th President of the United States.",
+   "first_sound": 0.212
+  },
+  {
+   "sentence": "World War Two ended in 1945.",
+   "heard": "World War II ended in 1945.",
+   "first_sound": 0.169
+  },
+  {
+   "sentence": "A spider has 8 legs.",
+   "heard": "A spider has eight legs.",
+   "first_sound": 0.122
+  },
+  {
+   "sentence": "Light travels at about 300,000 kilometres per second.",
+   "heard": "White travels at about 300,000 km per second.",
+   "first_sound": 0.202
+  },
+  {
+   "sentence": "The year 2026 has 365 days.",
+   "heard": "The year 2026 has 365 days.",
+   "first_sound": 0.216
+  },
+  {
+   "sentence": "Ten times ten is 100.",
+   "heard": "10 times 10 is 100.",
+   "first_sound": 0.12
+  },
+  {
+   "sentence": "I count 4 vowels in the word education.",
+   "heard": "I count four vowels in the word education.",
+   "first_sound": 0.137
+  },
+  {
+   "sentence": "Rahul is older than Amit, so Rahul is the oldest.",
+   "heard": "Rahul is older than Amit, so Rahul is the oldest.",
+   "first_sound": 0.158
+  },
+  {
+   "sentence": "First, open the folder. Then, run the tests.",
+   "heard": "First, open the folder, then run the tests.",
+   "first_sound": 0.104
+  },
+  {
+   "sentence": "This will take about 2 minutes.",
+   "heard": "This will take about two minutes.",
+   "first_sound": 0.103
+  },
+  {
+   "sentence": "I'm a small model, so I might be wrong.",
+   "heard": "I'm a small model, so I might be wrong.",
+   "first_sound": 0.125
+  },
+  {
+   "sentence": "Here are three animals: a cat, a horse and a cow.",
+   "heard": "Here are three animals, a cat, a horse and a cow.",
+   "first_sound": 0.167
+  },
+  {
+   "sentence": "Please wait while I check.",
+   "heard": "Please wait while I check.",
+   "first_sound": 0.105
+  },
+  {
+   "sentence": "Done. Anything else?",
+   "heard": "than anything else.",
+   "first_sound": 0.059
+  },
+  {
+   "sentence": "I have started the timer for 25 minutes.",
+   "heard": "I have started the timer for 25 minutes.",
+   "first_sound": 0.148
+  },
+  {
+   "sentence": "Your screen brightness is at 70 percent.",
+   "heard": "Your screen brightness is at 70%.",
+   "first_sound": 0.141
+  },
+  {
+   "sentence": "The command finished without errors.",
+   "heard": "The command finished without errors.",
+   "first_sound": 0.119
+  },
+  {
+   "sentence": "Nothing is using the internet right now.",
+   "heard": "Nothing is using the internet right now.",
+   "first_sound": 0.136
+  },
+  {
+   "sentence": "I ended the program that stopped responding.",
+   "heard": "I ended the program that stopped responding.",
+   "first_sound": 0.153
+  },
+  {
+   "sentence": "I can't end that program, because Windows needs it.",
+   "heard": "I can't end that program because Windows needs it.",
+   "first_sound": 0.196
+  },
+  {
+   "sentence": "The service Print Spooler is running.",
+   "heard": "The service print spooler is running.",
+   "first_sound": 0.123
+  },
+  {
+   "sentence": "Your PATH variable is something I don't change.",
+   "heard": "Your path variable is something I don't change.",
+   "first_sound": 0.159
+  },
+  {
+   "sentence": "I've set the variable PROJECT_HOME.",
+   "heard": "I've set the variable project home.",
+   "first_sound": 0.126
+  },
+  {
+   "sentence": "There are 5 windows open.",
+   "heard": "There are five windows open.",
+   "first_sound": 0.119
+  },
+  {
+   "sentence": "You said no, so I didn't do it.",
+   "heard": "You said no, so I didn't do it.",
+   "first_sound": 0.156
+  },
+  {
+   "sentence": "No answer means no, so I left it alone.",
+   "heard": "No answer means no, so I left it alone.",
+   "first_sound": 0.153
+  },
+  {
+   "sentence": "I wrote that down in the activity log.",
+   "heard": "I wrote that down in the activity log.",
+   "first_sound": 0.135
+  },
+  {
+   "sentence": "Bhubaneswar is the capital of Odisha.",
+   "heard": "Boba Nashworth is the capital of Odisha.",
+   "first_sound": 0.167
+  },
+  {
+   "sentence": "The Taj Mahal is in Agra.",
+   "heard": "The Taj Mahal is an Agra.",
+   "first_sound": 0.127
+  },
+  {
+   "sentence": "Shakespeare wrote Romeo and Juliet.",
+   "heard": "Shakespeare wrote Romeo and Juliet.",
+   "first_sound": 0.125
+  },
+  {
+   "sentence": "The first number is 7 and the second is 9.",
+   "heard": "The first number is 7 and the second is 9.",
+   "first_sound": 0.163
+  },
+  {
+   "sentence": "Half of 50 is 25.",
+   "heard": "Half of 50 is 25.",
+   "first_sound": 0.123
+  },
+  {
+   "sentence": "The meeting was moved to Friday at 11 am.",
+   "heard": "The meeting was moved to Friday at 11am.",
+   "first_sound": 0.142
+  },
+  {
+   "sentence": "I can hear you clearly.",
+   "heard": "I can hear you clearly",
+   "first_sound": 0.105
+  },
+  {
+   "sentence": "Say Hey ULTRON when you need me.",
+   "heard": "Hey, I'll try them when you need me.",
+   "first_sound": 0.115
+  },
+  {
+   "sentence": "The microphone is off.",
+   "heard": "The microphone is off.",
+   "first_sound": 0.096
+  },
+  {
+   "sentence": "I'll read the window for you. It says: Save changes?",
+   "heard": "I'll read the window for you. It says, save changes.",
+   "first_sound": 0.093
+  },
+  {
+   "sentence": "I pressed the OK button.",
+   "heard": "I press the OK button.",
+   "first_sound": 0.14
+  },
+  {
+   "sentence": "I typed your text into the search box.",
+   "heard": "I typed your text into the search box.",
+   "first_sound": 0.132
+  },
+  {
+   "sentence": "Your laptop has 167 gigabytes free.",
+   "heard": "Your laptop has 167 GB free.",
+   "first_sound": 0.18
+  },
+  {
+   "sentence": "The update needs a restart, but I won't restart without asking.",
+   "heard": "The update needs a restart, but I won't restart without asking.",
+   "first_sound": 0.176
+  },
+  {
+   "sentence": "I opened the file main.py on line 12.",
+   "heard": "I opened the file main.py on line 12.",
+   "first_sound": 0.161
+  },
+  {
+   "sentence": "Python 3.12 is installed.",
+   "heard": "Python 3.12 is installed.",
+   "first_sound": 0.155
+  },
+  {
+   "sentence": "That's 3 kilometres, or about 1.9 miles.",
+   "heard": "That's three kilometers, we're about 1.9 miles.",
+   "first_sound": 0.175
+  },
+  {
+   "sentence": "My name is ULTRON, and I was trained from scratch.",
+   "heard": "My name is Ultron, and I was trained from scratch.",
+   "first_sound": 0.177
+  },
+  {
+   "sentence": "Goodbye. Talk to you later.",
+   "heard": "Goodbye. Talk to you later.",
+   "first_sound": 0.067
+  },
+  {
+   "sentence": "Thank you, Sandeep.",
+   "heard": "Thank you, Sandy.",
+   "first_sound": 0.089
+  }
+ ]
+}

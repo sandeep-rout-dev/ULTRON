@@ -1,0 +1,2413 @@
+{
+ "model": "base.en",
+ "wer": 3.91,
+ "median_rtf": 0.124,
+ "exact": 186,
+ "total": 300,
+ "marks": {
+  "wer_at_most_6": true,
+  "median_rtf_at_most_0.5": true
+ },
+ "rows": [
+  {
+   "id": "4077-13754-0011",
+   "reference": "FEDERAL JUDGES AND UNITED STATES ATTORNEYS IN UTAH WHO WERE NOT MORMONS NOR LOVERS OF MORMONISM REFUSED TO ENTERTAIN COMPLAINTS OR PROSECUTE CASES UNDER THE LAW BECAUSE OF ITS MANIFEST INJUSTICE AND INADEQUACY",
+   "heard": "Federal judges and United States attorneys in Utah, who were not Mormons nor lovers of Mormonism, refused to entertain complaints or prosecute cases under the law because of its manifest injustice and inadequacy.",
+   "seconds": 14.13,
+   "rtf": 0.06,
+   "same": true
+  },
+  {
+   "id": "121-121726-0008",
+   "reference": "HOSE MAN'S EXCUSE FOR WETTING THE WALK",
+   "heard": "Hose. Man's excuse for wetting the walk.",
+   "seconds": 4.99,
+   "rtf": 0.265,
+   "same": true
+  },
+  {
+   "id": "237-134500-0028",
+   "reference": "I'M SURE ALEXANDRA HOPES YOU WILL STAY ON HERE SHE MURMURED",
+   "heard": "I'm sure Alexandra hopes you will stay on here,\" she murmured.",
+   "seconds": 4.52,
+   "rtf": 0.14,
+   "same": true
+  },
+  {
+   "id": "1995-1837-0023",
+   "reference": "THE NET AND WEB OF ENDLESS THINGS HAD BEEN CRAWLING AND CREEPING AROUND HER SHE HAD STRUGGLED IN DUMB SPEECHLESS TERROR AGAINST SOME MIGHTY GRASPING THAT STROVE FOR HER LIFE WITH GNARLED AND CREEPING FINGERS BUT NOW AT LAST WEAKLY SHE OPENED HER EYES AND QUESTIONED",
+   "heard": "The net and web of endless things had been crawling and creeping around her. She had struggled in dumb speechless terror against some mighty grasping that strove for her life, with gnarled and creeping fingers, but now at last, weekly, she opened her eyes and questioned.",
+   "seconds": 16.96,
+   "rtf": 0.061,
+   "same": false
+  },
+  {
+   "id": "6930-81414-0026",
+   "reference": "MY OVERWROUGHT NERVES YIELDED AT LAST",
+   "heard": "My overwrought nerves yielded at last.",
+   "seconds": 3.08,
+   "rtf": 0.189,
+   "same": true
+  },
+  {
+   "id": "4446-2273-0000",
+   "reference": "HILDA WAS VERY NICE TO HIM AND HE SAT ON THE EDGE OF HIS CHAIR FLUSHED WITH HIS CONVERSATIONAL EFFORTS AND MOVING HIS CHIN ABOUT NERVOUSLY OVER HIS HIGH COLLAR",
+   "heard": "Hilda was very nice to him, and he sat on the edge of his chair, flushed with his conversational efforts, and moving his chin about nervously over his high collar.",
+   "seconds": 8.99,
+   "rtf": 0.09,
+   "same": true
+  },
+  {
+   "id": "7729-102255-0021",
+   "reference": "BUT THE AFFAIR WAS MAGNIFIED AS A CROWNING PROOF THAT THE FREE STATE MEN WERE INSURRECTIONISTS AND OUTLAWS",
+   "heard": "But the affair was magnified as a crowning proof that the free state men were insurrectionists and outlaws.",
+   "seconds": 7.93,
+   "rtf": 0.09,
+   "same": true
+  },
+  {
+   "id": "4970-29093-0010",
+   "reference": "HE HAD NO FRIEND WISE ENOUGH TO TELL HIM TO STEP INTO THE DORKING CONVENTION THEN IN SESSION MAKE A SKETCH OF THE MEN AND WOMEN ON THE PLATFORM AND TAKE IT TO THE EDITOR OF THE DAILY GRAPEVINE AND SEE WHAT HE COULD GET A LINE FOR IT",
+   "heard": "He had no friend wise enough to tell him to step into the dorking convention, then in session, make a sketch of the men and women on the platform, and take it to the editor of the Daily Grapevine and see what he could get a line for it.",
+   "seconds": 14.3,
+   "rtf": 0.072,
+   "same": true
+  },
+  {
+   "id": "8224-274384-0010",
+   "reference": "BEFORE THE SETTLEMENT OF TERMS THE ADMINISTRATION MUST BE POSSESSED ENTIRELY BY THE PARLIAMENTS OF BOTH KINGDOMS AND HOW INCOMPATIBLE THAT SCHEME WITH THE LIBERTY OF THE KING IS EASILY IMAGINED",
+   "heard": "Before the settlement of terms, the administration must be possessed entirely by the parliaments of both kingdoms, and how incompatible that scheme with the liberty of the king is easily imagined.",
+   "seconds": 14.6,
+   "rtf": 0.057,
+   "same": true
+  },
+  {
+   "id": "7176-92135-0015",
+   "reference": "AND SO ON TILL YOU GET TO THE END WHEN OPHELIA MIGHT SAY AH YES OR SOMETHING NON COMMITTAL OF THAT SORT",
+   "heard": "And so on, till you get to the end when Ophelia might say, ah yes, or something non-committal of that sort.",
+   "seconds": 6.75,
+   "rtf": 0.11,
+   "same": true
+  },
+  {
+   "id": "61-70970-0023",
+   "reference": "BE NOT SO FOOLISH FRIEND SAID FITZOOTH CROSSLY",
+   "heard": "Be not so foolish, friend,\" said fifth-tooth Crossley.",
+   "seconds": 3.71,
+   "rtf": 0.164,
+   "same": false
+  },
+  {
+   "id": "2094-142345-0008",
+   "reference": "BUT THERE IS ALWAYS A STRONGER SENSE OF LIFE WHEN THE SUN IS BRILLIANT AFTER RAIN AND NOW HE IS POURING DOWN HIS BEAMS AND MAKING SPARKLES AMONG THE WET STRAW AND LIGHTING UP EVERY PATCH OF VIVID GREEN MOSS ON THE RED TILES OF THE COW SHED AND TURNING EVEN THE MUDDY WATER THAT IS HURRYING ALONG THE CHANNEL TO THE DRAIN INTO A MIRROR FOR THE YELLOW BILLED DUCKS WHO ARE SEIZING THE OPPORTUNITY OF GETTING A DRINK WITH AS MUCH BODY IN IT AS POSSIBLE",
+   "heard": "But there is always a stronger sense of life when the sun is brilliant after rain. And now he is pouring down his beams and making sparkles among the wet straw and lighting up every patch of vivid green moss on the red tiles of the cow shed and turning even the muddy water that is hurrying along the channel to the drain into a mirror for the yellow-billed ducks who are seizing the opportunity of getting a drink with as much body in it is possible.",
+   "seconds": 31.65,
+   "rtf": 0.06,
+   "same": false
+  },
+  {
+   "id": "1580-141083-0028",
+   "reference": "THEN HE TOSSED IT DOWN AND SEIZED THE NEXT",
+   "heard": "Then he tossed it down and seized the next.",
+   "seconds": 2.58,
+   "rtf": 0.228,
+   "same": true
+  },
+  {
+   "id": "4507-16021-0055",
+   "reference": "TO TEACH READING MEANS TO LIGHT THE FIRE EVERY SYLLABLE SPELLED OUT SPARKLES",
+   "heard": "To teach reading means to light the fire. Every syllable spelled out sparkles.",
+   "seconds": 7.22,
+   "rtf": 0.09,
+   "same": true
+  },
+  {
+   "id": "2300-131720-0028",
+   "reference": "THERE WAS INFINITE SCEPTICISM AROUND HIM ON THE SUBJECT AND WHILE OTHER INVENTORS WERE ALSO GIVING THE SUBJECT THEIR THOUGHT THE PUBLIC TOOK IT FOR GRANTED THAT ANYTHING SO UTTERLY INTANGIBLE AS ELECTRICITY THAT COULD NOT BE SEEN OR WEIGHED AND ONLY GAVE SECONDARY EVIDENCE OF ITSELF AT THE EXACT POINT OF USE COULD NOT BE BROUGHT TO ACCURATE REGISTRATION",
+   "heard": "There was infinite skepticism around him on the subject, and while other inventors were also giving the subject their thought, the public took it for granted that anything so utterly intangible as electricity that could not be seen or weighed and only gave secondary evidence of itself at the exact point of use could not be brought to accurate registration.",
+   "seconds": 25.94,
+   "rtf": 0.074,
+   "same": false
+  },
+  {
+   "id": "8455-210777-0060",
+   "reference": "THE JOHN BRIGHT IS ARMED WITH A WEAPON OF GREAT POWER AGAINST WHICH IT IS IMPOSSIBLE THAT THE PEOPLE OF BRITANNULA SHOULD PREVAIL",
+   "heard": "The John Bright is armed with a weapon of great power, against which it is impossible that the people of Britain Yula should prevail.",
+   "seconds": 7.08,
+   "rtf": 0.114,
+   "same": false
+  },
+  {
+   "id": "1580-141083-0018",
+   "reference": "NOW MISTER SOAMES AT YOUR DISPOSAL",
+   "heard": "Now, Mr. Psalms, at your disposal.",
+   "seconds": 2.67,
+   "rtf": 0.228,
+   "same": false
+  },
+  {
+   "id": "1580-141083-0037",
+   "reference": "WHAT COULD HE DO HE CAUGHT UP EVERYTHING WHICH WOULD BETRAY HIM AND HE RUSHED INTO YOUR BEDROOM TO CONCEAL HIMSELF",
+   "heard": "What could he do? He caught up everything which would betray him and he rushed into your bedroom to conceal himself.",
+   "seconds": 5.73,
+   "rtf": 0.126,
+   "same": true
+  },
+  {
+   "id": "5639-40744-0013",
+   "reference": "SHE SAW THAT THE BED WAS GILDED AND SO RICH THAT IT SEEMED THAT OF A PRINCE RATHER THAN OF A PRIVATE GENTLEMAN",
+   "heard": "She saw that the bed was gilded, and so rich that it seemed that of a prince rather than of a private gentleman.",
+   "seconds": 6.87,
+   "rtf": 0.108,
+   "same": true
+  },
+  {
+   "id": "1188-133604-0006",
+   "reference": "THEN HE COMES TO THE BEAK OF IT",
+   "heard": "Then he comes to the beak of it.",
+   "seconds": 2.4,
+   "rtf": 0.238,
+   "same": true
+  },
+  {
+   "id": "1995-1826-0005",
+   "reference": "BUT JOHN THERE'S NO SOCIETY JUST ELEMENTARY WORK",
+   "heard": "But John is no society, just elementary work.",
+   "seconds": 5.12,
+   "rtf": 0.122,
+   "same": false
+  },
+  {
+   "id": "5142-33396-0033",
+   "reference": "YOU WOULD NOT EAT WITH US YOU CANNOT SAY NO TO HALF OF MY ALE I DRINK THIS TO YOUR HEALTH",
+   "heard": "You would not eat with us. You cannot say no to half of my ale. I drink this to your health.",
+   "seconds": 5.28,
+   "rtf": 0.136,
+   "same": true
+  },
+  {
+   "id": "260-123440-0013",
+   "reference": "I AM SO VERY TIRED OF BEING ALL ALONE HERE",
+   "heard": "I'm so very tired of being all alone here.",
+   "seconds": 3.48,
+   "rtf": 0.168,
+   "same": false
+  },
+  {
+   "id": "237-134500-0013",
+   "reference": "MARIE PICKED CHERRIES AND SANG SOFTLY TO HERSELF STRIPPING ONE GLITTERING BRANCH AFTER ANOTHER SHIVERING WHEN SHE CAUGHT A SHOWER OF RAINDROPS ON HER NECK AND HAIR",
+   "heard": "Marie picked cherries and sang softly to herself, stripping one glittering ranch after another, shivering when she caught a shower of raindrops on her neck and hair.",
+   "seconds": 10.56,
+   "rtf": 0.073,
+   "same": false
+  },
+  {
+   "id": "7021-79730-0004",
+   "reference": "THE MOTHER AS SOON AS THE CHAISE IS SO FAR TURNED THAT MARY CAN NO LONGER WATCH THE EXPRESSION OF HER COUNTENANCE GOES AWAY FROM THE DOOR WITH A SMILE OF COMPLACENCY AND SATISFACTION UPON HER FACE AT THE INGENUITY AND SUCCESS OF HER LITTLE ARTIFICE",
+   "heard": "The mother, as soon as the chase is so far turned that Mary can no longer watch the expression of her continents, goes away from the door with a smile of complacency and sent his faction on her face at the ingenuity and success of her little artifice.",
+   "seconds": 17.95,
+   "rtf": 0.053,
+   "same": false
+  },
+  {
+   "id": "4992-23283-0018",
+   "reference": "TO RELIEVE HER FROM BOTH HE LAID HIS HAND WITH FORCE UPON HIS HEART AND SAID DO YOU BELIEVE ME",
+   "heard": "To relieve her from both, he laid his hand with force upon his heart and said, Do you believe me?",
+   "seconds": 6.58,
+   "rtf": 0.1,
+   "same": true
+  },
+  {
+   "id": "1580-141083-0040",
+   "reference": "ONE HARDLY LIKES TO THROW SUSPICION WHERE THERE ARE NO PROOFS",
+   "heard": "One hardly likes to throw suspicion where there are no proofs.",
+   "seconds": 3.75,
+   "rtf": 0.154,
+   "same": true
+  },
+  {
+   "id": "908-157963-0020",
+   "reference": "TILL WE ARISE LINK'D IN A GOLDEN BAND AND NEVER PART BUT WALK UNITED BEARING FOOD TO ALL OUR TENDER FLOWERS",
+   "heard": "till we arise linked in a golden band, and never part, but walk, united bearing, food to all our tender flowers.",
+   "seconds": 9.8,
+   "rtf": 0.073,
+   "same": false
+  },
+  {
+   "id": "8463-294828-0019",
+   "reference": "ANYHOW WE'LL LEAVE INSTRUCTIONS TO SHIP THE WHOLE MENAGERIE TO FRANCE",
+   "heard": "Anyhow, we'll leave instructions to ship the whole menagerie to France.",
+   "seconds": 4.53,
+   "rtf": 0.139,
+   "same": true
+  },
+  {
+   "id": "5683-32866-0015",
+   "reference": "WHAT I SAY IS ALTOGETHER ON YOUR OWN ACCOUNT",
+   "heard": "What I say is altogether on your own account.",
+   "seconds": 2.83,
+   "rtf": 0.204,
+   "same": true
+  },
+  {
+   "id": "260-123286-0022",
+   "reference": "TWO HOURS AFTERWARDS A TERRIBLE SHOCK AWOKE ME",
+   "heard": "Two hours afterwards, a terrible shock awoke me.",
+   "seconds": 3.23,
+   "rtf": 0.18,
+   "same": true
+  },
+  {
+   "id": "260-123440-0008",
+   "reference": "I'LL TRY IF I KNOW ALL THE THINGS I USED TO KNOW",
+   "heard": "I'll try if I know all the things I used to know.",
+   "seconds": 3.75,
+   "rtf": 0.165,
+   "same": true
+  },
+  {
+   "id": "3570-5694-0009",
+   "reference": "WITH MANY QUALIFICATIONS WITH MORE QUALIFICATIONS AS THE PATRIARCHAL TRADITION HAS GRADUALLY WEAKENED THE GENERAL RULE IS FELT TO BE RIGHT AND BINDING THAT WOMEN SHOULD CONSUME ONLY FOR THE BENEFIT OF THEIR MASTERS",
+   "heard": "With many qualifications, with more qualifications as the patriarchal tradition has gradually weakened, the general rule is felt to be right and binding that women should consume only for the benefit of their masters.",
+   "seconds": 12.61,
+   "rtf": 0.063,
+   "same": true
+  },
+  {
+   "id": "237-126133-0017",
+   "reference": "THERE JAP YOU'VE CAUGHT IT LAUGHED PERCY WHILE THE OTHERS SCREAMED AT THE SIGHT OF JASPER'S FACE",
+   "heard": "There, Jap, you've caught it,\" laughed Percy, while the others screamed at the side of Jasper's face.",
+   "seconds": 6.21,
+   "rtf": 0.113,
+   "same": false
+  },
+  {
+   "id": "1320-122617-0035",
+   "reference": "THEN HEAVING A HEAVY SIGH PROBABLY AMONG THE LAST HE EVER DREW IN PINING FOR A CONDITION HE HAD SO LONG ABANDONED HE ADDED IT IS WHAT I WOULD WISH TO PRACTISE MYSELF AS ONE WITHOUT A CROSS OF BLOOD THOUGH IT IS NOT ALWAYS EASY TO DEAL WITH AN INDIAN AS YOU WOULD WITH A FELLOW CHRISTIAN",
+   "heard": "Then, heaving a heavy sigh, probably among the last he ever drew in pining for a condition he had so long abandoned, he added, it is what I would wish to practice myself as one without a cross of blood, though it is not always easy to deal with an Indian as you would with a fellow Christian.",
+   "seconds": 18.22,
+   "rtf": 0.058,
+   "same": false
+  },
+  {
+   "id": "7176-92135-0002",
+   "reference": "BUT EVEN THE UNSUCCESSFUL DRAMATIST HAS HIS MOMENTS",
+   "heard": "But even the unsuccessful dramatist has his moments.",
+   "seconds": 3.42,
+   "rtf": 0.17,
+   "same": true
+  },
+  {
+   "id": "672-122797-0041",
+   "reference": "IN THE MORNING THE SERVANT AND THE HOUSEMAID CAME IN",
+   "heard": "In the morning, the servant and the housemaid came in.",
+   "seconds": 3.88,
+   "rtf": 0.154,
+   "same": true
+  },
+  {
+   "id": "260-123288-0003",
+   "reference": "THE ELECTRIC LIGHT CAN SCARCELY PENETRATE THROUGH THE DENSE CURTAIN WHICH HAS DROPPED OVER THE THEATRE ON WHICH THE BATTLE OF THE ELEMENTS IS ABOUT TO BE WAGED",
+   "heard": "The electric light can scarcely penetrate through the dense curtain, which is dropped over the theater on which the battle of the elements is about to be waged.",
+   "seconds": 8.9,
+   "rtf": 0.082,
+   "same": false
+  },
+  {
+   "id": "2830-3980-0001",
+   "reference": "THEY SAID TO THE GALATIANS YOU HAVE NO RIGHT TO THINK HIGHLY OF PAUL",
+   "heard": "They said to the Galatians, you have no right to think highly of Paul.",
+   "seconds": 3.94,
+   "rtf": 0.17,
+   "same": true
+  },
+  {
+   "id": "5105-28241-0012",
+   "reference": "IS IT NOT IMPOSSIBLE HE MURMURED ALOUD THAT ANY CITY SHOULD DISAPPEAR SO COMPLETELY",
+   "heard": "Is it not impossible, he murmured aloud, that any city should disappear so completely?\"",
+   "seconds": 6.78,
+   "rtf": 0.098,
+   "same": true
+  },
+  {
+   "id": "1580-141084-0041",
+   "reference": "NO HARM WOULD HAVE BEEN DONE HAD IT NOT BEEN THAT AS HE PASSED YOUR DOOR HE PERCEIVED THE KEY WHICH HAD BEEN LEFT BY THE CARELESSNESS OF YOUR SERVANT",
+   "heard": "No harm would have been done had it not been that as he passed your door, he perceived the key which had been left by the carelessness of your servant.",
+   "seconds": 7.99,
+   "rtf": 0.165,
+   "same": true
+  },
+  {
+   "id": "1320-122617-0034",
+   "reference": "HOLD SAID DAVID PERCEIVING THAT WITH THIS ASSURANCE THEY WERE ABOUT TO LEAVE HIM I AM AN UNWORTHY AND HUMBLE FOLLOWER OF ONE WHO TAUGHT NOT THE DAMNABLE PRINCIPLE OF REVENGE",
+   "heard": "Holds, said David, perceiving that with this assurance they were about to leave him. I am an unworthy and humble follower of one who taught not the damnable principle of revenge.",
+   "seconds": 9.48,
+   "rtf": 0.087,
+   "same": false
+  },
+  {
+   "id": "5142-36377-0021",
+   "reference": "ENVY HATRED MALICE AND UNCHARITABLENESS ARE NEVER SO ESSENTIALLY DETESTABLE TO MY MIND AS WHEN THEY ARE ANIMATED BY A SENSE OF PROPRIETY AND WORK UNDER THE SURFACE BUT FOR MY INTEREST IN NAOMI AND MY OTHER INTEREST IN THE LITTLE LOVE LOOKS WHICH I NOW AND THEN SURPRISED PASSING BETWEEN HER AND AMBROSE I SHOULD NEVER HAVE SAT THROUGH THAT SUPPER",
+   "heard": "Envy, hatred, malice, and uncharitableness are never so essentially detestable to my mind as when they are animated by the sense of propriety and work under the surface. But for my interest in Naomi and my other interest in the little love looks, which I now am then surprised passing between her and Ambrose, I should never have sat through that supper.",
+   "seconds": 18.87,
+   "rtf": 0.068,
+   "same": false
+  },
+  {
+   "id": "61-70968-0021",
+   "reference": "SURELY WE CAN SUBMIT WITH GOOD GRACE",
+   "heard": "Surely we can submit with good grace.",
+   "seconds": 2.69,
+   "rtf": 0.217,
+   "same": true
+  },
+  {
+   "id": "4507-16021-0001",
+   "reference": "IT ENGENDERS A WHOLE WORLD LA PEGRE FOR WHICH READ THEFT AND A HELL LA PEGRENNE FOR WHICH READ HUNGER",
+   "heard": "It engenders a whole world, la peg, for which red theft, and a hell, la pegren, for which red hunger.",
+   "seconds": 11.32,
+   "rtf": 0.069,
+   "same": false
+  },
+  {
+   "id": "2961-961-0002",
+   "reference": "AND THEREFORE TO YOU I TURN TIMAEUS CITIZEN OF LOCRIS WHO ARE AT ONCE A PHILOSOPHER AND A STATESMAN AND TO YOU CRITIAS WHOM ALL ATHENIANS KNOW TO BE SIMILARLY ACCOMPLISHED AND TO HERMOCRATES WHO IS ALSO FITTED BY NATURE AND EDUCATION TO SHARE IN OUR DISCOURSE",
+   "heard": "And, therefore, to you, I turn to me, as citizen of Lockers, who are at once a philosopher and a statesman, and to you, courteous, from all Athenians know to be similarly accomplished, and to her mochrities, who is also fitted by nature and education to share in our discourse.",
+   "seconds": 19.99,
+   "rtf": 0.058,
+   "same": false
+  },
+  {
+   "id": "8463-294825-0018",
+   "reference": "METER ROUGHLY ONE YARD THREE INCHES",
+   "heard": "meter, roughly 1 yard 3 inches.",
+   "seconds": 2.94,
+   "rtf": 0.202,
+   "same": true
+  },
+  {
+   "id": "3575-170457-0003",
+   "reference": "SURELY IT MUST BE BECAUSE WE ARE IN DANGER OF LOVING EACH OTHER TOO WELL OF LOSING SIGHT OF THE CREATOR IN IDOLATRY OF THE CREATURE",
+   "heard": "Surely it must be because we're in danger of loving each other too well, of losing sight of the creator and idolatry of the creature.",
+   "seconds": 7.59,
+   "rtf": 0.105,
+   "same": false
+  },
+  {
+   "id": "8555-292519-0008",
+   "reference": "OVER THE TRACK LINED CITY STREET THE YOUNG MEN THE GRINNING MEN PASS",
+   "heard": "Over the track-lined City Street, the young men, the grinning men, pass.",
+   "seconds": 6.03,
+   "rtf": 0.113,
+   "same": true
+  },
+  {
+   "id": "2094-142345-0025",
+   "reference": "COLD IS IT MY DARLING BLESS YOUR SWEET FACE",
+   "heard": "Cold is at my darling. Bless your sweet face.",
+   "seconds": 3.6,
+   "rtf": 0.177,
+   "same": false
+  },
+  {
+   "id": "1995-1826-0011",
+   "reference": "HERE SHE WAS TEACHING DIRTY CHILDREN AND THE SMELL OF CONFUSED ODORS AND BODILY PERSPIRATION WAS TO HER AT TIMES UNBEARABLE",
+   "heard": "Here she was teaching dirty children and the smell of confused odors and bodily perspiration was to her at times unbearable.",
+   "seconds": 8.94,
+   "rtf": 0.111,
+   "same": true
+  },
+  {
+   "id": "2094-142345-0052",
+   "reference": "I MUST COME ANOTHER DAY AND SEE YOUR HUSBAND I WANT TO HAVE A CONSULTATION WITH HIM ABOUT HORSES",
+   "heard": "I must come another day and see your husband. I want to have a consultation with him about horses.",
+   "seconds": 6.53,
+   "rtf": 0.126,
+   "same": true
+  },
+  {
+   "id": "7021-79740-0011",
+   "reference": "SO SAYING SHE LED THE WAY ON TIPTOE FOLLOWED BY THE CHILDREN OUT OF THE ROOM AND ROUND BY A CIRCUITOUS ROUTE TO THE PIAZZA THERE",
+   "heard": "So saying, she led the way on tiptoe, followed by the children out of the room and round by a circuitous route to the piazza. There...",
+   "seconds": 10.31,
+   "rtf": 0.09,
+   "same": true
+  },
+  {
+   "id": "1995-1826-0008",
+   "reference": "SOME OTHERS TOO BIG COTTON COUNTY",
+   "heard": "Some others too, big cotton county.",
+   "seconds": 2.9,
+   "rtf": 0.221,
+   "same": true
+  },
+  {
+   "id": "2300-131720-0040",
+   "reference": "WE WERE MORE INTERESTED IN THE TECHNICAL CONDITION OF THE STATION THAN IN THE COMMERCIAL PART",
+   "heard": "We were more interested in the technical condition of the station than in the commercial part.",
+   "seconds": 5.46,
+   "rtf": 0.124,
+   "same": true
+  },
+  {
+   "id": "8555-284447-0009",
+   "reference": "MORNIN GIRLS HOPE YE FEEL AS WELL AS YE LOOK",
+   "heard": "Morning girls so people as well as you look",
+   "seconds": 3.27,
+   "rtf": 0.216,
+   "same": false
+  },
+  {
+   "id": "7176-88083-0025",
+   "reference": "AT THE SUDDEN SHARP STING OF IT THE GREAT BIRD TURNED HIS HEAD AND NOTICED FOR THE FIRST TIME THE FISHERMAN STANDING ON THE BANK",
+   "heard": "At the sudden sharp sting of it, the great bird turned his head and noticed for the first time the fisherman standing on the bank.",
+   "seconds": 7.38,
+   "rtf": 0.119,
+   "same": true
+  },
+  {
+   "id": "61-70968-0025",
+   "reference": "COME TO ME MEN HERE HERE HE RAISED HIS VOICE STILL LOUDER",
+   "heard": "Come to me men, here, here. He raised his voice still louder.",
+   "seconds": 4.41,
+   "rtf": 0.167,
+   "same": true
+  },
+  {
+   "id": "1221-135767-0006",
+   "reference": "THE MOTHER HERSELF AS IF THE RED IGNOMINY WERE SO DEEPLY SCORCHED INTO HER BRAIN THAT ALL HER CONCEPTIONS ASSUMED ITS FORM HAD CAREFULLY WROUGHT OUT THE SIMILITUDE LAVISHING MANY HOURS OF MORBID INGENUITY TO CREATE AN ANALOGY BETWEEN THE OBJECT OF HER AFFECTION AND THE EMBLEM OF HER GUILT AND TORTURE",
+   "heard": "The mother herself, as if the red ignominy were so deeply scorched into her brain that all her conceptions assumed its form, had carefully wrought out the similitude, lavishing many hours of morbid ingenuity to create an analogy between the object of her affection and the emblem of her guilt and torture.",
+   "seconds": 20.56,
+   "rtf": 0.055,
+   "same": true
+  },
+  {
+   "id": "6829-68771-0011",
+   "reference": "TABLES WERE SPREAD ON THE LAWN AND A DAINTY BUT SUBSTANTIAL REPAST WAS TO BE SERVED",
+   "heard": "Tables were spread on the lawn and a dainty but substantial repast was to be served.",
+   "seconds": 5.62,
+   "rtf": 0.135,
+   "same": true
+  },
+  {
+   "id": "7176-92135-0039",
+   "reference": "TEA PLEASE MATTHEWS BUTLER IMPASSIVELY",
+   "heard": "T, please, Matthews. Butler, impassively.",
+   "seconds": 3.12,
+   "rtf": 0.224,
+   "same": false
+  },
+  {
+   "id": "5639-40744-0003",
+   "reference": "IN A MOMENT HE COMMUNICATED HIS THOUGHTS TO HIS COMPANIONS AND IN THE NEXT MOMENT THEY RESOLVED TO TURN BACK AND CARRY HER OFF TO PLEASE RODOLFO FOR THE RICH WHO ARE OPEN HANDED ALWAYS FIND PARASITES READY TO ENCOURAGE THEIR BAD PROPENSITIES AND THUS TO CONCEIVE THIS WICKED DESIGN TO COMMUNICATE IT APPROVE IT RESOLVE ON RAVISHING LEOCADIA AND TO CARRY THAT DESIGN INTO EFFECT WAS THE WORK OF A MOMENT",
+   "heard": "In a moment, he communicated his thoughts to his companions, and in the next moment, they resolved to turn back and carry her off to please Rudolpho. For the rich, who are open-handed, always find parasites ready to encourage their bad propensities. And thus, to conceive this wicked design, to communicate it, approve it, resolve on ravish and leocadia, and to carry that design into effect was the work of a moment.",
+   "seconds": 27.12,
+   "rtf": 0.058,
+   "same": false
+  },
+  {
+   "id": "8463-294825-0008",
+   "reference": "BUT MUCH OF THE NOVEL'S BROODING POWER COMES FROM CAPTAIN NEMO",
+   "heard": "But much of the novel's brooding power comes from Captain Nemo.",
+   "seconds": 3.98,
+   "rtf": 0.189,
+   "same": true
+  },
+  {
+   "id": "1320-122617-0022",
+   "reference": "THE DELAWARES ARE CHILDREN OF THE TORTOISE AND THEY OUTSTRIP THE DEER",
+   "heard": "The Delaware's are children of the tortoise and they outstrip the deer.",
+   "seconds": 3.85,
+   "rtf": 0.198,
+   "same": false
+  },
+  {
+   "id": "3575-170457-0038",
+   "reference": "AND MEANTIME I KNOW THE GREATNESS OF JEHOVAH I ACKNOWLEDGE THE PERFECTION OF HIS WORD I ADORE THE PURITY OF THE CHRISTIAN FAITH MY THEORY IS RIGHT MY PRACTICE HORRIBLY WRONG",
+   "heard": "And meantime, I know the greatness of Jehovah. I acknowledge the perfection of his word. I adore the purity of the Christian faith. My theory is right, my practice horribly wrong.",
+   "seconds": 11.54,
+   "rtf": 0.077,
+   "same": true
+  },
+  {
+   "id": "7127-75947-0027",
+   "reference": "TO SAY NOTHING SAID MONTALAIS SO THAT WHEN MADEMOISELLE DE TONNAY CHARENTE THINKS ATHENAIS IS THE ONLY ONE WHO KNOWS IT",
+   "heard": "To say nothing, said Montaleil, so that when Mademoiselle de Tune Chiron thinks, Athenae is the only one who knows it.",
+   "seconds": 8.09,
+   "rtf": 0.107,
+   "same": false
+  },
+  {
+   "id": "61-70968-0056",
+   "reference": "THE WINE DID CERTAINLY BRING BACK THE COLOR TO THE SQUIRE'S CHEEKS",
+   "heard": "The wine did certainly bring back the color to the squire's cheeks.",
+   "seconds": 3.56,
+   "rtf": 0.208,
+   "same": true
+  },
+  {
+   "id": "4446-2271-0017",
+   "reference": "ONE NIGHT WHEN HE AND WINIFRED WERE SITTING TOGETHER ON THE BRIDGE HE TOLD HER THAT THINGS HAD HAPPENED WHILE HE WAS STUDYING ABROAD THAT HE WAS SORRY FOR ONE THING IN PARTICULAR AND HE ASKED HER WHETHER SHE THOUGHT SHE OUGHT TO KNOW ABOUT THEM",
+   "heard": "One night when he and Winifred were sitting together on the bridge, he told her that things had happened while he was studying abroad, that he was sorry for. One thing in particular, and he asked her whether she thought she ought to know about them.",
+   "seconds": 12.26,
+   "rtf": 0.088,
+   "same": true
+  },
+  {
+   "id": "6829-68769-0024",
+   "reference": "OLD WILL IS A FINE FELLOW BUT POOR AND HELPLESS SINCE MISSUS ROGERS HAD HER ACCIDENT",
+   "heard": "Old Will is a fine fellow, but poor and helpless since Mrs. Rogers had her accident.",
+   "seconds": 4.95,
+   "rtf": 0.158,
+   "same": true
+  },
+  {
+   "id": "7127-75946-0024",
+   "reference": "MONSIEUR WAS THE ONLY ONE WHO DID NOT UNDERSTAND ANYTHING ABOUT THE MATTER",
+   "heard": "Monsieur was the only one who did not understand anything about the matter.",
+   "seconds": 5.09,
+   "rtf": 0.154,
+   "same": true
+  },
+  {
+   "id": "1580-141084-0034",
+   "reference": "WELL WELL DON'T TROUBLE TO ANSWER LISTEN AND SEE THAT I DO YOU NO INJUSTICE",
+   "heard": "Well, well, don't trouble to answer. Listen and see that I do you know injustice.",
+   "seconds": 4.49,
+   "rtf": 0.17,
+   "same": false
+  },
+  {
+   "id": "8224-274381-0006",
+   "reference": "THIS NOBLEMAN'S CHARACTER THOUGH CELEBRATED FOR POLITICAL COURAGE AND CONDUCT WAS VERY LOW FOR MILITARY PROWESS AND AFTER SOME SKIRMISHES IN WHICH HE WAS WORSTED HE HERE ALLOWED MONTROSE TO ESCAPE HIM",
+   "heard": "This nobleman's character, though celebrated for political courage and conduct, was very low for military prowess, and after some skirmishes in which he was worsted, he here allowed Montrose to escape him.",
+   "seconds": 16.98,
+   "rtf": 0.059,
+   "same": true
+  },
+  {
+   "id": "1188-133604-0010",
+   "reference": "BUT IN THIS VIGNETTE COPIED FROM TURNER YOU HAVE THE TWO PRINCIPLES BROUGHT OUT PERFECTLY",
+   "heard": "But in this vignette, copied from Turner, you have the two principles brought out perfectly.",
+   "seconds": 6.09,
+   "rtf": 0.127,
+   "same": true
+  },
+  {
+   "id": "237-134500-0008",
+   "reference": "I SUPPOSE IT'S THE WET SEASON WILL YOU HAVE TO CUT THEM TOO",
+   "heard": "I suppose it's the wet season. Will you have to cut them too?",
+   "seconds": 3.76,
+   "rtf": 0.193,
+   "same": true
+  },
+  {
+   "id": "1995-1837-0012",
+   "reference": "HE SPLASHED AND STAMPED ALONG FARTHER AND FARTHER ONWARD UNTIL HE NEARED THE RAMPART OF THE CLEARING AND PUT FOOT UPON THE TREE BRIDGE",
+   "heard": "He splashed and stamped along farther and farther onward until he neared the rampart of the clearing and put foot upon the tree bridge.",
+   "seconds": 8.24,
+   "rtf": 0.1,
+   "same": true
+  },
+  {
+   "id": "5683-32866-0017",
+   "reference": "I AM VERY UNEASY ABOUT IT WHATEVER IT IS I CAN'T HELP IT",
+   "heard": "I am very uneasy about it whatever it is. I can't help it.",
+   "seconds": 4.58,
+   "rtf": 0.159,
+   "same": true
+  },
+  {
+   "id": "1089-134686-0020",
+   "reference": "IF A MAN HAD STOLEN A POUND IN HIS YOUTH AND HAD USED THAT POUND TO AMASS A HUGE FORTUNE HOW MUCH WAS HE OBLIGED TO GIVE BACK THE POUND HE HAD STOLEN ONLY OR THE POUND TOGETHER WITH THE COMPOUND INTEREST ACCRUING UPON IT OR ALL HIS HUGE FORTUNE",
+   "heard": "If a man had stolen a pound in his youth, and had used that pound to amass a huge fortune, how much was he obliged to give back? The pound he had stolen only, were the pound together with the compound interest accruing upon it, or all his huge fortune.",
+   "seconds": 16.79,
+   "rtf": 0.067,
+   "same": false
+  },
+  {
+   "id": "5142-33396-0005",
+   "reference": "BUT I STAYED THAT SPRING AND BUILT ME A BOAT",
+   "heard": "But I stayed that spring and built me a boat.",
+   "seconds": 2.23,
+   "rtf": 0.317,
+   "same": true
+  },
+  {
+   "id": "4992-41806-0003",
+   "reference": "KATHLEEN WAVED THE TORCH TO AND FRO AS SHE RECITED SOME BEAUTIFUL LINES WRITTEN FOR SOME SUCH PURPOSE AS THAT WHICH CALLED THEM TOGETHER TO NIGHT",
+   "heard": "Kathleen waved the torch to and fro as she recited some beautiful lines written for some such purpose as that which called them together tonight.",
+   "seconds": 9.24,
+   "rtf": 0.097,
+   "same": false
+  },
+  {
+   "id": "4507-16021-0047",
+   "reference": "YESTERDAY YOU WERE TREMBLING FOR A HEALTH THAT IS DEAR TO YOU TO DAY YOU FEAR FOR YOUR OWN TO MORROW IT WILL BE ANXIETY ABOUT MONEY THE DAY AFTER TO MORROW THE DIATRIBE OF A SLANDERER THE DAY AFTER THAT THE MISFORTUNE OF SOME FRIEND THEN THE PREVAILING WEATHER THEN SOMETHING THAT HAS BEEN BROKEN OR LOST THEN A PLEASURE WITH WHICH YOUR CONSCIENCE AND YOUR VERTEBRAL COLUMN REPROACH YOU AGAIN THE COURSE OF PUBLIC AFFAIRS",
+   "heard": "Yesterday you were trembling for a health that is dear to you Today you fear for your own Tomorrow it will be anxiety about money the day after tomorrow the diatribe of a slanderer the day after that the misfortune of some friend then the prevailing weather Then something that has been broken or lost then a pleasure with which your conscience and your vertebral column you. Again, the course of public affairs.",
+   "seconds": 34.95,
+   "rtf": 0.054,
+   "same": false
+  },
+  {
+   "id": "2961-960-0009",
+   "reference": "THE DIALOGUE IS PRIMARILY CONCERNED WITH THE ANIMAL CREATION INCLUDING UNDER THIS TERM THE HEAVENLY BODIES AND WITH MAN ONLY AS ONE AMONG THE ANIMALS",
+   "heard": "The dialogue is primarily concerned with the animal creation, including under this term the heavenly bodies, and with man only as one among the animals.",
+   "seconds": 11.86,
+   "rtf": 0.065,
+   "same": true
+  },
+  {
+   "id": "3575-170457-0024",
+   "reference": "I DON'T ALWAYS SUCCEED FOR SOMETIMES WHEN I'M TEACHING OR SEWING I WOULD RATHER BE READING OR WRITING BUT I TRY TO DENY MYSELF AND MY FATHER'S APPROBATION AMPLY REWARDED ME FOR THE PRIVATION",
+   "heard": "I don't always succeed. For sometimes when I'm teaching or sewing, I would rather be reading or writing, but I try to deny myself and my father's approbation, amply rewarded me for the privation.",
+   "seconds": 12.26,
+   "rtf": 0.076,
+   "same": true
+  },
+  {
+   "id": "908-157963-0003",
+   "reference": "WHY FADE THESE CHILDREN OF THE SPRING",
+   "heard": "Why fade these children of the spring?",
+   "seconds": 3.08,
+   "rtf": 0.191,
+   "same": true
+  },
+  {
+   "id": "1580-141084-0003",
+   "reference": "NO NAMES PLEASE SAID HOLMES AS WE KNOCKED AT GILCHRIST'S DOOR",
+   "heard": "No names please, said Holmes, as we knocked at Gilchrist's door.",
+   "seconds": 4.1,
+   "rtf": 0.164,
+   "same": true
+  },
+  {
+   "id": "4446-2273-0026",
+   "reference": "HAVE I TOLD YOU ABOUT MY NEW PLAY",
+   "heard": "Have I told you about my new play?",
+   "seconds": 1.95,
+   "rtf": 0.319,
+   "same": true
+  },
+  {
+   "id": "260-123286-0013",
+   "reference": "THE SHADOW OF THE RAFT WAS CLEARLY OUTLINED UPON THE SURFACE OF THE WAVES",
+   "heard": "The shadow of the raft was clearly outlined upon the surface of the waves.",
+   "seconds": 4.73,
+   "rtf": 0.142,
+   "same": true
+  },
+  {
+   "id": "7729-102255-0024",
+   "reference": "THE FREE STATE MEN CLUNG TO THEIR PRAIRIE TOWNS AND PRAIRIE RAVINES WITH ALL THE OBSTINACY AND COURAGE OF TRUE DEFENDERS OF THEIR HOMES AND FIRESIDES",
+   "heard": "The free state men clung to their prairie towns and prairie ravines with all the obstinacy and courage of true defenders of their homes and firesides.",
+   "seconds": 10.23,
+   "rtf": 0.086,
+   "same": true
+  },
+  {
+   "id": "1188-133604-0038",
+   "reference": "BUT NOW HERE IS A SUBJECT OF WHICH YOU WILL WONDER AT FIRST WHY TURNER DREW IT AT ALL",
+   "heard": "But now here is the subject of which you will wonder at first why Turner drew it at all.",
+   "seconds": 5.37,
+   "rtf": 0.133,
+   "same": false
+  },
+  {
+   "id": "7729-102255-0035",
+   "reference": "THE MILITARY FORCE PARTLY RABBLE PARTLY ORGANIZED HAD MEANWHILE MOVED INTO THE TOWN",
+   "heard": "The military force, partly rabble, partly organized, had meanwhile moved into the town.",
+   "seconds": 5.62,
+   "rtf": 0.126,
+   "same": true
+  },
+  {
+   "id": "8224-274384-0013",
+   "reference": "HIS DEATH IN THIS CONJUNCTURE WAS A PUBLIC MISFORTUNE",
+   "heard": "His death in this conjuncture was a public misfortune.",
+   "seconds": 5.44,
+   "rtf": 0.119,
+   "same": true
+  },
+  {
+   "id": "121-127105-0005",
+   "reference": "I COULD WRITE TO MY MAN AND ENCLOSE THE KEY HE COULD SEND DOWN THE PACKET AS HE FINDS IT",
+   "heard": "I could write to my man and enclose the key. He could send down the packet as he finds it.",
+   "seconds": 5.82,
+   "rtf": 0.127,
+   "same": true
+  },
+  {
+   "id": "4992-41806-0017",
+   "reference": "WE SHUT OUR EYES THE FLOWERS BLOOM ON WE MURMUR BUT THE CORN EARS FILL WE CHOOSE THE SHADOW BUT THE SUN THAT CASTS IT SHINES BEHIND US STILL",
+   "heard": "We shut our eyes, the flowers bloom on. We murmur, but the corn ears fill. We choose the shadow, but the sun that cast it shines behind us still.",
+   "seconds": 10.89,
+   "rtf": 0.085,
+   "same": false
+  },
+  {
+   "id": "8455-210777-0000",
+   "reference": "I REMAINED THERE ALONE FOR MANY HOURS BUT I MUST ACKNOWLEDGE THAT BEFORE I LEFT THE CHAMBERS I HAD GRADUALLY BROUGHT MYSELF TO LOOK AT THE MATTER IN ANOTHER LIGHT",
+   "heard": "I remain there alone for many hours, but I must acknowledge that before I left the chambers I had gradually brought myself to look at the matter in another light.",
+   "seconds": 8.74,
+   "rtf": 0.098,
+   "same": false
+  },
+  {
+   "id": "3575-170457-0027",
+   "reference": "I CANNOT DENY MYSELF THE GRATIFICATION OF INSERTING SOUTHEY'S REPLY",
+   "heard": "I cannot deny myself the gratification of inserting so these reply.",
+   "seconds": 4.58,
+   "rtf": 0.14,
+   "same": false
+  },
+  {
+   "id": "1320-122612-0008",
+   "reference": "THE EYES OF THE WHOLE PARTY FOLLOWED THE UNEXPECTED MOVEMENT AND READ THEIR SUCCESS IN THE AIR OF TRIUMPH THAT THE YOUTH ASSUMED",
+   "heard": "The eyes of the whole party followed the unexpected movement and read their success in the air of triumph that the youth assumed.",
+   "seconds": 7.88,
+   "rtf": 0.097,
+   "same": true
+  },
+  {
+   "id": "1089-134691-0023",
+   "reference": "IT WAS A PAIN TO SEE THEM AND A SWORD LIKE PAIN TO SEE THE SIGNS OF ADOLESCENCE THAT MADE REPELLENT THEIR PITIABLE NAKEDNESS",
+   "heard": "It was a pain to see them, and a sword-like pain to see the signs of adolescence that made repellent their pitiable nakedness.",
+   "seconds": 7.74,
+   "rtf": 0.107,
+   "same": true
+  },
+  {
+   "id": "2094-142345-0048",
+   "reference": "SAID CAPTAIN DONNITHORNE SEATING HIMSELF WHERE HE COULD SEE ALONG THE SHORT PASSAGE TO THE OPEN DAIRY DOOR",
+   "heard": "said Captain Donny Thorne, sitting himself where he could see along the short passage to the open dairy door.",
+   "seconds": 6.39,
+   "rtf": 0.123,
+   "same": false
+  },
+  {
+   "id": "3729-6852-0030",
+   "reference": "IS IT BETTER THAN ANYWHERE ELSE",
+   "heard": "Is it better than anywhere else?",
+   "seconds": 2.84,
+   "rtf": 0.218,
+   "same": true
+  },
+  {
+   "id": "4970-29095-0035",
+   "reference": "AND IF I HAD A FORTUNE WOULD THEE WANT ME TO LEAD A USELESS LIFE",
+   "heard": "And if I had a fortune, would they want me to lead a useless life?",
+   "seconds": 4.75,
+   "rtf": 0.148,
+   "same": false
+  },
+  {
+   "id": "4992-41797-0019",
+   "reference": "OLIVE'S MOURNFUL BLACK EYES MET NANCY'S SPARKLING BROWN ONES",
+   "heard": "Olive's mournful black eyes meant Nancy's sparkling brown ones.",
+   "seconds": 4.75,
+   "rtf": 0.143,
+   "same": false
+  },
+  {
+   "id": "3575-170457-0028",
+   "reference": "KESWICK MARCH TWENTY SECOND EIGHTEEN THIRTY SEVEN DEAR MADAM",
+   "heard": "Keswick March 22nd 1837. Dear Madam.",
+   "seconds": 5.53,
+   "rtf": 0.115,
+   "same": true
+  },
+  {
+   "id": "672-122797-0007",
+   "reference": "IN AUTUMN THE WOOD CUTTERS ALWAYS CAME AND FELLED SOME OF THE LARGEST TREES",
+   "heard": "In autumn, the woodcutters always came and felled some of the largest trees.",
+   "seconds": 6.42,
+   "rtf": 0.104,
+   "same": false
+  },
+  {
+   "id": "121-121726-0010",
+   "reference": "HOUSECLEANING A DOMESTIC UPHEAVAL THAT MAKES IT EASY FOR THE GOVERNMENT TO ENLIST ALL THE SOLDIERS IT NEEDS",
+   "heard": "House cleaning. A domestic upheaval that makes it easy for the government to enlist all the soldiers it needs.",
+   "seconds": 9.81,
+   "rtf": 0.073,
+   "same": false
+  },
+  {
+   "id": "1089-134691-0011",
+   "reference": "THEIR PIETY WOULD BE LIKE THEIR NAMES LIKE THEIR FACES LIKE THEIR CLOTHES AND IT WAS IDLE FOR HIM TO TELL HIMSELF THAT THEIR HUMBLE AND CONTRITE HEARTS IT MIGHT BE PAID A FAR RICHER TRIBUTE OF DEVOTION THAN HIS HAD EVER BEEN A GIFT TENFOLD MORE ACCEPTABLE THAN HIS ELABORATE ADORATION",
+   "heard": "Their piety would be, like their names, like their faces, like their clothes, and it was idle for him to tell himself that their humble and contrite hearts it might be paid a far richer tribute of devotion than his had ever been, a gift tenfold more acceptable than his elaborate adoration.",
+   "seconds": 20.01,
+   "rtf": 0.057,
+   "same": true
+  },
+  {
+   "id": "1580-141083-0016",
+   "reference": "I WAS IN SUCH A HURRY TO COME TO YOU YOU LEFT YOUR DOOR OPEN",
+   "heard": "I was in such a hurry to come to you. You left your door open.",
+   "seconds": 4.25,
+   "rtf": 0.164,
+   "same": true
+  },
+  {
+   "id": "5683-32866-0008",
+   "reference": "BRACTON'S A VERY GOOD FELLOW I CAN ASSURE YOU",
+   "heard": "Proctins a very good fellow I can assure you.",
+   "seconds": 3.3,
+   "rtf": 0.192,
+   "same": false
+  },
+  {
+   "id": "1320-122617-0021",
+   "reference": "WHAT SHALL WE DO WITH THE MINGOES AT THE DOOR THEY COUNT SIX AND THIS SINGER IS AS GOOD AS NOTHING",
+   "heard": "What shall we do with the Mingos at the door? They count six, and this singer is as good as nothing.",
+   "seconds": 5.33,
+   "rtf": 0.135,
+   "same": false
+  },
+  {
+   "id": "1320-122612-0016",
+   "reference": "RUN BACK UNCAS AND BRING ME THE SIZE OF THE SINGER'S FOOT",
+   "heard": "Run back, Onkus, and bring me the size of the singer's foot.",
+   "seconds": 3.49,
+   "rtf": 0.188,
+   "same": false
+  },
+  {
+   "id": "4446-2273-0017",
+   "reference": "HOW JOLLY IT WAS BEING YOUNG HILDA",
+   "heard": "How jolly it was being young Hilda.",
+   "seconds": 2.74,
+   "rtf": 0.232,
+   "same": true
+  },
+  {
+   "id": "1089-134686-0013",
+   "reference": "IF EVER HE WAS IMPELLED TO CAST SIN FROM HIM AND TO REPENT THE IMPULSE THAT MOVED HIM WAS THE WISH TO BE HER KNIGHT",
+   "heard": "If ever he was impelled to cast sin from him and to repent, the impulse that moved him was the wish to be her night.",
+   "seconds": 7.92,
+   "rtf": 0.096,
+   "same": false
+  },
+  {
+   "id": "2961-960-0002",
+   "reference": "IN THE SUPPOSED DEPTHS OF THIS DIALOGUE THE NEO PLATONISTS FOUND HIDDEN MEANINGS AND CONNECTIONS WITH THE JEWISH AND CHRISTIAN SCRIPTURES AND OUT OF THEM THEY ELICITED DOCTRINES QUITE AT VARIANCE WITH THE SPIRIT OF PLATO",
+   "heard": "In the supposed depths of this dialogue, the Neo-Platonists found hidden meanings in connections with the Jewish and Christian scriptures, and out of them, they elicited doctrines quite at variance with the spirit of Plato.",
+   "seconds": 15.35,
+   "rtf": 0.061,
+   "same": false
+  },
+  {
+   "id": "7127-75946-0028",
+   "reference": "BY DEGREES ALL HIS HAPPINESS ALL HIS BRILLIANCY SUBSIDED INTO REGRET AND UNEASINESS SO THAT HIS LIMBS LOST THEIR POWER HIS ARMS HUNG HEAVILY BY HIS SIDES AND HIS HEAD DROOPED AS THOUGH HE WAS STUPEFIED",
+   "heard": "By degrees all his happiness, all his brilliancy, subsided into regret and uneasiness, so that his limbs lost their power, his arms hung heavily by his sides, and his head drooped as though he was stupefied.",
+   "seconds": 16.07,
+   "rtf": 0.064,
+   "same": true
+  },
+  {
+   "id": "672-122797-0042",
+   "reference": "BUT THEY DRAGGED HIM OUT OF THE ROOM AND UP THE STAIRS INTO THE LOFT AND HERE IN A DARK CORNER WHERE NO DAYLIGHT COULD ENTER THEY LEFT HIM",
+   "heard": "But they dragged him out of the room and up the stairs into the loft. And here, in a dark corner where no daylight could enter, they left him.",
+   "seconds": 15.31,
+   "rtf": 0.054,
+   "same": true
+  },
+  {
+   "id": "1580-141084-0049",
+   "reference": "IT WAS SIMPLE ENOUGH SIR IF YOU ONLY HAD KNOWN BUT WITH ALL YOUR CLEVERNESS IT WAS IMPOSSIBLE THAT YOU COULD KNOW",
+   "heard": "It was simple enough, sir, if you only had known, but with all your cleverness, it was impossible that you could know.",
+   "seconds": 7.58,
+   "rtf": 0.107,
+   "same": true
+  },
+  {
+   "id": "4446-2275-0023",
+   "reference": "ALEXANDER GROANED I MEANT TO BUT SOMEHOW I COULDN'T",
+   "heard": "Alexander groaned. I meant to, but somehow I couldn't.",
+   "seconds": 3.81,
+   "rtf": 0.177,
+   "same": true
+  },
+  {
+   "id": "7176-92135-0038",
+   "reference": "A STAGE MEAL IS POPULAR BECAUSE IT PROVES TO THE AUDIENCE THAT THE ACTORS EVEN WHEN CALLED CHARLES HAWTREY OR OWEN NARES ARE REAL PEOPLE JUST LIKE YOU AND ME",
+   "heard": "A stage meal is popular because it proves to the audience that the actors, even one called Charles Hultry or Owen Nares, are real people just like you and me.",
+   "seconds": 9.21,
+   "rtf": 0.101,
+   "same": false
+  },
+  {
+   "id": "1580-141083-0046",
+   "reference": "BUT I HAVE OCCASIONALLY DONE THE SAME THING AT OTHER TIMES",
+   "heard": "But I have occasionally done the same thing at other times.",
+   "seconds": 3.53,
+   "rtf": 0.193,
+   "same": true
+  },
+  {
+   "id": "908-31957-0004",
+   "reference": "SHALL I NEVER MISS HOME TALK AND BLESSING AND THE COMMON KISS THAT COMES TO EACH IN TURN NOR COUNT IT STRANGE WHEN I LOOK UP TO DROP ON A NEW RANGE OF WALLS AND FLOORS ANOTHER HOME THAN THIS",
+   "heard": "Shall I never miss home talk and blessing and the common kiss that comes to each in turn? Nor count it strange when I look up to drop on a new range of walls and floors another home than this.",
+   "seconds": 14.76,
+   "rtf": 0.068,
+   "same": true
+  },
+  {
+   "id": "1089-134691-0007",
+   "reference": "SOON THE WHOLE BRIDGE WAS TREMBLING AND RESOUNDING",
+   "heard": "Soon the whole bridge was trembling and resounding.",
+   "seconds": 3.44,
+   "rtf": 0.181,
+   "same": true
+  },
+  {
+   "id": "4992-41806-0013",
+   "reference": "APPROACHING THE DINING TABLE HE CAREFULLY PLACED THE ARTICLE IN THE CENTRE AND REMOVED THE CLOTH",
+   "heard": "Approaching the dining table, he carefully placed the article in the center and removed the cloth.",
+   "seconds": 6.02,
+   "rtf": 0.117,
+   "same": false
+  },
+  {
+   "id": "260-123440-0019",
+   "reference": "CRIED ALICE AGAIN FOR THIS TIME THE MOUSE WAS BRISTLING ALL OVER AND SHE FELT CERTAIN IT MUST BE REALLY OFFENDED",
+   "heard": "cried Alice again, for this time the mouse was bristling all over, and she felt certain it must be really offended.",
+   "seconds": 6.63,
+   "rtf": 0.118,
+   "same": true
+  },
+  {
+   "id": "1580-141084-0010",
+   "reference": "I WILL TAKE THE BLACK CLAY WITH ME ALSO THE PENCIL CUTTINGS GOOD BYE",
+   "heard": "I will take the black clay with me, also the pencil cuttings. Goodbye.",
+   "seconds": 4.47,
+   "rtf": 0.165,
+   "same": false
+  },
+  {
+   "id": "8463-294828-0026",
+   "reference": "WE HAVE A COMMANDER WHO'S GAME FOR ANYTHING",
+   "heard": "We have a commander who's game for anything.",
+   "seconds": 2.75,
+   "rtf": 0.234,
+   "same": true
+  },
+  {
+   "id": "61-70970-0010",
+   "reference": "DISMISS YOUR SQUIRE ROBIN AND BID ME GOOD E E N",
+   "heard": "Dismiss your squire, Robin, and bid me good Ian.",
+   "seconds": 3.04,
+   "rtf": 0.228,
+   "same": false
+  },
+  {
+   "id": "672-122797-0012",
+   "reference": "I WOULD FAIN KNOW IF I AM DESTINED FOR SO GLORIOUS A CAREER CRIED THE TREE REJOICING",
+   "heard": "I would fain know if I am destined for so glorious a career.\" cried the tree, rejoicing.",
+   "seconds": 7.76,
+   "rtf": 0.098,
+   "same": true
+  },
+  {
+   "id": "2830-3980-0052",
+   "reference": "WE ARE TO HEAR CHRIST WHO HAS BEEN APPOINTED BY THE FATHER AS OUR DIVINE TEACHER",
+   "heard": "We are to hear Christ who has been appointed by the Father as our Divine Teacher.",
+   "seconds": 4.88,
+   "rtf": 0.157,
+   "same": true
+  },
+  {
+   "id": "672-122797-0006",
+   "reference": "TO GROW AND GROW TO GET OLDER AND BE TALL THOUGHT THE TREE THAT AFTER ALL IS THE MOST DELIGHTFUL THING IN THE WORLD",
+   "heard": "to grow and grow, to get older and be tall. Thought the tree. That, after all, is the most delightful thing in the world.",
+   "seconds": 13.95,
+   "rtf": 0.061,
+   "same": true
+  },
+  {
+   "id": "8455-210777-0058",
+   "reference": "IT IS FOUNDED ON THE ACKNOWLEDGED WEAKNESS OF THOSE WHO SURVIVE THAT PERIOD OF LIFE AT WHICH MEN CEASE TO WORK",
+   "heard": "It is founded on the acknowledged weakness of those who survive that period of life at which men cease to work.",
+   "seconds": 7.16,
+   "rtf": 0.108,
+   "same": true
+  },
+  {
+   "id": "672-122797-0063",
+   "reference": "THEN GOOD BYE SAID THE RATS AND THEY WENT HOME",
+   "heard": "Then goodbye, said the rats, and they went home.",
+   "seconds": 5.08,
+   "rtf": 0.126,
+   "same": false
+  },
+  {
+   "id": "61-70968-0049",
+   "reference": "HAVE YOUR WILL CHILD IF THE BOY ALSO WILLS IT MONTFICHET ANSWERED FEELING TOO ILL TO OPPOSE ANYTHING VERY STRONGLY JUST THEN",
+   "heard": "Have your will, child, if the boy also wills it. Montfiche answered, feeling too ill to oppose anything very strongly just then.",
+   "seconds": 8.25,
+   "rtf": 0.1,
+   "same": false
+  },
+  {
+   "id": "4507-16021-0026",
+   "reference": "TO KEEP AFLOAT AND TO RESCUE FROM OBLIVION TO HOLD ABOVE THE GULF WERE IT BUT A FRAGMENT OF SOME LANGUAGE WHICH MAN HAS SPOKEN AND WHICH WOULD OTHERWISE BE LOST THAT IS TO SAY ONE OF THE ELEMENTS GOOD OR BAD OF WHICH CIVILIZATION IS COMPOSED OR BY WHICH IT IS COMPLICATED TO EXTEND THE RECORDS OF SOCIAL OBSERVATION IS TO SERVE CIVILIZATION ITSELF",
+   "heard": "To keep afloat and to rescue from oblivion, to hold above the gulf were it but a fragment of some language which man has spoken and which would otherwise be lost, that is to say one of the elements good or bad of which civilization is composed, or by which it is complicated to extend the records of social observation, is to serve civilization itself.",
+   "seconds": 31.61,
+   "rtf": 0.056,
+   "same": true
+  },
+  {
+   "id": "61-70968-0047",
+   "reference": "MASTER MONCEUX THE SHERIFF OF NOTTINGHAM WAS MIGHTILY PUT ABOUT WHEN TOLD OF THE RIOTING",
+   "heard": "Master Monso, the sheriff of Nottingham, was mightily put about when told of the rioting.",
+   "seconds": 4.78,
+   "rtf": 0.155,
+   "same": false
+  },
+  {
+   "id": "8555-284449-0002",
+   "reference": "AT THE HEAD OF THE PINKIES WERE GHIP GHISIZZLE AND BUTTON BRIGHT WHO HAD THE PARROT ON HIS SHOULDER AND THEY WERE SUPPORTED BY CAPTAIN CORALIE AND CAPTAIN TINTINT AND ROSALIE THE WITCH",
+   "heard": "At the head of the pinkies were Gipka Sizzle and Button Bright, who had the parrot on his shoulder, and they were supported by Captain Coralee and Captain Tintant and Rosalee the witch.",
+   "seconds": 11.07,
+   "rtf": 0.084,
+   "same": false
+  },
+  {
+   "id": "2961-960-0005",
+   "reference": "IN THE PRESENT DAY WE ARE WELL AWARE THAT AN ANCIENT PHILOSOPHER IS TO BE INTERPRETED FROM HIMSELF AND BY THE CONTEMPORARY HISTORY OF THOUGHT",
+   "heard": "In the present day, we are well aware that an ancient philosopher is to be interpreted from himself and by the contemporary history of thought.",
+   "seconds": 10.36,
+   "rtf": 0.072,
+   "same": true
+  },
+  {
+   "id": "1580-141083-0052",
+   "reference": "OH I WOULD NOT VENTURE TO SAY SIR",
+   "heard": "Oh, I would not venture to say sir.",
+   "seconds": 3.45,
+   "rtf": 0.171,
+   "same": true
+  },
+  {
+   "id": "8455-210777-0053",
+   "reference": "WERE I TO COMPLY WITH YOUR ORDERS WITHOUT EXPRESSING MY OWN OPINION I SHOULD SEEM TO HAVE DONE SO WILLINGLY HEREAFTER",
+   "heard": "Where I to comply with your orders without expressing my own opinion, I should seem to have done so willingly hereafter.",
+   "seconds": 6.96,
+   "rtf": 0.104,
+   "same": false
+  },
+  {
+   "id": "4970-29093-0009",
+   "reference": "PHILIP THEREFORE READ DILIGENTLY IN THE ASTOR LIBRARY PLANNED LITERARY WORKS THAT SHOULD COMPEL ATTENTION AND NURSED HIS GENIUS",
+   "heard": "Philip therefore read diligently in the Astor Library, planned literary works that should compel attention, and nursed his genius.",
+   "seconds": 9.12,
+   "rtf": 0.078,
+   "same": true
+  },
+  {
+   "id": "5639-40744-0011",
+   "reference": "SHE FOUND THE DOOR BUT IT WAS LOCKED OUTSIDE",
+   "heard": "She found the door but it was locked outside.",
+   "seconds": 2.67,
+   "rtf": 0.226,
+   "same": true
+  },
+  {
+   "id": "260-123286-0001",
+   "reference": "THE HORIZON SEEMS EXTREMELY DISTANT",
+   "heard": "The horizon seems extremely distant.",
+   "seconds": 3.07,
+   "rtf": 0.184,
+   "same": true
+  },
+  {
+   "id": "7127-75946-0015",
+   "reference": "SUDDENLY FOR THE PURPOSE OF RESTORING PEACE AND ORDER SPRING ACCOMPANIED BY HIS WHOLE COURT MADE HIS APPEARANCE",
+   "heard": "Suddenly, for the purpose of restoring peace and order, spring accompanied by his whole court made his appearance.",
+   "seconds": 7.51,
+   "rtf": 0.092,
+   "same": true
+  },
+  {
+   "id": "7176-88083-0011",
+   "reference": "IN FACT HE HAD JUST FINISHED IT THE LAST OF THE TROUT'S TAIL HAD JUST VANISHED WITH A SPASM DOWN HIS STRAINED GULLET WHEN THE BAFFLED HAWK CAUGHT SIGHT OF HIM AND SWOOPED",
+   "heard": "In fact, he had just finished it. The last of the trout's tail had just vanished with a spasm down his strained gullet, when the baffled hawk caught sight of him and swooped.",
+   "seconds": 10.06,
+   "rtf": 0.092,
+   "same": true
+  },
+  {
+   "id": "5105-28241-0003",
+   "reference": "STEAM UP AND CANVAS SPREAD THE SCHOONER STARTED EASTWARDS",
+   "heard": "Steam up and canvas spread, the schooner started eastwards.",
+   "seconds": 3.98,
+   "rtf": 0.161,
+   "same": true
+  },
+  {
+   "id": "3729-6852-0001",
+   "reference": "WITHOUT SAYING IT POSITIVELY SHE MADE ME UNDERSTAND THAT BEING HERSELF AN ILLUSTRIOUS MEMBER OF THE REPUBLIC OF LETTERS SHE WAS WELL AWARE THAT SHE WAS SPEAKING TO AN INSECT",
+   "heard": "Without saying it positively, she made me understand that being herself an illustrious member of the Republic of Letters, she was well aware that she was speaking to an insect.",
+   "seconds": 12.2,
+   "rtf": 0.066,
+   "same": true
+  },
+  {
+   "id": "1284-1180-0007",
+   "reference": "HE KNEW IT WOULD TAKE THEM TO THE HOUSE OF THE CROOKED MAGICIAN WHOM HE HAD NEVER SEEN BUT WHO WAS THEIR NEAREST NEIGHBOR",
+   "heard": "He knew it would take them to the house of the crooked magician whom he had never seen but who was their nearest neighbor.",
+   "seconds": 6.26,
+   "rtf": 0.115,
+   "same": true
+  },
+  {
+   "id": "5142-36600-0000",
+   "reference": "CHAPTER SEVEN ON THE RACES OF MAN",
+   "heard": "Chapter 7 on the Races of Man.",
+   "seconds": 2.52,
+   "rtf": 0.237,
+   "same": true
+  },
+  {
+   "id": "2830-3980-0030",
+   "reference": "THEY DO NOT GO WHERE THE ENEMIES OF THE GOSPEL PREDOMINATE THEY GO WHERE THE CHRISTIANS ARE",
+   "heard": "They do not go where the enemies of the gospel predominate. They go where the Christians are.",
+   "seconds": 5.25,
+   "rtf": 0.135,
+   "same": true
+  },
+  {
+   "id": "1284-1181-0021",
+   "reference": "ASKED THE VOICE IN SCORNFUL ACCENTS",
+   "heard": "Ask the voice in scornful accents.",
+   "seconds": 2.7,
+   "rtf": 0.222,
+   "same": false
+  },
+  {
+   "id": "5142-33396-0060",
+   "reference": "TAKE HIM OUT THORKEL AND LET HIM TASTE YOUR SWORD",
+   "heard": "Take him out, Torkel, and let him taste your sword.",
+   "seconds": 2.62,
+   "rtf": 0.246,
+   "same": false
+  },
+  {
+   "id": "7729-102255-0023",
+   "reference": "THEIR DISTINCTIVE CHARACTERS HOWEVER DISPLAY ONE BROAD AND UNFAILING DIFFERENCE",
+   "heard": "Their distinctive characters however display one broad and unfailing difference.",
+   "seconds": 5.5,
+   "rtf": 0.119,
+   "same": true
+  },
+  {
+   "id": "1580-141084-0023",
+   "reference": "IN A FEW HOURS THE EXAMINATION WOULD COMMENCE AND HE WAS STILL IN THE DILEMMA BETWEEN MAKING THE FACTS PUBLIC AND ALLOWING THE CULPRIT TO COMPETE FOR THE VALUABLE SCHOLARSHIP",
+   "heard": "In a few hours the examination would commence and he was still in the dilemma between making the facts public and allowing the culprit to compete for the valuable scholarship.",
+   "seconds": 8.73,
+   "rtf": 0.091,
+   "same": true
+  },
+  {
+   "id": "61-70970-0013",
+   "reference": "THERE WAS NO CHANCE TO ALTER HIS SLEEPING ROOM TO ONE NEARER TO GAMEWELL'S CHAMBER",
+   "heard": "There was no chance to alter his sleeping room to one nearer to Gamewell's chamber.",
+   "seconds": 4.35,
+   "rtf": 0.158,
+   "same": true
+  },
+  {
+   "id": "6829-68771-0025",
+   "reference": "SHE SAT DOWN IN A ROCKING CHAIR AND CLASPING HER HANDS IN HER LAP ROCKED SLOWLY BACK AND FORTH I'M SORRY SAID BETH",
+   "heard": "She sat down in a rocking chair and clasping her hands in her lap, rock slowly back and forth.",
+   "seconds": 7.83,
+   "rtf": 0.098,
+   "same": false
+  },
+  {
+   "id": "4992-41797-0016",
+   "reference": "THEY COULDN'T RUN NOR MOVE THEY'RE JUST PASTEBOARD",
+   "heard": "They couldn't run or move, they're just pasteboard.",
+   "seconds": 3.3,
+   "rtf": 0.19,
+   "same": false
+  },
+  {
+   "id": "4446-2275-0008",
+   "reference": "WHEN DID YOU COME BARTLEY AND HOW DID IT HAPPEN YOU HAVEN'T SPOKEN A WORD",
+   "heard": "When did you come, Bartley, and how did it happen? You haven't spoken a word.",
+   "seconds": 4.13,
+   "rtf": 0.175,
+   "same": true
+  },
+  {
+   "id": "6930-76324-0021",
+   "reference": "SURFACE DUST AT LEAST HAD BEEN REMOVED AND THE FINE OLD FURNITURE GAVE A HINT OF ITS REAL ELEGANCE AND POLISH",
+   "heard": "Surface dust, at least, had been removed and the fine old furniture gave a hint of its real elegance and polish.",
+   "seconds": 7.36,
+   "rtf": 0.102,
+   "same": true
+  },
+  {
+   "id": "237-134500-0029",
+   "reference": "I DON'T WANT TO STAND AROUND AND LOOK ON",
+   "heard": "I don't want to stand around and look on.",
+   "seconds": 2.06,
+   "rtf": 0.311,
+   "same": true
+  },
+  {
+   "id": "61-70970-0016",
+   "reference": "WE WILL GO OUT TOGETHER TO THE BOWER THERE IS A WAY DOWN TO THE COURT FROM MY WINDOW",
+   "heard": "We will go out together to the bower. There is a way down to the court from my window.",
+   "seconds": 4.37,
+   "rtf": 0.157,
+   "same": true
+  },
+  {
+   "id": "672-122797-0016",
+   "reference": "YES THEN SOMETHING BETTER SOMETHING STILL GRANDER WILL SURELY FOLLOW OR WHEREFORE SHOULD THEY THUS ORNAMENT ME",
+   "heard": "Yes, and something better, something still grinder will surely follow, or wherefore should they thus ornament me?",
+   "seconds": 9.21,
+   "rtf": 0.078,
+   "same": false
+  },
+  {
+   "id": "8455-210777-0019",
+   "reference": "THEN THERE WERE THREE OR FOUR LEADING MEN OF THE COMMUNITY WITH THEIR WIVES WHO WERE FOR THE MOST PART THE FATHERS AND MOTHERS OF THE YOUNG LADIES",
+   "heard": "Then there were three or four leading men of the community with their wives, who were for the most part the fathers and mothers of the young ladies.",
+   "seconds": 8.11,
+   "rtf": 0.1,
+   "same": true
+  },
+  {
+   "id": "5142-33396-0019",
+   "reference": "OH IT IS BETTER TO LIVE ON THE SEA AND LET OTHER MEN RAISE YOUR CROPS AND COOK YOUR MEALS",
+   "heard": "Oh, it is better to live on the sea and let other men raise your crops and cook your meals.",
+   "seconds": 4.99,
+   "rtf": 0.145,
+   "same": true
+  },
+  {
+   "id": "5142-36586-0002",
+   "reference": "THE VARIABILITY OF MULTIPLE PARTS",
+   "heard": "the variability of multiple parts.",
+   "seconds": 2.33,
+   "rtf": 0.243,
+   "same": true
+  },
+  {
+   "id": "1188-133604-0002",
+   "reference": "BY BEING STUDIOUS OF COLOR THEY ARE STUDIOUS OF DIVISION AND WHILE THE CHIAROSCURIST DEVOTES HIMSELF TO THE REPRESENTATION OF DEGREES OF FORCE IN ONE THING UNSEPARATED LIGHT THE COLORISTS HAVE FOR THEIR FUNCTION THE ATTAINMENT OF BEAUTY BY ARRANGEMENT OF THE DIVISIONS OF LIGHT",
+   "heard": "By being studious of color they are studious of division, and while the curious curious devotes himself to the representation of degrees of force in one thing, unseparated light, the colorists have for their function the attainment of beauty by arrangement of the divisions of light.",
+   "seconds": 17.96,
+   "rtf": 0.057,
+   "same": false
+  },
+  {
+   "id": "1221-135767-0012",
+   "reference": "THEY APPROACHED THE DOOR WHICH WAS OF AN ARCHED FORM AND FLANKED ON EACH SIDE BY A NARROW TOWER OR PROJECTION OF THE EDIFICE IN BOTH OF WHICH WERE LATTICE WINDOWS THE WOODEN SHUTTERS TO CLOSE OVER THEM AT NEED",
+   "heard": "They approached the door, which was of an arched form and flanked on each side by a narrow tower or projection of the edifice, in both of which were lattice windows, the wooden shutters to close over them at need.",
+   "seconds": 13.88,
+   "rtf": 0.068,
+   "same": true
+  },
+  {
+   "id": "8455-210777-0031",
+   "reference": "YOU HAVE RECEIVED US WITH ALL THAT COURTESY AND HOSPITALITY FOR WHICH YOUR CHARACTER IN ENGLAND STANDS SO HIGH",
+   "heard": "You have received us with all that courtesy and hospitality for which your character in England stands so high.",
+   "seconds": 7.67,
+   "rtf": 0.092,
+   "same": true
+  },
+  {
+   "id": "8224-274384-0004",
+   "reference": "AND THE MEN OF ISRAEL ANSWERED THE MEN OF JUDAH AND SAID WE HAVE TEN PARTS IN THE KING AND WE HAVE ALSO MORE RIGHT IN DAVID THAN YE WHY THEN DID YE DESPISE US THAT OUR ADVICE SHOULD NOT BE FIRST HAD IN BRINGING BACK OUR KING",
+   "heard": "And the men of Israel answered the men of Judah and said, We have ten parts in the king, and we have also more right in David than ye. Why then did ye despise us, that our advice should not be first had in bringing back our king?",
+   "seconds": 20.64,
+   "rtf": 0.048,
+   "same": true
+  },
+  {
+   "id": "1089-134691-0024",
+   "reference": "STEPHANOS DEDALOS",
+   "heard": "Stefano's dead loss.",
+   "seconds": 2.21,
+   "rtf": 0.266,
+   "same": false
+  },
+  {
+   "id": "5142-33396-0016",
+   "reference": "SO WE HARRIED THE COAST OF NORWAY",
+   "heard": "So we harried the coast of Norway.",
+   "seconds": 2.17,
+   "rtf": 0.27,
+   "same": true
+  },
+  {
+   "id": "237-134493-0018",
+   "reference": "THERE IS EVEN A WHITE ROW OF BEEHIVES IN THE ORCHARD UNDER THE WALNUT TREES",
+   "heard": "There is even a white row of beehives in the orchard under the walnut trees.",
+   "seconds": 4.79,
+   "rtf": 0.142,
+   "same": true
+  },
+  {
+   "id": "8230-279154-0029",
+   "reference": "THE FACT THAT A MAN CAN RECITE A POEM DOES NOT SHOW THAT HE REMEMBERS ANY PREVIOUS OCCASION ON WHICH HE HAS RECITED OR READ IT",
+   "heard": "The fact that a man can recite a poem does not show that he remembers any previous occasion on which he has recited or read it.",
+   "seconds": 8.54,
+   "rtf": 0.091,
+   "same": true
+  },
+  {
+   "id": "1995-1837-0015",
+   "reference": "THE SQUARES OF COTTON SHARP EDGED HEAVY WERE JUST ABOUT TO BURST TO BOLLS",
+   "heard": "The squares of cotton sharp edged heavy were just about to burst to bowls.",
+   "seconds": 4.49,
+   "rtf": 0.147,
+   "same": false
+  },
+  {
+   "id": "4992-41806-0008",
+   "reference": "OLIVE HAS ANOTHER LOVELY GIFT FOR THE YELLOW HOUSE SAID MOTHER CAREY RISING AND TO CARRY OUT THE NEXT PART OF THE PROGRAMME WE SHALL HAVE TO GO IN PROCESSION UPSTAIRS TO MY BEDROOM",
+   "heard": "Olive has another lovely gift for the Yellow House, said Mother Carrie Rising, and to carry out the next part of the program, we shall have to go in procession upstairs to my bedroom.",
+   "seconds": 11.82,
+   "rtf": 0.072,
+   "same": false
+  },
+  {
+   "id": "4970-29095-0022",
+   "reference": "IS THEE GOING TO THE YEARLY MEETING RUTH ASKED ONE OF THE GIRLS",
+   "heard": "Is the going to the yearly meeting Ruth?\" asked one of the girls.",
+   "seconds": 4.76,
+   "rtf": 0.136,
+   "same": false
+  },
+  {
+   "id": "2830-3980-0015",
+   "reference": "FOR A PERSON TO POSSESS KNOWLEDGE IS NOT ENOUGH",
+   "heard": "For a person to possess knowledge is not enough.",
+   "seconds": 2.69,
+   "rtf": 0.228,
+   "same": true
+  },
+  {
+   "id": "8230-279154-0002",
+   "reference": "WHETHER OR NOT THIS PRINCIPLE IS LIABLE TO EXCEPTIONS EVERYONE WOULD AGREE THAT IS HAS A BROAD MEASURE OF TRUTH THOUGH THE WORD EXACTLY MIGHT SEEM AN OVERSTATEMENT AND IT MIGHT SEEM MORE CORRECT TO SAY THAT IDEAS APPROXIMATELY REPRESENT IMPRESSIONS",
+   "heard": "Whether or not this principle is liable to exceptions, everyone would agree that it has a broad measure of truth, though the word exactly might seem an overstatement, and it might seem more correct to say that ideas approximately represent impressions.",
+   "seconds": 16.48,
+   "rtf": 0.056,
+   "same": false
+  },
+  {
+   "id": "1188-133604-0042",
+   "reference": "THE SCENE IS ABSOLUTELY ARCADIAN",
+   "heard": "The scene is absolutely Arcadian.",
+   "seconds": 2.66,
+   "rtf": 0.221,
+   "same": true
+  },
+  {
+   "id": "8463-294828-0012",
+   "reference": "PLEASE FORGIVE ME FOR THIS UNDERHANDED WAY OF ADMITTING I HAD TURNED FORTY",
+   "heard": "Please forgive me for this underhanded play of admitting that I had turned 40.",
+   "seconds": 4.91,
+   "rtf": 0.132,
+   "same": false
+  },
+  {
+   "id": "5142-36377-0004",
+   "reference": "SHE SIGNED TO ME WITH A GHOSTLY SOLEMNITY TO TAKE THE VACANT PLACE ON THE LEFT OF HER FATHER",
+   "heard": "She signed to me with a ghostly solemnity to take the vacant place on the left of her father.",
+   "seconds": 5.49,
+   "rtf": 0.133,
+   "same": true
+  },
+  {
+   "id": "4970-29095-0017",
+   "reference": "THE SIGHT SEERS RETURNED IN HIGH SPIRITS FROM THE CITY",
+   "heard": "The sight seers returned in high spirits from the city.",
+   "seconds": 3.93,
+   "rtf": 0.16,
+   "same": true
+  },
+  {
+   "id": "2094-142345-0060",
+   "reference": "OH I'VE NO DOUBT IT'S IN CAPITAL ORDER",
+   "heard": "Oh, I've no doubt, it's in capital order.",
+   "seconds": 2.71,
+   "rtf": 0.234,
+   "same": true
+  },
+  {
+   "id": "4446-2275-0042",
+   "reference": "AND THEN YOU CAME BACK NOT CARING VERY MUCH BUT IT MADE NO DIFFERENCE",
+   "heard": "And then you came back, not caring very much, but it made no difference.",
+   "seconds": 5.4,
+   "rtf": 0.127,
+   "same": true
+  },
+  {
+   "id": "8455-210777-0003",
+   "reference": "AS I SPOKE I MADE HIM A GRACIOUS BOW AND I THINK I SHOWED HIM BY MY MODE OF ADDRESS THAT I DID NOT BEAR ANY GRUDGE AS TO MY INDIVIDUAL SELF",
+   "heard": "As I spoke, I made him a gracious bow, and I think I showed him by my mode of address that I did not bear any grudge as to my individual self.",
+   "seconds": 10.72,
+   "rtf": 0.077,
+   "same": true
+  },
+  {
+   "id": "1284-134647-0001",
+   "reference": "THE EDICT OF MILAN THE GREAT CHARTER OF TOLERATION HAD CONFIRMED TO EACH INDIVIDUAL OF THE ROMAN WORLD THE PRIVILEGE OF CHOOSING AND PROFESSING HIS OWN RELIGION",
+   "heard": "The Edict of Milan, the great charter of toleration, had confirmed to each individual of the Roman world the privilege of choosing and professing his own religion.",
+   "seconds": 10.28,
+   "rtf": 0.081,
+   "same": true
+  },
+  {
+   "id": "260-123288-0017",
+   "reference": "IS THE ATMOSPHERIC CONDITION HAVING ONCE REACHED THIS DENSITY TO BECOME FINAL",
+   "heard": "Is the atmospheric condition having once reached this density to become final?",
+   "seconds": 5.22,
+   "rtf": 0.122,
+   "same": true
+  },
+  {
+   "id": "8224-274381-0005",
+   "reference": "DREADING THE SUPERIOR POWER OF ARGYLE WHO HAVING JOINED HIS VASSALS TO A FORCE LEVIED BY THE PUBLIC WAS APPROACHING WITH A CONSIDERABLE ARMY MONTROSE HASTENED NORTHWARDS IN ORDER TO ROUSE AGAIN THE MARQUIS OF HUNTLEY AND THE GORDONS WHO HAVING BEFORE HASTILY TAKEN ARMS HAD BEEN INSTANTLY SUPPRESSED BY THE COVENANTERS",
+   "heard": "Dredding the superior power of Argyll, who having joined his vassals to a force levied by the public, was approaching with a considerable army. Montrose hastened northward in order to rouse again the Marquis of Huntley and the Gordon's, who, having before hastily taken arms, had been instantly suppressed by the covenanters.",
+   "seconds": 26.16,
+   "rtf": 0.047,
+   "same": false
+  },
+  {
+   "id": "2094-142345-0034",
+   "reference": "AND THERE'S LINEN IN THE HOUSE AS I COULD WELL SPARE YOU FOR I'VE GOT LOTS O SHEETING AND TABLE CLOTHING AND TOWELLING AS ISN'T MADE UP",
+   "heard": "And there's linen in the house as I could well spare you, for I got lots of sheeting and table clothing and towelings isn't made up.",
+   "seconds": 7.99,
+   "rtf": 0.106,
+   "same": false
+  },
+  {
+   "id": "61-70968-0005",
+   "reference": "THIS WAS SO SWEET A LADY SIR AND IN SOME MANNER I DO THINK SHE DIED",
+   "heard": "This was so sweet a lady, sir, and in some manner I do think she died.",
+   "seconds": 5.07,
+   "rtf": 0.135,
+   "same": true
+  },
+  {
+   "id": "4507-16021-0053",
+   "reference": "TO DIMINISH THE NUMBER OF THE SHADY TO AUGMENT THE NUMBER OF THE LUMINOUS THAT IS THE OBJECT",
+   "heard": "To diminish the number of the shady to augment the number of the luminous that is the object",
+   "seconds": 8.1,
+   "rtf": 0.087,
+   "same": true
+  },
+  {
+   "id": "2094-142345-0027",
+   "reference": "MUNNY I TOULD IKE TO DO INTO DE BARN TO TOMMY TO SEE DE WHITTAWD",
+   "heard": "Money I'd like to do into the barn to Tommy to see the wit odd.",
+   "seconds": 5.63,
+   "rtf": 0.121,
+   "same": false
+  },
+  {
+   "id": "4992-41797-0015",
+   "reference": "CYRIL THERE MUST BE SOME BETTER WAY OF DOING I JUST DRAW THE OUTLINE OF AN ANIMAL AND THEN I PUT HAIRS OR FEATHERS ON IT THEY HAVE NO BODIES",
+   "heard": "Cyril, there must be some better way of doing. I just draw the outline of an animal and then I put hairs or feathers on it. They have no bodies.",
+   "seconds": 8.65,
+   "rtf": 0.097,
+   "same": true
+  },
+  {
+   "id": "4992-41806-0006",
+   "reference": "RALPH THURSTON HAD FOUND A LINE OF LATIN FOR THEM IN HIS BELOVED HORACE TIBI SPLENDET FOCUS FOR YOU THE HEARTH FIRE SHINES",
+   "heard": "Ralph Thurston had found a line of Latin for them and his beloved horns.",
+   "seconds": 10.37,
+   "rtf": 0.064,
+   "same": false
+  },
+  {
+   "id": "672-122797-0069",
+   "reference": "IT WAS IN A CORNER THAT HE LAY AMONG WEEDS AND NETTLES",
+   "heard": "It was in a corner that he lay, among weeds and nettles.",
+   "seconds": 5.01,
+   "rtf": 0.134,
+   "same": true
+  },
+  {
+   "id": "2961-960-0010",
+   "reference": "BUT HE HAS NOT AS YET DEFINED THIS INTERMEDIATE TERRITORY WHICH LIES SOMEWHERE BETWEEN MEDICINE AND MATHEMATICS AND HE WOULD HAVE FELT THAT THERE WAS AS GREAT AN IMPIETY IN RANKING THEORIES OF PHYSICS FIRST IN THE ORDER OF KNOWLEDGE AS IN PLACING THE BODY BEFORE THE SOUL",
+   "heard": "But he has not as yet defined this intermediate territory, which lies somewhere between medicine and mathematics, and he would have felt that there was as great an impiety in ranking theories of physics first in the order of knowledge as in placing the body before the soul.",
+   "seconds": 20.46,
+   "rtf": 0.049,
+   "same": true
+  },
+  {
+   "id": "6930-76324-0028",
+   "reference": "WELL I'M CONVINCED THAT THE BOARDED UP HOUSE MYSTERY HAPPENED NOT EARLIER THAN APRIL SIXTEENTH EIGHTEEN SIXTY ONE AND PROBABLY NOT MUCH LATER",
+   "heard": "Well, I'm convinced that the boarded-up house mystery happened not earlier than April 16, 1861, and probably not much later.",
+   "seconds": 9.88,
+   "rtf": 0.077,
+   "same": false
+  },
+  {
+   "id": "5105-28233-0009",
+   "reference": "THE BOND OF UNION THUS EFFECTED COULD NEVER BE SEVERED AND ALTHOUGH BEN ZOOF'S ACHIEVEMENTS HAD FAIRLY EARNED HIM THE RIGHT OF RETIREMENT HE FIRMLY DECLINED ALL HONORS OR ANY PENSION THAT MIGHT PART HIM FROM HIS SUPERIOR OFFICER",
+   "heard": "The bond of Union thus affected could never be severed, and although Ben Zuf's achievements had fairly earned him the right of retirement, he firmly declined all honors or any pension that might part him from his superior officer.",
+   "seconds": 14.6,
+   "rtf": 0.061,
+   "same": false
+  },
+  {
+   "id": "672-122797-0028",
+   "reference": "THIS EVENING THEY ALL SAID",
+   "heard": "This evening, they all said.",
+   "seconds": 2.61,
+   "rtf": 0.222,
+   "same": true
+  },
+  {
+   "id": "908-31957-0010",
+   "reference": "O LOVE O TROTH",
+   "heard": "Oh, love. Oh, trot.",
+   "seconds": 2.51,
+   "rtf": 0.234,
+   "same": false
+  },
+  {
+   "id": "4077-13754-0008",
+   "reference": "IT HAS BEEN MY PRIVILEGE TO TREAD THE SOIL OF MANY LANDS TO OBSERVE THE CUSTOMS AND STUDY THE HABITS OF MORE NATIONS THAN ONE AND I HAVE YET TO FIND THE PLACE AND MEET THE PEOPLE WHERE AND WITH WHOM THE PURITY OF MAN AND WOMAN IS HELD MORE PRECIOUS THAN AMONG THE MALIGNED MORMONS IN THE MOUNTAIN VALLEYS OF THE WEST",
+   "heard": "It has been my privilege to tread the soil of many lands, to observe the customs and study the habits of more nations than one. And I have yet to find the place and meet the people, wherein with whom the purity of man and woman is held more precious than among the maligned Mormons in the mountain valleys of the West.",
+   "seconds": 19.91,
+   "rtf": 0.059,
+   "same": false
+  },
+  {
+   "id": "1284-1181-0007",
+   "reference": "SHE POURED INTO THE DISH A QUANTITY FROM EACH OF THESE BOTTLES",
+   "heard": "She poured into the dish a quantity from each of these bottles.",
+   "seconds": 4.04,
+   "rtf": 0.16,
+   "same": true
+  },
+  {
+   "id": "8230-279154-0010",
+   "reference": "WE SOMETIMES HAVE IMAGES THAT ARE BY NO MEANS PECULIARLY VAGUE WHICH YET WE DO NOT TRUST FOR EXAMPLE UNDER THE INFLUENCE OF FATIGUE WE MAY SEE A FRIEND'S FACE VIVIDLY AND CLEARLY BUT HORRIBLY DISTORTED",
+   "heard": "We sometimes have images that are by no means peculiarly vague, which yet we do not trust. For example, under the influence of fatigue, we may see a friend's face vividly and clearly, but horribly distorted.",
+   "seconds": 15.19,
+   "rtf": 0.062,
+   "same": true
+  },
+  {
+   "id": "908-157963-0024",
+   "reference": "IMAGE OF WEAKNESS ART THOU BUT A WORM",
+   "heard": "Image of weakness. Art thou but a worm?",
+   "seconds": 3.44,
+   "rtf": 0.182,
+   "same": true
+  },
+  {
+   "id": "3570-5694-0022",
+   "reference": "THE LIVERY BECOMES OBNOXIOUS TO NEARLY ALL WHO ARE REQUIRED TO WEAR IT",
+   "heard": "The livery becomes obnoxious to nearly all who are required to wear it",
+   "seconds": 4.29,
+   "rtf": 0.148,
+   "same": true
+  },
+  {
+   "id": "4970-29095-0002",
+   "reference": "WELL MOTHER SAID THE YOUNG STUDENT LOOKING UP WITH A SHADE OF IMPATIENCE",
+   "heard": "Well, mother, said the young student looking up with a shade of impatience.",
+   "seconds": 5.48,
+   "rtf": 0.124,
+   "same": true
+  },
+  {
+   "id": "2830-3980-0028",
+   "reference": "THIS SHOULD GO FAR IN SHUTTING THE MOUTHS OF THE FALSE APOSTLES",
+   "heard": "This should go far in shutting the mouths to the false apostles.",
+   "seconds": 3.54,
+   "rtf": 0.177,
+   "same": false
+  },
+  {
+   "id": "8555-284449-0001",
+   "reference": "THEN THEY ALL MARCHED OUT A LITTLE WAY INTO THE FIELDS AND FOUND THAT THE ARMY OF PINKIES HAD ALREADY FORMED AND WAS ADVANCING STEADILY TOWARD THEM",
+   "heard": "Then they all marched out a little way into the fields and found that the army of pinkies had already formed and was advancing steadily toward them.",
+   "seconds": 8.63,
+   "rtf": 0.092,
+   "same": true
+  },
+  {
+   "id": "8230-279154-0034",
+   "reference": "WHENEVER THE SENSE OF FAMILIARITY OCCURS WITHOUT A DEFINITE OBJECT IT LEADS US TO SEARCH THE ENVIRONMENT UNTIL WE ARE SATISFIED THAT WE HAVE FOUND THE APPROPRIATE OBJECT WHICH LEADS US TO THE JUDGMENT THIS IS FAMILIAR",
+   "heard": "Whenever the sense of familiarity occurs without a definite object, it leads us to search the environment until we are satisfied that we have found the appropriate object, which leads us to the judgment. This is familiar.",
+   "seconds": 14.51,
+   "rtf": 0.061,
+   "same": true
+  },
+  {
+   "id": "61-70968-0044",
+   "reference": "IT WILL NOT BE SAFE FOR YOU TO STAY HERE NOW",
+   "heard": "It will not be safe for you to stay here now.",
+   "seconds": 2.77,
+   "rtf": 0.222,
+   "same": true
+  },
+  {
+   "id": "4507-16021-0006",
+   "reference": "SLANG IS ODIOUS",
+   "heard": "slang is odious.",
+   "seconds": 2.11,
+   "rtf": 0.268,
+   "same": true
+  },
+  {
+   "id": "6930-76324-0018",
+   "reference": "HE MAKES IT SORT OF COZIER",
+   "heard": "He makes it sort of cozier.",
+   "seconds": 2.14,
+   "rtf": 0.274,
+   "same": true
+  },
+  {
+   "id": "2961-960-0003",
+   "reference": "THEY WERE ABSORBED IN HIS THEOLOGY AND WERE UNDER THE DOMINION OF HIS NAME WHILE THAT WHICH WAS TRULY GREAT AND TRULY CHARACTERISTIC IN HIM HIS EFFORT TO REALIZE AND CONNECT ABSTRACTIONS WAS NOT UNDERSTOOD BY THEM AT ALL",
+   "heard": "They were absorbed in his theology and were under the dominion of his name. While that, which was truly great and truly characteristic in him, his effort to realize and connect abstractions was not understood by them at all.",
+   "seconds": 17.32,
+   "rtf": 0.052,
+   "same": true
+  },
+  {
+   "id": "1580-141083-0041",
+   "reference": "LET US HEAR THE SUSPICIONS I WILL LOOK AFTER THE PROOFS",
+   "heard": "Let us hear the suspicions I will look after the proofs.",
+   "seconds": 3.58,
+   "rtf": 0.174,
+   "same": true
+  },
+  {
+   "id": "4992-41797-0002",
+   "reference": "GRANDFATHER WAS ALEXANDER CAREY L L D DOCTOR OF LAWS THAT IS",
+   "heard": "Grandfather was Alexander Carey LLD, Doctor of Laws, that is.",
+   "seconds": 5.62,
+   "rtf": 0.113,
+   "same": false
+  },
+  {
+   "id": "1580-141083-0020",
+   "reference": "THEN HE APPROACHED IT AND STANDING ON TIPTOE WITH HIS NECK CRANED HE LOOKED INTO THE ROOM",
+   "heard": "Then he approached it, and standing on Tiptoe with his neck crane, he looked into the room.",
+   "seconds": 5.13,
+   "rtf": 0.139,
+   "same": false
+  },
+  {
+   "id": "61-70968-0042",
+   "reference": "MONTFICHET CALLED OUT FOR ROBIN TO GIVE HIM AN ARM",
+   "heard": "Montfiche called out for Robin to give him an arm.",
+   "seconds": 2.79,
+   "rtf": 0.228,
+   "same": false
+  },
+  {
+   "id": "5683-32865-0003",
+   "reference": "THEY ARE COUSINS YOU KNOW WE ARE ALL COUSINS",
+   "heard": "They are cousins, you know. We are all cousins.",
+   "seconds": 3.51,
+   "rtf": 0.177,
+   "same": true
+  },
+  {
+   "id": "672-122797-0030",
+   "reference": "PERHAPS THE OTHER TREES FROM THE FOREST WILL COME TO LOOK AT ME",
+   "heard": "Perhaps the other trees from the forest will come to look at me.",
+   "seconds": 4.58,
+   "rtf": 0.137,
+   "same": true
+  },
+  {
+   "id": "7127-75947-0016",
+   "reference": "OH MADEMOISELLE WHY HAVE I NOT A DEVOTED SISTER OR A TRUE FRIEND SUCH AS YOURSELF",
+   "heard": "Oh, Mademoiselle, why have I not a devoted sister or a true friend such as yourself?",
+   "seconds": 7.48,
+   "rtf": 0.095,
+   "same": true
+  },
+  {
+   "id": "5105-28241-0006",
+   "reference": "THE LOG AND THE COMPASS THEREFORE WERE ABLE TO BE CALLED UPON TO DO THE WORK OF THE SEXTANT WHICH HAD BECOME UTTERLY USELESS",
+   "heard": "The log and the compass, therefore, were able to be called upon to do the work of the Sexton, which had become utterly useless.",
+   "seconds": 7.55,
+   "rtf": 0.101,
+   "same": false
+  },
+  {
+   "id": "908-157963-0029",
+   "reference": "WHY A TONGUE IMPRESS'D WITH HONEY FROM EVERY WIND",
+   "heard": "Why a tongue impressed with honey from every wind?",
+   "seconds": 3.63,
+   "rtf": 0.163,
+   "same": false
+  },
+  {
+   "id": "6930-76324-0017",
+   "reference": "OH LET HIM COME ALONG SHE URGED I DO LOVE TO SEE HIM ABOUT THAT OLD HOUSE",
+   "heard": "Oh, let him come along she urged. I do love to see him about that old house.",
+   "seconds": 5.41,
+   "rtf": 0.127,
+   "same": true
+  },
+  {
+   "id": "3570-5696-0004",
+   "reference": "THE SALIENT FEATURES OF THIS DEVELOPMENT OF DOMESTIC SERVICE HAVE ALREADY BEEN INDICATED",
+   "heard": "The salient features of this development of domestic service have already been indicated.",
+   "seconds": 4.7,
+   "rtf": 0.135,
+   "same": true
+  },
+  {
+   "id": "4992-23283-0003",
+   "reference": "SO THERE IS TO ME ADDED SANDFORD WITH A SARCASTIC SNEER",
+   "heard": "So there is, to me, added Samford with a sarcastic sneer.",
+   "seconds": 4.64,
+   "rtf": 0.138,
+   "same": false
+  },
+  {
+   "id": "1284-1180-0000",
+   "reference": "HE WORE BLUE SILK STOCKINGS BLUE KNEE PANTS WITH GOLD BUCKLES A BLUE RUFFLED WAIST AND A JACKET OF BRIGHT BLUE BRAIDED WITH GOLD",
+   "heard": "He wore blue silk stockings, blue knee pants with gold buckles, a blue ruffled waist and a jacket of bright blue braided with gold.",
+   "seconds": 8.12,
+   "rtf": 0.098,
+   "same": true
+  },
+  {
+   "id": "61-70968-0051",
+   "reference": "BEG ME A ROOM OF THE SHERIFF CHILD QUICKLY",
+   "heard": "Make me a room of the sheriff child quickly.",
+   "seconds": 3.13,
+   "rtf": 0.196,
+   "same": false
+  },
+  {
+   "id": "4446-2271-0003",
+   "reference": "IT'S BEEN ON ONLY TWO WEEKS AND I'VE BEEN HALF A DOZEN TIMES ALREADY",
+   "heard": "It's been on only two weeks and I've been half a dozen times already.",
+   "seconds": 3.7,
+   "rtf": 0.181,
+   "same": true
+  },
+  {
+   "id": "6930-75918-0018",
+   "reference": "THE NIGHT WAS CLEAR STARLIT AND SPLENDID THE TEMPEST HAD PASSED AWAY AND THE SWEET INFLUENCES OF THE EVENING HAD RESTORED LIFE PEACE AND SECURITY EVERYWHERE",
+   "heard": "The night was clear, starlet and splendid. The tempest had passed away and the sweet influences of the evening had restored life, peace and security everywhere.",
+   "seconds": 10.81,
+   "rtf": 0.075,
+   "same": false
+  },
+  {
+   "id": "61-70968-0038",
+   "reference": "ROBIN FITZOOTH",
+   "heard": "Robin Fitzruth",
+   "seconds": 2.05,
+   "rtf": 0.262,
+   "same": false
+  },
+  {
+   "id": "8230-279154-0000",
+   "reference": "THE ANALYSIS OF KNOWLEDGE WILL OCCUPY US UNTIL THE END OF THE THIRTEENTH LECTURE AND IS THE MOST DIFFICULT PART OF OUR WHOLE ENTERPRISE",
+   "heard": "The analysis of knowledge will occupy us until the end of the thirteenth lecture and is the most difficult part of our whole enterprise.",
+   "seconds": 8.8,
+   "rtf": 0.084,
+   "same": true
+  },
+  {
+   "id": "8455-210777-0051",
+   "reference": "WHAT WORLD WIDE INIQUITY SUCH A SPEECH AS THAT DISCLOSES SAID I STILL TURNING MYSELF TO THE CAPTAIN FOR THOUGH I WOULD HAVE CRUSHED THEM BOTH BY MY WORDS HAD IT BEEN POSSIBLE MY DISLIKE CENTRED ITSELF ON SIR FERDINANDO",
+   "heard": "What worldwide iniquity such a speech as that discloses said I, still turning myself to the captain? For though I would have crushed them both by my words had it been possible, my dislike centered itself on Sir Ferdinando.",
+   "seconds": 13.96,
+   "rtf": 0.065,
+   "same": false
+  },
+  {
+   "id": "6930-75918-0007",
+   "reference": "YOU WILL BE FRANK WITH ME I ALWAYS AM",
+   "heard": "You will be frank with me. I always am",
+   "seconds": 3.31,
+   "rtf": 0.175,
+   "same": true
+  },
+  {
+   "id": "2961-960-0008",
+   "reference": "WE DO NOT KNOW HOW PLATO WOULD HAVE ARRANGED HIS OWN DIALOGUES OR WHETHER THE THOUGHT OF ARRANGING ANY OF THEM BESIDES THE TWO TRILOGIES WHICH HE HAS EXPRESSLY CONNECTED WAS EVER PRESENT TO HIS MIND",
+   "heard": "We do not know how Plato would have arranged his own dialogues, or whether the thought of arranging any of them, besides the two trilogies which he has expressly connected, was ever present to his mind.",
+   "seconds": 15.46,
+   "rtf": 0.057,
+   "same": true
+  },
+  {
+   "id": "237-134493-0005",
+   "reference": "HE WAS A SPLENDID FIGURE OF A BOY TALL AND STRAIGHT AS A YOUNG PINE TREE WITH A HANDSOME HEAD AND STORMY GRAY EYES DEEPLY SET UNDER A SERIOUS BROW",
+   "heard": "He was a splendid figure of a boy, tall and straight as a young pine tree, with a handsome head and stormy grey eyes deeply set under a serious brow.",
+   "seconds": 10.95,
+   "rtf": 0.071,
+   "same": false
+  },
+  {
+   "id": "61-70968-0022",
+   "reference": "TIS FINE FOR YOU TO TALK OLD MAN ANSWERED THE LEAN SULLEN APPRENTICE",
+   "heard": "\"'Tis fine for you to talk, old man,' answered the lien solen apprentice.",
+   "seconds": 4.67,
+   "rtf": 0.14,
+   "same": false
+  },
+  {
+   "id": "8230-279154-0036",
+   "reference": "A FURTHER STAGE IS RECOGNITION",
+   "heard": "A further stage is recognition",
+   "seconds": 3.23,
+   "rtf": 0.165,
+   "same": true
+  },
+  {
+   "id": "121-121726-0002",
+   "reference": "ANGOR PAIN PAINFUL TO HEAR",
+   "heard": "anger, pain, painful to hear.",
+   "seconds": 4.41,
+   "rtf": 0.126,
+   "same": false
+  },
+  {
+   "id": "6829-68771-0004",
+   "reference": "UNDER ORDINARY CONDITIONS REYNOLDS WAS SURE TO BE ELECTED BUT THE COMMITTEE PROPOSED TO SACRIFICE HIM IN ORDER TO ELECT HOPKINS",
+   "heard": "Under ordinary conditions, Reynolds was sure to be elected, but the committee proposed to sacrifice him in order to elect Hopkins.",
+   "seconds": 8.44,
+   "rtf": 0.081,
+   "same": true
+  },
+  {
+   "id": "121-127105-0025",
+   "reference": "THE DEPARTING LADIES WHO HAD SAID THEY WOULD STAY DIDN'T OF COURSE THANK HEAVEN STAY THEY DEPARTED IN CONSEQUENCE OF ARRANGEMENTS MADE IN A RAGE OF CURIOSITY AS THEY PROFESSED PRODUCED BY THE TOUCHES WITH WHICH HE HAD ALREADY WORKED US UP",
+   "heard": "The departing ladies who had said they would stay didn't, of course, thank heaven, stay, they departed in consequence of arrangements made. In a rage of curiosity as they professed, produced by the touches with which he had already worked us up.",
+   "seconds": 16.07,
+   "rtf": 0.058,
+   "same": true
+  },
+  {
+   "id": "1284-1180-0003",
+   "reference": "FOR A LONG TIME HE HAD WISHED TO EXPLORE THE BEAUTIFUL LAND OF OZ IN WHICH THEY LIVED",
+   "heard": "For a long time he had wished to explore the beautiful land of Oz in which they lived.",
+   "seconds": 4.83,
+   "rtf": 0.137,
+   "same": true
+  },
+  {
+   "id": "1284-1180-0027",
+   "reference": "YET THAT TASK WAS NOT SO EASY AS YOU MAY SUPPOSE",
+   "heard": "Yet that task was not so easy as you may suppose.",
+   "seconds": 3.27,
+   "rtf": 0.184,
+   "same": true
+  },
+  {
+   "id": "1580-141083-0015",
+   "reference": "DID ANYONE KNOW THAT THESE PROOFS WOULD BE THERE NO ONE SAVE THE PRINTER",
+   "heard": "Did anyone know that these proofs would be there? No one saved the printer.",
+   "seconds": 4.99,
+   "rtf": 0.125,
+   "same": false
+  },
+  {
+   "id": "121-127105-0007",
+   "reference": "TO THIS HIS ANSWER WAS PROMPT OH THANK GOD NO AND IS THE RECORD YOURS",
+   "heard": "To this his answer was prompt. Oh, thank God. No, and is the record yours?",
+   "seconds": 5.79,
+   "rtf": 0.117,
+   "same": true
+  },
+  {
+   "id": "5683-32866-0026",
+   "reference": "I BOLDLY LIGHTED MY CHEROOT",
+   "heard": "I boldly lightened my chorout.",
+   "seconds": 2.34,
+   "rtf": 0.247,
+   "same": false
+  },
+  {
+   "id": "1580-141083-0033",
+   "reference": "I WAS HOPING THAT IF THE PAPER ON WHICH HE WROTE WAS THIN SOME TRACE OF IT MIGHT COME THROUGH UPON THIS POLISHED SURFACE NO I SEE NOTHING",
+   "heard": "I was hoping that if the paper on which he wrote was thin some trace of it might come through upon this polished surface. No, I see nothing.",
+   "seconds": 7.45,
+   "rtf": 0.102,
+   "same": true
+  },
+  {
+   "id": "1284-1180-0017",
+   "reference": "AT ONE END STOOD A GREAT FIREPLACE IN WHICH A BLUE LOG WAS BLAZING WITH A BLUE FLAME AND OVER THE FIRE HUNG FOUR KETTLES IN A ROW ALL BUBBLING AND STEAMING AT A GREAT RATE",
+   "heard": "At one end stood a great fireplace in which a blue log was blazing with a blue flame, and over the fire hung four kettles in a row, all bubbling and steaming at a great rate.",
+   "seconds": 10.68,
+   "rtf": 0.08,
+   "same": true
+  },
+  {
+   "id": "2830-3980-0022",
+   "reference": "THE CLAUSE SEEMS SUPERFLUOUS ON FIRST SIGHT",
+   "heard": "The claw seems superfluous on first sight.",
+   "seconds": 3.27,
+   "rtf": 0.174,
+   "same": false
+  },
+  {
+   "id": "260-123288-0006",
+   "reference": "THE ATMOSPHERE IS EVIDENTLY CHARGED AND SURCHARGED WITH ELECTRICITY",
+   "heard": "The atmosphere is evidently charged and surcharged with electricity.",
+   "seconds": 4.88,
+   "rtf": 0.119,
+   "same": true
+  },
+  {
+   "id": "3570-5696-0005",
+   "reference": "THROUGHOUT THE ENTIRE EVOLUTION OF CONSPICUOUS EXPENDITURE WHETHER OF GOODS OR OF SERVICES OR HUMAN LIFE RUNS THE OBVIOUS IMPLICATION THAT IN ORDER TO EFFECTUALLY MEND THE CONSUMER'S GOOD FAME IT MUST BE AN EXPENDITURE OF SUPERFLUITIES",
+   "heard": "Throughout the entire revolution of conspicuous expenditure, whether of goods or services or human life, runs the obvious implication that in order to effectively mend the consumer's good fame, it must be an expenditure of superfluities.",
+   "seconds": 13.03,
+   "rtf": 0.067,
+   "same": false
+  },
+  {
+   "id": "8463-294828-0016",
+   "reference": "DID MASTER SUMMON ME HE SAID ENTERING",
+   "heard": "Did master summon me? He said entering",
+   "seconds": 3.29,
+   "rtf": 0.175,
+   "same": true
+  },
+  {
+   "id": "6930-75918-0004",
+   "reference": "SHE TAUGHT HER DAUGHTER THEN BY HER OWN AFFECTION FOR IT THAT LOVE FOR A COUNTRY WHERE THEY HAD BOTH BEEN HOSPITABLY RECEIVED AND WHERE A BRILLIANT FUTURE OPENED BEFORE THEM",
+   "heard": "She taught her daughter, then, by her own affection for it, that love for a country where they had both been hospitably received and where a brilliant future opened for them.",
+   "seconds": 11.06,
+   "rtf": 0.074,
+   "same": false
+  },
+  {
+   "id": "1995-1837-0008",
+   "reference": "WHERE WAS THE USE OF IMAGINING",
+   "heard": "Where was the use of imagining?",
+   "seconds": 1.96,
+   "rtf": 0.292,
+   "same": true
+  },
+  {
+   "id": "237-134500-0016",
+   "reference": "I DON'T KNOW ALL OF THEM BUT I KNOW LINDENS ARE",
+   "heard": "I don't know all of them, but I know the Indians are.",
+   "seconds": 3.16,
+   "rtf": 0.197,
+   "same": false
+  },
+  {
+   "id": "672-122797-0036",
+   "reference": "HUMPY DUMPY FELL DOWNSTAIRS AND YET HE MARRIED THE PRINCESS",
+   "heard": "Humpy-dumpy fell downstairs, and yet he married the princess.",
+   "seconds": 5.37,
+   "rtf": 0.116,
+   "same": true
+  },
+  {
+   "id": "1320-122617-0010",
+   "reference": "THE TASK WILL NOT BE DIFFICULT RETURNED DAVID HESITATING THOUGH I GREATLY FEAR YOUR PRESENCE WOULD RATHER INCREASE THAN MITIGATE HIS UNHAPPY FORTUNES",
+   "heard": "The task will not be difficult, return David hesitating, though I greatly fear your presence would rather increase than mitigate his unhappy fortunes.",
+   "seconds": 10.0,
+   "rtf": 0.073,
+   "same": false
+  },
+  {
+   "id": "2961-960-0020",
+   "reference": "AND HENCE WE FIND THE SAME SORT OF CLUMSINESS IN THE TIMAEUS OF PLATO WHICH CHARACTERIZES THE PHILOSOPHICAL POEM OF LUCRETIUS",
+   "heard": "And hence, we find the same sort of clumsiness in the timirs of Plato, which characterizes the philosophical poem of Lucretius.",
+   "seconds": 9.88,
+   "rtf": 0.076,
+   "same": false
+  },
+  {
+   "id": "8555-284447-0007",
+   "reference": "THEREFORE HER MAJESTY PAID NO ATTENTION TO ANYONE AND NO ONE PAID ANY ATTENTION TO HER",
+   "heard": "Therefore, Her Majesty paid no attention to anyone, and no one paid any attention to her.",
+   "seconds": 6.37,
+   "rtf": 0.103,
+   "same": true
+  },
+  {
+   "id": "7176-92135-0033",
+   "reference": "RELAPSES INTO SILENCE FOR THE REST OF THE EVENING",
+   "heard": "relapses in the silence for the rest of the evening.",
+   "seconds": 2.23,
+   "rtf": 0.266,
+   "same": false
+  },
+  {
+   "id": "8555-292519-0015",
+   "reference": "HE HAD BROKEN INTO HER COURTYARD",
+   "heard": "He had broken into her courtyard.",
+   "seconds": 2.85,
+   "rtf": 0.199,
+   "same": true
+  },
+  {
+   "id": "4446-2273-0007",
+   "reference": "THOSE FELLOWS ARE ALL VERY LOYAL EVEN MAINHALL",
+   "heard": "Those fellows are all very loyal, even Main Hall.",
+   "seconds": 3.1,
+   "rtf": 0.192,
+   "same": false
+  },
+  {
+   "id": "1320-122617-0025",
+   "reference": "SO UNCAS YOU HAD BETTER TAKE THE LEAD WHILE I WILL PUT ON THE SKIN AGAIN AND TRUST TO CUNNING FOR WANT OF SPEED",
+   "heard": "So, UNKUS, you had better take the lead while I will put on the skin again and trust to cunning for want of speed.",
+   "seconds": 6.36,
+   "rtf": 0.118,
+   "same": false
+  },
+  {
+   "id": "5683-32879-0008",
+   "reference": "YOU HAVE BEEN SO ILL MY POOR RACHEL",
+   "heard": "You have been so ill, my poor Rachel.",
+   "seconds": 2.95,
+   "rtf": 0.196,
+   "same": true
+  },
+  {
+   "id": "1284-1181-0009",
+   "reference": "SHE RAN TO HER HUSBAND'S SIDE AT ONCE AND HELPED HIM LIFT THE FOUR KETTLES FROM THE FIRE",
+   "heard": "She ran to her husband's side at once and helped him lift the four kettles from the fire.",
+   "seconds": 5.25,
+   "rtf": 0.127,
+   "same": true
+  },
+  {
+   "id": "2300-131720-0039",
+   "reference": "THE PROBLEM WAS SOLVED",
+   "heard": "problem was solved.",
+   "seconds": 2.38,
+   "rtf": 0.22,
+   "same": false
+  },
+  {
+   "id": "3575-170457-0014",
+   "reference": "TO THOSE DUTIES YOU HAVE NOT YET BEEN CALLED AND WHEN YOU ARE YOU WILL BE LESS EAGER FOR CELEBRITY",
+   "heard": "To those duties you have not yet been called and when you are, you will be less eager for celebrity.",
+   "seconds": 6.68,
+   "rtf": 0.101,
+   "same": true
+  },
+  {
+   "id": "7176-88083-0001",
+   "reference": "THE MERGANSER HAD A CRESTED HEAD OF IRIDESCENT GREEN BLACK A BROAD COLLAR OF LUSTROUS WHITE BLACK BACK BLACK AND WHITE WINGS WHITE BELLY SIDES FINELY PENCILLED IN BLACK AND WHITE AND A BREAST OF RICH CHESTNUT RED STREAKED WITH BLACK",
+   "heard": "The regancer had a crested head of iridescent green black, a broad collar of lustrous white, black back, black and white wings, white belly, sides finely penciled in black and white, and a rest of rich chestnut red streaked with black.",
+   "seconds": 16.57,
+   "rtf": 0.058,
+   "same": false
+  },
+  {
+   "id": "237-134500-0006",
+   "reference": "JUST SMELL THE WILD ROSES THEY ARE ALWAYS SO SPICY AFTER A RAIN",
+   "heard": "Just smell the wild roses. They are always so spicy after a rain.",
+   "seconds": 4.22,
+   "rtf": 0.143,
+   "same": true
+  },
+  {
+   "id": "2830-3979-0012",
+   "reference": "THE WORD OF OUR GOD SHALL STAND FOREVER",
+   "heard": "The word of our God shall stand forever.",
+   "seconds": 3.62,
+   "rtf": 0.159,
+   "same": true
+  },
+  {
+   "id": "121-127105-0022",
+   "reference": "WELL IF I DON'T KNOW WHO SHE WAS IN LOVE WITH I KNOW WHO HE WAS",
+   "heard": "Well, if I don't know who she was in love with, I know who he was.",
+   "seconds": 5.08,
+   "rtf": 0.128,
+   "same": true
+  },
+  {
+   "id": "4507-16021-0027",
+   "reference": "PHOENICIAN VERY GOOD",
+   "heard": "Phoenician very good",
+   "seconds": 2.0,
+   "rtf": 0.289,
+   "same": true
+  },
+  {
+   "id": "2961-960-0012",
+   "reference": "MANY IF NOT ALL THE ELEMENTS OF THE PRE SOCRATIC PHILOSOPHY ARE INCLUDED IN THE TIMAEUS",
+   "heard": "Many, if not all the elements of the pre-so-cratic philosophy are included in the Timias.",
+   "seconds": 6.89,
+   "rtf": 0.102,
+   "same": false
+  },
+  {
+   "id": "672-122797-0053",
+   "reference": "THEY WERE SO EXTREMELY CURIOUS",
+   "heard": "They were so extremely curious.",
+   "seconds": 2.96,
+   "rtf": 0.188,
+   "same": true
+  },
+  {
+   "id": "237-134500-0027",
+   "reference": "MARIE'S FACE FELL UNDER HIS BROODING GAZE",
+   "heard": "Marie's face fell under his brooding gaze.",
+   "seconds": 3.27,
+   "rtf": 0.18,
+   "same": true
+  },
+  {
+   "id": "4077-13751-0017",
+   "reference": "OH WHAT A RECORD TO READ WHAT A PICTURE TO GAZE UPON HOW AWFUL THE FACT",
+   "heard": "Oh, what a record to read. What a picture to gaze upon. How awful the fact.",
+   "seconds": 5.09,
+   "rtf": 0.131,
+   "same": true
+  },
+  {
+   "id": "908-157963-0016",
+   "reference": "I PASS AWAY YET I COMPLAIN AND NO ONE HEARS MY VOICE",
+   "heard": "I pass away, yet I complain, and no one hears my voice.",
+   "seconds": 5.11,
+   "rtf": 0.124,
+   "same": true
+  },
+  {
+   "id": "8455-210777-0036",
+   "reference": "I CAN AFFORD TO SMILE BECAUSE I AM ABSOLUTELY POWERLESS BEFORE YOU BUT I DO NOT THE LESS FEEL THAT IN A MATTER IN WHICH THE PROGRESS OF THE WORLD IS CONCERNED I OR RATHER WE HAVE BEEN PUT DOWN BY BRUTE FORCE",
+   "heard": "I can afford to smile because I am absolutely powerless before you. But I do not the less feel that in a matter of which the progress of the world is concerned I, or rather we, have been put down by brute force.",
+   "seconds": 15.06,
+   "rtf": 0.06,
+   "same": false
+  },
+  {
+   "id": "5105-28240-0005",
+   "reference": "HE RECKONED THEREFORE NOT ONLY UPON ASCERTAINING THE EXTENT OF THE LATE CATASTROPHE BUT UPON LEARNING ITS CAUSE",
+   "heard": "He reckoned, therefore, not only upon ascertaining the extent of the late catastrophe, but upon learning its cause.",
+   "seconds": 7.4,
+   "rtf": 0.095,
+   "same": true
+  },
+  {
+   "id": "3570-5696-0006",
+   "reference": "AS USED IN THE SPEECH OF EVERYDAY LIFE THE WORD CARRIES AN UNDERTONE OF DEPRECATION",
+   "heard": "As used in the speech of everyday life, the word carries an undertone of deprecation.",
+   "seconds": 4.16,
+   "rtf": 0.158,
+   "same": true
+  },
+  {
+   "id": "2094-142345-0053",
+   "reference": "FOR IF HE'S ANYWHERE ON THE FARM WE CAN SEND FOR HIM IN A MINUTE",
+   "heard": "For if he's anywhere on the farm we can send for him in a minute.",
+   "seconds": 3.4,
+   "rtf": 0.185,
+   "same": true
+  },
+  {
+   "id": "2300-131720-0021",
+   "reference": "THE STREET CONDUCTORS WERE OF THE OVERHEAD POLE LINE CONSTRUCTION AND WERE INSTALLED BY THE CONSTRUCTION COMPANY THAT HAD BEEN ORGANIZED BY EDISON TO BUILD AND EQUIP CENTRAL STATIONS",
+   "heard": "The street conductors were of the overhead pole line construction and were installed by the construction company that had been organized by Edison to build and equip central stations.",
+   "seconds": 10.95,
+   "rtf": 0.074,
+   "same": true
+  },
+  {
+   "id": "8455-210777-0055",
+   "reference": "SIR I HAVE IT IN COMMAND TO INFORM YOUR EXCELLENCY THAT YOU HAVE BEEN APPOINTED GOVERNOR OF THE CROWN COLONY WHICH IS CALLED BRITANNULA",
+   "heard": "Sir, I have it in command to inform your Excellency that you have been appointed Governor of the Crown Conny, which is called Britain Nula.",
+   "seconds": 9.55,
+   "rtf": 0.083,
+   "same": false
+  },
+  {
+   "id": "3570-5694-0017",
+   "reference": "THE WEARING OF UNIFORMS OR LIVERIES IMPLIES A CONSIDERABLE DEGREE OF DEPENDENCE AND MAY EVEN BE SAID TO BE A MARK OF SERVITUDE REAL OR OSTENSIBLE",
+   "heard": "The wearing of uniforms or liveries implies a considerable degree of dependence and may even be said to be a mark of servitude, real or ostensible.",
+   "seconds": 8.34,
+   "rtf": 0.106,
+   "same": true
+  },
+  {
+   "id": "1995-1837-0011",
+   "reference": "HE STARTED AT THE THOUGHT HE HURRIED FORTH SADLY",
+   "heard": "He started at the thought. He hurried forth sadly.",
+   "seconds": 3.38,
+   "rtf": 0.171,
+   "same": true
+  },
+  {
+   "id": "260-123288-0027",
+   "reference": "A SUFFOCATING SMELL OF NITROGEN FILLS THE AIR IT ENTERS THE THROAT IT FILLS THE LUNGS",
+   "heard": "A suffocating smell of nitrogen fills the air. It enters the throat.",
+   "seconds": 6.3,
+   "rtf": 0.104,
+   "same": false
+  },
+  {
+   "id": "672-122797-0048",
+   "reference": "IF IT ONLY WERE NOT SO DARK HERE AND SO TERRIBLY LONELY",
+   "heard": "If it only were not so dark here and so terribly lonely",
+   "seconds": 6.55,
+   "rtf": 0.09,
+   "same": true
+  },
+  {
+   "id": "4970-29095-0024",
+   "reference": "IT HAS OCCUPIED MOTHER A LONG TIME TO FIND AT THE SHOPS THE EXACT SHADE FOR HER NEW BONNET",
+   "heard": "It has occupied Mother a long time to find the shops the exact shade for her new bonnet.",
+   "seconds": 6.04,
+   "rtf": 0.11,
+   "same": false
+  },
+  {
+   "id": "2830-3980-0013",
+   "reference": "HE MENTIONS THE APOSTLES FIRST BECAUSE THEY WERE APPOINTED DIRECTLY BY GOD",
+   "heard": "He mentions the apostles first because they were appointed directly by God.",
+   "seconds": 4.14,
+   "rtf": 0.143,
+   "same": true
+  },
+  {
+   "id": "2094-142345-0002",
+   "reference": "FOR IT IS A SOLID HEAVY HANDSOME DOOR AND MUST ONCE HAVE BEEN IN THE HABIT OF SHUTTING WITH A SONOROUS BANG BEHIND A LIVERIED LACKEY WHO HAD JUST SEEN HIS MASTER AND MISTRESS OFF THE GROUNDS IN A CARRIAGE AND PAIR",
+   "heard": "For it is a solid, heavy, handsome door, and must once have been in the habit of shedding with a sonorous bang behind the liveryed lackey who had just seen his master and mistress off the grounds in a carriage and pair.",
+   "seconds": 15.52,
+   "rtf": 0.058,
+   "same": false
+  },
+  {
+   "id": "5142-33396-0012",
+   "reference": "THEN I WILL GET ME A FARM AND WILL WINTER IN THAT LAND NOW WHO WILL FOLLOW ME",
+   "heard": "Then I will get me a farm and we'll winter in that land. Now who will follow me?",
+   "seconds": 4.59,
+   "rtf": 0.144,
+   "same": false
+  },
+  {
+   "id": "5105-28240-0001",
+   "reference": "IT WAS QUITE TRUE THAT A VESSEL WAS IN SIGHT HARDLY MORE THAN SIX MILES FROM THE SHORE BUT OWING TO THE INCREASE IN THE EARTH'S CONVEXITY AND THE CONSEQUENT LIMITATION OF THE RANGE OF VISION THE RIGGING OF THE TOPMASTS ALONE WAS VISIBLE ABOVE THE WATER",
+   "heard": "It was quite true that a vessel was in sight, hardly more than six miles from the shore. But owing to the increase in the Earth's convexity and the consequent limitation of the range of vision, the rigging of the top-masts alone was visible above the water.",
+   "seconds": 16.07,
+   "rtf": 0.062,
+   "same": false
+  },
+  {
+   "id": "8555-284447-0004",
+   "reference": "AS SOON AS THEY ENTERED THE ROOM OF THE GREAT KNIFE THE BOOLOOROO GAVE A YELL OF DISAPPOINTMENT",
+   "heard": "As soon as they entered the room of the great knife, the bullaroo gave a yellow disappointment.",
+   "seconds": 5.49,
+   "rtf": 0.12,
+   "same": false
+  },
+  {
+   "id": "1995-1837-0018",
+   "reference": "HERE LAY THE READING OF THE RIDDLE WITH INFINITE WORK AND PAIN SOME ONE HAD DUG A CANAL FROM THE LAGOON TO THE CREEK INTO WHICH THE FORMER HAD DRAINED BY A LONG AND CROOKED WAY THUS ALLOWING IT TO EMPTY DIRECTLY",
+   "heard": "Here lay the reading of the riddle, with infinite work and pain someone had dug a canal from the lagoon to the creek into which the former had drained by a long and crooked way, thus allowing it to empty directly.",
+   "seconds": 12.82,
+   "rtf": 0.069,
+   "same": false
+  },
+  {
+   "id": "4992-41797-0005",
+   "reference": "DONE HE AIN'T DONE A THING HE'D OUGHTER SENCE HE WAS BORN",
+   "heard": "Done, he ain't done a thing he ordered since he was born.",
+   "seconds": 3.85,
+   "rtf": 0.161,
+   "same": false
+  },
+  {
+   "id": "4992-41806-0010",
+   "reference": "AIN'T THEY THE GREATEST",
+   "heard": "Ain't they the greatest?",
+   "seconds": 2.14,
+   "rtf": 0.255,
+   "same": true
+  },
+  {
+   "id": "4507-16021-0017",
+   "reference": "HE WOULD BE LIKE A PHILOLOGIST REFUSING TO EXAMINE A FACT IN LANGUAGE A PHILOSOPHER HESITATING TO SCRUTINIZE A FACT IN HUMANITY",
+   "heard": "He would be like a philologist refusing to examine a fact in language, a philosopher hesitating to scrutinize a fact in humanity.",
+   "seconds": 10.59,
+   "rtf": 0.067,
+   "same": true
+  },
+  {
+   "id": "6930-76324-0020",
+   "reference": "YET LITTLE AS IT WAS IT HAD ALREADY MADE A VAST DIFFERENCE IN THE ASPECT OF THE ROOM",
+   "heard": "Yet, little as it was, it had already made a vast difference in the aspect of",
+   "seconds": 6.32,
+   "rtf": 0.1,
+   "same": false
+  },
+  {
+   "id": "5639-40744-0041",
+   "reference": "NOR WAS RODOLFO LESS SURPRISED THAN THEY AND THE BETTER TO ASSURE HIMSELF OF SO WONDERFUL A FACT HE BEGGED LEOCADIA TO GIVE HIM SOME TOKEN WHICH SHOULD MAKE PERFECTLY CLEAR TO HIM THAT WHICH INDEED HE DID NOT DOUBT SINCE IT WAS AUTHENTICATED BY HIS PARENTS",
+   "heard": "Nor was Rodolfo less surprised than they, and the better to assure himself of so wonderful a fact, he begged Locadia to give him some token, which should make perfectly clear to him that which indeed he did not doubt since it was authenticated by his parents.",
+   "seconds": 17.2,
+   "rtf": 0.054,
+   "same": false
+  },
+  {
+   "id": "260-123288-0012",
+   "reference": "THAT WILL BE SAFEST NO NO NEVER",
+   "heard": "That will be the safest no no never",
+   "seconds": 3.54,
+   "rtf": 0.16,
+   "same": false
+  },
+  {
+   "id": "8224-274384-0005",
+   "reference": "ANOTHER PREACHER AFTER REPROACHING HIM TO HIS FACE WITH HIS MISGOVERNMENT ORDERED THIS PSALM TO BE SUNG",
+   "heard": "Another preacher, after reproaching him to his face with his misgovernment, ordered this Psalm to be sung.",
+   "seconds": 8.74,
+   "rtf": 0.078,
+   "same": true
+  },
+  {
+   "id": "4970-29095-0023",
+   "reference": "I HAVE NOTHING TO WEAR REPLIED THAT DEMURE PERSON",
+   "heard": "I have nothing to wear,\" replied that to me a person.",
+   "seconds": 3.9,
+   "rtf": 0.152,
+   "same": false
+  },
+  {
+   "id": "1089-134686-0009",
+   "reference": "AT MOST BY AN ALMS GIVEN TO A BEGGAR WHOSE BLESSING HE FLED FROM HE MIGHT HOPE WEARILY TO WIN FOR HIMSELF SOME MEASURE OF ACTUAL GRACE",
+   "heard": "At most, by an alms given to a beggar whose blessing he fled from, he might hope wearily to win for himself some measure of actual grace.",
+   "seconds": 10.57,
+   "rtf": 0.072,
+   "same": true
+  },
+  {
+   "id": "2830-3980-0074",
+   "reference": "THIS ATTITUDE IS UNIVERSAL AND PARTICULARLY DEVELOPED IN THOSE WHO CONSIDER THEMSELVES BETTER THAN OTHERS",
+   "heard": "This attitude is universal and particularly developed in those who consider themselves better than others.",
+   "seconds": 5.7,
+   "rtf": 0.11,
+   "same": true
+  },
+  {
+   "id": "6829-68769-0002",
+   "reference": "I CAN'T SEE IT IN THAT LIGHT SAID THE OLD LAWYER",
+   "heard": "I can't see it in that light,\" said the old lawyer.",
+   "seconds": 3.08,
+   "rtf": 0.194,
+   "same": true
+  }
+ ]
+}

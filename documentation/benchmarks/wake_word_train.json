@@ -1,0 +1,73 @@
+{
+ "steps": 6000,
+ "batch": 128,
+ "width": 32,
+ "parameters": 130307,
+ "practice_speakers": 604,
+ "kept_speakers": 100,
+ "kept_dev_hours": 1.35,
+ "thresholds": [
+  {
+   "threshold": 0.5,
+   "false_per_hour": 0.0,
+   "detected": 0.997
+  },
+  {
+   "threshold": 0.6,
+   "false_per_hour": 0.0,
+   "detected": 0.997
+  },
+  {
+   "threshold": 0.7,
+   "false_per_hour": 0.0,
+   "detected": 0.997
+  },
+  {
+   "threshold": 0.8,
+   "false_per_hour": 0.0,
+   "detected": 0.997
+  },
+  {
+   "threshold": 0.85,
+   "false_per_hour": 0.0,
+   "detected": 1.0
+  },
+  {
+   "threshold": 0.9,
+   "false_per_hour": 0.0,
+   "detected": 1.0
+  },
+  {
+   "threshold": 0.93,
+   "false_per_hour": 0.0,
+   "detected": 1.0
+  },
+  {
+   "threshold": 0.95,
+   "false_per_hour": 0.0,
+   "detected": 1.0
+  },
+  {
+   "threshold": 0.97,
+   "false_per_hour": 0.0,
+   "detected": 1.0
+  },
+  {
+   "threshold": 0.98,
+   "false_per_hour": 0.0,
+   "detected": 1.0
+  },
+  {
+   "threshold": 0.99,
+   "false_per_hour": 0.0,
+   "detected": 0.993
+  },
+  {
+   "threshold": 0.995,
+   "false_per_hour": 0.0,
+   "detected": 0.99
+  }
+ ],
+ "chosen": 0.5,
+ "minutes": 117.6
+}
