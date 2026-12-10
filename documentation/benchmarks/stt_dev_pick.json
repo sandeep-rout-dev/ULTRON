@@ -1,0 +1,206 @@
+{
+ "set": "LibriSpeech dev-clean",
+ "n": 200,
+ "seed": 97531,
+ "sizes": {
+  "tiny.en": {
+   "wer": 5.05,
+   "median_rtf": 0.057,
+   "differences": [
+    [
+     "on this he rose from his chair and going to her said once more shew your submission by obeying me a second time to day",
+     "on this he rose from his chair and going to her said"
+    ],
+    [
+     "heaven help that body which a little mind housed in a head lacking ears tongue and eyes and senseless but for smell can tyrannise",
+     "heaven helped that body which a little mind housed in a head lacking ears tongue and eyes in senseless but for smell"
+    ],
+    [
+     "wilson and olbinett joined their companions and all united to dig through the wall john with his dagger the others with stones taken from the ground or with their nails while mulrady stretched along the ground watched the native guard through a crevice of the matting",
+     "wilson and obanette joined their companions and all united to dig through the wall john with his dagger the others with stones taken from the ground or with their nails while mulrati stretched along the ground watched the native guard to a crevice of the matty"
+    ],
+    [
+     "one can almost imagine himself in one of the famous rathskellers of old heidelberg not at the schloss of course for here you cannot look down on the weiser as it flows beneath the windows of the great wine stube on the hill",
+     "one can almost imagine himself in one of the famous rathskellers of old heidelberg not at the schloss of course for here you cannot look down on the visor as it flows beneath the windows of the great winesch through down the hill"
+    ],
+    [
+     "it's that as makes em i won't say what",
+     "it's that is makes them and i won't say what"
+    ],
+    [
+     "he is staying at this hotel to try the air of sydenham and he finds that it agrees with him",
+     "he is staying at this hotel to try the air of sight in them and he finds that it agrees with him"
+    ],
+    [
+     "but he looked back at charleston the gay the volatile and the beautiful with real affection",
+     "but he looked back at charleston the gay the vault on the beautiful with real affection"
+    ],
+    [
+     "preface to second edition",
+     "preface to the second edition"
+    ],
+    [
+     "the huns singly their inferiors pressed them from behind with the irresistible weight of numbers italy with her rich cities and fertile lowlands beckoned them on to plunder as auxiliaries they had learned their own strength and roman weakness a casus belli was soon found",
+     "the huns singly their inferiors pressed them from behind with the irresistible weight of numbers italy with their rich cities and fertile lowlands beckoned them on to plunder as auxiliaries they had learned their own strength and a roman weakness a casus belly was soon found"
+    ],
+    [
+     "grant was only a few miles away but although commander in chief he knew nothing of the hardest fought battle of the civil war until it was over",
+     "grant was only a few miles away but although the commander in chief he knew nothing of the hardest fought battle of the civil war until it was over"
+    ],
+    [
+     "something happened to the hindmost sledge the driver lost control he was probably very drunk the horses left the road the sledge was caught in a clump of trees and overturned",
+     "something happened to the hindmost sledge the driver lost control he was probably very drunk the horses left the road the sledge was caught up in a clump of trees and overturned"
+    ],
+    [
+     "put the pulp into a basin with two ounces of melted butter two tablespoonfuls of lemon juice half a pound of chestnuts boiled and grated and seasoning of salt and white pepper to taste",
+     "put the pulp into a basin with two ounces of melted butter two tablespoons of lemon juice half a pound of chestnuts boiled and grated and seasoning of salt and white pepper to taste"
+    ],
+    [
+     "her little foot tapped the gravel impatiently",
+     "her little foot tapped the gravel impatient lane"
+    ],
+    [
+     "the barren rock about three miles in length was covered with monastic buildings and its cemetery was already adorned with the tombs of saints and kings",
+     "the baron rock about three miles in length was covered with the monastic buildings and its cemetery was already adorned with the tombs of saints and kings"
+    ],
+    [
+     "when these two souls perceived each other they recognized each other as necessary to each other and embraced each other closely",
+     "when these two souls perceive each other they recognize each other as necessary to each other and embrace each other closely"
+    ]
+   ]
+  },
+  "base.en": {
+   "wer": 4.08,
+   "median_rtf": 0.133,
+   "differences": [
+    [
+     "he did not say the last as a boast but merely as an assurance to the liveryman who he saw was anxious on his account",
+     "he did not say the last as a boast but merely as an assurance to the"
+    ],
+    [
+     "gloria standish who had dropped in for lunch was on the mezzanine fairly screaming into a radiophone extension dozen and a half of them",
+     "glorious standish who had dropped in for lunch was on the mezzanine fairly screaming into a radiophone extension"
+    ],
+    [
+     "ferdinand felt his freedom as well as his happiness",
+     "ferdinand felt his freedom as well as"
+    ],
+    [
+     "it's that as makes em i won't say what",
+     "it's that as makes them and i won't say what"
+    ],
+    [
+     "he did not depend upon emotional excitement to keep up his belief no declamations no anger no visions of blood red flags waving or metaphorical lurid suns of vengeance rising above the horizon of a doomed society not he",
+     "he did not depend upon emotional excitement to keep up his belief none to acclamations no anger no visions of blood red flags waving or metaphorical lurid sons of vengeance rising above the horizon of a doomed society not he"
+    ],
+    [
+     "but he looked back at charleston the gay the volatile and the beautiful with real affection",
+     "but he looked back at charleston the gay the vault on the beautiful with real affection"
+    ],
+    [
+     "preface to second edition",
+     "preface to the second edition"
+    ],
+    [
+     "yes miss clarke the middle aged lady with the parrishes",
+     "yes ms clark the middle aged lady with the perishes"
+    ],
+    [
+     "here comes the snapping turtle",
+     "here comes a snappy turtle"
+    ],
+    [
+     "the barren rock about three miles in length was covered with monastic buildings and its cemetery was already adorned with the tombs of saints and kings",
+     "the barren rock about three miles in length was covered with the monastic buildings and its cemetery was already adorned with the tombs of saints and kings"
+    ],
+    [
+     "he seemed to be cursing people who had wronged him",
+     "he seemed to be cursing people would wrong him"
+    ],
+    [
+     "grant was only a few miles away but although commander in chief he knew nothing of the hardest fought battle of the civil war until it was over",
+     "grant was only a few miles away but although the commander in chief he knew nothing of the hardest fought battle of the civil war until it was over"
+    ],
+    [
+     "something happened to the hindmost sledge the driver lost control he was probably very drunk the horses left the road the sledge was caught in a clump of trees and overturned",
+     "something happened to the hindmost sledge the driver lost control he was probably very drunk the horses left the road the sledge was caught up in a clump of trees and overturned"
+    ],
+    [
+     "almost before the echoes of his voice had died away a shrill voice piped up from the tail end of the chuck wagon",
+     "almost before the echoes of his voice and died away a shrill of voice piped up from the tail end of the chuck wagon"
+    ],
+    [
+     "the huns singly their inferiors pressed them from behind with the irresistible weight of numbers italy with her rich cities and fertile lowlands beckoned them on to plunder as auxiliaries they had learned their own strength and roman weakness a casus belli was soon found",
+     "the huns singly their inferiors pressed them from behind with the irresistible weight of numbers italy with their rich cities and fertile lowlands beckoned them on to plunder as auxiliaries they had learned their own strength and a roman weakness ecosus belly was soon found"
+    ]
+   ]
+  },
+  "small.en": {
+   "wer": 2.81,
+   "median_rtf": 0.468,
+   "differences": [
+    [
+     "gloria standish who had dropped in for lunch was on the mezzanine fairly screaming into a radiophone extension dozen and a half of them",
+     "glorious standish who had dropped in for lunch was on the mezzanine fairly screaming into a radio phone extension"
+    ],
+    [
+     "it's that as makes em i won't say what",
+     "it's that as makes them and i won't say what"
+    ],
+    [
+     "mode put the whole of the ingredients into a bottle and let it remain for a fortnight in a warm place occasionally shaking up the contents",
+     "put the whole of the ingredients into a bottle and let it remain for a fortnight in a warm place occasionally shaking up the contents"
+    ],
+    [
+     "preface to second edition",
+     "preface to the second edition"
+    ],
+    [
+     "grant was only a few miles away but although commander in chief he knew nothing of the hardest fought battle of the civil war until it was over",
+     "grant was only a few miles away but although the commander in chief he knew nothing of the hardest fought battle of the civil war until it was over"
+    ],
+    [
+     "something happened to the hindmost sledge the driver lost control he was probably very drunk the horses left the road the sledge was caught in a clump of trees and overturned",
+     "something happened to the hindmost sledge the driver lost control he was probably very drunk the horses left the road the sledge was caught up in a clump of trees and overturned"
+    ],
+    [
+     "put the pulp into a basin with two ounces of melted butter two tablespoonfuls of lemon juice half a pound of chestnuts boiled and grated and seasoning of salt and white pepper to taste",
+     "put the pulp into a basin with two ounces of melted butter two tablespoons of lemon juice half a pound of chestnuts boiled and grated and seasoning of salt and white pepper to taste"
+    ],
+    [
+     "heaven help that body which a little mind housed in a head lacking ears tongue and eyes and senseless but for smell can tyrannise",
+     "heaven help that body which a little mind housed in a head lacking ears tongue and eyes and senseless but for smell can tear in eyes"
+    ],
+    [
+     "the huns singly their inferiors pressed them from behind with the irresistible weight of numbers italy with her rich cities and fertile lowlands beckoned them on to plunder as auxiliaries they had learned their own strength and roman weakness a casus belli was soon found",
+     "the huns singly their inferiors pressed them from behind with the irresistible weight of numbers italy with their rich cities and fertile lowlands beckoned them on to plunder as auxiliaries they had learned their own strength and a roman weakness ecosus belly was soon found"
+    ],
+    [
+     "on all sides were to be seen whole schools of whales and sharks",
+     "on all sides were to be seeing whole schools of whales and sharks"
+    ],
+    [
+     "the lady and the guitar certainly passed the night at hill view villa but when his mother very angry and very frightened came up with him at about noon the house looked just as usual and no one was there but the charwoman",
+     "the lady in the guitar certainly passed the night at hillview villa but when his mother very angry and very frightened came up with him at about noon the house looked just as usual and no one was there but the charwoman"
+    ],
+    [
+     "yes miss clarke the middle aged lady with the parrishes",
+     "yes miss clark the middle aged lady with the parishes"
+    ],
+    [
+     "here comes the snapping turtle",
+     "here comes the snappy turtle"
+    ],
+    [
+     "but each week added to his loneliness and his longings for minnetaki and his forests",
+     "but each week added to his lowliness and his longings for minutaki and his forests"
+    ],
+    [
+     "about daylight on sunday morning chalmers brigade relieved gladden's",
+     "about daylight on sunday morning chalmers brigade relieved gladens"
+    ]
+   ]
+  }
+ },
+ "picked": "base.en"
+}
