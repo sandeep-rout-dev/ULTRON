@@ -77,11 +77,29 @@ def score(expect: dict, calls: list[str], reply: str) -> dict:
     return {"tool": tool, "calls": same, "success": same and all(x.lower() in low for x in expect["all"])}
 
 
+def spoken(examples, voice: str) -> dict[str, str]:
+    """Every request, said by a Windows voice and written down by ULTRON's speech model: {typed: heard}."""
+    from ultron.voice.audio import resample
+    from ultron.voice.speech_to_text import Transcriber
+    from ultron.voice.text_to_speech import WindowsVoice
+    texts = sorted({ex.messages[-1]["content"] for ex in examples})
+    clips = []
+    for i in range(0, len(texts), 50):
+        clips += WindowsVoice(voice).synth_many(texts[i:i + 50])
+    stt = Transcriber()
+    out = {t: stt(resample(a, r)).text for t, (a, r) in zip(texts, clips)}
+    same = sum(t.strip().lower() == h.strip().lower() for t, h in out.items())
+    print(f"spoken by {voice}: {len(out)} requests, {same} written down exactly as typed", flush=True)
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--checkpoint", required=True)
     ap.add_argument("--out", required=True)
     ap.add_argument("--threads", type=int, default=8)
+    ap.add_argument("--spoken", default="", help="say each request with this Windows voice (e.g. \"Microsoft David\") "
+                    "and give the model what the speech model wrote down (Phase 10)")
     args = ap.parse_args()
     torch.set_num_threads(args.threads)
     sys.stdout.reconfigure(encoding="utf-8")
@@ -90,7 +108,11 @@ def main():
     model, _ = load_model(ck, expected_tokenizer_fingerprint=tok.fingerprint)
     cfg = GenerationConfig(max_new_tokens=100, temperature=0, repetition_penalty=1.0)
     tasks, answers = {}, []
-    for ex in T.load_test(TEST):
+    examples = T.load_test(TEST)
+    heard = spoken(examples, args.spoken) if args.spoken else {}
+    for ex in examples:
+        if args.spoken:
+            ex.messages = [*ex.messages[:-1], {**ex.messages[-1], "content": heard[ex.messages[-1]["content"]]}]
         with tempfile.TemporaryDirectory() as tmp:
             box = world(ex.expect["setup"], Path(tmp))
             try:
@@ -104,7 +126,7 @@ def main():
         for k, v in got.items():
             t[k] += v
         t["total"] += 1
-        answers.append({"task": ex.task, "question": ex.messages[-1]["content"], "expect": ex.expect, "steps": [m["content"] for m in new[:-1]],
+        answers.append({"task": ex.task, "question": ex.messages[-1]["content"], "spoken_by": args.spoken, "expect": ex.expect, "steps": [m["content"] for m in new[:-1]],
                         "output": reply, "error": error, **got})
     print(f"{'':<24} tool  calls  success")
     for k, t in tasks.items():
