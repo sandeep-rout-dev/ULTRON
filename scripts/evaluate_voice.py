@@ -113,7 +113,9 @@ def in_noise(clip: np.ndarray, cond: dict, rng: np.random.Generator, babble: lis
         noise_rms = np.sqrt(np.mean(noise ** 2)) + 1e-9
         stream = stream + noise * speech_rms / noise_rms / 10 ** (cond["snr_db"] / 20)
     stream *= 0.3 / (np.abs(stream).max() + 1e-9)
-    return stream.astype(np.float32), (s + len(clip)) / RATE
+    # when the words end, not the file: Windows voices leave ~0.8 s of silence after speaking (first scoring missed this)
+    loud = np.flatnonzero(np.abs(clip) > 0.02 * (np.abs(clip).max() + 1e-9))
+    return stream.astype(np.float32), (s + (loud[-1] if len(loud) else len(clip))) / RATE
 
 
 def say_all(test: dict, phrase: str, workers: int = 6) -> list[tuple[str, np.ndarray]]:
