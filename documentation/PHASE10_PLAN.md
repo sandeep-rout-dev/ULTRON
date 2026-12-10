@@ -1,0 +1,63 @@
+# Phase 10 plan: voice
+
+Written 2026-12-09, before any Phase 10 code was built, trained or scored.
+
+**Goal:** you can talk to ULTRON and it talks back, on this laptop, with nothing sent online. You can say "Hey ULTRON" to wake it, or press a button to talk.
+
+## Decision D4 (speech part)
+The user chose Phase 10 with Whisper-family speech-to-text and Piper text-to-speech on 2026-12-09. These models only turn sound into words and words into sound. They never choose what ULTRON says; ULTRON's own model still does all the thinking. OCR for Phase 11 is still open.
+
+| Part | What | License | Where |
+|---|---|---|---|
+| Speech to text | faster-whisper 1.2.1 (CTranslate2), Whisper `.en` models from `Systran/faster-whisper-*` | MIT (code and weights) | runs inside ULTRON |
+| Text to speech | Piper 1.9.0 (`piper-tts`) | GPL-3.0-or-later | **its own environment** `C:/ULTRON_DATA/envs/piper`, run as a separate program, never imported |
+| ULTRON's voice | `en_US-norman-medium` (LibriVox recordings, public domain) or `en_US-joe-medium` (CC0), whichever is clearer on the dev sentences | public domain / CC0 | `C:/ULTRON_DATA/voices` |
+| Wake word "Hey ULTRON" | **our own model, trained from random weights** (log-mel features and a small CNN, our code) | ours | |
+| Wake word practice voices | `en_US-libritts_r-medium` (904 speakers, CC BY 4.0), `en_US-arctic-medium` (CMU speakers only, CMU license) | as listed | practice and test only |
+| Test speech | LibriSpeech dev-clean and test-clean (CC BY 4.0), MD5 checked | CC BY 4.0 | `C:/ULTRON_DATA/datasets/librispeech` |
+| Fallback voice | Windows' own voices (SAPI) | part of Windows | |
+
+All four Piper voices were checked against the SHA-256 listed by Hugging Face. Voices whose training data forbid commercial use (ryan, hfc_male, l2arctic, alan) or have unclear terms (lessac, amy) are not used.
+
+## Parts
+- **Microphone** (`ultron/voice/microphone.py`, sounddevice): 16 kHz mono. Our own end-of-speech detection: speech starts when the level rises above the room's noise, and ends after 0.8 s of quiet (30 s at most).
+- **Speech to text** (`ultron/voice/speech_to_text/`): faster-whisper on the CPU, int8. The model size is picked on LibriSpeech **dev-clean** only: the smallest of tiny.en, base.en and small.en with a word error rate at most 5% there and a real-time factor at most 0.3. Our own text normaliser for scoring (lower case, no punctuation, numbers as words).
+- **Text to speech** (`ultron/voice/text_to_speech/`): replies are cut into sentences, and each sentence is spoken as soon as it is ready. Piper runs as a separate process; if it is missing, Windows' voice is used.
+- **Wake word** (`ultron/voice/wake_word/`): about 1.5 s windows, checked every 0.1 s, on the CPU. Trained on "Hey ULTRON" said by about 700 of the 904 libritts_r speakers, with noise, loudness, speed and echo changes. It also learns what not to wake on: LibriSpeech dev-clean speech, silence, noise, and near misses ("Hey Ultra", "Altron", "electron", "neutron", "hey you there", "Ultra Ron"). No recordings of the user exist, so it has never heard a real person say "Hey ULTRON"; recording a few would make it better (later, only if the user wants).
+- **Window:** a microphone button (press to talk), a "Listen for Hey ULTRON" switch, a red dot whenever the microphone is on, and a "Speak replies" switch. What ULTRON heard appears as your message, so you can see it.
+
+## Rules that do not depend on the model
+- **The microphone is off until you turn it on.** Both the talk button and the wake-word switch start off, every time ULTRON starts. The red dot shows whenever sound is being read.
+- **Sound is never saved.** Audio stays in memory and is thrown away after it is turned into text. Only the text goes into the chat, like typed text.
+- **Your voice never approves anything.** "Allow once" and "Don't allow" are buttons only. Saying "yes" is just a message; it cannot approve a delete, an install, a command or anything else that asks.
+- **ULTRON doesn't hear itself.** The microphone is ignored while ULTRON is speaking, and for 0.3 s after.
+- **Stop at any time.** A stop button (and Esc) silences ULTRON at once.
+- **Nothing online.** Models are downloaded once at setup; after that, voice works with the network off.
+
+## How it will be checked
+Program tests (pytest) for each part and each rule above. Then frozen tests, written before any score:
+- `config/eval/voice_stt_test_v1.json`: 300 test-clean recordings, picked by a fixed seed.
+- `config/eval/voice_tts_test_v1.json`: 100 sentences in ULTRON's style (numbers, names, times, file names), written now.
+- `config/eval/wake_word_test_v1.json`: "Hey ULTRON" by voices the wake word never practised with: the ~200 held-out libritts_r speakers, the 7 CMU arctic speakers, and the 5 Windows voices (David, Zira, Mark, and the Indian English voices Heera and Ravi), at fixed noise levels. False wakes are counted over all 5.4 hours of test-clean.
+
+## Pass mark
+**Phase 10 is done only if all of these hold:**
+1. Speech to text: word error rate at most 6.0% on the 300 test-clean recordings.
+2. Speech to text speed: median real-time factor at most 0.5 (transcribing 10 s of speech takes at most 5 s).
+3. ULTRON's voice: when its spoken test sentences are transcribed again, word error rate at most 8%.
+4. ULTRON's voice speed: median time to the first sound at most 1.0 s.
+5. Wake word: wakes on at least 90% of the held-out "Hey ULTRON"s, and at most 1 false wake per hour of test-clean speech.
+6. Spoken commands: agent test v1 commands spoken by Windows' David voice, transcribed, and run with the chat model in use (v5) score at most 5 points below the same commands typed (v5 typed: 65.9%, so at least 60.9%).
+7. All program tests for the rules above pass.
+
+The near-miss phrases, said by held-out voices, are reported but not part of the mark.
+
+## Choices made on dev data (2026-12-09, before any frozen test was scored)
+- **Speech model: base.en.** On 200 LibriSpeech dev-clean recordings: tiny.en 5.05% WER (misses the 5% rule), base.en 4.08% at a median real-time factor of 0.13, small.en 2.81% but 0.47 (misses the 0.3 rule; measured while other work was running). `documentation/benchmarks/stt_dev_pick.json`.
+- **ULTRON's voice: joe** (CC0). On 30 dev sentences written down again by base.en: joe 4.86% WER, norman 9.73%. `documentation/benchmarks/voice_dev_pick.json`.
+- **Wake word practice:** 704 libritts_r speakers × 8 phrases (3 wake, 5 other), made with `scripts/make_wake_data.py`.
+
+## Known limits
+- Everything is measured on recorded audiobooks and computer voices, not on the user's own voice and microphone. A real try-out is reported separately and isn't part of the mark.
+- English only. Whisper `.en` models don't understand Hindi or Odia; the multilingual models are larger and slower.
+- The chat model is still the weak part: hearing a command right does not make v5 understand it.

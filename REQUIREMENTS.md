@@ -53,15 +53,18 @@
 | fastapi + uvicorn (optional) | local API | no |
 | mss, Pillow, opencv-python | screenshots, images | no |
 | pytesseract + Tesseract OCR | OCR (classic engine) | OCR model, not an LLM; needs approval (D4) |
-| faster-whisper / whisper.cpp | speech-to-text | open-source speech model; needs approval (D4) |
-| piper-tts or Windows SAPI | text-to-speech | open-source voice model / OS voice; needs approval (D4) |
-| sounddevice | microphone | no |
+| faster-whisper 1.2.1 (MIT) + Systran Whisper base.en (MIT) | speech-to-text | open-source speech model; approved 2026-12-09 (D4) |
+| piper-tts 1.9.0 (GPL-3.0, own environment, run as a separate program) with voices norman (public domain) / joe (CC0); Windows voices as fallback | text-to-speech | open-source voice model; approved 2026-12-09 (D4) |
+| sounddevice, soundfile | microphone, reading audio files | no |
 
 ## 5. Datasets (planned; licenses re-checked at download)
 | Dataset | License | Use | Status |
 |---|---|---|---|
 | TinyStories | CDLA-Sharing-1.0 | first pretraining, story requests | used (Phases 5–6; LLM-generated, approved in D2) |
 | Wikipedia EN | CC BY-SA 4.0 | pretraining | used (Phase 5) |
+| LibriSpeech dev-clean, test-clean | CC BY 4.0 | voice tests, wake-word practice (dev-clean only) | used (Phase 10) |
+| Piper voice libritts_r (LibriTTS-R speakers) | CC BY 4.0 | "Hey ULTRON" practice (704 speakers) and test (200 others) | used (Phase 10) |
+| Piper voice arctic, the 7 CMU ARCTIC speakers only | CMU license (any use) | "Hey ULTRON" test only | used (Phase 10) |
 | Simple English Wikipedia | CC BY-SA 4.0 | offline encyclopedia for the `lookup` tool, and lookup practice | used (knowledge work) |
 | FineWeb-Edu sample | ODC-BY | pretraining | used (Phase 5) |
 | Permissive code subset | MIT/Apache per file | pretraining | planned |

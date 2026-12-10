@@ -22,7 +22,7 @@
 - ~~D1 compute backend~~: **decided** by benchmark: CPU, 16 threads, bf16 autocast (micro ≈ 5k tokens/s)
 - ~~D2 LLM-generated datasets~~: **decided** 2026-12-06: TinyStories allowed (flagged `llm_generated` in the registry and data reports)
 - D3 cloud GPU budget for the base model?
-- D4 approve open-source speech/OCR models (Whisper-family, Piper, Tesseract)?
+- D4 open-source speech/OCR models: **speech decided** 2026-12-09 (Whisper-family speech-to-text and Piper voices, chosen by the user with Phase 10; the wake word is our own model). OCR (Tesseract) still open for Phase 11.
 
 ## Trained models
 | Checkpoint | Purpose | Result |
