@@ -12,6 +12,7 @@ import numpy as np
 from .audio import RATE
 from .microphone import Endpointer, Microphone
 from .text_norm import normalize
+from .tidy import tidy
 
 # What Whisper tends to "hear" in noise or silence. Dropped when the whole transcript is one of these.
 PHANTOMS = {"", "you", "thank you", "thanks for watching", "thank you for watching", "bye", "okay", "so", "the end",
@@ -138,4 +139,4 @@ class VoiceSession:
         text = self._stt(audio).text.strip()
         if normalize(text) in PHANTOMS and len(audio) < 3 * RATE:
             return ""
-        return text
+        return tidy(text)

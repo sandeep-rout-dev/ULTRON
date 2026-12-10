@@ -82,12 +82,13 @@ def spoken(examples, voice: str) -> dict[str, str]:
     from ultron.voice.audio import resample
     from ultron.voice.speech_to_text import Transcriber
     from ultron.voice.text_to_speech import WindowsVoice
+    from ultron.voice.tidy import tidy
     texts = sorted({ex.messages[-1]["content"] for ex in examples})
     clips = []
     for i in range(0, len(texts), 50):
         clips += WindowsVoice(voice).synth_many(texts[i:i + 50])
     stt = Transcriber()
-    out = {t: stt(resample(a, r)).text for t, (a, r) in zip(texts, clips)}
+    out = {t: tidy(stt(resample(a, r)).text) for t, (a, r) in zip(texts, clips)}   # as the live app does
     same = sum(t.strip().lower() == h.strip().lower() for t, h in out.items())
     print(f"spoken by {voice}: {len(out)} requests, {same} written down exactly as typed", flush=True)
     return out

@@ -347,3 +347,23 @@ def test_no_microphone_is_reported_not_fatal():
     s.talk()                                                     # still alive: it reports again
     assert wait_for(lambda: sum(x.startswith("error") for x in states) == 2)
     s.close()
+
+
+def test_tidy_makes_spoken_requests_look_typed():
+    from ultron.voice.tidy import tidy
+    assert tidy("Show me orange dot text.") == "Show me orange.txt."
+    assert tidy("Delete the file Cherry.Text") == "Delete the file cherry.txt"
+    assert tidy("Open the file bridge.text") == "Open the file bridge.txt"
+    assert tidy("Please read Paper.MD, then notes dot doc") == "Please read paper.md, then notes.doc"
+    assert tidy("Hey Ultron, start Spotify.") == "Hey ULTRON, start Spotify."
+    assert tidy("The text was long.") == "The text was long."              # 'text' alone is not a file
+    assert tidy("  Open Notepad  ") == "Open Notepad"
+
+
+def test_the_session_tidies_what_it_heard():
+    s, mic, heard, states = make(stt=FakeSTT("Read Notes dot text, Ultron."))
+    s.talk()
+    assert wait_for(lambda: mic.on)
+    mic.say(utterance())
+    assert wait_for(lambda: heard == ["Read notes.txt, ULTRON."])
+    s.close()
