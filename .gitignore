@@ -16,3 +16,18 @@ data/
 checkpoints/
 logs/
 runs/
+
+# Secrets
+.env
+.env.*
+
+# Audio, voice models and other large runtime files
+*.onnx
+*.wav
+*.flac
+*.npz
+*.npy
+*.db
+*.log
+*.tar.gz
+*.zip
