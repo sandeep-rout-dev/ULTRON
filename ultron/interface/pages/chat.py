@@ -1,5 +1,5 @@
 from PySide6.QtCore import Qt, QTimer, Signal
-from PySide6.QtWidgets import QHBoxLayout, QLabel, QPlainTextEdit, QPushButton, QScrollArea, QVBoxLayout, QWidget
+from PySide6.QtWidgets import QCheckBox, QHBoxLayout, QLabel, QPlainTextEdit, QPushButton, QScrollArea, QVBoxLayout, QWidget
 
 from .common import Page, label
 
@@ -19,8 +19,11 @@ class ChatPage(Page):
     asked = Signal(str)
     stopped = Signal()
     cleared = Signal()
+    talk = Signal()                 # listen for one request
+    wake = Signal(bool)             # listen for "Hey ULTRON"
+    hush = Signal()                 # stop speaking
 
-    def __init__(self):
+    def __init__(self, wake_ready: bool = False):
         super().__init__()
         top = QHBoxLayout()
         top.addWidget(label("Chat", "title"))
@@ -40,6 +43,28 @@ class ChatPage(Page):
         self.scroll.setHorizontalScrollBarPolicy(Qt.ScrollBarAlwaysOff)
         self.scroll.setWidget(feed)
         self.box.addWidget(self.scroll, 1)
+
+        voice = QHBoxLayout()
+        self.mic = QPushButton("Talk")
+        self.mic.setToolTip("Listen for one request. The microphone turns off again afterwards.")
+        self.mic.clicked.connect(self.talk)
+        self.wake_box = QCheckBox("Listen for \u201cHey ULTRON\u201d")
+        self.wake_box.setEnabled(wake_ready)
+        self.wake_box.setToolTip("Keeps the microphone on and waits for \u201cHey ULTRON\u201d." if wake_ready
+                                 else "The wake word model is not there yet (scripts/train_wake_word.py).")
+        self.wake_box.toggled.connect(self.wake)
+        self.speak_box = QCheckBox("Speak replies")
+        self.quiet = QPushButton("Stop speaking")
+        self.quiet.clicked.connect(self.hush)
+        self.dot = label("\u25cf Microphone on", "warning")
+        self.dot.setVisible(False)
+        self.hearing = label("", "muted")
+        for w in (self.mic, self.wake_box, self.speak_box, self.quiet):
+            voice.addWidget(w)
+        voice.addStretch()
+        voice.addWidget(self.hearing)
+        voice.addWidget(self.dot)
+        self.box.addLayout(voice)
 
         row = QHBoxLayout()
         self.entry = Entry()
@@ -120,6 +145,34 @@ class ChatPage(Page):
         if not text or self.busy or not self.ready:
             return
         self.entry.clear()
+        self._submit(text)
+
+    def heard(self, text: str):
+        """What the microphone heard. It is sent like a typed message, or not at all: it never answers a question."""
+        text = text.strip()
+        if not text:
+            return
+        if self.busy or not self.ready:
+            self.note(f"Heard \u201c{text}\u201d while ULTRON was busy, so it was not sent.")
+            return
+        self._submit(text)
+
+    def voice_state(self, state: str):
+        on = state in ("waiting", "listening")
+        self.dot.setVisible(on)
+        self.mic.setText("Listening\u2026" if state == "listening" else "Talk")
+        self.hearing.setText({"waiting": "Say \u201cHey ULTRON\u201d", "listening": "Listening", "thinking": "Writing down what you said"}
+                             .get(state, ""))
+        if state.startswith("error"):
+            self.note("Voice: " + state.removeprefix("error:").strip())
+            self.wake_box.blockSignals(True)
+            self.wake_box.setChecked(False)
+            self.wake_box.blockSignals(False)
+
+    def reply_text(self) -> str:
+        return self.bubble.text() if self.bubble is not None else ""
+
+    def _submit(self, text: str):
         self._add(text, "me")
         self.busy, self.bubble = True, None
         self._buttons()

@@ -284,3 +284,126 @@ def test_activity(window, tmp_path):
     log.path.write_text(log.path.read_text(encoding="utf-8").replace("Create", "Destroy"), encoding="utf-8")
     window.activity.refresh()
     assert window.activity.warning.isVisible()
+
+
+# ---------------------------------------------------------------------------- voice (Phase 10)
+class FakeSpeaker:
+    def __init__(self):
+        self.said, self.stops, self.busy = [], 0, False
+
+    def say(self, text):
+        self.said.append(text)
+
+    def stop(self):
+        self.stops += 1
+
+    def warm(self):
+        pass
+
+    def close(self):
+        pass
+
+
+class FakeVoice:
+    def __init__(self, heard, state, speaker):
+        self.heard, self.state, self.speaker, self.orders = heard, state, speaker, []
+
+    def talk(self):
+        self.orders.append("talk")
+
+    def set_wake(self, on):
+        self.orders.append(f"wake {on}")
+
+    def close(self):
+        self.orders.append("close")
+
+
+@pytest.fixture
+def voiced(tmp_path):
+    app = QApplication.instance() or QApplication([])
+    made = []
+
+    def voice(heard, state, speaker):
+        made.append(FakeVoice(heard, state, speaker))
+        return made[-1]
+    w = Window(memory=tmp_path / "m.db", runs=tmp_path / "runs", brain=FakeBrain(), log=tmp_path / "log.jsonl",
+               voice=voice, speaker=FakeSpeaker, wake_ready=True)
+    w.show()
+    until(lambda: w.chat.ready)
+    yield w, made
+    w.close()
+    app.processEvents()
+
+
+def test_voice_is_off_until_asked(voiced):
+    w, made = voiced
+    assert w.voice is None and w.speaker is None and made == []
+    assert not w.chat.dot.isVisible() and not w.chat.wake_box.isChecked() and not w.chat.speak_box.isChecked()
+    w.chat.mic.click()
+    assert made and made[0].orders == ["talk"]
+    w.chat.wake_box.setChecked(True)
+    assert made[0].orders == ["talk", "wake True"]
+
+
+def test_what_was_heard_is_sent_like_typing(voiced):
+    w, made = voiced
+    w.chat.mic.click()
+    made[0].heard("what is 2 + 2")
+    until(lambda: "It is <b>4</b>." in said(w))
+    assert said(w)[0] == "what is 2 + 2"
+
+
+def test_microphone_dot_follows_the_state(voiced):
+    w, made = voiced
+    w.chat.mic.click()
+    made[0].state("listening")
+    until(lambda: w.chat.dot.isVisible())
+    assert w.chat.mic.text() == "Listening\u2026"
+    made[0].state("thinking")
+    until(lambda: not w.chat.dot.isVisible())
+    made[0].state("waiting")
+    until(lambda: w.chat.dot.isVisible())
+    made[0].state("off")
+    until(lambda: not w.chat.dot.isVisible())
+
+
+def test_a_voice_problem_is_shown_and_listening_stops(voiced):
+    w, made = voiced
+    w.chat.wake_box.setChecked(True)
+    made[0].state("error: no microphone was found")
+    until(lambda: any("no microphone" in s for s in said(w)))
+    assert not w.chat.wake_box.isChecked()
+
+
+def test_saying_yes_never_answers_a_question(voiced):
+    """While ULTRON asks, anything heard is just a message; only the buttons answer."""
+    w, made = voiced
+    w.chat.mic.click()
+
+    def press_later(box):
+        made[0].heard("yes")
+        made[0].heard("Allow once")
+        wait(300)
+        assert w.brain.answers == []
+        next(b for b in box.buttons() if b.text() == "Don't allow").click()
+    answer_box(press_later)
+    w.chat.entry.setPlainText("delete")
+    w.chat.send()
+    until(lambda: w.brain.answers)
+    assert w.brain.answers == [(7, False)]
+
+
+def test_replies_are_spoken_only_when_asked(voiced):
+    w, made = voiced
+    w.chat.entry.setPlainText("hi")
+    w.chat.send()
+    until(lambda: not w.chat.busy)
+    assert w.speaker is None                                   # nothing spoken, nothing loaded
+    w.chat.speak_box.setChecked(True)
+    assert w.speaker is not None                               # the voice starts as soon as it is turned on
+    w.chat.entry.setPlainText("hi again")
+    w.chat.send()
+    until(lambda: w.speaker is not None and w.speaker.said)
+    assert w.speaker.said == ["It is <b>4</b>."]
+    w.chat.quiet.click()
+    assert w.speaker.stops == 1

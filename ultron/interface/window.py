@@ -3,10 +3,11 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from PySide6.QtCore import Qt, QThread, Signal
+from PySide6.QtCore import QObject, Qt, QThread, Signal
+from PySide6.QtGui import QKeySequence, QShortcut
 from PySide6.QtWidgets import QButtonGroup, QHBoxLayout, QMainWindow, QMessageBox, QPushButton, QStackedWidget, QVBoxLayout, QWidget
 
-from ..paths import AUDIT, CHAT_MODEL, CHECKPOINTS, MEMORY
+from ..paths import AUDIT, CHAT_MODEL, CHECKPOINTS, MEMORY, WAKE_WORD
 from .brain import Brain
 from .pages.activity import ActivityPage
 from .pages.chat import ChatPage
@@ -16,16 +17,37 @@ from .pages.status import StatusPage
 from .pages.training import TrainingPage
 
 
+class VoiceBridge(QObject):
+    """Carries what the voice thread heard into the window's thread."""
+    heard, state = Signal(str), Signal(str)
+
+
+def default_voice(heard, state, speaker):
+    """The real thing: microphone, Whisper and the wake word, all loaded on first use."""
+    from ..voice.session import VoiceSession
+    from ..voice.speech_to_text import Transcriber
+    from ..voice.wake_word import WakeWord
+
+    return VoiceSession(heard, state, speaker=speaker, transcriber=Transcriber,
+                        wake=(lambda: WakeWord.from_file(WAKE_WORD)) if WAKE_WORD.exists() else None)
+
+
+def default_speaker():
+    from ..voice.text_to_speech import Speaker
+    return Speaker()
+
+
 class Window(QMainWindow):
     _load, _ask, _reset = Signal(), Signal(str), Signal()
 
     def __init__(self, checkpoint: Path = CHAT_MODEL, memory: Path = MEMORY, runs: Path = CHECKPOINTS, brain=None,
-                 log: Path = AUDIT):
+                 log: Path = AUDIT, voice=default_voice, speaker=default_speaker, wake_ready: bool | None = None):
         super().__init__()
         self.setWindowTitle("ULTRON")
         self.resize(1080, 740)
         self.setMinimumSize(760, 560)
-        self.chat, self.memory, self.training, self.status = ChatPage(), MemoryPage(memory), TrainingPage(runs), StatusPage()
+        self.chat = ChatPage(WAKE_WORD.exists() if wake_ready is None else wake_ready)
+        self.memory, self.training, self.status = MemoryPage(memory), TrainingPage(runs), StatusPage()
         self.activity = ActivityPage(log)
 
         side = QWidget()
@@ -74,12 +96,45 @@ class Window(QMainWindow):
         self.worker.start()
         self._load.emit()
 
+        # voice: nothing is loaded and the microphone stays off until the user asks
+        self._make_voice, self._make_speaker = voice, speaker
+        self.voice = self.speaker = None
+        self.bridge = VoiceBridge()
+        self.bridge.heard.connect(self.chat.heard)
+        self.bridge.state.connect(self.chat.voice_state)
+        self.chat.talk.connect(lambda: self._voice().talk())
+        self.chat.wake.connect(lambda on: self._voice().set_wake(on))
+        self.chat.hush.connect(self._hush)
+        self.chat.speak_box.toggled.connect(lambda on: on and self._speaker().warm())
+        self.brain.finished.connect(self._speak)
+        QShortcut(QKeySequence(Qt.Key_Escape), self, activated=self._hush)
+
+    def _speaker(self):
+        if self.speaker is None:
+            self.speaker = self._make_speaker()
+        return self.speaker
+
+    def _voice(self):
+        if self.voice is None:
+            self.voice = self._make_voice(self.bridge.heard.emit, self.bridge.state.emit, self._speaker())
+        return self.voice
+
+    def _speak(self, stopped: bool):
+        text = self.chat.reply_text()
+        if self.chat.speak_box.isChecked() and not stopped and text:
+            self._speaker().say(text)
+
+    def _hush(self):
+        if self.speaker is not None:
+            self.speaker.stop()
+
     def _send(self, text: str):
         self.brain.begin()
         self._ask.emit(text)
 
     def _stop(self):
         self.brain.stop()                                # its thread is busy replying, so a signal would wait
+        self._hush()
 
     def _asked(self, question: int, summary: str):
         self.brain.answer(question, self.allow(summary))
@@ -108,6 +163,10 @@ class Window(QMainWindow):
         self.chat.on_failed(why)
 
     def closeEvent(self, e):
+        if self.voice is not None:
+            self.voice.close()
+        if self.speaker is not None:
+            self.speaker.close()
         self.brain.stop()
         self.worker.quit()
         self.worker.wait(5000)
