@@ -94,6 +94,9 @@ v1 learned "Hey ULTRON" as Piper's libritts_r voices say it: 600 of 600 on held-
 
 **v2 replaces v1 only if, on the same frozen test (`wake_word_test_v1.json`):** mark 5 still holds (≥ 90% overall, ≤ 1 false wake per hour), **and** it wakes on at least 30 of the 45 Windows clips (v1: 19), **and** on more of the 18 Indian English clips than v1 (1). Otherwise v1 stays.
 
+### Wake word v2 result (2026-12-11): missed, v1 stays
+Trained on 2,754 "Hey ULTRON" clips from 942 voice runs (v1: 1,812), with varied tone; threshold 0.5 by the same rule. On the frozen test: 95.5% overall (v1 95.6%), **false wakes 0.74 per hour (v1 0.19)**, **Windows voices 18 of 45 (v1 19; target ≥ 30)**, **Indian English 0 of 18 (v1 1)**. David and Zira 9 of 9 again, Mark and the Indian English voices 0 again. More Piper voices and tone changes did not teach it the words in other engines' voices; they made it a little more trigger-happy. Result: `documentation/benchmarks/voice_wake_v1_model_v2.json`. The next try is real recordings of the user (`scripts/record_my_voice.py`), which no synthetic voice can stand in for.
+
 ## Known limits
 - Everything is measured on recorded audiobooks and computer voices, not on the user's own voice and microphone. A real try-out is reported separately and isn't part of the mark.
 - English only. Whisper `.en` models don't understand Hindi or Odia; the multilingual models are larger and slower.
