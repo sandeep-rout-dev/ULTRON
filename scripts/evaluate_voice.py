@@ -143,7 +143,7 @@ def part_wake(args) -> dict:
     from ultron.voice.wake_word import load as load_wake
     from ultron.voice.wake_word import stream_wakes
     test = frozen("wake_word_test_v1.json")
-    net, threshold = load_wake(WAKE_WORD)
+    net, threshold = load_wake(args.wake_model or WAKE_WORD)
     rng = np.random.default_rng(test["noise_seed"])
     recordings = [load(LIBRISPEECH / it["path"]) for it in librispeech("test-clean")]
     hours = sum(len(a) for a in recordings) / RATE / 3600
@@ -184,6 +184,7 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--part", choices=["stt", "tts", "wake"], required=True)
     ap.add_argument("--out")
+    ap.add_argument("--wake-model", help="a wake-word model other than the one in use (for comparing versions)")
     args = ap.parse_args()
     res = {"stt": part_stt, "tts": part_tts, "wake": part_wake}[args.part](args)
     out = Path(args.out or ROOT / "documentation" / "benchmarks" / f"voice_{args.part}_v1.json")

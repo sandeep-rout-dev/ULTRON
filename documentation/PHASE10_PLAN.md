@@ -86,6 +86,14 @@ So the 95.6% is mostly Piper voices. On a different engine it woke 19 times out 
 
 **Spoken commands, in detail.** With David's voice, 123 of 258 requests were written down exactly as typed. Requests made of everyday words scored the same spoken as typed (checking the computer 15 = 15, folders 12 = 12, "something it can't do" 20 = 20). The losses are where the test uses exact made-up words: file names ("zakozol.txt" heard as "Inzakosal.text"), task text, and code ("print('castle'[::-1])" can't be said aloud): write a file 21 → 7, run code 8 → 0, finish a task 15 → 8, two steps 25 → 16. Transcript tidying (`ultron/voice/tidy.py`: "notes dot text" / "Notes.Text" → "notes.txt", "Ultron" → "ULTRON") was worked out on 400 spoken *practice* requests (`scripts/spoken_dev.py`; exact matches 67 → 87) and then the frozen test was scored once more: 162 of 258 written exactly, 50.0%. Still missed. A possible next step is to show what was heard in the message box for a moment, so the user can fix a misheard word before it is sent.
 
+## Wake word v2 (written 2026-12-11, before its data was made)
+v1 learned "Hey ULTRON" as Piper's libritts_r voices say it: 600 of 600 on held-out libritts_r speakers, but 19 of 45 on Windows' voices and 1 of 18 on the Indian English ones. v2 tries to learn the words, not one voice model:
+- **More voices:** besides the 704 libritts_r practice speakers, 10 more Piper voices with licenses that allow any use (`scripts/get_wake_voices.py`): vctk (109 speakers, many accents), aru (12), alba, cori, northern English male, southern English female, john, bryce, kristin, kathleen, plus norman and joe; single-speaker voices said at several speeds.
+- **More varied sound:** random tone (bass/treble tilt) and band limits like cheap microphones and phones, on every practice clip.
+- Same network, same steps, same threshold rule; still from random weights. None of the test's voices (Windows, CMU arctic, held-out libritts_r) is used.
+
+**v2 replaces v1 only if, on the same frozen test (`wake_word_test_v1.json`):** mark 5 still holds (≥ 90% overall, ≤ 1 false wake per hour), **and** it wakes on at least 30 of the 45 Windows clips (v1: 19), **and** on more of the 18 Indian English clips than v1 (1). Otherwise v1 stays.
+
 ## Known limits
 - Everything is measured on recorded audiobooks and computer voices, not on the user's own voice and microphone. A real try-out is reported separately and isn't part of the mark.
 - English only. Whisper `.en` models don't understand Hindi or Odia; the multilingual models are larger and slower.

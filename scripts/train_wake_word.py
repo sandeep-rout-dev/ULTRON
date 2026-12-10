@@ -37,7 +37,7 @@ def trim(x: np.ndarray, level: float = 0.02) -> np.ndarray:
     return x[max(loud[0] - 800, 0): loud[-1] + 800] if len(loud) else x
 
 
-def read_tts(ids: list[int]) -> tuple[list[np.ndarray], list[np.ndarray]]:
+def read_tts(ids: list[str]) -> tuple[list[np.ndarray], list[np.ndarray]]:
     wake, other = [], []
     for sid in ids:
         f = DATASET / f"{sid}.npz"
@@ -105,7 +105,25 @@ def place(clip: np.ndarray, rng: np.random.Generator, end_gap: tuple[float, floa
     return out
 
 
+def colour(x: np.ndarray, rng: np.random.Generator) -> np.ndarray:
+    """Wake-word v2: change the tone like different voices and microphones do: a random bass/treble tilt,
+    and sometimes the narrow band of a phone or a cheap microphone."""
+    spec = np.fft.rfft(x)
+    f = np.fft.rfftfreq(len(x), 1 / RATE)
+    gain = (np.maximum(f, 50) / 1000.0) ** rng.uniform(-0.6, 0.6)        # tilt, flat at 1 kHz
+    if rng.random() < 0.3:
+        low, high = rng.uniform(150, 400), rng.uniform(3000, 7000)
+        gain = gain * ((f > low) & (f < high))
+    y = np.fft.irfft(spec * gain, len(x)).astype(np.float32)
+    return y * (np.abs(x).max() / (np.abs(y).max() + 1e-9))
+
+
+COLOUR = False                    # set by --colour (wake-word v2)
+
+
 def mix(fg: np.ndarray, rng: np.random.Generator, speech: list[np.ndarray]) -> np.ndarray:
+    if COLOUR and rng.random() < 0.6:
+        fg = colour(fg, rng)
     if rng.random() < 0.85:
         n = noise(WINDOW, rng, speech)
         fg_rms = np.sqrt(np.mean(fg ** 2)) + 1e-9
@@ -162,12 +180,16 @@ def main() -> None:
     ap.add_argument("--width", type=int, default=32)
     ap.add_argument("--threads", type=int, default=12)
     ap.add_argument("--out", default=str(WAKE_WORD))
+    ap.add_argument("--colour", action="store_true", help="wake-word v2: vary the tone of every practice clip")
     args = ap.parse_args()
+    global COLOUR
+    COLOUR = args.colour
     torch.manual_seed(0)
     torch.set_num_threads(args.threads)
     rng = np.random.default_rng(0)
 
-    speakers = sorted(int(f.stem) for f in DATASET.glob("*.npz"))
+    # libritts_r speakers are numbered files; wake-word v2 adds "<voice>-<speaker>-<speed>" files
+    speakers = sorted((f.stem for f in DATASET.glob("*.npz")), key=lambda s: (not s.isdigit(), int(s) if s.isdigit() else 0, s))
     random.Random(7).shuffle(speakers)
     keep_ids, train_ids = speakers[:100], speakers[100:]
     wake, other = read_tts(train_ids)
