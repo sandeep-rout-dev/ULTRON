@@ -28,7 +28,7 @@ All four Piper voices were checked against the SHA-256 listed by Hugging Face. V
 
 ## Rules that do not depend on the model
 - **The microphone is off until you turn it on.** Both the talk button and the wake-word switch start off, every time ULTRON starts. The red dot shows whenever sound is being read.
-- **Sound is never saved.** Audio stays in memory and is thrown away after it is turned into text. Only the text goes into the chat, like typed text.
+- **Sound is never saved.** Audio stays in memory and is thrown away after it is turned into text. Only the text goes into the chat, like typed text. The one exception is a script the user runs on purpose, `scripts/record_my_voice.py`, which records their "Hey ULTRON"s for training the wake word on their own voice; it says when the microphone is on, keeps the files in `C:/ULTRON_DATA/datasets/my_voice/` (never in git), and `--delete` removes them all.
 - **Your voice never approves anything.** "Allow once" and "Don't allow" are buttons only. Saying "yes" is just a message; it cannot approve a delete, an install, a command or anything else that asks.
 - **ULTRON doesn't hear itself.** The microphone is ignored while ULTRON is speaking, and for 0.3 s after.
 - **Stop at any time.** A stop button (and Esc) silences ULTRON at once.

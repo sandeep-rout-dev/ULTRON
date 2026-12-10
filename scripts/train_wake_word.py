@@ -132,6 +132,21 @@ def mix(fg: np.ndarray, rng: np.random.Generator, speech: list[np.ndarray]) -> n
     return (fg * 10 ** (rng.uniform(-35, -3) / 20) / (np.abs(fg).max() + 1e-9)).astype(np.float32)
 
 
+MY_VOICE = DATA / "datasets" / "my_voice"      # scripts/record_my_voice.py
+
+
+def my_voice() -> tuple[list[np.ndarray], list[np.ndarray], list[np.ndarray], list[np.ndarray]]:
+    """The user's own recordings, if they made any: (wake, other) for practice and (wake, other) kept for the check."""
+    index = MY_VOICE / "index.json"
+    out = ([], [], [], [])
+    if not index.exists():
+        return out
+    for c in json.loads(index.read_text(encoding="utf-8"))["clips"]:
+        clip = trim(load(MY_VOICE / c["file"]))
+        out[(2 if c["test"] else 0) + (c["kind"] != "wake")].append(clip)
+    return out
+
+
 def batch(rng, wake, other, speech, size: int) -> tuple[torch.Tensor, torch.Tensor]:
     xs, ys = [], []
     for _ in range(size):
@@ -180,6 +195,7 @@ def main() -> None:
     ap.add_argument("--width", type=int, default=32)
     ap.add_argument("--threads", type=int, default=12)
     ap.add_argument("--out", default=str(WAKE_WORD))
+    ap.add_argument("--my-voice", action="store_true", help="also practise on the user's own recordings")
     ap.add_argument("--colour", action="store_true", help="wake-word v2: vary the tone of every practice clip")
     args = ap.parse_args()
     global COLOUR
@@ -194,6 +210,12 @@ def main() -> None:
     keep_ids, train_ids = speakers[:100], speakers[100:]
     wake, other = read_tts(train_ids)
     keep_wake, _ = read_tts(keep_ids)
+    mine = my_voice() if args.my_voice else ([], [], [], [])
+    if mine[0]:
+        wake += mine[0] * 25                       # a few real recordings weigh as much as a few hundred voices
+        other += mine[1] * 25
+        print(f"your voice: {len(mine[0])} wake and {len(mine[1])} other for practice, "
+              f"{len(mine[2])} and {len(mine[3])} kept for the check", flush=True)
     dev = librispeech("dev-clean")
     dev_speakers = sorted({it["id"].split("-")[0] for it in dev})
     random.Random(8).shuffle(dev_speakers)
@@ -240,6 +262,17 @@ def main() -> None:
         "parameters": sum(p.numel() for p in net.parameters()),
         "practice_speakers": len(train_ids), "kept_speakers": len(keep_ids), "kept_dev_hours": round(hours, 2),
         "thresholds": table, "chosen": chosen, "minutes": round((time.time() - start) / 60, 1)}, indent=1), encoding="utf-8")
+    if mine[2]:
+        clean = {"kind": "clean"}
+        report_mine = {
+            "your_wake_kept": len(mine[2]),
+            "woke": int(sum(bool(stream_wakes(net, chosen, np.concatenate([np.zeros(RATE // 2, np.float32), c,
+                                                                            np.zeros(RATE, np.float32)])))
+                            for c in mine[2])),
+            "false_wakes_on_your_sentences": int(sum(len(stream_wakes(net, chosen, c)) for c in mine[3])),
+        }
+        print("your voice check:", report_mine, flush=True)
+        (out.parent / "your_voice_check.json").write_text(json.dumps(report_mine, indent=1), encoding="utf-8")
     print("threshold", chosen, "saved", out)
 
 
