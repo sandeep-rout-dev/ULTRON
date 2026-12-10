@@ -1,0 +1,28 @@
+# ULTRON-small v1 (documentation/SMALL_V1_PLAN.md): 33.1M parameters from random weights, 1B tokens.
+# 1,000,000,000 / (8 x 512 x 4 = 16,384 tokens per step) = 61,036 steps. At ~1,500 tokens/s about 7.7 days.
+# 'latest' is saved every 250 steps; stop any time with a STOP file or Ctrl+C, then rerun to resume.
+run_name: small_v1
+tokenizer: config/tokenizers/ultron-8192-micro_v1.json
+data_dir: C:/ULTRON_DATA/shards/small_v1_1b
+out_dir: C:/ULTRON_DATA/checkpoints/small_v1
+model: small
+model_overrides: {n_layers: 9, max_seq_len: 512}     # 512 x 9, 8 heads, ULTRON's 8,192-token vocabulary: 33.1M
+total_tokens: 1000000000
+batch_size: 8
+grad_accum: 4
+lr: 0.0006
+min_lr: 0.00006
+warmup_steps: 1000
+weight_decay: 0.1
+grad_clip: 1.0
+eval_every: 500
+eval_batches: 20
+log_every: 25
+checkpoint_every: 250
+milestone_every: 5000
+sample_every: 2000
+sample_prompts: ["Once upon a time", "The history of", "Water is", "In mathematics,"]
+threads: 16
+bf16: true
+fused_adamw: true
+seed: 1337
