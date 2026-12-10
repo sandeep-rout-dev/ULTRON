@@ -121,3 +121,11 @@ def test_possessives_name_the_thing():
     from ultron.knowledge.encyclopedia import _words
     assert _words("What's Germany's capital?") == ["what", "germany", "capital"]
     assert _words("Germany’s capital") == ["germany", "capital"]
+
+
+def test_whole_article_text_for_pretraining():
+    from ultron.knowledge.wikitext import article
+    w = ("{{Infobox|x=1}}\nThe '''cat''' is a [[mammal|small mammal]].<ref>x</ref>\n\n== Body ==\nCats [[purr]].\n\n"
+         "=== Sound ===\nThey meow.\n\n== Other websites ==\n* [http://a.b link]\n")
+    assert article(w) == "The cat is a small mammal.\n\nCats purr.\n\nThey meow."
+    assert article("Just text.") == "Just text."

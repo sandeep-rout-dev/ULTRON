@@ -40,12 +40,20 @@ REGISTRY: dict[str, DatasetSource] = {
         description="Short children's stories in simple English, written by GPT-4 (approved by user 2026-12-06)."),
     "wikipedia": DatasetSource(
         name="wikipedia", license="CC BY-SA 3.0 / GFDL", kind="parquet",
-        files=(f"{HF}/wikimedia/wikipedia/resolve/main/20231101.en/train-00000-of-00041.parquet",),
-        description="English Wikipedia, 2023-11-01 dump, first of 41 shards."),
+        files=(f"{HF}/wikimedia/wikipedia/resolve/main/20231101.en/train-00000-of-00041.parquet",
+               f"{HF}/wikimedia/wikipedia/resolve/main/20231101.en/train-00001-of-00041.parquet",    # 2nd and 3rd: small_v1
+               f"{HF}/wikimedia/wikipedia/resolve/main/20231101.en/train-00002-of-00041.parquet"),
+        description="English Wikipedia, 2023-11-01 dump, first three of 41 shards."),
+    "simplewiki": DatasetSource(
+        name="simplewiki", license="CC BY-SA 4.0", kind="jsonl",
+        files=("C:/ULTRON_DATA/datasets/simplewiki/simplewiki-20261201.jsonl",), local=True,
+        description="Simple English Wikipedia (2026-12-01 dump), whole articles as plain text "
+                    "(scripts/export_simplewiki.py). Simple language and many facts; for ULTRON-small."),
     "fineweb_edu": DatasetSource(
         name="fineweb_edu", license="ODC-BY", kind="parquet",
-        files=(f"{HF}/HuggingFaceFW/fineweb-edu/resolve/main/sample/10BT/000_00000.parquet",),
-        description="Educational web pages filtered for quality, 10BT sample, first shard."),
+        files=(f"{HF}/HuggingFaceFW/fineweb-edu/resolve/main/sample/10BT/000_00000.parquet",
+               f"{HF}/HuggingFaceFW/fineweb-edu/resolve/main/sample/10BT/001_00000.parquet"),   # 2nd shard: small_v1
+        description="Educational web pages filtered for quality, 10BT sample, first two shards."),
     # Chat data for instruction tuning (read by training/instruction_tuning/sources.py)
     "dolly": DatasetSource(
         name="dolly", license="CC BY-SA 3.0", kind="jsonl", text_field="response",

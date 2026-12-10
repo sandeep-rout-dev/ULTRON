@@ -63,7 +63,27 @@ def _links(text: str) -> str:
 
 def lead(wikitext: str) -> str:
     """The article's opening paragraphs as plain text."""
-    text = re.split(r"\n\s*==", "\n" + wikitext, maxsplit=1)[0]
+    return _clean(re.split(r"\n\s*==", "\n" + wikitext, maxsplit=1)[0])
+
+
+# Sections at the end of an article that are lists of links, not text
+END_SECTIONS = {"references", "other websites", "related pages", "notes", "sources", "gallery", "further reading",
+                "external links", "see also", "bibliography", "footnotes"}
+
+
+def article(wikitext: str) -> str:
+    """The whole article as plain text, one paragraph per section, without headings or link lists
+    (pretraining text for ULTRON-small)."""
+    parts = re.split(r"\n\s*(={2,6})\s*([^=\n]+?)\s*\1\s*(?=\n)", "\n" + wikitext)
+    out = [_clean(parts[0])]
+    for i in range(1, len(parts) - 2, 3):
+        if parts[i + 1].strip().lower() in END_SECTIONS:
+            continue
+        out.append(_clean(parts[i + 2]))
+    return "\n\n".join(p for p in out if p)
+
+
+def _clean(text: str) -> str:
     text = _COMMENT.sub("", text)
     text = _REF.sub("", text)
     text = _TAG_BLOCK.sub("", text)
