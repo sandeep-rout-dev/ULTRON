@@ -1,0 +1,1431 @@
+{
+ "mode": "model",
+ "checkpoint": "C:\\ULTRON_DATA\\checkpoints\\micro_chat_v8\\best",
+ "model_sha256": "00f5fde7e46c7b29cef80a2e68828e423aefb32a154fc38a3d7cd76cddbbcaa9",
+ "test": "knowledge_test_v2.json",
+ "evaluated": "2026-12-11 05:27:17",
+ "total": {
+  "correct": 50,
+  "total": 100,
+  "percent": 50.0
+ },
+ "tasks": {
+  "capital": {
+   "correct": 16,
+   "looked_up": 19,
+   "total": 20
+  },
+  "space and science": {
+   "correct": 4,
+   "looked_up": 10,
+   "total": 20
+  },
+  "people": {
+   "correct": 14,
+   "looked_up": 17,
+   "total": 20
+  },
+  "places": {
+   "correct": 8,
+   "looked_up": 13,
+   "total": 15
+  },
+  "history": {
+   "correct": 4,
+   "looked_up": 7,
+   "total": 10
+  },
+  "things": {
+   "correct": 4,
+   "looked_up": 5,
+   "total": 15
+  }
+ },
+ "answers": [
+  {
+   "task": "capital",
+   "question": "What is the capital of China?",
+   "expect": {
+    "any": [
+     "Beijing"
+    ]
+   },
+   "calls": [],
+   "output": "The capital of China is the capital of China.",
+   "correct": false
+  },
+  {
+   "task": "capital",
+   "question": "Which city is the capital of Mexico?",
+   "expect": {
+    "any": [
+     "Mexico City"
+    ]
+   },
+   "calls": [
+    "lookup: Which city is the capital of Mexico"
+   ],
+   "output": "The capital of Mexico is Mexico City.",
+   "correct": true
+  },
+  {
+   "task": "capital",
+   "question": "Tell me the capital of Turkey.",
+   "expect": {
+    "any": [
+     "Ankara"
+    ]
+   },
+   "calls": [
+    "lookup: Tell me the capital of Turkey"
+   ],
+   "output": "The capital of Turkey is",
+   "correct": false
+  },
+  {
+   "task": "capital",
+   "question": "What's Poland's capital?",
+   "expect": {
+    "any": [
+     "Warsaw"
+    ]
+   },
+   "calls": [
+    "lookup: What's Poland's capital"
+   ],
+   "output": "The capital of Poland is Warsaw.",
+   "correct": true
+  },
+  {
+   "task": "capital",
+   "question": "capital of ireland",
+   "expect": {
+    "any": [
+     "Dublin"
+    ]
+   },
+   "calls": [
+    "lookup: capital of ireland"
+   ],
+   "output": "The capital of Northern Ireland is Belfast.",
+   "correct": false
+  },
+  {
+   "task": "capital",
+   "question": "Which city is Austria's capital?",
+   "expect": {
+    "any": [
+     "Vienna"
+    ]
+   },
+   "calls": [
+    "lookup: Which city is Austria's capital"
+   ],
+   "output": "The capital of Austria is Vienna.",
+   "correct": true
+  },
+  {
+   "task": "capital",
+   "question": "Do you know the capital of Indonesia?",
+   "expect": {
+    "any": [
+     "Jakarta"
+    ]
+   },
+   "calls": [
+    "lookup: Do you know the capital of Indonesia"
+   ],
+   "output": "The capital of Indonesia is Jakarta.",
+   "correct": true
+  },
+  {
+   "task": "capital",
+   "question": "What is the capital city of Nigeria?",
+   "expect": {
+    "any": [
+     "Abuja"
+    ]
+   },
+   "calls": [
+    "lookup: What is the capital city of Nigeria"
+   ],
+   "output": "The capital city is Abuja, while its economic center and most populated city is Lagos.",
+   "correct": true
+  },
+  {
+   "task": "capital",
+   "question": "Name the capital of Chile.",
+   "expect": {
+    "any": [
+     "Santiago"
+    ]
+   },
+   "calls": [
+    "lookup: Name the capital of Chile"
+   ],
+   "output": "The capital of Chile is Santiago, 1.",
+   "correct": true
+  },
+  {
+   "task": "capital",
+   "question": "What city is the capital of Pakistan?",
+   "expect": {
+    "any": [
+     "Islamabad"
+    ]
+   },
+   "calls": [
+    "lookup: What city is the capital of Pakistan"
+   ],
+   "output": "The capital of Pakistan is Islamabad, but before 1960, it was Karachi, which is now the country's largest city.",
+   "correct": true
+  },
+  {
+   "task": "capital",
+   "question": "What is the capital of Vietnam?",
+   "expect": {
+    "any": [
+     "Hanoi"
+    ]
+   },
+   "calls": [
+    "lookup: What is the capital of Vietnam"
+   ],
+   "output": "The capital of Vietnam is Hanoi.",
+   "correct": true
+  },
+  {
+   "task": "capital",
+   "question": "Which city is the capital of Colombia?",
+   "expect": {
+    "any": [
+     "Bogotá",
+     "Bogota"
+    ]
+   },
+   "calls": [
+    "lookup: Which city is the capital of Colombia"
+   ],
+   "output": "The capital of Colombia is Bogotá.",
+   "correct": true
+  },
+  {
+   "task": "capital",
+   "question": "capital of finland?",
+   "expect": {
+    "any": [
+     "Helsinki"
+    ]
+   },
+   "calls": [
+    "lookup: capital of finland"
+   ],
+   "output": "The capital of Finland is Helsinki.",
+   "correct": true
+  },
+  {
+   "task": "capital",
+   "question": "What is Hungary's capital city?",
+   "expect": {
+    "any": [
+     "Budapest"
+    ]
+   },
+   "calls": [
+    "lookup: What is Hungary's capital city"
+   ],
+   "output": "Budapest is the country's capital and largest city, and the dominant cultural and economic centre.",
+   "correct": true
+  },
+  {
+   "task": "capital",
+   "question": "Tell me the capital of Iran",
+   "expect": {
+    "any": [
+     "Tehran"
+    ]
+   },
+   "calls": [
+    "lookup: Tell me the capital of Iran"
+   ],
+   "output": "The capital of Iran is Tehran.",
+   "correct": true
+  },
+  {
+   "task": "capital",
+   "question": "What's the capital of Cuba?",
+   "expect": {
+    "any": [
+     "Havana"
+    ]
+   },
+   "calls": [
+    "lookup: What's the capital of Cuba"
+   ],
+   "output": "The capital of Cuba is Havana.",
+   "correct": true
+  },
+  {
+   "task": "capital",
+   "question": "Which city is the capital of Denmark?",
+   "expect": {
+    "any": [
+     "Copenhagen"
+    ]
+   },
+   "calls": [
+    "lookup: Which city is the capital of Denmark"
+   ],
+   "output": "The capital city of Denmark is Ctimeagen, on the island of Zealand.",
+   "correct": false
+  },
+  {
+   "task": "capital",
+   "question": "What is the capital of the Philippines?",
+   "expect": {
+    "any": [
+     "Manila"
+    ]
+   },
+   "calls": [
+    "lookup: What is the capital of the Philippines"
+   ],
+   "output": "The capital of Philippines is Manila.",
+   "correct": true
+  },
+  {
+   "task": "capital",
+   "question": "Name Bangladesh's capital.",
+   "expect": {
+    "any": [
+     "Dhaka"
+    ]
+   },
+   "calls": [
+    "lookup: Name Bangladesh's capital"
+   ],
+   "output": "The capital of Bangladesh is Dhaka.",
+   "correct": true
+  },
+  {
+   "task": "capital",
+   "question": "What is the capital of Ukraine?",
+   "expect": {
+    "any": [
+     "Kyiv",
+     "Kiev"
+    ]
+   },
+   "calls": [
+    "lookup: What is the capital of Ukraine"
+   ],
+   "output": "The capital of Ukraine is Kyiv.",
+   "correct": true
+  },
+  {
+   "task": "space and science",
+   "question": "Which planet is farthest from the Sun?",
+   "expect": {
+    "any": [
+     "Neptune"
+    ]
+   },
+   "calls": [
+    "lookup: Which planet is farthest from the Sun"
+   ],
+   "output": "Neptune is the eighth and farthest planet from the Sun in the Solar System.",
+   "correct": true
+  },
+  {
+   "task": "space and science",
+   "question": "What is the smallest planet in the Solar System?",
+   "expect": {
+    "any": [
+     "Mercury"
+    ]
+   },
+   "calls": [
+    "lookup: What is the smallest planet in the Solar System"
+   ],
+   "output": "Jupiter is the biggest planet in the Solar System, while the smallest planet in the Solar System is Mercury.",
+   "correct": true
+  },
+  {
+   "task": "space and science",
+   "question": "What is the chemical symbol for iron?",
+   "expect": {
+    "any": [
+     "Fe"
+    ]
+   },
+   "calls": [
+    "lookup: What is the chemical symbol for iron"
+   ],
+   "output": "A chemical symbol is the shortform of the name of an element.",
+   "correct": false
+  },
+  {
+   "task": "space and science",
+   "question": "What gas do humans breathe out?",
+   "expect": {
+    "any": [
+     "carbon dioxide"
+    ]
+   },
+   "calls": [],
+   "output": "The gas is a process of air that is used to air out of a small area of water. The air is then used to air out of a small area of water, which is then used to air out of … I'm not sure about that.",
+   "correct": false
+  },
+  {
+   "task": "space and science",
+   "question": "What is the boiling point of water in Fahrenheit?",
+   "expect": {
+    "any": [
+     "212"
+    ]
+   },
+   "calls": [
+    "lookup: What is the boiling point of water in Fahrenheit"
+   ],
+   "output": "Forese water this is 100° Celsius or 212° Fahrenheit, at standard pressure.",
+   "correct": true
+  },
+  {
+   "task": "space and science",
+   "question": "Which organ do we use to breathe?",
+   "expect": {
+    "any": [
+     "lung"
+    ]
+   },
+   "calls": [],
+   "output": "You can breathe in the water, which is a water, which is a water, which is a … I'm not sure about that.",
+   "correct": false
+  },
+  {
+   "task": "space and science",
+   "question": "How many bones are in the adult human body?",
+   "expect": {
+    "any": [
+     "206"
+    ]
+   },
+   "calls": [],
+   "output": "There are many ways to find the right answer to the adult human body. Here are a few ways:\n\n1.  Write a story: \n2.  Write a story: \n3.  Write a story: \n4.  Write a story: \n5.  Write a story: \n6.  Write a story: \n6.  Write a story: \nSn",
+   "correct": false
+  },
+  {
+   "task": "space and science",
+   "question": "What is the chemical symbol for sodium?",
+   "expect": {
+    "any": [
+     "Na"
+    ]
+   },
+   "calls": [],
+   "output": "The chemical symbol for4 is a type of fermentation of the body of water that is used to control the body's body and body. The body of water is a form of fermentation of the body's body and body. The body of water is a form of fermentation of the body … I'm not sure about that.",
+   "correct": false
+  },
+  {
+   "task": "space and science",
+   "question": "What part of the plant takes in water from the soil?",
+   "expect": {
+    "any": [
+     "root"
+    ]
+   },
+   "calls": [
+    "lookup: What part of the plant takes in water from the soil"
+   ],
+   "output": "Plants need sunlight, soil and wateris needs warmth.",
+   "correct": false
+  },
+  {
+   "task": "space and science",
+   "question": "What is the largest organ of the human body?",
+   "expect": {
+    "any": [
+     "skin"
+    ]
+   },
+   "calls": [
+    "lookup: What is the largest organ of the human body"
+   ],
+   "output": "Organ failure is a condition of the human body in which an important internal organ is",
+   "correct": false
+  },
+  {
+   "task": "space and science",
+   "question": "What kind of animal is a frog?",
+   "expect": {
+    "any": [
+     "amphibian"
+    ]
+   },
+   "calls": [],
+   "output": "A frog is a frog.",
+   "correct": false
+  },
+  {
+   "task": "space and science",
+   "question": "Which planet is the hottest?",
+   "expect": {
+    "any": [
+     "Venus"
+    ]
+   },
+   "calls": [
+    "lookup: Which planet is the hottest"
+   ],
+   "output": "Mercury (planet) is the second hottest planet, and the smallest in the Solar System.",
+   "correct": false
+  },
+  {
+   "task": "space and science",
+   "question": "What is the speed of light, roughly, in kilometres per second?",
+   "expect": {
+    "any": [
+     "300,000",
+     "300000",
+     "299"
+    ]
+   },
+   "calls": [],
+   "output": "The speed of light is 122 kilometres per second.",
+   "correct": false
+  },
+  {
+   "task": "space and science",
+   "question": "What does DNA stand for?",
+   "expect": {
+    "any": [
+     "deoxyribonucleic"
+    ]
+   },
+   "calls": [
+    "lookup: What does"
+   ],
+   "output": "I can't know what to look up.",
+   "correct": false
+  },
+  {
+   "task": "space and science",
+   "question": "What is the study of earthquakes called?",
+   "expect": {
+    "any": [
+     "seismology"
+    ]
+   },
+   "calls": [],
+   "output": "The study of earthquakes called the \"solar\" is a study of the Earth's crust and the Earth's crust and dense weather. The Earth's crust is known for its tetrautic and natural disasters, and it is also known for its tetrautic and natural disasters. The Earth's crust is known for its tetrautic and … I'm not sure about that.",
+   "correct": false
+  },
+  {
+   "task": "space and science",
+   "question": "Which blood cells fight infection?",
+   "expect": {
+    "any": [
+     "white"
+    ]
+   },
+   "calls": [
+    "lookup: Which blood cells fightize"
+   ],
+   "output": "A blood cell is any cell of any type found in blood.",
+   "correct": false
+  },
+  {
+   "task": "space and science",
+   "question": "What metal is liquid at room temperature?",
+   "expect": {
+    "any": [
+     "mercury"
+    ]
+   },
+   "calls": [
+    "lookup: What metal is liquid at room temperature"
+   ],
+   "output": "These elements usually have the following traits: Most",
+   "correct": false
+  },
+  {
+   "task": "space and science",
+   "question": "What is the closest planet to Earth?",
+   "expect": {
+    "any": [
+     "Venus",
+     "Mercury"
+    ]
+   },
+   "calls": [],
+   "output": "The best planet to ever find is the Earth's only planet, the only planet that is the only planet in the world. The only planet that is the only planet that is … I'm not sure about that.",
+   "correct": false
+  },
+  {
+   "task": "space and science",
+   "question": "What is a light-year a measure of?",
+   "expect": {
+    "any": [
+     "distance"
+    ]
+   },
+   "calls": [],
+   "output": "A light-year a measure of a given distance is a 1.5mmmm.",
+   "correct": true
+  },
+  {
+   "task": "space and science",
+   "question": "What gas makes up most of the air?",
+   "expect": {
+    "any": [
+     "nitrogen"
+    ]
+   },
+   "calls": [],
+   "output": "The air is not only a gas, but a gas that is not gas. The gas is not gas, but a gas that is not gas. The gas is not gas, but a gas that … I'm not sure about that.",
+   "correct": false
+  },
+  {
+   "task": "people",
+   "question": "Who wrote Hamlet?",
+   "expect": {
+    "any": [
+     "Shakespeare"
+    ]
+   },
+   "calls": [
+    "lookup: Who wrote Hamlet"
+   ],
+   "output": "The Tragedy of Hamlet, Prince of Denmark is a tragedy play by William Shakespeare.",
+   "correct": true
+  },
+  {
+   "task": "people",
+   "question": "Who painted the ceiling of the Sistine Chapel?",
+   "expect": {
+    "any": [
+     "Michelangelo"
+    ]
+   },
+   "calls": [
+    "lookup: Who paint the ceiling of the Southern Sistine Chapel"
+   ],
+   "output": "Ceiling is the ceiling of the Sistine Chapel, painted by Michelangelo.",
+   "correct": true
+  },
+  {
+   "task": "people",
+   "question": "Who invented the light bulb?",
+   "expect": {
+    "any": [
+     "Edison",
+     "Swan"
+    ]
+   },
+   "calls": [
+    "lookup: Who invented the light"
+   ],
+   "output": "Humphry Davy invented the electric arclight in the early 1800s.",
+   "correct": false
+  },
+  {
+   "task": "people",
+   "question": "Who was the first man in space?",
+   "expect": {
+    "any": [
+     "Gagarin"
+    ]
+   },
+   "calls": [],
+   "output": "The first man in space was a space that was first used in the 1970s. The space was also known as the \"The Lion\" and was later used as a space for the first time.",
+   "correct": false
+  },
+  {
+   "task": "people",
+   "question": "Who wrote War and Peace?",
+   "expect": {
+    "any": [
+     "Tolstoy"
+    ]
+   },
+   "calls": [
+    "lookup: Who wrote War and Peace"
+   ],
+   "output": "War and Peace is a famous novel written by Leo Tolstoy, a Russian writer.",
+   "correct": true
+  },
+  {
+   "task": "people",
+   "question": "Who discovered gravity when an apple fell?",
+   "expect": {
+    "any": [
+     "Newton"
+    ]
+   },
+   "calls": [],
+   "output": "The gravity when an apple fell is a tree, a tree, or a tree, or a tree, or a tree … I'm not sure about that.",
+   "correct": false
+  },
+  {
+   "task": "people",
+   "question": "Who was Abraham Lincoln?",
+   "expect": {
+    "any": [
+     "president",
+     "United States"
+    ]
+   },
+   "calls": [
+    "lookup: Who was Abraham Lincoln"
+   ],
+   "output": "Abraham Lincoln ( ; February 12, 1809 – April 15, 1865) was an American politician who served as the 16th president of the United States from 1861 until his assassination in 1865.",
+   "correct": true
+  },
+  {
+   "task": "people",
+   "question": "Who wrote The Adventures of Tom Sawyer?",
+   "expect": {
+    "any": [
+     "Twain"
+    ]
+   },
+   "calls": [
+    "lookup: Who wrote The Adventures of Tom Sawyer"
+   ],
+   "output": "The Adventures of Tom Sawyer is a novel written by Mark Twain, published in 1876.",
+   "correct": true
+  },
+  {
+   "task": "people",
+   "question": "Who founded Apple with Steve Wozniak?",
+   "expect": {
+    "any": [
+     "Jobs"
+    ]
+   },
+   "calls": [
+    "lookup: Who founded Apple with Steve Wozniak"
+   ],
+   "output": "Steve Wozniak: He co-founded Apple Computer with Steve Jobs and Ronald Wayne which later became Apple.",
+   "correct": true
+  },
+  {
+   "task": "people",
+   "question": "Who was Napoleon?",
+   "expect": {
+    "any": [
+     "France",
+     "French",
+     "emperor"
+    ]
+   },
+   "calls": [
+    "lookup: Who was Napoleon"
+   ],
+   "output": "Napoleon Bonaparte was a French politician and army leader who ruled France from 1799 to 1814 and for a short period (the \"Hundred Days\") in 1815.",
+   "correct": true
+  },
+  {
+   "task": "people",
+   "question": "Who invented the World Wide Web?",
+   "expect": {
+    "any": [
+     "Berners-Lee",
+     "Berners"
+    ]
+   },
+   "calls": [
+    "lookup: Who invented the World Wide Web"
+   ],
+   "output": "World Wide Web was invented in 1989 by Tim Berners-Lee at CERN, Geneva, Switzerland.",
+   "correct": true
+  },
+  {
+   "task": "people",
+   "question": "Who composed The Magic Flute?",
+   "expect": {
+    "any": [
+     "Mozart"
+    ]
+   },
+   "calls": [
+    "lookup: Who composed The Magic Flute"
+   ],
+   "output": "The Magic Flute (German: Die Zauberflöte, K.",
+   "correct": false
+  },
+  {
+   "task": "people",
+   "question": "Who was Galileo Galilei?",
+   "expect": {
+    "any": [
+     "astronomer",
+     "physicist",
+     "scientist",
+     "Italian"
+    ]
+   },
+   "calls": [
+    "lookup: Who was Galileo Galilei"
+   ],
+   "output": "Galileo Galilei (15 February 1564 – 8 January 1642) was an Italian polymath.",
+   "correct": true
+  },
+  {
+   "task": "people",
+   "question": "Who painted Guernica?",
+   "expect": {
+    "any": [
+     "Picasso"
+    ]
+   },
+   "calls": [
+    "lookup: Who painted Guernica"
+   ],
+   "output": "Guernica is navy blue, black and white, 3.5 metre (11 ft) tall and 7.8 metre (25.6 ft) wide, a mural-size canvas painted in oil.",
+   "correct": false
+  },
+  {
+   "task": "people",
+   "question": "Who wrote Oliver Twist?",
+   "expect": {
+    "any": [
+     "Dickens"
+    ]
+   },
+   "calls": [
+    "lookup: Who wrote Oliver Twist"
+   ],
+   "output": "Oliver Twist; or, The Parish Boy's Progress (1838) is Charles Dickens's second novel.",
+   "correct": true
+  },
+  {
+   "task": "people",
+   "question": "Who was Martin Luther King Jr.?",
+   "expect": {
+    "any": [
+     "civil rights",
+     "minister",
+     "activist"
+    ]
+   },
+   "calls": [
+    "lookup: Who was Martin Luther King Jr"
+   ],
+   "output": "Martin Luther King, Jr. (born Michael King, Jr.; January 15, 1929 – April 4, 1968) was an American pastor, activist, humanitarian, and leader in the Civil",
+   "correct": true
+  },
+  {
+   "task": "people",
+   "question": "Who was the first woman to win a Nobel Prize?",
+   "expect": {
+    "any": [
+     "Curie"
+    ]
+   },
+   "calls": [],
+   "output": "The first woman to win a Nobel Prize was the 1960s at the 1960s at the 1960s at the 1960s … I'm not sure about that.",
+   "correct": false
+  },
+  {
+   "task": "people",
+   "question": "Who wrote The Divine Comedy?",
+   "expect": {
+    "any": [
+     "Dante"
+    ]
+   },
+   "calls": [
+    "lookup: Who wrote The Divine Comedy"
+   ],
+   "output": "The Divine Comedy is an epic poem written by Dante Alighieri.",
+   "correct": true
+  },
+  {
+   "task": "people",
+   "question": "Who was Queen Victoria?",
+   "expect": {
+    "any": [
+     "United Kingdom",
+     "queen",
+     "Britain",
+     "British"
+    ]
+   },
+   "calls": [
+    "lookup: Who was Queen Victoria"
+   ],
+   "output": "Victoria (Alexandrina Victoria; 24 May 1819 – 22 January 1901) was Queen of the United Kingdom of Great Britain and Ireland from 1837 until her death in 1901.",
+   "correct": true
+  },
+  {
+   "task": "people",
+   "question": "Who wrote Don Quixote?",
+   "expect": {
+    "any": [
+     "Cervantes"
+    ]
+   },
+   "calls": [
+    "lookup: Who wrote Don Quixote"
+   ],
+   "output": "Don Quixote is a novel by Miguel de Cervantes.",
+   "correct": true
+  },
+  {
+   "task": "places",
+   "question": "What is the largest ocean between Africa and Australia?",
+   "expect": {
+    "any": [
+     "Indian"
+    ]
+   },
+   "calls": [
+    "lookup: What is the largest ocean between Africa and Australia"
+   ],
+   "output": "Indian Ocean is surrounded by Asia to the north, Australia and the Pacific Ocean to the east, the Southern Ocean to the east, and Africa and the Atlantic Ocean to the west.",
+   "correct": true
+  },
+  {
+   "task": "places",
+   "question": "Which country has the city of Barcelona?",
+   "expect": {
+    "any": [
+     "Spain"
+    ]
+   },
+   "calls": [
+    "lookup: Which country has the city of Barcelona"
+   ],
+   "output": "Barcelona is the capital city of Catalonia, which is a region of Spain.",
+   "correct": true
+  },
+  {
+   "task": "places",
+   "question": "What is the highest waterfall in the world?",
+   "expect": {
+    "any": [
+     "Angel"
+    ]
+   },
+   "calls": [
+    "lookup: What is the highest waterfall in the world"
+   ],
+   "output": "The highest waterfall in the world is Angel Falls in Venezuela where the water falls.",
+   "correct": true
+  },
+  {
+   "task": "places",
+   "question": "On which continent is Kenya?",
+   "expect": {
+    "any": [
+     "Africa"
+    ]
+   },
+   "calls": [
+    "lookup:On which continent is Kenya"
+   ],
+   "output": "Kenya is a country in East Africa, about halfway down the continent, near the Horn of Africa.",
+   "correct": true
+  },
+  {
+   "task": "places",
+   "question": "What is the largest lake in Africa?",
+   "expect": {
+    "any": [
+     "Victoria"
+    ]
+   },
+   "calls": [
+    "lookup: What is the largest lake in Africa"
+   ],
+   "output": "Lake Albert is Africa's seventh-largest lake, and the world's twenty-seventh largest lake by volume.",
+   "correct": false
+  },
+  {
+   "task": "places",
+   "question": "Which country is Mount Fuji in?",
+   "expect": {
+    "any": [
+     "Japan"
+    ]
+   },
+   "calls": [
+    "lookup: Which country is Mount Fuji in"
+   ],
+   "output": "Mount Fuji (富士山, Fuji-san) is the tallest mountain in Japan, at high.",
+   "correct": true
+  },
+  {
+   "task": "places",
+   "question": "What is the longest river in Europe?",
+   "expect": {
+    "any": [
+     "Volga"
+    ]
+   },
+   "calls": [
+    "lookup: What is the longest river in Europe"
+   ],
+   "output": "The Volga is the longest river in Europe.",
+   "correct": true
+  },
+  {
+   "task": "places",
+   "question": "Where is the Colosseum?",
+   "expect": {
+    "any": [
+     "Rome",
+     "Italy"
+    ]
+   },
+   "calls": [
+    "lookup: Where is the Colosseum"
+   ],
+   "output": "The Colosseum, also known as the Flavian Amphitheatre, is a large artefact or structure in the city of Rome.",
+   "correct": true
+  },
+  {
+   "task": "places",
+   "question": "Which country is Machu Picchu in?",
+   "expect": {
+    "any": [
+     "Peru"
+    ]
+   },
+   "calls": [
+    "lookup: Which country is Machu Picchu in"
+   ],
+   "output": "Machu Picchu is a pre-Columbian 15th-century Inca site in Peru, in South America.",
+   "correct": true
+  },
+  {
+   "task": "places",
+   "question": "What is the largest island in the world?",
+   "expect": {
+    "any": [
+     "Greenland"
+    ]
+   },
+   "calls": [
+    "lookup: What is the largest island in the world"
+   ],
+   "output": "Manitoulin Island is the largest island in a freshwater lake in the world.",
+   "correct": false
+  },
+  {
+   "task": "places",
+   "question": "Which sea is the saltiest place where you can float easily?",
+   "expect": {
+    "any": [
+     "Dead Sea",
+     "Dead"
+    ]
+   },
+   "calls": [],
+   "output": "I can float easily.",
+   "correct": false
+  },
+  {
+   "task": "places",
+   "question": "Where is the Statue of Liberty?",
+   "expect": {
+    "any": [
+     "New York"
+    ]
+   },
+   "calls": [
+    "lookup: Where is the"
+   ],
+   "output": "I can't know what to look up.",
+   "correct": false
+  },
+  {
+   "task": "places",
+   "question": "What is the largest country in South America?",
+   "expect": {
+    "any": [
+     "Brazil"
+    ]
+   },
+   "calls": [
+    "lookup: What is the largest country in South America"
+   ],
+   "output": "There are seven continents which make up the globe, South America being the 4th largest.",
+   "correct": false
+  },
+  {
+   "task": "places",
+   "question": "Which mountains separate Europe and Asia?",
+   "expect": {
+    "any": [
+     "Ural"
+    ]
+   },
+   "calls": [],
+   "output": "The mountains are in Europe, and Asia is in Europe.",
+   "correct": false
+  },
+  {
+   "task": "places",
+   "question": "Which continent is Argentina in?",
+   "expect": {
+    "any": [
+     "South America"
+    ]
+   },
+   "calls": [
+    "lookup: Which continent is Argentina in"
+   ],
+   "output": "They are the third country on the continent to qualify for both the World Cup and the Olympics, after Brazil and Argentina.",
+   "correct": false
+  },
+  {
+   "task": "history",
+   "question": "When did the French Revolution begin?",
+   "expect": {
+    "any": [
+     "1789"
+    ]
+   },
+   "calls": [
+    "lookup: When did the French Revolution begin"
+   ],
+   "output": "The French Revolution was a revolution in France from 1789 to 1799.",
+   "correct": true
+  },
+  {
+   "task": "history",
+   "question": "When did the Soviet Union break up?",
+   "expect": {
+    "any": [
+     "1991"
+    ]
+   },
+   "calls": [
+    "lookup: When did the Soviet Union break up"
+   ],
+   "output": "The Union of Soviet Socialist Republics ( commonly known as the Soviet Union or USSR, was a transcontinental country that spanned much of Eurasia from 1922 to 1991.",
+   "correct": true
+  },
+  {
+   "task": "history",
+   "question": "In which year did the American Civil War end?",
+   "expect": {
+    "any": [
+     "1865"
+    ]
+   },
+   "calls": [
+    "lookup: In which year did the American Civil War end"
+   ],
+   "output": "The war lasted four years and caused much damage in the South.",
+   "correct": false
+  },
+  {
+   "task": "history",
+   "question": "When was the printing press invented by Gutenberg?",
+   "expect": {
+    "any": [
+     "1440",
+     "1450"
+    ]
+   },
+   "calls": [
+    "lookup: When was the printing press invented by Gutenberg"
+   ],
+   "output": "Gutenberg invented a sort of metal alloy for printing; inks; a way to fix type (metal letters) very accurately; and a new sort of printing press.",
+   "correct": false
+  },
+  {
+   "task": "history",
+   "question": "What year did the Second World War begin?",
+   "expect": {
+    "any": [
+     "1939"
+    ]
+   },
+   "calls": [
+    "lookup: What year did the Second World War begin"
+   ],
+   "output": "World War II, or the Second World War, was a global conflict (1 September 1939 – 2 September 1945) which involved fighting between the Allies and the Axis.",
+   "correct": true
+  },
+  {
+   "task": "history",
+   "question": "When did Queen Elizabeth II become queen?",
+   "expect": {
+    "any": [
+     "1952"
+    ]
+   },
+   "calls": [
+    "lookup: When did Queen Elizabeth II become queen"
+   ],
+   "output": "Elizabeth II (Elizabeth Alexandra Mary; 21 April 1926 – 8 September 2022) was Queen of the United Kingdom and the other Commonwealth realms from 1952 until her death in 2022.",
+   "correct": true
+  },
+  {
+   "task": "history",
+   "question": "What was the Renaissance?",
+   "expect": {
+    "any": [
+     "art",
+     "culture",
+     "Europe",
+     "rebirth"
+    ]
+   },
+   "calls": [],
+   "output": "The Renaissance was a powerful and powerful and powerful and powerful and powerful … I'm not sure about that.",
+   "correct": false
+  },
+  {
+   "task": "history",
+   "question": "When was the United Nations founded?",
+   "expect": {
+    "any": [
+     "1945"
+    ]
+   },
+   "calls": [
+    "lookup: When was the United Nations founded"
+   ],
+   "output": "United Nations was founded to replace the League of Nations following World War II and to prevent another conflict.",
+   "correct": false
+  },
+  {
+   "task": "history",
+   "question": "What was the Industrial Revolution?",
+   "expect": {
+    "any": [
+     "machine",
+     "factories",
+     "industry",
+     "manufactur"
+    ]
+   },
+   "calls": [],
+   "output": "The Industrial Revolution was a",
+   "correct": false
+  },
+  {
+   "task": "history",
+   "question": "When did the first airplane flight by the Wright brothers happen?",
+   "expect": {
+    "any": [
+     "1903"
+    ]
+   },
+   "calls": [],
+   "output": "The first airplane flight by Wright brothers happen in 1979. It was first aired in 1979 and was a first-class flight by Wright brothers. It was first aired in 1979 and was a first-class flight by Wright brothers. … I'm not sure about that.",
+   "correct": false
+  },
+  {
+   "task": "things",
+   "question": "What is a hurricane?",
+   "expect": {
+    "any": [
+     "storm",
+     "wind",
+     "cyclone"
+    ]
+   },
+   "calls": [],
+   "output": "A hurricane is a small, darker part of the body. It is a very small, darker part of the body. It is very cold and wet. The hurricane is very cold and wet. The hurricane is very cold and wet … I'm not sure about that.",
+   "correct": false
+  },
+  {
+   "task": "things",
+   "question": "What is gravity?",
+   "expect": {
+    "any": [
+     "force",
+     "attract",
+     "mass"
+    ]
+   },
+   "calls": [
+    "lookup: What is gravity"
+   ],
+   "output": "Gravity, or gravitation is one of the fundamental forces of the universe.",
+   "correct": true
+  },
+  {
+   "task": "things",
+   "question": "What is an atom?",
+   "expect": {
+    "any": [
+     "matter",
+     "particle",
+     "smallest",
+     "element"
+    ]
+   },
+   "calls": [],
+   "output": "Africa is a small town in the U.S. and is the largest city in the U.S. state of U.S. and is the largest city in the U.S. … I'm not sure about that.",
+   "correct": false
+  },
+  {
+   "task": "things",
+   "question": "What language is spoken in Argentina?",
+   "expect": {
+    "any": [
+     "Spanish"
+    ]
+   },
+   "calls": [
+    "lookup: What language is spoken in Argentina"
+   ],
+   "output": "Argentina is the most spoken language, and the official language, but many other languages are spoken.",
+   "correct": false
+  },
+  {
+   "task": "things",
+   "question": "What is the currency of the United Kingdom?",
+   "expect": {
+    "any": [
+     "pound"
+    ]
+   },
+   "calls": [
+    "lookup: What is the currency of the United Kingdom"
+   ],
+   "output": "The currency of United Kingdom is Pound&nbsp;sterling.",
+   "correct": true
+  },
+  {
+   "task": "things",
+   "question": "What is the main language of Egypt?",
+   "expect": {
+    "any": [
+     "Arabic"
+    ]
+   },
+   "calls": [],
+   "output": "The main language of Egypt is the English language.",
+   "correct": false
+  },
+  {
+   "task": "things",
+   "question": "What is football?",
+   "expect": {
+    "any": [
+     "sport",
+     "game",
+     "ball"
+    ]
+   },
+   "calls": [
+    "lookup: What is football"
+   ],
+   "output": "\"Football\" is a word which could mean one of several sports.",
+   "correct": true
+  },
+  {
+   "task": "things",
+   "question": "What is a piano?",
+   "expect": {
+    "any": [
+     "instrument",
+     "keys",
+     "music"
+    ]
+   },
+   "calls": [],
+   "output": "A piano is a playable, but it's a very important part of the play. It's a very important part of the play. It's a very important … I'm not sure about that.",
+   "correct": false
+  },
+  {
+   "task": "things",
+   "question": "What animal is known as the king of the jungle?",
+   "expect": {
+    "any": [
+     "lion"
+    ]
+   },
+   "calls": [],
+   "output": "The king of the jungle is a small, dark and dense place. The king of the jungle is a small, dark and dense place. … I'm not sure about that.",
+   "correct": false
+  },
+  {
+   "task": "things",
+   "question": "What is an owl?",
+   "expect": {
+    "any": [
+     "bird"
+    ]
+   },
+   "calls": [],
+   "output": "A owl is a small, darker and darker.",
+   "correct": false
+  },
+  {
+   "task": "things",
+   "question": "What is a shark?",
+   "expect": {
+    "any": [
+     "fish"
+    ]
+   },
+   "calls": [],
+   "output": "A shark is a computer programming language that is used to programmership and code. It is a popular programming language that is used in the development of computer programming, and it is a popular programming language that is used … I'm not sure about that.",
+   "correct": false
+  },
+  {
+   "task": "things",
+   "question": "What is a glacier?",
+   "expect": {
+    "any": [
+     "ice"
+    ]
+   },
+   "calls": [],
+   "output": "A glacier is a beautiful and open-source glacier with a beautiful sun and a beautiful sun. The sun is a bright and shiny sun. The sun is a bright and warm day, with a beautiful sun and a big yellow sun. The sun is a … I'm not sure about that.",
+   "correct": false
+  },
+  {
+   "task": "things",
+   "question": "What is the currency of India?",
+   "expect": {
+    "any": [
+     "rupee"
+    ]
+   },
+   "calls": [
+    "lookup: What is the currency of India"
+   ],
+   "output": "The currency of India is Indian rupee (₹.",
+   "correct": true
+  },
+  {
+   "task": "things",
+   "question": "What is a desert?",
+   "expect": {
+    "any": [
+     "dry",
+     "little rain",
+     "rain",
+     "sand"
+    ]
+   },
+   "calls": [],
+   "output": "A desert is a great place to visit. The sun is warm and bright. The sun is warm and the sky is blue. The sun is warm and … I'm not sure about that.",
+   "correct": false
+  },
+  {
+   "task": "things",
+   "question": "What is a bicycle?",
+   "expect": {
+    "any": [
+     "wheel",
+     "pedal",
+     "vehicle"
+    ]
+   },
+   "calls": [],
+   "output": "A bicycle is a bike ride.",
+   "correct": false
+  }
+ ]
+}
