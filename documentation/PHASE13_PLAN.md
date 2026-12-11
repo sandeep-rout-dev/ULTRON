@@ -89,3 +89,6 @@ Knowledge test v2 (`c582e477…`) is reported but is not part of this mark; v7's
 
 ### Result (2026-12-09)
 v7 missed mark 1: computer test 54.3% (57 of 105; needed 60%). Marks 2 to 5 were met: agent 72.6%, memory 81.8% with 46 of 60 complete runs, reasoning 82.9%, chat v2 79.9%. **v5 stays the chat model in use.** Knowledge v2: 36%, so the knowledge weak part is not fixed. Most of the computer loss is commands where v7 never picked the right tool (press a button 0 of 6, git 0 of 6, is it installed 0 of 2). Full report: [training_runs/micro_chat_v7.md](training_runs/micro_chat_v7.md).
+
+### Result, second try (2026-12-11)
+Chat v8 (documentation/CHAT_V8_PLAN.md), with the same pass mark as v7, met all five marks: computer test 67.6% (71 of 105), agent 76.0%, memory 85.6% with 48 of 60 complete runs, reasoning 82.5%, chat v2 87.5%. **v8 is now the chat model in use, and Phase 13 is done.** Still weak: git (0 of 6), reading a variable (0 of 3), new projects (0 of 2). Report: [training_runs/micro_chat_v8.md](training_runs/micro_chat_v8.md).

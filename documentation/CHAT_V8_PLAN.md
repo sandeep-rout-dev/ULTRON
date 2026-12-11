@@ -28,3 +28,6 @@ Knowledge test v2 (`c582e477…`) is reported, not part of the mark; at 50% or m
 
 ## Known risk
 A 13.8M-parameter model has little room. More practice of new wordings may again push out older skills; the third pass is meant to pay for that, but it may not be enough.
+
+## Result (2026-12-11)
+All five marks met: computer 67.6%, agent 76.0%, memory 85.6% with 48 of 60 complete runs, reasoning 82.5%, chat v2 87.5%. **v8 replaces v5.** Knowledge v2 50.0% (looked up 71 of 100): the knowledge weak part counts as fixed. Report: [training_runs/micro_chat_v8.md](training_runs/micro_chat_v8.md).

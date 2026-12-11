@@ -3,7 +3,7 @@ from pathlib import Path
 
 DATA = Path("C:/ULTRON_DATA")
 CHECKPOINTS = DATA / "checkpoints"
-CHAT_MODEL = CHECKPOINTS / "micro_chat_v5" / "best"      # the current chat model
+CHAT_MODEL = CHECKPOINTS / "micro_chat_v8" / "best"      # the current chat model (v8 passed its marks 2026-12-11)
 MEMORY = DATA / "memory" / "ultron.db"
 WORKSPACE = DATA / "workspace"                           # the only folder ULTRON's file tools can touch
 SANDBOX = DATA / "sandbox"                               # where code is run

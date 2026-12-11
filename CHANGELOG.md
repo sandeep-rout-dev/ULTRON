@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.12.0] - 2026-12-11 (chat v8 and Phase 13 done)
+### Changed
+- **Chat v8 is the chat model in use** (replaces v5): computer test 67.6%, agent 76.0%, memory 85.6% (48 of 60 runs), reasoning 82.5%, chat test 87.5%, knowledge v2 50%. Practice had many more wordings for computer commands, looking up as the only way to answer facts (Dolly's answer-from-memory questions left out), and 3 passes instead of 2. Report: `documentation/training_runs/micro_chat_v8.md`.
+### Added
+- ULTRON-small v1 (33.1M parameters, 1B tokens, from random weights) is pretraining: plan in `documentation/SMALL_V1_PLAN.md`; data mix weighted towards facts, with Simple English Wikipedia (`scripts/export_simplewiki.py`).
+- Wake word v2 (more voices, varied tone) was tried and missed its targets; v1 stays. `scripts/record_my_voice.py` records the user's own voice for the next try.
+
 ## [0.11.0] - 2026-12-10 (Phase 10: voice)
 ### Added
 - Speech to text (`ultron/voice/speech_to_text/`): Whisper base.en through faster-whisper (MIT), on the CPU. It only writes down what was said.
