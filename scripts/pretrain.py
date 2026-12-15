@@ -49,6 +49,24 @@ def disable_power_throttling() -> str:
     return "disabled" if ok else f"failed (error {ctypes.get_last_error()})"
 
 
+def hold_run(out_dir):
+    """Allow one training per folder: two would overwrite each other's checkpoints. Windows releases the
+    lock by itself when the process ends, however it ends, so it can never be left behind."""
+    f = open(Path(out_dir) / "run.lock", "a+")
+    try:
+        if sys.platform == "win32":
+            import msvcrt
+            f.seek(0)
+            msvcrt.locking(f.fileno(), msvcrt.LK_NBLCK, 1)
+        else:
+            import fcntl
+            fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except OSError:
+        f.close()
+        raise SystemExit(f"already training in {out_dir}; not starting a second copy") from None
+    return f
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("config")
@@ -58,6 +76,7 @@ def main():
     tok = UltronTokenizer.load(ROOT / raw.pop("tokenizer"))
     cfg = TrainConfig.from_dict(raw)
     Path(cfg.out_dir).mkdir(parents=True, exist_ok=True)
+    lock = hold_run(cfg.out_dir)                # noqa: F841  (held until this process ends)
     log_fh = (Path(cfg.out_dir) / "console.log").open("a", encoding="utf-8")
 
     def log(msg):

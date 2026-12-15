@@ -203,6 +203,31 @@ def test_trainer_learns_checkpoints_and_resumes_exactly(tiny_tok, tmp_path):
         assert torch.equal(a, b)                                          # resumed run == uninterrupted run
 
 
+def test_trainer_resumes_after_a_power_cut_between_renames(tiny_tok, tmp_path):
+    """The swap into 'latest' is two renames. With the power cut between them 'latest' is missing, and the
+    trainer used to start again from step 0 without a word."""
+    tok, _ = tiny_tok
+    (tmp_path / "data").mkdir()
+    _make_data(tok, tmp_path / "data")
+    out = tmp_path / "P"
+
+    def stopper(msg):
+        if msg.startswith("step     17/"):
+            (out / "STOP").write_text("")
+    Trainer(_cfg(tmp_path, "P"), tok, resume=False, log=stopper).run()
+    (out / "latest").rename(out / "latest.old")
+    assert Trainer(_cfg(tmp_path, "P"), tok, resume=True, log=lambda *_: None).step == 17
+
+
+def test_only_one_training_per_folder(tmp_path):
+    from scripts.pretrain import hold_run
+    first = hold_run(tmp_path)
+    with pytest.raises(SystemExit, match="already training"):
+        hold_run(tmp_path)
+    first.close()                                                         # also what happens when a process dies
+    hold_run(tmp_path).close()
+
+
 def test_trainer_refuses_mismatched_tokenizer(tiny_tok, tmp_path):
     tok, _ = tiny_tok
     (tmp_path / "data").mkdir()

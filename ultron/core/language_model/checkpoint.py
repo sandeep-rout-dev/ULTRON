@@ -8,8 +8,10 @@ A checkpoint is a directory:
     training_state.pt    optional: optimizer, scheduler, RNG states, data position (to resume)
 
 Safety:
-* Written to a temporary directory first and renamed into place, so a crash
-  or power loss mid-save never leaves a half-written checkpoint.
+* Written to a temporary directory first, flushed to the disk, and renamed into
+  place, so a crash or power loss mid-save never leaves a half-written checkpoint.
+* The swap is two renames. If the power goes between them, or a file is damaged,
+  recover_checkpoint() finds the newest intact copy; a run never starts over silently.
 * The SHA-256 of model.pt is stored in meta.json and verified on load.
 * The tokenizer fingerprint is stored, and loading with a different
   tokenizer is refused: same ids, different meanings would produce garbage.
@@ -18,6 +20,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import platform
 import random
 import shutil
@@ -39,6 +42,13 @@ def _sha256(path: Path) -> str:
         for chunk in iter(lambda: f.read(1 << 20), b""):
             h.update(chunk)
     return h.hexdigest()
+
+
+def _flush(path: Path) -> None:
+    """Make Windows write the file out now. Otherwise a power cut soon after the rename can leave a
+    file with the right name and nothing in it."""
+    with path.open("rb+") as f:
+        os.fsync(f.fileno())
 
 
 def _git_commit() -> str | None:
@@ -79,6 +89,7 @@ def save_checkpoint(path: str | Path, model: UltronLM, tokenizer_fingerprint: st
         "metrics": metrics or {},
         "tokenizer_fingerprint": tokenizer_fingerprint,
         "model_sha256": _sha256(tmp / "model.pt"),
+        "training_state_sha256": _sha256(tmp / "training_state.pt") if training_state is not None else None,
         "num_params": model.num_params(),
         "saved_at": time.strftime("%Y-%m-%d %H:%M:%S"),
         "torch_version": torch.__version__,
@@ -88,6 +99,8 @@ def save_checkpoint(path: str | Path, model: UltronLM, tokenizer_fingerprint: st
         **(extra or {}),
     }
     (tmp / "meta.json").write_text(json.dumps(meta, indent=2))
+    for f in tmp.iterdir():
+        _flush(f)
 
     old = path.with_name(path.name + ".old")
     if path.exists():
@@ -102,6 +115,51 @@ def save_checkpoint(path: str | Path, model: UltronLM, tokenizer_fingerprint: st
 
 def read_meta(path: str | Path) -> dict:
     return json.loads((Path(path) / "meta.json").read_text())
+
+
+def _intact(path: Path) -> bool:
+    """Is every file there and unchanged since it was saved? meta.json is written last, so without it the
+    save never finished."""
+    try:
+        meta = read_meta(path)
+        if _sha256(path / "model.pt") != meta["model_sha256"]:
+            return False
+        if meta.get("resumable"):
+            want = meta.get("training_state_sha256")          # not recorded before 2026-12-15
+            if want is None:
+                load_training_state(path)
+            elif _sha256(path / "training_state.pt") != want:
+                return False
+        ModelConfig.load(path / "config.json")
+        return True
+    except Exception:                                          # missing, half-written or unreadable
+        return False
+
+
+def recover_checkpoint(path: str | Path, log=lambda *_: None) -> Path | None:
+    """Put the newest intact copy of a checkpoint in its place, whatever moment of a save was cut short.
+
+    None if nothing was ever saved here. Raises if something was saved but no copy is intact: starting over
+    would throw the run away, so that is the user's decision (--fresh), never this function's."""
+    path = Path(path)
+    tmp, old = path.with_name(path.name + ".tmp"), path.with_name(path.name + ".old")
+    there = [p for p in (path, tmp, old) if p.exists()]
+    good = [p for p in there if _intact(p)]
+    if not good:
+        if path.exists() or old.exists():                      # a lone half-written .tmp is a first save cut short
+            raise ValueError(f"there are checkpoints in {path.parent}, but none of them is intact")
+        return None
+    best = max(good, key=lambda p: (read_meta(p)["step"], p == path))
+    if best != path:
+        if path in good:                                       # fine, only older: the normal next step of a save
+            if old.exists():
+                shutil.rmtree(old)
+            path.rename(old)
+        elif path.exists():
+            path.rename(path.with_name(f"{path.name}.damaged-{time.strftime('%Y%m%d-%H%M%S')}"))
+        log(f"recovered '{path.name}' from '{best.name}' (step {read_meta(best)['step']})")
+        best.rename(path)
+    return path
 
 
 def load_model(path: str | Path, device="cpu", expected_tokenizer_fingerprint: str | None = None,

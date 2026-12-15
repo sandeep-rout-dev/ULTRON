@@ -23,8 +23,8 @@ import torch
 from ...agents.tools import run_tool
 from ...core.inference import GenerationConfig
 from ...core.inference.chat import reply
-from ...core.language_model import (load_model, load_training_state, read_meta, rng_state, save_checkpoint,
-                                    set_rng_state)
+from ...core.language_model import (load_model, load_training_state, read_meta, recover_checkpoint, rng_state,
+                                    save_checkpoint, set_rng_state)
 from ...core.language_model.model import IGNORE_INDEX
 from ..trainer.trainer import lr_at, make_optimizer
 from .data import ChatData
@@ -73,8 +73,8 @@ class SFTTrainer:
                 raise ValueError(f"{d.path} was made with a different tokenizer")
 
         self.step, self.best_val, self.elapsed = 0, float("inf"), 0.0
-        latest = self.out / "latest"
-        resuming = resume and latest.exists()
+        latest = recover_checkpoint(self.out / "latest", log) if resume else None
+        resuming = latest is not None
         source = latest if resuming else Path(cfg.base_checkpoint)
         self.model, _ = load_model(source, expected_tokenizer_fingerprint=tokenizer.fingerprint)
         self.opt = make_optimizer(self.model, cfg)

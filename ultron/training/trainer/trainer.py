@@ -34,7 +34,7 @@ import torch
 
 from ...core.inference import GenerationConfig, generate
 from ...core.language_model import (UltronLM, backup_checkpoint, get_config, load_model, load_training_state,
-                                    rng_state, save_checkpoint, set_rng_state)
+                                    recover_checkpoint, rng_state, save_checkpoint, set_rng_state)
 from ..datasets.loader import TokenShard
 from ..evaluation.lm_eval import evaluate
 
@@ -106,9 +106,9 @@ class Trainer:
         if fp and fp != tokenizer.fingerprint:
             raise ValueError(f"data was tokenized with {fp}, but tokenizer {tokenizer.fingerprint} was given")
 
-        latest = self.out / "latest"
+        latest = recover_checkpoint(self.out / "latest", log) if resume else None
         self.step, self.best_val, self.elapsed = 0, float("inf"), 0.0
-        if resume and latest.exists():
+        if latest is not None:
             self.model, meta = load_model(latest, expected_tokenizer_fingerprint=tokenizer.fingerprint)
             self.opt = make_optimizer(self.model, cfg)
             st = load_training_state(latest)

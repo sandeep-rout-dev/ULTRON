@@ -1,12 +1,13 @@
 import json
 import math
+import shutil
 
 import pytest
 import torch
 
 from ultron.core.language_model import (IGNORE_INDEX, PRESETS, ModelConfig, UltronLM, backup_checkpoint,
                                         get_config, load_model, load_training_state, read_meta, rng_state,
-                                        save_checkpoint, set_rng_state)
+                                        recover_checkpoint, save_checkpoint, set_rng_state)
 
 TINY = ModelConfig(vocab_size=300, d_model=32, n_layers=2, n_heads=4, max_seq_len=32, name="tiny")
 FP = "test-fingerprint"
@@ -146,6 +147,59 @@ def test_checkpoint_overwrite(model, tmp_path):
     save_checkpoint(p, model, FP, step=2)
     assert read_meta(p)["step"] == 2
     assert sorted(x.name for x in tmp_path.iterdir()) == ["latest"]
+
+
+def _saved(model, path, step):
+    return save_checkpoint(path, model, FP, step=step, training_state={"step": step})
+
+
+def test_recover_after_a_power_cut_at_any_point_of_a_save(model, tmp_path):
+    """save_checkpoint writes X.tmp, renames X to X.old, then X.tmp to X. Cut the power between any two steps."""
+    x, tmp, old = tmp_path / "latest", tmp_path / "latest.tmp", tmp_path / "latest.old"
+    assert recover_checkpoint(x) is None                               # nothing saved yet: a new run
+
+    _saved(model, x, 1)                                                # cut while X.tmp was being written
+    tmp.mkdir()
+    (tmp / "model.pt").write_bytes(b"half")
+    assert recover_checkpoint(x) == x and load_training_state(x)["step"] == 1
+
+    shutil.rmtree(tmp)                                                 # cut after X.tmp was complete
+    _saved(model, tmp_path / "new", 2).rename(tmp)
+    assert recover_checkpoint(x) == x and load_training_state(x)["step"] == 2
+    assert load_training_state(old)["step"] == 1                       # the older one is kept as X.old
+    shutil.rmtree(old)
+
+    _saved(model, x, 2).rename(old)                                    # cut between the two renames
+    _saved(model, tmp_path / "new", 3).rename(tmp)
+    assert not x.exists()
+    assert recover_checkpoint(x) == x and load_training_state(x)["step"] == 3
+
+    _saved(model, old, 2)                                              # cut before X.old was removed
+    assert recover_checkpoint(x) == x and load_training_state(x)["step"] == 3
+
+
+def test_recover_falls_back_when_the_newest_is_damaged(model, tmp_path):
+    x, old = tmp_path / "latest", tmp_path / "latest.old"
+    _saved(model, x, 5)
+    _saved(model, old, 4)
+    (x / "training_state.pt").write_bytes(b"\0" * 100)                 # what an unflushed file looks like afterwards
+    assert recover_checkpoint(x) == x and load_training_state(x)["step"] == 4
+    assert any(p.name.startswith("latest.damaged") for p in tmp_path.iterdir())     # kept, not deleted
+
+
+def test_recover_never_starts_over_silently(model, tmp_path):
+    x = _saved(model, tmp_path / "latest", 5)
+    (x / "model.pt").write_bytes(b"broken")
+    with pytest.raises(ValueError, match="none of them is intact"):
+        recover_checkpoint(x)
+
+
+def test_checkpoints_saved_before_the_training_state_had_a_checksum_still_load(model, tmp_path):
+    x = _saved(model, tmp_path / "latest", 5)
+    meta = read_meta(x)
+    del meta["training_state_sha256"]
+    (x / "meta.json").write_text(json.dumps(meta))
+    assert recover_checkpoint(x) == x
 
 
 def _train_steps(model, opt, n, seed):
