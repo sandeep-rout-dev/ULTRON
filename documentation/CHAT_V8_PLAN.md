@@ -6,7 +6,7 @@ Written 2026-12-10, before v8's data was built, trained or scored. The user aske
 | Weak part | Evidence (no test answers were read for this plan) |
 |---|---|
 | Commands worded in ways it never practised | Computer test v7 54.3%: the right tool was picked for only 69 of 105 commands. Press a button 0/6, git 0/6, is it installed 0/2, install 2/8, check the computer 6/12. |
-| Looking things up | Knowledge test v2 36%: it looked up only 28 of 100 questions. The lookup alone answers 71. |
+| Looking things up | Knowledge test v2 36%: it looked up only 45 of 100 questions (corrected on 2026-12-15; first written as 28). The lookup alone answers 71. |
 | Older skills fading as practice grows | Chat test v2 fell from 86.4% (v5) to 79.9% (v7): counting 29 → 18 of 30, identity 16 → 13, lists mid-chat 26 → 20. Memory fell from 87.1% to 81.8%. |
 
 ## What changes in v8
@@ -30,4 +30,6 @@ Knowledge test v2 (`c582e477…`) is reported, not part of the mark; at 50% or m
 A 13.8M-parameter model has little room. More practice of new wordings may again push out older skills; the third pass is meant to pay for that, but it may not be enough.
 
 ## Result (2026-12-11)
-All five marks met: computer 67.6%, agent 76.0%, memory 85.6% with 48 of 60 complete runs, reasoning 82.5%, chat v2 87.5%. **v8 replaces v5.** Knowledge v2 50.0% (looked up 71 of 100): the knowledge weak part counts as fixed. Report: [training_runs/micro_chat_v8.md](training_runs/micro_chat_v8.md).
+All five marks met: computer 67.6%, agent 76.0%, memory 85.6% with 48 of 60 complete runs, reasoning 82.5%, chat v2 87.5%. **v8 replaces v5.** Knowledge v2 50.0% (exactly 50 of 100; looked up 71): by this plan's measure the knowledge weak part counts as fixed. Report: [training_runs/micro_chat_v8.md](training_runs/micro_chat_v8.md).
+
+**Where the recipe differed from this plan** (checked 2026-12-15): the new wordings were fewer than the "at least 15" promised for most kinds: press 12, is it installed 14, install 12, open 8, end a program 14; git 40 over four requests, check the computer 22 over six facts. And "never practises answering a fact from its own weights" was too strong: most of Dolly's fact questions are gone, but several hundred short fact-like questions remain in Dolly's other categories and OASST1.

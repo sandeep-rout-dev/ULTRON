@@ -17,14 +17,20 @@ ULTRON-micro has 13.8M parameters. Every new skill taught in chat training pushe
 ## The data (1B tokens)
 | Source | micro_v1 (450M) | **small_v1 (1B)** | License |
 |---|---|---|---|
-| FineWeb-Edu (educational web pages) | 135M | **550M** | ODC-BY |
+| FineWeb-Edu (educational web pages) | 135M | **540M** | ODC-BY |
 | English Wikipedia | 90M | **300M** | CC BY-SA 3.0 / GFDL |
-| Simple English Wikipedia, whole articles (new) | – | **~50M** (all of it: 207,777 articles) | CC BY-SA 4.0 |
+| Simple English Wikipedia, whole articles (new) | – | **~62M** (all of it: about 207,800 articles) | CC BY-SA 4.0 |
 | TinyStories (simple stories, written by GPT-4, approved in D2) | 225M | **100M** | CDLA-Sharing-1.0 |
 
-Weighted towards facts (the user asked for facts to be strengthened): about 350M tokens of encyclopedia text instead of 90M, plus Simple English Wikipedia, which states facts in the plain sentences a small model learns best. Less of the simple stories, which micro already writes well. More FineWeb-Edu and Wikipedia shards are downloaded for this (SHA-256 recorded like every download); Simple English Wikipedia comes from the dump already used for the encyclopedia (`scripts/export_simplewiki.py`). Same cleaning, de-duplication and train/validation split as micro_v1.
+Weighted towards facts (the user asked for facts to be strengthened): about 360M tokens of encyclopedia text instead of 90M, including Simple English Wikipedia, which states facts in the plain sentences a small model learns best. Less of the simple stories, which micro already writes well. More FineWeb-Edu and Wikipedia shards are downloaded for this (SHA-256 recorded like every download); Simple English Wikipedia comes from the dump already used for the encyclopedia (`scripts/export_simplewiki.py`). Same cleaning, de-duplication and train/validation split as micro_v1.
 
 Encyclopedia text covers everything, including subjects the knowledge tests ask about. That is ordinary world knowledge, as English Wikipedia already was for micro; no test question or answer is ever added to the data.
+
+**The data is to be built again before training starts** (2026-12-15; `TRAIN.bat` does it by itself the first time, about an hour). An independent check of the first build found it sound where it matters most: none of micro_v1's held-out documents is in it, and its sources have the planned shares. It also found things worth fixing while only 55 steps had been trained:
+- The Wikipedia extractor dropped numbers inside templates ("a depth of less than.") and turned 10⁹ into 109. Fixed in `ultron/knowledge/wikitext.py`.
+- Simple English Wikipedia was cut off by its token budget: 36,487 of 207,777 articles never got in. The budget is now larger than the source.
+- Random windows would have read 63% of the 1B tokens and missed 37%. The trainer now reads every block once, in a shuffled order (`data_order: once`).
+- Held-out documents beyond the size limit of a validation file went into the training data. They are now dropped.
 
 ## Training
 About 61,000 steps of 16,384 tokens, peak learning rate 6e-4 with warm-up and cosine decay, bf16 on the CPU, 16 threads. Progress is saved every 50 steps, about 8 minutes. It needs about 160 to 190 hours of the laptop being on.
@@ -32,7 +38,9 @@ About 61,000 steps of 16,384 tokens, peak learning rate 6e-4 with warm-up and co
 **Run log**
 - 2026-12-11 05:41: started. Windows Update restarted the laptop at 05:59, at step 100, before the first save (this plan had said "every ~15 minutes", but the configured 250 steps were about 38). Nothing was lost but time: it was not noticed until 15 December.
 - 2026-12-15 23:16: started again from step 0, saving every 50 steps. The trainer now recovers the newest intact checkpoint whatever moment of a save is cut short, and only one copy can train at a time (`recover_checkpoint`, `hold_run`).
-- 2026-12-15 23:30: stopped by the user at step 55 (saved): Phase 10 is to be finished first. It starts again when the user says so.
+- 2026-12-15 23:28: stopped on purpose at step 51 and resumed, to check that resuming works.
+- 2026-12-15 23:30: stopped by the user at step 55: Phase 10 is to be finished first. Those 55 steps (13 minutes) are kept in `attempt2_20261215`; the run starts from step 0 on the rebuilt data when the user says so.
+- Speed: 1,669 tokens/s on 11 December (about 166 hours for the run), 1,036 tokens/s on 15 December while other programs used the processor. To be measured again when the laptop is free.
 - The laptop is shut down about twice a day and was on about 8 hours a day from 11 to 15 December. At that rate the run takes about three weeks, not one. After a shutdown, `TRAIN.bat` carries on from the last save.
 
 ## Chat training on top ("chat s1"): the weak parts

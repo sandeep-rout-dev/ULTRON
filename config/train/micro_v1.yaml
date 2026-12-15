@@ -25,5 +25,5 @@ sample_every: 1000
 sample_prompts: ["Once upon a time", "The history of", "Water is", "In mathematics,"]
 threads: 16
 bf16: true
-fused_adamw: true        # enabled 2026-12-06 at step 1,437 after benchmarking (documentation/benchmarks/training_speed.jsonl)
+fused_adamw: true        # set 2026-12-06 at step 1,437 after benchmarking (documentation/benchmarks/training_speed.jsonl); had no effect, see micro_v1_run_log.md
 seed: 1337

@@ -1,10 +1,17 @@
 # Changelog
 
+## [Unreleased]
+### Fixed (after an independent check of the 34M run, its code and the published numbers, 2026-12-15)
+- Training: a save can be cut short at any moment without losing the run (`recover_checkpoint`); a file held open by another program no longer ends it; a bad gradient can no longer reach the weights or the checkpoint; only one copy can train at a time; settings changed in a config count after a resume; `--fresh` keeps the earlier run aside.
+- ULTRON-small reads every block of its data once instead of missing 37% of it, and saves every 50 steps. `TRAIN.bat` starts or continues it.
+- Wikipedia text keeps the numbers and words inside common templates ("less than 200 m" instead of "less than"), and 10⁹ is no longer 109. The encyclopedia index has to be rebuilt to benefit.
+- Corrected numbers in the v7 and v8 reports (v7 looked up 45 questions, not 28) and in the Phase 10, 13, v8 and small plans. No score or pass mark changed.
+
 ## [0.12.0] - 2026-12-11 (chat v8 and Phase 13 done)
 ### Changed
-- **Chat v8 is the chat model in use** (replaces v5): computer test 67.6%, agent 76.0%, memory 85.6% (48 of 60 runs), reasoning 82.5%, chat test 87.5%, knowledge v2 50%. Practice had many more wordings for computer commands, looking up as the only way to answer facts (Dolly's answer-from-memory questions left out), and 3 passes instead of 2. Report: `documentation/training_runs/micro_chat_v8.md`.
+- **Chat v8 is the chat model in use** (replaces v5): computer test 67.6%, agent 76.0%, memory 85.6% (48 of 60 runs), reasoning 82.5%, chat test 87.5%, knowledge v2 50%. Practice had many more wordings for computer commands, more looking up (most of Dolly's answer-from-memory questions left out), and 3 passes instead of 2. Report: `documentation/training_runs/micro_chat_v8.md`.
 ### Added
-- ULTRON-small v1 (33.1M parameters, 1B tokens, from random weights) is pretraining: plan in `documentation/SMALL_V1_PLAN.md`; data mix weighted towards facts, with Simple English Wikipedia (`scripts/export_simplewiki.py`).
+- ULTRON-small v1 (33.1M parameters, 1B tokens, from random weights): plan in `documentation/SMALL_V1_PLAN.md`; data mix weighted towards facts, with Simple English Wikipedia (`scripts/export_simplewiki.py`).
 - Wake word v2 (more voices, varied tone) was tried and missed its targets; v1 stays. `scripts/record_my_voice.py` records the user's own voice for the next try.
 
 ## [0.11.0] - 2026-12-10 (Phase 10: voice)
@@ -17,7 +24,7 @@
 - Rules in code, with tests: microphone off until asked, sound never saved, ULTRON ignores the microphone while it speaks, and a spoken "yes" can never answer an approval.
 - Frozen tests `config/eval/voice_stt_test_v1.json`, `voice_tts_test_v1.json`, `wake_word_test_v1.json`; `scripts/evaluate_voice.py`; `scripts/evaluate_agent.py --spoken`; `scripts/setup_voice.py` (downloads checked against SHA-256).
 - Chat v8 groundwork: more practice wordings for computer commands (with a three-words-in-a-row leak guard), more lookup question shapes, and Dolly's answer-from-memory questions left out (`documentation/CHAT_V8_PLAN.md`).
-- 33 tests (449 total).
+- 32 tests (449 total).
 ### Measured
 - Speech to text 3.91% WER at 0.124× real time; ULTRON's voice 5.25% read-back WER, first sound in 0.142 s; wake word 95.6% on held-out clips (but 19 of 45 on Windows voices, 1 of 18 on Indian English ones), 0.19 false wakes per hour.
 - Spoken agent commands 50.0% vs 65.9% typed: Phase 10 mark 6 missed.

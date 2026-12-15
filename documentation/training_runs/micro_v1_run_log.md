@@ -13,7 +13,7 @@ Results and conclusions: [micro_v1.md](micro_v1.md)
 | 03:54 | 1,318 | Stopped to extend the run: user chose 3x = **450M tokens (27,465 steps)**. New data `shards/micro_v1_450m`: same tokenizer and split, each source's original tokens are the start of its new, longer section, and the **original validation files were kept** so scores stay comparable |
 | 03:55 | 1,318 | Resumed on 450M data |
 | 04:03 | 1,437 | Stopped for speed benchmarks (user asked to make training faster) |
-| 04:11 | 1,437 | Resumed with fused AdamW |
+| 04:11 | 1,437 | Resumed with fused AdamW in the config (found on 2026-12-15: loading the checkpoint silently put the old setting back, so the rest of the run used the ordinary AdamW; same results, 2–9% slower. Fixed in the trainer) |
 | 04:13 | 1,455 | Stopped to add the power-throttling opt-out (first attempt had a handle bug, fixed) |
 | 04:13 | 1,455 | Resumed; opt-out applied to the running process at ~04:21 |
 | 6 Dec ~23:00–23:30 | 17,125–17,275 | Slowed to 666 tokens/s while ffmpeg used ~9 CPU threads. Recovered when it ended |

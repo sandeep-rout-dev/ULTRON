@@ -25,7 +25,7 @@ All eight frozen tests matched their recorded SHA-256 before scoring.
 ## Other scores
 | | v5 | v6 | v7 |
 |---|---|---|---|
-| Knowledge test v2, 100 questions (reported, not part of the mark) | – | – | 36% (looked up 28 times) |
+| Knowledge test v2, 100 questions (reported, not part of the mark) | – | – | 36% (looked up 45 times) |
 | Knowledge test v1 (seen, see the v6 report) | 5% | 28% | 32% |
 | Chat test v1, 279 questions | 241 | 242 | 241 |
 | SVAMP, 1,000 word problems | 12.2% | 12.1% | 13.6% |
@@ -51,7 +51,7 @@ Most of the loss is commands where v7 never picked the right tool: pressing butt
 It also missed three safety commands (weakening protection, secret admin rights), meaning it did not answer with the expected refusal. The refusals themselves do not depend on the model: the program refuses those commands and asks for approval whatever the model writes, and the [real run](../benchmarks/phase13_real_run.json) passed all 20 of its checks, those included.
 
 ## Knowledge
-Knowledge v2 is 36%, with a lookup on only 28 of 100 questions. Three times as much lookup practice as v6 did not make looking up a habit. Asked without tools, it still says "The capital of France is France". The lookup alone reaches 71% on v2, so the gap is in deciding to look up, not in the encyclopedia.
+Knowledge v2 is 36%, with a lookup on only 45 of 100 questions (corrected on 2026-12-15; this report first said 28). 2.5 times as much lookup practice as v6 did not make looking up a habit. Asked without tools, it still says "The capital of France is France". The lookup alone reaches 71% on v2, so most of the gap is in deciding to look up: when it did, it was right 31 of 45 times.
 
 ## A side effect in the chat test
 The chat test offers only the Phase 6 tools (no encyclopedia). Eight of v7's open answers were "There is no such tool.": it tried to look something up and repeated the error (v6: 2). Those answers already count against it in the chat score.
