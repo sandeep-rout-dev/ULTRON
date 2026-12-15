@@ -24,9 +24,9 @@ from ...agents.tools import run_tool
 from ...core.inference import GenerationConfig
 from ...core.inference.chat import reply
 from ...core.language_model import (load_model, load_training_state, read_meta, recover_checkpoint, rng_state,
-                                    save_checkpoint, set_rng_state)
+                                    save_checkpoint, set_aside, set_rng_state)
 from ...core.language_model.model import IGNORE_INDEX
-from ..trainer.trainer import lr_at, make_optimizer
+from ..trainer.trainer import load_optimizer, lr_at, make_optimizer
 from .data import ChatData
 
 SAMPLE_PROMPTS = ["Hello!", "What is your name?", "What is 7 + 5?", "Tell me a story about a puppy.",
@@ -73,6 +73,8 @@ class SFTTrainer:
                 raise ValueError(f"{d.path} was made with a different tokenizer")
 
         self.step, self.best_val, self.elapsed = 0, float("inf"), 0.0
+        if not resume:
+            set_aside(self.out / "latest", log)
         latest = recover_checkpoint(self.out / "latest", log) if resume else None
         resuming = latest is not None
         source = latest if resuming else Path(cfg.base_checkpoint)
@@ -80,7 +82,7 @@ class SFTTrainer:
         self.opt = make_optimizer(self.model, cfg)
         if resuming:
             st = load_training_state(latest)
-            self.opt.load_state_dict(st["optimizer"])
+            load_optimizer(self.opt, st["optimizer"])
             set_rng_state(st["rng"])
             self.step, self.best_val, self.elapsed = st["step"], st["best_val"], st["elapsed"]
             log(f"resumed from step {self.step} (best val {self.best_val:.4f})")
@@ -153,6 +155,8 @@ class SFTTrainer:
         if not math.isfinite(total):
             raise FloatingPointError(f"loss became {total} at step {self.step}")
         gnorm = torch.nn.utils.clip_grad_norm_(self.model.parameters(), cfg.grad_clip).item()
+        if not math.isfinite(gnorm):                       # before the weights are touched
+            raise FloatingPointError(f"gradient norm became {gnorm} at step {self.step}")
         self.opt.step()
         self.opt.zero_grad(set_to_none=True)
         self.step += 1

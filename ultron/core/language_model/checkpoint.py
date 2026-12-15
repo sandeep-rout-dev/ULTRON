@@ -51,6 +51,19 @@ def _flush(path: Path) -> None:
         os.fsync(f.fileno())
 
 
+def _patiently(action, seconds: float = 20.0):
+    """Windows refuses to rename or delete a file while a virus scanner or another program has it open. That lasts
+    a moment, so try again for a while instead of ending a run of many hours."""
+    end = time.monotonic() + seconds
+    while True:
+        try:
+            return action()
+        except PermissionError:
+            if time.monotonic() > end:
+                raise
+            time.sleep(0.2)
+
+
 def _git_commit() -> str | None:
     try:
         out = subprocess.run(["git", "rev-parse", "--short", "HEAD"], capture_output=True, text=True,
@@ -75,8 +88,8 @@ def save_checkpoint(path: str | Path, model: UltronLM, tokenizer_fingerprint: st
     path = Path(path)
     tmp = path.with_name(path.name + ".tmp")
     if tmp.exists():
-        shutil.rmtree(tmp)
-    tmp.mkdir(parents=True)
+        _patiently(lambda: shutil.rmtree(tmp))
+    _patiently(lambda: tmp.mkdir(parents=True))
 
     model.config.save(tmp / "config.json")
     state = {k: v.detach().cpu() for k, v in model.state_dict().items()}
@@ -105,12 +118,26 @@ def save_checkpoint(path: str | Path, model: UltronLM, tokenizer_fingerprint: st
     old = path.with_name(path.name + ".old")
     if path.exists():
         if old.exists():
-            shutil.rmtree(old)
-        path.rename(old)
-    tmp.rename(path)
+            _patiently(lambda: shutil.rmtree(old))
+        _patiently(lambda: path.rename(old))
+    _patiently(lambda: tmp.rename(path))
     if old.exists():
-        shutil.rmtree(old)
+        try:
+            _patiently(lambda: shutil.rmtree(old), seconds=5)
+        except PermissionError:
+            pass                                               # the new one is in place; the next save removes this
     return path
+
+
+def set_aside(path: str | Path, log=lambda *_: None) -> None:
+    """Starting over on purpose (--fresh): move what is there out of the way. Left in place, the old run's higher
+    step would win in recover_checkpoint() and bring the old run back."""
+    path = Path(path)
+    for p in (path, path.with_name(path.name + ".tmp"), path.with_name(path.name + ".old")):
+        if p.exists():
+            dest = p.with_name(f"{p.name}.before-fresh-{time.strftime('%Y%m%d-%H%M%S')}")
+            p.rename(dest)
+            log(f"kept the earlier run's '{p.name}' as '{dest.name}'")
 
 
 def read_meta(path: str | Path) -> dict:

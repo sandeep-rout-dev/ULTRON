@@ -34,7 +34,7 @@ import torch
 
 from ...core.inference import GenerationConfig, generate
 from ...core.language_model import (UltronLM, backup_checkpoint, get_config, load_model, load_training_state,
-                                    recover_checkpoint, rng_state, save_checkpoint, set_rng_state)
+                                    recover_checkpoint, rng_state, save_checkpoint, set_aside, set_rng_state)
 from ..datasets.loader import TokenShard
 from ..evaluation.lm_eval import evaluate
 
@@ -68,6 +68,7 @@ class TrainConfig:
     bf16: bool = True
     fused_adamw: bool = False           # single-kernel AdamW update; measured +2-9% on this laptop
     seed: int = 1337
+    data_order: str = "random"          # "once": a shuffled pass that reads every block once (loader.py)
 
     @classmethod
     def from_dict(cls, d: dict) -> "TrainConfig":
@@ -92,6 +93,15 @@ def make_optimizer(model: UltronLM, cfg: TrainConfig) -> torch.optim.AdamW:
                              lr=cfg.lr, betas=cfg.betas, fused=cfg.fused_adamw or None)
 
 
+def load_optimizer(opt: torch.optim.Optimizer, state: dict) -> None:
+    """Restore the moments, but keep the settings of the config: load_state_dict would silently bring back the
+    weight decay, betas and fused flag the checkpoint was saved with."""
+    ours = [{k: g[k] for k in ("weight_decay", "betas", "fused")} for g in opt.param_groups]
+    opt.load_state_dict(state)
+    for g, mine in zip(opt.param_groups, ours):
+        g.update(mine)
+
+
 class Trainer:
     def __init__(self, cfg: TrainConfig, tokenizer, resume: bool = True, log=print):
         self.cfg, self.tok, self.log = cfg, tokenizer, log
@@ -106,13 +116,15 @@ class Trainer:
         if fp and fp != tokenizer.fingerprint:
             raise ValueError(f"data was tokenized with {fp}, but tokenizer {tokenizer.fingerprint} was given")
 
+        if not resume:
+            set_aside(self.out / "latest", log)
         latest = recover_checkpoint(self.out / "latest", log) if resume else None
         self.step, self.best_val, self.elapsed = 0, float("inf"), 0.0
         if latest is not None:
             self.model, meta = load_model(latest, expected_tokenizer_fingerprint=tokenizer.fingerprint)
             self.opt = make_optimizer(self.model, cfg)
             st = load_training_state(latest)
-            self.opt.load_state_dict(st["optimizer"])
+            load_optimizer(self.opt, st["optimizer"])
             set_rng_state(st["rng"])
             self.step, self.best_val, self.elapsed = st["step"], st["best_val"], st["elapsed"]
             log(f"resumed from step {self.step} (best val {self.best_val:.4f})")
@@ -182,19 +194,19 @@ class Trainer:
                 total = 0.0
                 for micro in range(cfg.grad_accum):
                     x, y = self.train.batch(cfg.batch_size, self.seq_len, cfg.seed,
-                                            self.step * cfg.grad_accum + micro)
+                                            self.step * cfg.grad_accum + micro, cfg.data_order)
                     with amp:
                         _, loss = model(x, y)
                     (loss / cfg.grad_accum).backward()
                     total += loss.item() / cfg.grad_accum
                 gnorm = torch.nn.utils.clip_grad_norm_(model.parameters(), cfg.grad_clip).item()
+                if not (math.isfinite(total) and math.isfinite(gnorm)):     # before the weights are touched
+                    raise FloatingPointError(f"loss {total}, gradient norm {gnorm} after step {self.step}")
                 self.opt.step()
                 self.opt.zero_grad(set_to_none=True)
                 self.step += 1
                 self.elapsed += time.time() - t_step
                 tok_since += self.tokens_per_step
-                if not math.isfinite(total):
-                    raise FloatingPointError(f"loss became {total} at step {self.step}")
 
                 if self.step % cfg.log_every == 0 or self.step == 1:
                     now = time.time()
@@ -214,12 +226,12 @@ class Trainer:
                         self.log(f"  new best val loss {self.best_val:.4f} -> saved 'best'")
                 if self.step % cfg.sample_every == 0:
                     self._samples()
-                if self.step % cfg.checkpoint_every == 0:
-                    self._save("latest", resumable=True)
-                if self.step % cfg.milestone_every == 0:
-                    p = self._save(f"step_{self.step:06d}")
+                if self.step % cfg.milestone_every == 0:         # before 'latest', so a cut here repeats it
+                    p = self._save(f"step_{self.step:06d}", resumable=True)
                     dest = backup_checkpoint(p, Path(cfg.backup_dir) / cfg.run_name)
                     self.log(f"  milestone saved and backed up to {dest}")
+                if self.step % cfg.checkpoint_every == 0:
+                    self._save("latest", resumable=True)
         except KeyboardInterrupt:
             reason = "interrupted (Ctrl+C)"
         # Deliberately not in `finally`: if training crashed (e.g. the loss became NaN), the

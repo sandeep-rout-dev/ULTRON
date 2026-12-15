@@ -1,13 +1,14 @@
 import json
 import math
 import shutil
+import threading
 
 import pytest
 import torch
 
 from ultron.core.language_model import (IGNORE_INDEX, PRESETS, ModelConfig, UltronLM, backup_checkpoint,
                                         get_config, load_model, load_training_state, read_meta, rng_state,
-                                        recover_checkpoint, save_checkpoint, set_rng_state)
+                                        recover_checkpoint, save_checkpoint, set_aside, set_rng_state)
 
 TINY = ModelConfig(vocab_size=300, d_model=32, n_layers=2, n_heads=4, max_seq_len=32, name="tiny")
 FP = "test-fingerprint"
@@ -185,6 +186,24 @@ def test_recover_falls_back_when_the_newest_is_damaged(model, tmp_path):
     (x / "training_state.pt").write_bytes(b"\0" * 100)                 # what an unflushed file looks like afterwards
     assert recover_checkpoint(x) == x and load_training_state(x)["step"] == 4
     assert any(p.name.startswith("latest.damaged") for p in tmp_path.iterdir())     # kept, not deleted
+
+
+def test_a_file_held_open_for_a_moment_does_not_end_the_run(model, tmp_path):
+    x = _saved(model, tmp_path / "latest", 1)
+    held = (x / "meta.json").open("rb")                                # as a virus scanner does
+    threading.Timer(1.0, held.close).start()
+    _saved(model, x, 2)
+    assert read_meta(x)["step"] == 2 and [p.name for p in tmp_path.iterdir()] == ["latest"]
+
+
+def test_starting_over_keeps_the_old_run_but_never_resumes_it(model, tmp_path):
+    x = tmp_path / "latest"
+    _saved(model, x, 30_000)
+    set_aside(x)
+    assert recover_checkpoint(x) is None
+    _saved(model, x, 50)
+    assert recover_checkpoint(x) == x and read_meta(x)["step"] == 50
+    assert [read_meta(p)["step"] for p in tmp_path.glob("latest.before-fresh-*")] == [30_000]
 
 
 def test_recover_never_starts_over_silently(model, tmp_path):
