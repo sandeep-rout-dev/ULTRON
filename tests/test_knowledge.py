@@ -123,6 +123,23 @@ def test_possessives_name_the_thing():
     assert _words("Germany’s capital") == ["germany", "capital"]
 
 
+@pytest.mark.parametrize("wiki, plain", [
+    ("It covers {{convert|50|km2|sqmi|abbr=on}}.", "It covers 50 square km."),
+    ("Adults are {{convert|3|to|12|m}} long.", "Adults are 3 to 12 m long."),
+    ("He is {{convert|5|ft|11|in|m}} tall.", "He is 5 feet 11 inches tall."),
+    ("Most live at a depth of less than {{cvt|200|m|ft}}.", "Most live at a depth of less than 200 m."),
+    ("It boils at {{convert|100|C|F}}.", "It boils at 100 \u00b0C."),
+    ("A billion is 10<sup>9</sup>, a trillion 10<sup>12</sup>.", "A billion is 10^9, a trillion 10^12."),
+    ("The area is in km<sup>2</sup>.", "The area is in km2."),
+    ("Built {{circa|1200}}, called {{lang|fr|La Tour}}.", "Built around 1200, called La Tour."),
+    ("{{Infobox|area={{convert|5|km2}}}}\nA {{nowrap|big {{small|red}}}} town.{{citation needed|date=May 2020}}", "A big red town."),
+    ("Broken {{convert|5 text", "Broken"),
+])
+def test_numbers_and_words_inside_templates_are_kept(wiki, plain):
+    from ultron.knowledge.wikitext import lead
+    assert lead(wiki) == plain
+
+
 def test_whole_article_text_for_pretraining():
     from ultron.knowledge.wikitext import article
     w = ("{{Infobox|x=1}}\nThe '''cat''' is a [[mammal|small mammal]].<ref>x</ref>\n\n== Body ==\nCats [[purr]].\n\n"

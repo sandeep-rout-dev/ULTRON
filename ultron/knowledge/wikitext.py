@@ -20,6 +20,56 @@ _SENTENCE = re.compile(r"(?<=[.!?])\s+(?=[A-Z0-9\"(])")
 _ABBREVIATIONS = re.compile(r"\b(?:Mr|Mrs|Ms|Dr|St|Jr|Sr|Mt|No|vs|etc|e\.g|i\.e|U\.S|c)\.$")
 
 
+_POWER = re.compile(r"(?<=\d)<sup>\s*([-\u2212]?\d+)\s*</sup>", re.I)
+_INNER = re.compile(r"\{\{([^{}]*)\}\}")                              # a template with no template inside it
+_BETWEEN = {"to": "to", "-": "to", "\u2013": "to", "and": "and", "or": "or", "by": "by", "x": "by", "\u00d7": "by"}
+_UNITS = {"km2": "square km", "m2": "square m", "cm2": "square cm", "sqmi": "square miles", "mi2": "square miles",
+          "sqft": "square feet", "ft2": "square feet", "mi": "miles", "acre": "acres", "in": "inches", "ft": "feet",
+          "yd": "yards", "lb": "pounds", "C": "\u00b0C", "F": "\u00b0F", "c": "\u00b0C", "f": "\u00b0F"}
+
+
+def _quantity(args: list[str]) -> str:
+    """The arguments of {{convert}}, as the article shows them before the conversion: 3|to|12|m -> '3 to 12 m'."""
+    out, i = [args[0]], 1
+    while i + 1 < len(args) and args[i] in _BETWEEN:
+        out += [_BETWEEN[args[i]], args[i + 1]]
+        i += 2
+    if i < len(args):
+        out.append(_UNITS.get(args[i], args[i]))
+        if i + 2 < len(args) and args[i] in ("ft", "lb", "st") and re.fullmatch(r"[\d.]+", args[i + 1]):
+            out += [args[i + 1], _UNITS.get(args[i + 2], args[i + 2])]   # 5 feet 11 inches
+    return " ".join(out)
+
+
+def _template(m: re.Match) -> str:
+    """Keep the words and numbers a reader sees in the commonest templates; anything else is removed."""
+    if "|" not in m.group(1):
+        return ""
+    name, *args = [a.strip() for a in m.group(1).split("|")]
+    args = [re.sub(r"^\d+=", "", a) for a in args if not re.match(r"^[A-Za-z][\w \-]*=", a)]
+    name = name.lower().replace("_", " ")
+    if not args or not args[0]:
+        return ""
+    if name in ("convert", "cvt"):
+        return _quantity(args) if re.search(r"\d", args[0]) else ""
+    if name in ("nowrap", "nobr", "small", "abbr", "val"):
+        return args[0]
+    if name in ("lang", "transl", "transliteration") and len(args) > 1:
+        return args[-1] if all(ch < "\u0250" for ch in args[-1]) else ""      # other scripts are left out
+    if name in ("circa", "c."):
+        return f"around {args[0]}"
+    return ""
+
+
+def _templates(text: str) -> str:
+    """Templates from the inside out, so one inside another is kept too. What is left unclosed goes."""
+    for _ in range(12):
+        text, n = _INNER.subn(_template, text)
+        if not n:
+            break
+    return _strip_nested(text, "{{", "}}")
+
+
 def _strip_nested(text: str, start: str, end: str) -> str:
     """Remove every start...end block, however deeply nested."""
     out, depth, i = [], 0, 0
@@ -87,7 +137,8 @@ def _clean(text: str) -> str:
     text = _COMMENT.sub("", text)
     text = _REF.sub("", text)
     text = _TAG_BLOCK.sub("", text)
-    text = _strip_nested(text, "{{", "}}")
+    text = _POWER.sub(r"^\1", text)
+    text = _templates(text)
     text = _strip_nested(text, "{|", "|}")
     text = _links(text)
     text = _EXTERNAL.sub(r"\1", text)
