@@ -27,7 +27,12 @@ Weighted towards facts (the user asked for facts to be strengthened): about 350M
 Encyclopedia text covers everything, including subjects the knowledge tests ask about. That is ordinary world knowledge, as English Wikipedia already was for micro; no test question or answer is ever added to the data.
 
 ## Training
-About 61,000 steps of 16,384 tokens, peak learning rate 6e-4 with warm-up and cosine decay, bf16 on the CPU, 16 threads. Progress is saved every ~15 minutes so a restart loses little; it runs as its own process, separate from any chat session. Estimated 1,500 tokens/s, about 7.7 days. It starts only after chat v8 and the wake-word retraining have finished.
+About 61,000 steps of 16,384 tokens, peak learning rate 6e-4 with warm-up and cosine decay, bf16 on the CPU, 16 threads. Progress is saved every 50 steps, about 8 minutes. It needs about 160 to 190 hours of the laptop being on.
+
+**Run log**
+- 2026-12-11 05:41: started. Windows Update restarted the laptop at 05:59, at step 100, before the first save (this plan had said "every ~15 minutes", but the configured 250 steps were about 38). Nothing was lost but time: it was not noticed until 15 December.
+- 2026-12-15 23:16: started again from step 0, saving every 50 steps. The trainer now recovers the newest intact checkpoint whatever moment of a save is cut short, and only one copy can train at a time (`recover_checkpoint`, `hold_run`).
+- The laptop is shut down about twice a day and was on about 8 hours a day from 11 to 15 December. At that rate the run takes about three weeks, not one. After a shutdown, `TRAIN.bat` carries on from the last save.
 
 ## Chat training on top ("chat s1"): the weak parts
 The user asked that the skills v7 lost also be strengthened. Chat s1 uses the v8 recipe (many more computer wordings, looking up as the only way to answer facts, 3 passes) and, in addition, gives the skills that faded in v7 twice their v5 share of practice: counting, identity, lists and stories (chat test v2: counting 29 → 18, identity 16 → 13, lists mid-chat 26 → 20, stories 8 → 5). The final recipe is fixed after v8 is scored, so v8's result can shape it, and is written down before chat s1's data is built.
@@ -39,5 +44,5 @@ The user asked that the skills v7 lost also be strengthened. Chat s1 uses the v8
 If small_v1 misses mark 1, the run is reported as it is and micro stays the base.
 
 ## Known risks
-- About 8 days of full processor use; the laptop must stay plugged in with the lid open. Thermal slow-down would stretch it.
+- About 160 to 190 hours of full processor use, spread over as many days as the laptop's on-time allows; plugged in, lid open. Thermal slow-down or other heavy programs stretch it.
 - A bigger model trained on the same data could still fall short at chat; mark 2 is what decides.
