@@ -113,8 +113,11 @@ def main():
             train_tokens = 0
             docs = ((split_of(t, val_permille), t) for t in clean_stream(name, spec, exact, minhash, stats))
             for split, arr in encoder.encode_stream(docs):
-                if split == "val" and val_w.tokens < val_cap:
-                    val_w.write(arr)
+                if split == "val":                       # beyond the cap they are dropped, never trained on
+                    if val_w.tokens < val_cap:
+                        val_w.write(arr)
+                    else:
+                        stats["val_docs_dropped"] += 1
                 else:
                     train_w.write(arr)
                     train_tokens += len(arr)

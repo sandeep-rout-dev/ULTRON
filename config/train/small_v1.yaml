@@ -4,7 +4,7 @@
 # loses everything since the last save. Stop any time with a STOP file or Ctrl+C; the same command resumes.
 run_name: small_v1
 tokenizer: config/tokenizers/ultron-8192-micro_v1.json
-data_dir: C:/ULTRON_DATA/shards/small_v1_1b
+data_dir: C:/ULTRON_DATA/shards/small_v1_1b_v2
 out_dir: C:/ULTRON_DATA/checkpoints/small_v1
 model: small
 model_overrides: {n_layers: 9, max_seq_len: 512}     # 512 x 9, 8 heads, ULTRON's 8,192-token vocabulary: 33.1M
@@ -27,3 +27,4 @@ threads: 16
 bf16: true
 fused_adamw: true
 seed: 1337
+data_order: once         # every block of the 1B tokens is read once; random windows would miss 37% of them

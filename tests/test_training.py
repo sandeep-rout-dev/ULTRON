@@ -219,6 +219,49 @@ def test_trainer_resumes_after_a_power_cut_between_renames(tiny_tok, tmp_path):
     assert Trainer(_cfg(tmp_path, "P"), tok, resume=True, log=lambda *_: None).step == 17
 
 
+def test_reading_once_covers_everything(tmp_path):
+    w = ShardWriter(tmp_path / "train.bin")
+    w.write(np.arange(1000, dtype=np.uint16))
+    w.close({})
+    s = TokenShard(tmp_path / "train.bin")
+    n = 999 // 10                                                         # blocks of 10 tokens
+    first = [int(v) for step in range(n // 3) for v in s.batch(3, 10, 1, step, "once")[0].flatten()]
+    assert sorted(first) == list(range(990))                              # one pass: each token exactly once
+    assert first != sorted(first)                                         # in a shuffled order
+    again = TokenShard(tmp_path / "train.bin")                            # a resumed run reads the same batches
+    for step in (0, 7, 32, 33, 40):
+        x, y = s.batch(3, 10, 1, step, "once")
+        assert torch.equal(x, again.batch(3, 10, 1, step, "once")[0]) and torch.equal(x[:, 1:], y[:, :-1])
+    with pytest.raises(ValueError, match="unknown data order"):
+        s.batch(3, 10, 1, 0, "sideways")
+
+
+def test_a_bad_gradient_never_reaches_the_weights_or_the_checkpoint(tiny_tok, tmp_path):
+    """With a finite loss but an infinite gradient, the weights used to become NaN and were saved as 'latest'."""
+    tok, _ = tiny_tok
+    (tmp_path / "data").mkdir()
+    _make_data(tok, tmp_path / "data")
+    t = Trainer(_cfg(tmp_path, "N"), tok, resume=False, log=lambda *_: None)
+    p = next(t.model.parameters())
+    p.register_hook(lambda g: torch.full_like(g, float("inf")) if t.step == 19 else g)      # just before a save
+    with pytest.raises(FloatingPointError, match="gradient norm"):
+        t.run()
+    again = Trainer(_cfg(tmp_path, "N"), tok, resume=True, log=lambda *_: None)
+    assert again.step == 10 and all(torch.isfinite(q).all() for q in again.model.parameters())
+    assert again.run()["step"] == 80
+
+
+def test_settings_changed_in_the_config_count_after_a_resume(tiny_tok, tmp_path):
+    tok, _ = tiny_tok
+    (tmp_path / "data").mkdir()
+    _make_data(tok, tmp_path / "data")
+    small = dict(total_tokens=4 * 32 * 2 * 10)
+    Trainer(_cfg(tmp_path, "W", **small), tok, resume=False, log=lambda *_: None).run()
+    t = Trainer(_cfg(tmp_path, "W", weight_decay=0.05, fused_adamw=True), tok, log=lambda *_: None)
+    assert [(g["weight_decay"], g["fused"]) for g in t.opt.param_groups] == [(0.05, True), (0.0, True)]
+    assert t.step == 10 and t.run()["step"] == 80
+
+
 def test_only_one_training_per_folder(tmp_path):
     from scripts.pretrain import hold_run
     first = hold_run(tmp_path)
