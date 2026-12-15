@@ -32,6 +32,7 @@ About 61,000 steps of 16,384 tokens, peak learning rate 6e-4 with warm-up and co
 **Run log**
 - 2026-12-11 05:41: started. Windows Update restarted the laptop at 05:59, at step 100, before the first save (this plan had said "every ~15 minutes", but the configured 250 steps were about 38). Nothing was lost but time: it was not noticed until 15 December.
 - 2026-12-15 23:16: started again from step 0, saving every 50 steps. The trainer now recovers the newest intact checkpoint whatever moment of a save is cut short, and only one copy can train at a time (`recover_checkpoint`, `hold_run`).
+- 2026-12-15 23:30: stopped by the user at step 55 (saved): Phase 10 is to be finished first. It starts again when the user says so.
 - The laptop is shut down about twice a day and was on about 8 hours a day from 11 to 15 December. At that rate the run takes about three weeks, not one. After a shutdown, `TRAIN.bat` carries on from the last save.
 
 ## Chat training on top ("chat s1"): the weak parts
