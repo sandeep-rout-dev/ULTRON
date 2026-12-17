@@ -1,6 +1,12 @@
 # Changelog
 
 ## [Unreleased]
+### Added (Phase 10, 2026-12-15 to 17)
+- What ULTRON heard waits in the message box for 5 seconds before it is sent, so a misheard word can be put right. Typing or clicking stops the countdown, Enter sends at once, Esc drops it. Typed text is never replaced, and a voice still can't approve anything.
+- `scripts/check_my_voice.py` checks the user's own recordings before anything is trained on them.
+- Wake word training saves every 250 steps and goes on after a shutdown; `--libritts-only` repeats v1's practice voices.
+### Measured
+- Spoken agent commands with chat v8: 55.7% (76.0% typed, 71.0% needed). Phase 10 mark 6 is still missed.
 ### Fixed (after an independent check of the 34M run, its code and the published numbers, 2026-12-15)
 - Training: a save can be cut short at any moment without losing the run (`recover_checkpoint`); a file held open by another program no longer ends it; a bad gradient can no longer reach the weights or the checkpoint; only one copy can train at a time; settings changed in a config count after a resume; `--fresh` keeps the earlier run aside.
 - ULTRON-small reads every block of its data once instead of missing 37% of it, and saves every 50 steps. `TRAIN.bat` starts or continues it.

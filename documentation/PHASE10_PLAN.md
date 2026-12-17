@@ -24,7 +24,7 @@ All four Piper voices were checked against the SHA-256 listed by Hugging Face. V
 - **Speech to text** (`ultron/voice/speech_to_text/`): faster-whisper on the CPU, int8. The model size is picked on LibriSpeech **dev-clean** only: the smallest of tiny.en, base.en and small.en with a word error rate at most 5% there and a real-time factor at most 0.3. Our own text normaliser for scoring (lower case, no punctuation, numbers as words).
 - **Text to speech** (`ultron/voice/text_to_speech/`): replies are cut into sentences, and each sentence is spoken as soon as it is ready. Piper runs as a separate process; if it is missing, Windows' voice is used.
 - **Wake word** (`ultron/voice/wake_word/`): about 1.5 s windows, checked every 0.1 s, on the CPU. Trained on "Hey ULTRON" said by about 700 of the 904 libritts_r speakers, with noise, loudness, speed and echo changes. It also learns what not to wake on: LibriSpeech dev-clean speech, silence, noise, and near misses ("Hey Ultra", "Altron", "electron", "neutron", "hey you there", "Ultra Ron"). No recordings of the user exist, so it has never heard a real person say "Hey ULTRON"; recording a few would make it better (later, only if the user wants).
-- **Window:** a microphone button (press to talk), a "Listen for Hey ULTRON" switch, a red dot whenever the microphone is on, and a "Speak replies" switch. What ULTRON heard appears as your message, so you can see it.
+- **Window:** a microphone button (press to talk), a "Listen for Hey ULTRON" switch, a red dot whenever the microphone is on, and a "Speak replies" switch. What ULTRON heard waits in the message box for 5 seconds before it is sent, so you can put a misheard word right (since 2026-12-15; before that it was sent at once).
 
 ## Rules that do not depend on the model
 - **The microphone is off until you turn it on.** Both the talk button and the wake-word switch start off, every time ULTRON starts. The red dot shows whenever sound is being read.
@@ -86,6 +86,19 @@ So the 95.6% is mostly Piper voices. On a different engine it woke 19 times out 
 
 **Spoken commands, in detail.** With David's voice, 123 of 258 requests were written down exactly as typed. Many requests made of everyday words scored the same spoken as typed (checking the computer 15 = 15, folders 12 = 12, "something it can't do" 20 = 20), but not all: open an app fell from 16 to 12 of 20. The losses are where the test uses exact made-up words: file names ("zakozol.txt" heard as "Inzakosal.text"), task text (add a task 19 → 14 of 20), and code ("print('castle'[::-1])" can't be said aloud): write a file 21 → 7, run code 8 → 0, finish a task 15 → 8, two steps 25 → 16. Transcript tidying (`ultron/voice/tidy.py`: "notes dot text" / "Notes.Text" → "notes.txt", "Ultron" → "ULTRON") was worked out on 400 spoken *practice* requests (`scripts/spoken_dev.py`; exact matches 67 → 87) and then the frozen test was scored once more: 162 of 258 written exactly, 50.0%. Still missed. A possible next step is to show what was heard in the message box for a moment, so the user can fix a misheard word before it is sent.
 
+### Mark 6 again, with chat v8 (2026-12-15): missed
+v8 is the chat model in use now, so the mark was measured once more with it: same frozen test, same voice, same tidying. v8 scores 76.0% typed, so at least 71.0% was needed.
+
+| Chat model | Typed | Needed | Spoken | |
+|---|---|---|---|---|
+| v5, no tidying (2026-12-10) | 65.9% | 60.9% | 47.6% | missed |
+| v5, with tidying (2026-12-10) | 65.9% | 60.9% | 50.0% | missed |
+| **v8, with tidying (2026-12-15)** | **76.0%** | **71.0%** | **55.7%** (165 of 296) | **missed by 15.3 points** |
+
+A better chat model raises the spoken score but doesn't close the gap, because the loss is in the hearing. 162 of the 258 different requests were written down exactly as typed, as before. On the test items where the words came through exactly (192 of 296), v8 scored 143 spoken and 144 typed. On the 104 misheard ones it scored 22 spoken and 81 typed. The drops are where exact made-up words matter: write a file 28 → 15 of 30, delete a file 14 → 3 of 20, two steps 30 → 19 of 40, run code 9 → 0 of 10, finish a task 14 → 7 of 15, add a task 17 → 12 of 20. Result: `documentation/benchmarks/agent_v1_chat_v8_spoken.json`.
+
+**What was done about it.** What ULTRON heard now waits in the message box for 5 seconds before it is sent. Typing or clicking in the box stops the countdown, so a misheard word can be put right; Enter sends it at once, Esc drops it, and saying it again replaces it. Text you typed yourself is never replaced or sent for you. Your voice still cannot approve anything: a permission question is answered only by its buttons. The frozen test has nobody at the keyboard to correct a word, so this changes nothing in the score, and **mark 6 stays missed**. How much it helps in real use has not been measured.
+
 ## Wake word v2 (written 2026-12-11, before its data was made)
 v1 learned "Hey ULTRON" as Piper's libritts_r voices say it: 600 of 600 on held-out libritts_r speakers, but 19 of 45 on Windows' voices and 1 of 18 on the Indian English ones. v2 tries to learn the words, not one voice model:
 - **More voices:** besides the 704 libritts_r practice speakers, 10 more Piper voices with licenses that allow any use (`scripts/get_wake_voices.py`): vctk (109 speakers, many accents), aru (12), alba, cori, northern English male, southern English female, john, bryce, kristin, kathleen, plus norman and joe; single-speaker voices said at several speeds.
@@ -96,6 +109,21 @@ v1 learned "Hey ULTRON" as Piper's libritts_r voices say it: 600 of 600 on held-
 
 ### Wake word v2 result (2026-12-11): missed, v1 stays
 Trained on 2,754 "Hey ULTRON" clips from 918 voice runs (v1: 1,812 from 604), with varied tone; threshold 0.5 by the same rule. On the frozen test: 95.5% overall (v1 95.6%), **false wakes 0.74 per hour (v1 0.19)**, **Windows voices 18 of 45 (v1 19; target ≥ 30)**, **Indian English 0 of 18 (v1 1)**. David and Zira 9 of 9 again, Mark and the Indian English voices 0 again. More Piper voices and tone changes did not teach it the words in other engines' voices; they made it a little more trigger-happy. Result: `documentation/benchmarks/voice_wake_v1_model_v2.json`. The next try is real recordings of the user (`scripts/record_my_voice.py`), which no synthetic voice can stand in for.
+
+## Wake word v3: the user's own voice (target written 2026-12-17, before any usable recording existed)
+The recordings of 2026-12-11 are cut off: a bug in the recording tool (fixed since) started each take before the microphone did. None of them is used. New ones are needed.
+
+**Before training:** `scripts/check_my_voice.py` lists every take's length, whether it is cut off, what the speech model hears, and whether v1 wakes on it. Takes that don't hold the whole phrase are left out.
+
+**Recipe:** exactly v1's (same 604 practice voices, network, 6,000 steps and threshold rule, from random weights), plus the user's own practice takes. v2's extra voices and tone changes are left out, because they didn't help. `scripts/train_wake_word.py --libritts-only --my-voice --out C:/ULTRON_DATA/models/wake_word_v3/best.pt`, about 2 hours; it saves every 250 steps and the same command goes on after a shutdown.
+
+A full set is 30 "Hey ULTRON"s and 12 sentences; every fourth one is kept back (7 and 3) and never practised on. **v3 replaces v1 only if all of these hold:**
+1. It wakes on at least 6 of the 7 kept-back "Hey ULTRON"s (at least 85% if takes are missing).
+2. It wakes on more of them than v1 does.
+3. It wakes on none of the kept-back sentences.
+4. On the frozen test (`wake_word_test_v1.json`), mark 5 still holds: at least 90%, and at most 1 false wake per hour.
+
+If v1 already wakes on at least 6 of the 7, v1 stays and v3 is not trained. Seven takes from one sitting are a small sample: they show whether it works for this voice in this room, not a precise rate.
 
 ## Known limits
 - Everything is measured on recorded audiobooks and computer voices, not on the user's own voice and microphone. A real try-out is reported separately and isn't part of the mark.
