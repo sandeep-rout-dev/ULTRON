@@ -125,6 +125,8 @@ A full set is 30 "Hey ULTRON"s and 12 sentences; every fourth one is kept back (
 
 If v1 already wakes on at least 6 of the 7, v1 stays and v3 is not trained. Seven takes from one sitting are a small sample: they show whether it works for this voice in this room, not a precise rate.
 
+**The recordings (2026-12-17, checked before training).** 30 "Hey ULTRON"s and 12 sentences, all in one sitting. Three practice takes don't hold the whole phrase and are left out: 04 (the start is missing), 10 and 16 (fragments). That leaves 20 practice and all 7 kept-back "Hey ULTRON"s, and 9 practice and 3 kept-back sentences. **v1 woke on 0 of the 30**, and on none of the 12 sentences. This is not a loudness or noise problem: on the practice takes v1 is never more than 5% sure, at any level or with noise added, while it is fully sure on its own practice voices. So v3 is trained.
+
 ## Known limits
 - Everything is measured on recorded audiobooks and computer voices, not on the user's own voice and microphone. A real try-out is reported separately and isn't part of the mark.
 - English only. Whisper `.en` models don't understand Hindi or Odia; the multilingual models are larger and slower.

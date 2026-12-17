@@ -47,6 +47,9 @@ def main() -> None:
     net, threshold = load_wake(args.wake_model)
     stt, rows = Transcriber(), []
     for c in index["clips"]:
+        if c.get("leave_out"):
+            print(f"{c['file']:<13} left out: {c['leave_out']}")
+            continue
         x = load(FOLDER / c["file"])
         row = {"file": c["file"], "kind": c["kind"], "way": c.get("way", ""), "test": c["test"], "seconds": round(len(x) / RATE, 2),
                "level_db": round(float(db(x)), 1), "cut_off": cut_off(x), "heard": stt(x).text.strip(),

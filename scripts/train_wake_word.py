@@ -143,6 +143,8 @@ def my_voice() -> tuple[list[np.ndarray], list[np.ndarray], list[np.ndarray], li
     if not index.exists():
         return out
     for c in json.loads(index.read_text(encoding="utf-8"))["clips"]:
+        if c.get("leave_out"):                     # doesn't hold the whole phrase (scripts/check_my_voice.py)
+            continue
         clip = trim(load(MY_VOICE / c["file"]))
         out[(2 if c["test"] else 0) + (c["kind"] != "wake")].append(clip)
     return out
