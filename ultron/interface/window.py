@@ -7,7 +7,7 @@ from PySide6.QtCore import QObject, Qt, QThread, Signal
 from PySide6.QtGui import QKeySequence, QShortcut
 from PySide6.QtWidgets import QButtonGroup, QHBoxLayout, QMainWindow, QMessageBox, QPushButton, QStackedWidget, QVBoxLayout, QWidget
 
-from ..paths import AUDIT, CHAT_MODEL, CHECKPOINTS, MEMORY, WAKE_WORD
+from ..paths import AUDIT, CHAT_MODEL, CHECKPOINTS, MEMORY, WAKE_WORD, WORKSPACE
 from .brain import Brain
 from .pages.activity import ActivityPage
 from .pages.chat import ChatPage
@@ -15,6 +15,7 @@ from .pages.common import label
 from .pages.memory import MemoryPage
 from .pages.status import StatusPage
 from .pages.training import TrainingPage
+from .pages.vision import VisionPage
 
 
 class VoiceBridge(QObject):
@@ -41,7 +42,8 @@ class Window(QMainWindow):
     _load, _ask, _reset = Signal(), Signal(str), Signal()
 
     def __init__(self, checkpoint: Path = CHAT_MODEL, memory: Path = MEMORY, runs: Path = CHECKPOINTS, brain=None,
-                 log: Path = AUDIT, voice=default_voice, speaker=default_speaker, wake_ready: bool | None = None):
+                 log: Path = AUDIT, voice=default_voice, speaker=default_speaker, wake_ready: bool | None = None,
+                 vision=None, workspace: Path = WORKSPACE):
         super().__init__()
         self.setWindowTitle("ULTRON")
         self.resize(1080, 740)
@@ -49,6 +51,7 @@ class Window(QMainWindow):
         self.chat = ChatPage(WAKE_WORD.exists() if wake_ready is None else wake_ready)
         self.memory, self.training, self.status = MemoryPage(memory), TrainingPage(runs), StatusPage()
         self.activity = ActivityPage(log)
+        self.vision = vision or VisionPage(log, workspace)
 
         side = QWidget()
         side.setObjectName("side")
@@ -60,8 +63,8 @@ class Window(QMainWindow):
         self.state = label("Starting…", "state", True)
         bar.addWidget(self.state)
         self.stack, self.nav = QStackedWidget(), QButtonGroup(self)
-        for i, (name, page) in enumerate([("Chat", self.chat), ("Memory", self.memory), ("Activity", self.activity), ("Training", self.training),
-                                          ("Status", self.status)]):
+        for i, (name, page) in enumerate([("Chat", self.chat), ("Vision", self.vision), ("Memory", self.memory), ("Activity", self.activity),
+                                          ("Training", self.training), ("Status", self.status)]):
             self.stack.addWidget(page)
             b = QPushButton(name)
             b.setObjectName("nav")
@@ -171,6 +174,7 @@ class Window(QMainWindow):
             self.voice.close()
         if self.speaker is not None:
             self.speaker.close()
+        self.vision.close_all()
         self.brain.stop()
         self.worker.quit()
         self.worker.wait(5000)

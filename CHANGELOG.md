@@ -1,6 +1,10 @@
 # Changelog
 
 ## [Unreleased]
+### Added (Phase 11, 2026-12-18)
+- Vision page: reads the text in a window, the whole screen or a picture file with the reader built into Windows, offline. It looks only when a button is pressed, pictures are never saved, every look is logged without its content, and text in a picture can't start anything. Camera code is ready; its package is not installed yet.
+### Fixed
+- Reading, pressing, typing in and closing windows (Phase 13 tools) failed in the app once the chat model was loaded.
 ### Added (Phase 10, 2026-12-15 to 18)
 - What ULTRON heard waits in the message box for 5 seconds before it is sent, so a misheard word can be put right. Typing or clicking stops the countdown, Enter sends at once, Esc drops it. Typed text is never replaced, and a voice still can't approve anything.
 - `scripts/check_my_voice.py` checks the user's own recordings before anything is trained on them.

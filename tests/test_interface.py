@@ -155,7 +155,7 @@ def test_shift_enter_is_a_new_line(window):
 
 def test_memory_page(window, monkeypatch):
     w = window
-    w.nav.button(1).click()
+    w.nav.button(2).click()
     p = w.memory
     p.entry.setText("Your name is Sam.")
     p.add()
@@ -175,7 +175,7 @@ def test_memory_page(window, monkeypatch):
 
 
 def test_every_page_opens(window):
-    for i in range(4):
+    for i in range(6):
         window.nav.button(i).click()
         wait(20)
         assert window.stack.currentIndex() == i
@@ -196,7 +196,7 @@ def make_run(root, name, steps=300, total=1000, summary=None):
 
 def test_training_page(window, tmp_path):
     make_run(tmp_path / "runs", "v9")
-    window.nav.button(3).click()
+    window.nav.button(4).click()
     t = window.training
     assert t.runs.currentText() == "v9" and t.bar.value() == 300
     assert t.state.text() == "Running  ·  step 300 of 1,000  ·  about 1 h 30 min left"

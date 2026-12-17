@@ -53,7 +53,15 @@ Character errors are the changes needed to turn what was read into what was writ
 
 Both readers are scored on every reading test and reported side by side. Scores on fonts our reader never saw are reported separately. Choices are made on separate practice pictures only. The marks do not change after scoring, and a miss is reported as a miss.
 
+## Progress
+**2026-12-18, parts 1 to 3 built (except the camera package).** The Vision page reads a window, the whole screen or a picture file with Windows' reader. On this laptop a full 1920 × 1128 window took about 0.3 s, after 1.5 to 2 s for the first picture, while the helper starts. The camera code and its rules are written and tested with a stand-in camera; the button stays off until `opencv-python-headless` is installed, which waits for the user's yes.
+
+First look at Windows' reader, on two made-up pictures (not a score): a receipt came out right except that every ₹ sign was dropped and "1 l" became "11"; in small light-on-dark code, half of one line was lost.
+
+Found on the way: in the app, ULTRON's tools for reading, pressing, typing in and closing windows (Phase 13) had stopped working once the chat model was loaded, because PyTorch made Python find an older Windows library. The Phase 13 real run did not load the model, so it missed this. Fixed, with a test.
+
 ## Known limits
+- In the chat, ULTRON reads only the first 200 characters of a saved text file, because its model is small.
 - The screens and photos in the tests are drawn by the computer. A try-out on real photos is reported separately and isn't part of the marks.
 - English and the usual signs only; no Hindi or Odia.
 - Our own reader may well not match Windows', which many people built over years. That is why both are kept.
