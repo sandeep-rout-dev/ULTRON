@@ -1,0 +1,26 @@
+{
+ "recorded": "2026-12-17",
+ "note": "totals only; the recordings and transcripts stay on the user's computer",
+ "v1": {
+  "threshold": 0.5,
+  "wake_takes": 30,
+  "woke": 0,
+  "kept_back": 7,
+  "woke_kept_back": 0,
+  "sentences": 12,
+  "false_wakes": 0,
+  "false_wakes_kept_back": 0,
+  "cut_off": 2
+ },
+ "v3": {
+  "threshold": 0.93,
+  "wake_takes": 27,
+  "woke": 27,
+  "kept_back": 7,
+  "woke_kept_back": 7,
+  "sentences": 12,
+  "false_wakes": 0,
+  "false_wakes_kept_back": 0,
+  "cut_off": 1
+ }
+}

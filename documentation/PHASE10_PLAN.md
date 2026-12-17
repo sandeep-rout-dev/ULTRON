@@ -82,7 +82,7 @@ Results: `documentation/benchmarks/voice_stt_v1.json`, `voice_tts_v1.json`, `voi
 | Windows Mark | 0 of 9 |
 | **Windows Heera, Ravi (Indian English)** | **1 of 18** |
 
-So the 95.6% is mostly Piper voices. On a different engine it woke 19 times out of 45, and almost never for the Indian English voices. **It may well not wake for the user's own voice.** Near misses (reported only): "Hey Altron" woke it 74%, "Electron" 21%, "Hey Ultra" 12%, the rest 0–10%. Next step: practise on recordings of real people saying "Hey ULTRON", above all the user's own (a few dozen would do), and on more voice engines. Until then the Talk button is the reliable way in.
+So the 95.6% is mostly Piper voices. On a different engine it woke 19 times out of 45, and almost never for the Indian English voices. **It may well not wake for the user's own voice.** Near misses (reported only): "Hey Altron" woke it 74%, "Electron" 21%, "Hey Ultra" 12%, the rest 0–10%. Next step: practise on recordings of real people saying "Hey ULTRON", above all the user's own (a few dozen would do), and on more voice engines. Until then the Talk button is the reliable way in. (Done on 2026-12-17: see wake word v3 below.)
 
 **Spoken commands, in detail.** With David's voice, 123 of 258 requests were written down exactly as typed. Many requests made of everyday words scored the same spoken as typed (checking the computer 15 = 15, folders 12 = 12, "something it can't do" 20 = 20), but not all: open an app fell from 16 to 12 of 20. The losses are where the test uses exact made-up words: file names ("zakozol.txt" heard as "Inzakosal.text"), task text (add a task 19 → 14 of 20), and code ("print('castle'[::-1])" can't be said aloud): write a file 21 → 7, run code 8 → 0, finish a task 15 → 8, two steps 25 → 16. Transcript tidying (`ultron/voice/tidy.py`: "notes dot text" / "Notes.Text" → "notes.txt", "Ultron" → "ULTRON") was worked out on 400 spoken *practice* requests (`scripts/spoken_dev.py`; exact matches 67 → 87) and then the frozen test was scored once more: 162 of 258 written exactly, 50.0%. Still missed. A possible next step is to show what was heard in the message box for a moment, so the user can fix a misheard word before it is sent.
 
@@ -127,7 +127,21 @@ If v1 already wakes on at least 6 of the 7, v1 stays and v3 is not trained. Seve
 
 **The recordings (2026-12-17, checked before training).** 30 "Hey ULTRON"s and 12 sentences, all in one sitting. Three practice takes don't hold the whole phrase and are left out: 04 (the start is missing), 10 and 16 (fragments). That leaves 20 practice and all 7 kept-back "Hey ULTRON"s, and 9 practice and 3 kept-back sentences. **v1 woke on 0 of the 30**, and on none of the 12 sentences. This is not a loudness or noise problem: on the practice takes v1 is never more than 5% sure, at any level or with noise added, while it is fully sure on its own practice voices. So v3 is trained.
 
+### Wake word v3 result (2026-12-17, frozen test scored 2026-12-18): all four met, v3 replaces v1
+Trained from random weights for 6,000 steps (87 minutes) on v1's practice voices plus the user's 20 "Hey ULTRON"s and 9 sentences. The threshold came out at 0.93 by the same rule (v1: 0.5). Model SHA-256 `ef0a1ea9…`.
+
+| # | Target | Needed | v1 | v3 | |
+|---|---|---|---|---|---|
+| 1 | The user's kept-back "Hey ULTRON"s | ≥ 6 of 7 | 0 of 7 | **7 of 7** | met |
+| 2 | More of them than v1 | > 0 | | **7** | met |
+| 3 | Wakes on the user's 3 kept-back sentences | 0 | 0 | **0** | met |
+| 4 | Frozen test: woke / false wakes per hour | ≥ 90% / ≤ 1 | 95.6% / 0.19 | **94.3%** (628 of 666) / **0.19** (1 in 5.4 h) | met |
+
+**What it doesn't do.** It learned this user's voice, not Indian English voices in general: Windows' Heera and Ravi still wake it 0 of 18 (v1: 1), and Mark 0 of 9. The CMU arctic voices fell from 18 to 12 of 21. Near misses wake it less often than v1: "Hey Altron" 62% (v1 74%), "Electron" 10% (21%), "Hey Ultra" 5% (12%). The user's recordings are one sitting, one room and one microphone, and only 7 takes were kept back, so day-to-day use may be worse. It has not been tried live in the window yet.
+
+The first run of the frozen test was stopped by a 10-minute limit after both scores were printed, while it was saying the near-miss phrases. The full run gave the same two scores. Results: `documentation/benchmarks/voice_wake_v1_model_v3.json`, `wake_word_my_voice.json` (totals only; no recordings or transcripts are in git), `wake_word_v3_train.json`. v1 is kept as `C:/ULTRON_DATA/models/wake_word/v1.pt`.
+
 ## Known limits
-- Everything is measured on recorded audiobooks and computer voices, not on the user's own voice and microphone. A real try-out is reported separately and isn't part of the mark.
+- Except for the wake word (v3), everything is measured on recorded audiobooks and computer voices, not on the user's own voice and microphone. In the user's 12 recorded sentences, the speech model misheard some words ("Notepad" as "note card").
 - English only. Whisper `.en` models don't understand Hindi or Odia; the multilingual models are larger and slower.
 - The chat model is still the weak part: hearing a command right does not make v5 understand it.
