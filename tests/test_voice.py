@@ -137,6 +137,42 @@ def test_one_wake_per_phrase_and_silence_never_wakes():
     assert stream_wakes(Always(), 0.0, np.zeros(5 * RATE, dtype=np.float32)) == []
 
 
+def test_wake_word_training_goes_on_after_a_shutdown(tmp_path):
+    """Stopped half way and started again gives exactly the model an unbroken run gives."""
+    from scripts.train_wake_word import load_part, save_part
+
+    def parts():
+        torch.manual_seed(0)
+        net = WakeNet(8)
+        opt = torch.optim.AdamW(net.parameters(), lr=1e-3)
+        return net, opt, torch.optim.lr_scheduler.OneCycleLR(opt, max_lr=1e-3, total_steps=6), np.random.default_rng(0)
+
+    def steps(net, opt, sched, rng, n):
+        net.train()
+        for _ in range(n):
+            loss = net(torch.from_numpy(rng.standard_normal((4, WINDOW)).astype(np.float32))).square().mean()
+            opt.zero_grad()
+            loss.backward()
+            opt.step()
+            sched.step()
+    whole, first, again = parts(), parts(), parts()
+    steps(*whole, 6)
+    steps(*first, 3)
+    save_part(tmp_path / "w.part", {"steps": 6}, 3, 1.5, *first)
+    assert load_part(tmp_path / "none.part", {"steps": 6}, *again) is None
+    assert load_part(tmp_path / "w.part", {"steps": 6}, *again) == (3, 1.5)
+    steps(*again, 3)
+    assert all(torch.equal(a, b) for a, b in zip(whole[0].state_dict().values(), again[0].state_dict().values()))
+    with pytest.raises(SystemExit):
+        load_part(tmp_path / "w.part", {"steps": 7}, *again)
+
+
+def test_cut_off_takes_are_spotted():
+    from scripts.check_my_voice import cut_off
+    whole = np.concatenate([quiet(0.2), tone(0.6), quiet(0.5)])
+    assert not cut_off(whole) and cut_off(whole[: int(0.6 * RATE)]) and cut_off(whole[int(0.4 * RATE):])
+
+
 # ---------------------------------------------------------------------------- the session
 class FakeMic:
     def __init__(self):

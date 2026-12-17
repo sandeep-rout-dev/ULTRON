@@ -6,6 +6,7 @@ Nothing from LibriSpeech test-clean, the CMU arctic voices or Windows' voices is
 
 The threshold is the lowest one with at most 0.5 false wakes per hour on the kept dev-clean speakers
 (stricter than the pass mark's 1 per hour), using the same "2 checks in a row" rule as the live detector.
+Progress is saved every 250 steps; the same command goes on from there after a shutdown.
 Usage: python scripts/train_wake_word.py [--steps 6000]
 """
 from __future__ import annotations
@@ -188,6 +189,30 @@ def detection(net, threshold, clips, rng, speech) -> float:
     return hit / max(len(clips), 1)
 
 
+def save_part(path: Path, run: dict, step: int, seconds: float, net, opt, sched, rng) -> None:
+    """Everything needed to go on after the laptop is shut down. Written beside, then swapped in, so a save cut short
+    never spoils the last good one."""
+    new = path.with_suffix(".new")
+    torch.save({"run": run, "step": step, "seconds": seconds, "net": net.state_dict(), "opt": opt.state_dict(),
+                "sched": sched.state_dict(), "rng": json.dumps(rng.bit_generator.state), "torch_rng": torch.get_rng_state()}, new)
+    new.replace(path)
+
+
+def load_part(path: Path, run: dict, net, opt, sched, rng) -> tuple[int, float] | None:
+    """-> (steps done, seconds used) if `path` holds the same run half done."""
+    if not path.exists():
+        return None
+    p = torch.load(path, weights_only=True)
+    if p["run"] != run:
+        raise SystemExit(f"{path} belongs to a run with other settings or recordings. Delete it to start afresh.")
+    net.load_state_dict(p["net"])
+    opt.load_state_dict(p["opt"])
+    sched.load_state_dict(p["sched"])
+    rng.bit_generator.state = json.loads(p["rng"])
+    torch.set_rng_state(p["torch_rng"])
+    return p["step"], p["seconds"]
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--steps", type=int, default=6000)
@@ -196,6 +221,7 @@ def main() -> None:
     ap.add_argument("--threads", type=int, default=12)
     ap.add_argument("--out", default=str(WAKE_WORD))
     ap.add_argument("--my-voice", action="store_true", help="also practise on the user's own recordings")
+    ap.add_argument("--libritts-only", action="store_true", help="practise on v1's voices only, not the extra ones added for v2")
     ap.add_argument("--colour", action="store_true", help="wake-word v2: vary the tone of every practice clip")
     args = ap.parse_args()
     global COLOUR
@@ -206,6 +232,8 @@ def main() -> None:
 
     # libritts_r speakers are numbered files; wake-word v2 adds "<voice>-<speaker>-<speed>" files
     speakers = sorted((f.stem for f in DATASET.glob("*.npz")), key=lambda s: (not s.isdigit(), int(s) if s.isdigit() else 0, s))
+    if args.libritts_only:
+        speakers = [s for s in speakers if s.isdigit()]
     random.Random(7).shuffle(speakers)
     keep_ids, train_ids = speakers[:100], speakers[100:]
     wake, other = read_tts(train_ids)
@@ -229,8 +257,14 @@ def main() -> None:
     opt = torch.optim.AdamW(net.parameters(), lr=2e-3, weight_decay=1e-2)
     sched = torch.optim.lr_scheduler.OneCycleLR(opt, max_lr=2e-3, total_steps=args.steps, pct_start=0.1)
     lossf = torch.nn.BCEWithLogitsLoss()
-    start = time.time()
-    for step in range(1, args.steps + 1):
+    out = Path(args.out)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    part, same_run = out.with_suffix(".part"), {k: v for k, v in vars(args).items() if k != "threads"} | {"wake": len(wake), "other": len(other)}
+    first, before = load_part(part, same_run, net, opt, sched, rng) or (0, 0.0)
+    if first:
+        print(f"going on from step {first}", flush=True)
+    start = time.time() - before
+    for step in range(first + 1, args.steps + 1):
         net.train()
         x, y = batch(rng, wake, other, speech, args.batch)
         loss = lossf(net(x), y)
@@ -240,6 +274,7 @@ def main() -> None:
         sched.step()
         if step % 250 == 0:
             print(f"step {step}/{args.steps} loss {loss.item():.4f} {time.time() - start:.0f}s", flush=True)
+            save_part(part, same_run, step, time.time() - start, net, opt, sched, rng)
 
     net.eval()
     hours = sum(len(a) for a in kept_speech) / RATE / 3600
@@ -254,16 +289,14 @@ def main() -> None:
         if chosen is None and false <= 0.5:
             chosen = th
     chosen = chosen or 0.995
-    out = Path(args.out)
-    out.parent.mkdir(parents=True, exist_ok=True)
     torch.save({"state": net.state_dict(), "width": args.width, "threshold": chosen}, out)
     (out.parent / "train_report.json").write_text(json.dumps({
         "steps": args.steps, "batch": args.batch, "width": args.width,
         "parameters": sum(p.numel() for p in net.parameters()),
         "practice_speakers": len(train_ids), "kept_speakers": len(keep_ids), "kept_dev_hours": round(hours, 2),
         "thresholds": table, "chosen": chosen, "minutes": round((time.time() - start) / 60, 1)}, indent=1), encoding="utf-8")
+    part.unlink(missing_ok=True)
     if mine[2]:
-        clean = {"kind": "clean"}
         report_mine = {
             "your_wake_kept": len(mine[2]),
             "woke": int(sum(bool(stream_wakes(net, chosen, np.concatenate([np.zeros(RATE // 2, np.float32), c,
