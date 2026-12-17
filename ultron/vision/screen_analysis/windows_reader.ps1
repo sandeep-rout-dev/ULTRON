@@ -1,6 +1,6 @@
 # Read the text in a picture with the reader built into Windows (Windows.Media.Ocr, offline).
 # Each line in (stdin) is a PNG as base64. For each, one line out (stdout): base64 of UTF-8 JSON,
-# {"lines": [{"text","x","y","w","h"}, ...]} or {"error": "..."}. Ends when stdin closes. Nothing is written to disk.
+# {"lines": [{"text","x","y","w","h"}, ...], "angle": degrees, "width", "height"} or {"error": "..."}. Ends when stdin closes. Nothing is written to disk.
 $ErrorActionPreference = 'Stop'
 Add-Type -AssemblyName System.Runtime.WindowsRuntime
 [Windows.Media.Ocr.OcrEngine, Windows.Foundation, ContentType = WindowsRuntime] | Out-Null
@@ -29,8 +29,9 @@ $lines = @(foreach ($line in $read.Lines) {
     }
     @{ text = $line.Text; x = $x; y = $y; w = $r - $x; h = $b - $y }
 })
+$wide = $bitmap.PixelWidth; $high = $bitmap.PixelHeight
 $bitmap.Dispose(); $out.Dispose(); $memory.Dispose()
-return @{ lines = $lines }
+return @{ lines = $lines; angle = $(if ($null -ne $read.TextAngle) { [double]$read.TextAngle } else { 0.0 }); width = $wide; height = $high }
 }
 
 $engine = $null

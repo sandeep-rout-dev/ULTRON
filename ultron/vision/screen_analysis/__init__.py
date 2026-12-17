@@ -6,6 +6,7 @@ from __future__ import annotations
 
 import base64
 import json
+import math
 import subprocess
 import threading
 from dataclasses import dataclass
@@ -22,11 +23,18 @@ BIGGEST = 10_000                    # Windows' reader takes pictures up to this 
 
 @dataclass
 class Line:
+    """Text and its box in the picture. On a tilted page (`angle`, degrees, clockwise) the box is upright, round the same middle."""
     text: str
     x: float
     y: float
     w: float
     h: float
+    angle: float = 0.0
+
+
+def turned(x: float, y: float, degrees: float, about: tuple[float, float] = (0.0, 0.0)) -> tuple[float, float]:
+    a, dx, dy = math.radians(degrees), x - about[0], y - about[1]
+    return about[0] + dx * math.cos(a) - dy * math.sin(a), about[1] + dx * math.sin(a) + dy * math.cos(a)
 
 
 class WindowsReader:
@@ -74,7 +82,11 @@ class WindowsReader:
         said = json.loads(base64.b64decode(answer))
         if "error" in said:
             raise VisionError("Windows' text reader did not work: " + said["error"])
-        return [Line(**line) for line in said["lines"]]
+        out, angle = [], said["angle"]                    # Windows gives places as if the page had been straightened
+        for a in said["lines"]:
+            x, y = turned(a["x"] + a["w"] / 2, a["y"] + a["h"] / 2, angle, (said["width"] / 2, said["height"] / 2))
+            out.append(Line(a["text"], x - a["w"] / 2, y - a["h"] / 2, a["w"], a["h"], angle))
+        return out
 
     def _end(self) -> None:
         helper, self._helper = self._helper, None
@@ -91,7 +103,11 @@ class WindowsReader:
 
 def page_text(lines: list[Line]) -> str:
     """The lines as one text, top to bottom. Pieces standing side by side (a label and its price) share a line."""
-    rows: list[list[Line]] = []
+    straight = []
+    for a in lines:
+        x, y = turned(a.x + a.w / 2, a.y + a.h / 2, -a.angle)
+        straight.append(Line(a.text, x - a.w / 2, y - a.h / 2, a.w, a.h))
+    lines, rows = straight, []
     for line in sorted(lines, key=lambda a: a.y + a.h / 2):
         middle = line.y + line.h / 2
         row = rows[-1] if rows else None

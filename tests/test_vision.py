@@ -329,3 +329,45 @@ def test_text_in_a_picture_is_never_an_order(tmp_path):
     assert w.chat.entry.toPlainText() == "" and not space.exists()
     assert not w.vision.photo_button.isEnabled()               # no camera package, no camera
     w.close()
+
+
+# ---------------------------------------------------------------------------- practice pictures and scoring
+def test_changes_and_plain():
+    from ultron.vision.scoring import changes, plain
+    assert changes("", "abc") == 3 and changes("abc", "") == 3 and changes("abc", "abc") == 0
+    assert changes("kitten", "sitting") == 3 and changes("print(x)", "print (x)") == 1
+    assert plain("“It’s  here” – now…") == "\"It's here\" - now..."
+
+
+def test_score_compares_text_where_it_stands():
+    from ultron.vision.scoring import score
+    page = [{"text": "Milk", "row": 0, "x": 10, "y": 10, "w": 40, "h": 20}, {"text": "40.00", "row": 0, "x": 300, "y": 10, "w": 50, "h": 20},
+            {"text": "Bread", "row": 1, "x": 10, "y": 50, "w": 50, "h": 20}]
+    right = [Line("Bread", 10, 50, 50, 20), Line("40.00", 300, 11, 50, 18), Line("Milk", 10, 9, 40, 20)]     # in any order
+    assert score(right, page) == (0, 15)
+    assert score(right[:2], page) == (5, 15)                                                        # a missing word and its space
+    assert score([*right, Line("ghost", 10, 400, 50, 20)], page) == (5, 15)                          # text that isn't there
+
+
+def test_tilted_pages_are_scored_and_ordered_right(reader):
+    """The same page, tilted like a photo: places must still match."""
+    import random
+
+    from ultron.vision.scoring import score
+    from ultron.vision.text_reader.practice import Drawn, Piece, like_a_photo
+    flat = draw("The first line of the page", "The second line of the page", "The third line of the page", "The last line of the page", size=30)
+    pieces = [Piece(t, i, 30, 25 + 50 * i, 400, 34) for i, t in enumerate(
+        ["The first line of the page", "The second line of the page", "The third line of the page", "The last line of the page"])]
+    for seed in range(4):
+        photo, matrix = like_a_photo(random.Random(seed), Drawn(flat, pieces))
+        lines = reader.read(photo)
+        wrong, written = score(lines, [vars(p) for p in pieces], matrix)
+        assert wrong <= 0.1 * written, (seed, [a.text for a in lines])
+        assert page_text(lines).splitlines()[0].startswith("The first") and page_text(lines).splitlines()[-1].startswith("The last")
+
+
+def test_fonts_and_articles_for_the_tests_are_never_practised():
+    from ultron.vision.text_reader import practice as P
+    assert not set(P.TEST_FONTS) & set(P.PRACTICE_FONTS) and "MS Reference Sans Serif" not in P.PRACTICE_FONTS
+    parts = [P.part(f"Article {i}") for i in range(5000)]
+    assert 60 < parts.count("test") < 140 and 60 < parts.count("choose") < 140
