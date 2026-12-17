@@ -51,8 +51,8 @@
 | playwright | browser automation | no |
 | PySide6-Essentials 6.8.3 (LGPL; newer versions clash with Anaconda's C++ runtime) | desktop UI | no |
 | fastapi + uvicorn (optional) | local API | no |
-| mss, Pillow, opencv-python | screenshots, images | no |
-| pytesseract + Tesseract OCR | OCR (classic engine) | OCR model, not an LLM; needs approval (D4) |
+| opencv-python-headless (Apache 2.0) | one photo from the camera (Phase 11) | no; download asked for first |
+| Windows.Media.Ocr (part of Windows) | reading text in pictures, beside our own reader | text reader, not an LLM; approved 2026-12-18 (D4) |
 | faster-whisper 1.2.1 (MIT) + Systran Whisper base.en (MIT) | speech-to-text | open-source speech model; approved 2026-12-09 (D4) |
 | piper-tts 1.9.0 (GPL-3.0, own environment, run as a separate program) with voices norman (public domain) / joe (CC0); Windows voices as fallback | text-to-speech | open-source voice model; approved 2026-12-09 (D4) |
 | sounddevice, soundfile | microphone, reading audio files | no |

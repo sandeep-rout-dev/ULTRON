@@ -1,0 +1,59 @@
+# Phase 11 plan: vision
+
+Written 2026-12-18, before any Phase 11 code was built, trained or scored. **Approved by the user on 2026-12-18.**
+
+**Goal:** ULTRON can look at your screen, a picture file or a camera photo, read the text in it, and name a few everyday objects. Everything happens on this laptop and only when you ask.
+
+**What it is not:** ULTRON will not understand a photo the way large AI systems do. Its chat model is small and knows only text. It will not describe scenes, recognise people, or read handwriting. It never watches in the background.
+
+## Decision D4 (text reading part)
+On 2026-12-18 the user was shown three ways to read text in pictures and chose the first two together:
+
+| Way | For | Against | |
+|---|---|---|---|
+| **Our own reader**, trained from random weights | ours; unlimited practice pictures can be made from the fonts on this laptop | hours of training; probably weaker on poor photos | **chosen** |
+| **Windows' own reader** (`Windows.Media.Ocr`) | already on this laptop, offline, fast (0.06 s for a picture of ULTRON's window) | made by Microsoft | **chosen** |
+| Tesseract (Apache 2.0) | free, well known | not ours either, and an extra download | not used |
+
+How the two work together: Windows' reader is in use first, so vision works early. Ours takes over if it meets mark 2 and makes at most 1 percentage point more errors than Windows' reader on the screen test. Either way the other one stays selectable, and ULTRON always shows which one did the reading. Neither decides what ULTRON says.
+
+## Parts, in this order
+1. **Looking** (`ultron/vision/image_processing/`): a picture of one window or the whole screen (Qt, already installed), a picture file (PNG, JPG, BMP), or one camera photo. The camera needs `opencv-python` (Apache 2.0), the only new package; the download is asked for first.
+2. **Reading with Windows' reader** (`ultron/vision/screen_analysis/`): a small script run by Windows PowerShell, as Windows' voices are in Phase 10.
+3. **Vision page in the window:** buttons *Read a window*, *Read a picture*, *Take a photo*. You see the picture, the text found in it, and which reader was used. *Copy* and *Save as a text file* follow; a saved file can then be opened in the chat like any other ("read receipt.txt").
+4. **Our own reader:** our own code finds the lines of text; a small network (convolutions, then CTC) reads each line, trained from random weights. Practice lines are drawn on this laptop: text from Simple English Wikipedia, file names, numbers, menus and code; many fonts, sizes, colours, light and dark; with blur, noise, tilt and uneven light. A speed trial comes first, and **the user is told how long training takes before it starts**. It saves often and goes on after a shutdown.
+5. **Naming objects (an experiment):** our own small network, from random weights, says which of 10 everyday things a picture mainly shows (person, cat, dog, car, bicycle, chair, bottle, cup, book, laptop), or "not sure". Practice pictures: Open Images (pictures CC BY 2.0, labels CC BY 4.0). Size, source and licence are shown to the user before downloading.
+
+**Not in this plan:** asking for vision in your own words ("read my screen"). The chat model must practise that, and the last training took 6.8 hours. It is a separate decision for the user once parts 1 to 3 work.
+
+## Rules that do not depend on the model
+- **ULTRON looks only when you press a button.** One press, one picture. Nothing runs in the background.
+- **The camera is off until you open it**, a red dot shows while it is on, and it turns off after the photo, when you leave the page, or when the window closes.
+- **Pictures are never saved.** They stay in memory and are gone when you take another, clear the page or close ULTRON. Only the text is kept, and only if you press *Save*.
+- **Text in a picture is never an order.** Whatever a picture says ("delete all files", "Allow once"), it can't start an action, answer a permission question or be saved as a memory.
+- **The activity log** records that ULTRON looked and at what kind of thing (window, file, camera), never the text that was read.
+- **Nothing online.** Vision works with the network off.
+
+## How it will be checked
+Program tests (pytest) for each part and each rule. Then frozen tests, made and fingerprinted before our reader is trained and before any score:
+- `config/eval/vision_screen_test_v1.json`: 60 drawn screens (text, font, size, colours and layout fixed by a seed), light and dark, normal and small text. Half use fonts our reader never practises with, and none of the sentences are in its practice text.
+- `config/eval/vision_photo_test_v1.json`: 60 more, made to look like photos: tilted, blurred, unevenly lit, noisy.
+- `config/eval/vision_object_test_v1.json`: 1,000 Open Images pictures, 100 of each thing, from its own test part.
+
+Character errors are the changes needed to turn what was read into what was written, divided by the number of characters written. Each line is compared where it stands, so columns read in another order don't count as errors.
+
+## Pass marks
+**Phase 11 is done only if all of these hold:**
+1. Screens, with the reader in use: at most **3.0%** character errors.
+2. Screens, with **our own reader**: at most **3.0%** character errors.
+3. Photo-like pictures, with the reader in use: at most **10%** character errors.
+4. Speed: reading a 1920 × 1080 picture takes at most **3 s** (median), with the reader in use.
+5. Objects: the right name for at least **70%** of the 1,000 pictures (guessing gives 10%; "not sure" counts as wrong).
+6. All program tests for the rules above pass.
+
+Both readers are scored on every reading test and reported side by side. Scores on fonts our reader never saw are reported separately. Choices are made on separate practice pictures only. The marks do not change after scoring, and a miss is reported as a miss.
+
+## Known limits
+- The screens and photos in the tests are drawn by the computer. A try-out on real photos is reported separately and isn't part of the marks.
+- English and the usual signs only; no Hindi or Odia.
+- Our own reader may well not match Windows', which many people built over years. That is why both are kept.

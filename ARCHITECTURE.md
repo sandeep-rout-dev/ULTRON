@@ -205,7 +205,7 @@ Templates are reusable tools, the way a human developer uses `npm create vite`. 
 - **Speech-to-text:** an open-source speech model is allowed by the brief, for example whisper.cpp / faster-whisper small, running locally. It only transcribes and never reasons. Training our own small STT model is a later research task.
 - **Wake word:** a small model we train on our own recordings of "ULTRON" (MFCC + tiny CNN). This is very feasible on this laptop.
 - **Text-to-speech:** an open-source local TTS engine (e.g. Piper) or Windows SAPI voices.
-- **Vision:** screen understanding relies first on UI Automation and OCR (Tesseract, a classic OCR engine and not a foundation model). Object detection: we train our own small CNN detector on a licensed dataset as a research track. Any open-source vision model we adopt will be named in `REQUIREMENTS.md` and approved by you first. Nothing gets substituted silently.
+- **Vision:** screen understanding relies first on UI Automation, then on reading the text in a picture: our own reader trained from random weights, and the one built into Windows (decided 2026-12-18). Object detection: we train our own small CNN detector on a licensed dataset as a research track. Any open-source vision model we adopt will be named in `REQUIREMENTS.md` and approved by you first. Nothing gets substituted silently.
 
 ## 9. Hardware reality and scaling path
 See `documentation/HARDWARE_REPORT.md` for measurements and estimates. In summary:
@@ -217,4 +217,4 @@ See `documentation/HARDWARE_REPORT.md` for measurements and estimates. In summar
 - **D1. Compute backend:** CPU only, or also try the Radeon 780M via DirectML. Phase 1 benchmarks both.
 - **D2. Synthetic data from other LLMs** (TinyStories was written by GPT-3.5/4). Training on it does not put a foreign model "inside" ULTRON, but it is a form of distillation. Allow, or human-written data only?
 - **D3. Cloud GPU budget** for the base model: none / later / amount.
-- **D4. Open-source speech models** (Whisper-family STT, Piper TTS). **Speech part decided 2026-12-09:** the user chose Phase 10 with Whisper-family speech-to-text and Piper text-to-speech. The wake word stays our own model. OCR (Phase 11) is still open. See `documentation/PHASE10_PLAN.md`.
+- **D4. Open-source speech models** (Whisper-family STT, Piper TTS). **Speech part decided 2026-12-09:** the user chose Phase 10 with Whisper-family speech-to-text and Piper text-to-speech. The wake word stays our own model. Reading text in pictures (Phase 11) was decided 2026-12-18: our own reader plus the one built into Windows, no Tesseract. See `documentation/PHASE10_PLAN.md` and `PHASE11_PLAN.md`.
