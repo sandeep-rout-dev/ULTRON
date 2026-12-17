@@ -5,6 +5,7 @@ import os
 import subprocess
 import sys
 import textwrap
+from pathlib import Path
 
 import pytest
 
@@ -523,3 +524,10 @@ def test_v8_wordings_share_no_three_words_with_the_test():
         for t in more.split("|"):
             assert t in w["train"], t
             assert not _trigrams(t) & held, (name, t, _trigrams(t) & held)
+
+
+def test_windows_can_be_listed_while_the_chat_model_is_loaded():
+    """PyTorch used to make Windows' library for this fail to load, so reading or pressing in a window never worked in the app."""
+    code = "import torch, ultron.agents.tools.windows as w; print(type(w.desktop_windows()).__name__)"
+    done = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, timeout=120, cwd=Path(__file__).parents[1])
+    assert done.stdout.strip().endswith("list"), done.stderr[-500:]

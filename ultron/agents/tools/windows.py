@@ -75,6 +75,7 @@ def _uia_controls(w) -> list[Control]:
 
 
 def desktop_windows() -> list[Window]:
+    import pywintypes  # noqa: F401  (first: once PyTorch is loaded, Anaconda's older copy would be found instead)
     from pywinauto import Desktop
     found = []
     for w in Desktop(backend="uia").windows(visible_only=True):
