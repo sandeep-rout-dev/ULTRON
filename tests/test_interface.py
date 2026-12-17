@@ -46,6 +46,9 @@ class FakeBrain(QObject):
             self.failed.emit("Something went wrong: test")
         elif text == "delete":
             self.asking.emit(7, "Move <b>a.txt</b> to the Recycle Bin")
+            end = time.time() + 5
+            while not self.answers and time.time() < end:      # waits for the answer, as the real one does
+                time.sleep(0.01)
             self.finished.emit(False)
         elif text == "wait":
             self.piece.emit("One ")
@@ -345,12 +348,100 @@ def test_voice_is_off_until_asked(voiced):
     assert made[0].orders == ["talk", "wake True"]
 
 
-def test_what_was_heard_is_sent_like_typing(voiced):
+def hear(w, made, text):
+    if not made:
+        w.chat.mic.click()
+    made[0].heard(text)
+    wait(50)
+
+
+def test_what_was_heard_waits_in_the_box_then_is_sent(voiced):
     w, made = voiced
-    w.chat.mic.click()
-    made[0].heard("what is 2 + 2")
+    w.chat.CHECK = 1
+    hear(w, made, "what is 2 + 2")
+    assert w.chat.entry.toPlainText() == "what is 2 + 2" and said(w) == []      # shown first, not sent
+    assert w.chat.check.isVisible() and "1 s" in w.chat.check.text()
     until(lambda: "It is <b>4</b>." in said(w))
     assert said(w)[0] == "what is 2 + 2"
+    assert w.chat.entry.toPlainText() == "" and not w.chat.check.isVisible()
+
+
+def test_a_misheard_word_can_be_put_right(voiced):
+    w, made = voiced
+    w.chat.CHECK = 1
+    asked = []
+    w.chat.asked.connect(asked.append)
+    hear(w, made, "read Inzakosal.txt")
+    QTest.keyClick(w.chat.entry, Qt.Key_Backspace)              # any key stops the countdown
+    wait(1300)
+    assert asked == [] and w.chat.entry.toPlainText() == "read Inzakosal.tx"
+    w.chat.entry.setPlainText("read zakozol.txt")
+    QTest.keyClick(w.chat.entry, Qt.Key_Return)
+    assert asked == ["read zakozol.txt"]
+
+
+def test_a_click_in_the_box_stops_the_countdown(voiced):
+    w, made = voiced
+    w.chat.CHECK = 1
+    hear(w, made, "open notepad")
+    QTest.mouseClick(w.chat.entry.viewport(), Qt.LeftButton)
+    wait(1300)
+    assert said(w) == [] and w.chat.entry.toPlainText() == "open notepad"
+
+
+def test_enter_sends_what_was_heard_at_once_and_only_once(voiced):
+    w, made = voiced
+    w.chat.CHECK = 1
+    asked = []
+    w.chat.asked.connect(asked.append)
+    hear(w, made, "open notepad")
+    QTest.keyClick(w.chat.entry, Qt.Key_Return)
+    wait(1300)
+    assert asked == ["open notepad"]
+
+
+def test_escape_drops_what_was_heard(voiced):
+    w, made = voiced
+    w.chat.CHECK = 1
+    hear(w, made, "open notepad")
+    w._escape()
+    wait(1300)
+    assert said(w) == [] and w.chat.entry.toPlainText() == ""
+    w.chat.entry.setPlainText("my own words")
+    w._escape()
+    assert w.chat.entry.toPlainText() == "my own words"        # Esc never throws away typing
+
+
+def test_saying_it_again_replaces_what_was_heard(voiced):
+    w, made = voiced
+    w.chat.CHECK = 1
+    asked = []
+    w.chat.asked.connect(asked.append)
+    hear(w, made, "open not bad")
+    made[0].state("listening")                                 # Talk, or "Hey ULTRON", again
+    wait(1300)
+    assert asked == []
+    made[0].heard("open notepad")
+    until(lambda: asked)
+    assert asked == ["open notepad"]
+
+
+def test_what_was_heard_never_replaces_or_sends_typed_text(voiced):
+    w, made = voiced
+    w.chat.CHECK = 1
+    w.chat.entry.setPlainText("write this to notes.txt:")
+    hear(w, made, "buy milk")
+    wait(1300)
+    assert said(w) == [] and w.chat.entry.toPlainText() == "write this to notes.txt: buy milk"
+
+
+def test_a_new_conversation_drops_what_was_heard(voiced):
+    w, made = voiced
+    w.chat.CHECK = 1
+    hear(w, made, "open notepad")
+    w.chat.new.click()
+    wait(1300)
+    assert said(w) == [] and w.chat.entry.toPlainText() == ""
 
 
 def test_microphone_dot_follows_the_state(voiced):
@@ -379,17 +470,19 @@ def test_saying_yes_never_answers_a_question(voiced):
     """While ULTRON asks, anything heard is just a message; only the buttons answer."""
     w, made = voiced
     w.chat.mic.click()
+    seen = []
 
     def press_later(box):
         made[0].heard("yes")
         made[0].heard("Allow once")
         wait(300)
-        assert w.brain.answers == []
+        seen.append((list(w.brain.answers), w.chat.entry.toPlainText()))
         next(b for b in box.buttons() if b.text() == "Don't allow").click()
     answer_box(press_later)
     w.chat.entry.setPlainText("delete")
     w.chat.send()
     until(lambda: w.brain.answers)
+    assert seen == [([], "")]                                  # neither an answer nor a message waiting to go
     assert w.brain.answers == [(7, False)]
 
 

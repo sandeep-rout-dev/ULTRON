@@ -107,7 +107,7 @@ class Window(QMainWindow):
         self.chat.hush.connect(self._hush)
         self.chat.speak_box.toggled.connect(lambda on: on and self._speaker().warm())
         self.brain.finished.connect(self._speak)
-        QShortcut(QKeySequence(Qt.Key_Escape), self, activated=self._hush)
+        QShortcut(QKeySequence(Qt.Key_Escape), self, activated=self._escape)
 
     def _speaker(self):
         if self.speaker is None:
@@ -127,6 +127,10 @@ class Window(QMainWindow):
     def _hush(self):
         if self.speaker is not None:
             self.speaker.stop()
+
+    def _escape(self):
+        self.chat.drop()
+        self._hush()
 
     def _send(self, text: str):
         self.brain.begin()

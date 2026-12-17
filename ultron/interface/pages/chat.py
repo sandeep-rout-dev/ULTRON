@@ -1,4 +1,5 @@
 from PySide6.QtCore import Qt, QTimer, Signal
+from PySide6.QtGui import QTextCursor
 from PySide6.QtWidgets import QCheckBox, QHBoxLayout, QLabel, QPlainTextEdit, QPushButton, QScrollArea, QVBoxLayout, QWidget
 
 from .common import Page, label
@@ -7,15 +8,23 @@ from .common import Page, label
 class Entry(QPlainTextEdit):
     """Enter sends, Shift+Enter starts a new line."""
     sent = Signal()
+    touched = Signal()              # any other key, or a click
 
     def keyPressEvent(self, e):
         if e.key() in (Qt.Key_Return, Qt.Key_Enter) and not e.modifiers() & Qt.ShiftModifier:
             self.sent.emit()
         else:
+            self.touched.emit()
             super().keyPressEvent(e)
+
+    def mousePressEvent(self, e):
+        self.touched.emit()
+        super().mousePressEvent(e)
 
 
 class ChatPage(Page):
+    CHECK = 5                       # seconds that what was heard stays in the box before it is sent
+
     asked = Signal(str)
     stopped = Signal()
     cleared = Signal()
@@ -66,12 +75,22 @@ class ChatPage(Page):
         voice.addWidget(self.dot)
         self.box.addLayout(voice)
 
+        self.check = label("", "muted")
+        self.check.setVisible(False)
+        self.box.addWidget(self.check)
+        self.last_heard = ""                               # what was heard, while it is still as it was heard
+        self.left = 0
+        self.countdown = QTimer(self)
+        self.countdown.setInterval(1000)
+        self.countdown.timeout.connect(self._tick)
+
         row = QHBoxLayout()
         self.entry = Entry()
         self.entry.setPlaceholderText("Message ULTRON")
         self.entry.setFixedHeight(64)
         self.entry.setTabChangesFocus(True)
         self.entry.sent.connect(self.send)
+        self.entry.touched.connect(self._hold)
         self.button = QPushButton("Send")
         self.button.setObjectName("main")
         self.button.setFixedSize(96, 64)
@@ -144,20 +163,58 @@ class ChatPage(Page):
         text = self.entry.toPlainText().strip()
         if not text or self.busy or not self.ready:
             return
+        self._hold()
         self.entry.clear()
         self._submit(text)
 
     def heard(self, text: str):
-        """What the microphone heard. It is sent like a typed message, or not at all: it never answers a question."""
+        """What the microphone heard. It waits in the message box for a moment, so a misheard word can be put right,
+        then goes off like a typed message, or not at all: it never answers a question."""
         text = text.strip()
         if not text:
             return
         if self.busy or not self.ready:
             self.note(f"Heard \u201c{text}\u201d while ULTRON was busy, so it was not sent.")
             return
-        self._submit(text)
+        self._hold()
+        typed = self.entry.toPlainText().strip()
+        if typed and typed != self.last_heard:             # the user's own words are never replaced or sent for them
+            self.entry.setPlainText(f"{typed} {text}")
+            self.last_heard = ""
+        else:                                            # nothing there, or the same thing said again
+            self.entry.setPlainText(text)
+            self.last_heard, self.left = text, self.CHECK
+            self._show_check()
+            self.countdown.start()
+        self.entry.moveCursor(QTextCursor.End)
+        if self.isVisible():
+            self.entry.setFocus()
+
+    def _show_check(self):
+        self.check.setText(f"This is what ULTRON heard. Sending in {self.left} s. Click or type to change it, Esc to drop it.")
+        self.check.setVisible(True)
+
+    def _tick(self):
+        self.left -= 1
+        if self.left > 0:
+            self._show_check()
+        else:
+            self.send()
+
+    def _hold(self):
+        """Stop the countdown. What was heard stays in the box until the user sends it."""
+        self.countdown.stop()
+        self.check.setVisible(False)
+
+    def drop(self):
+        """Throw away what was heard, if it is still waiting to be sent."""
+        if self.countdown.isActive():
+            self._hold()
+            self.entry.clear()
 
     def voice_state(self, state: str):
+        if state == "listening":                         # being said again: don't send the first try meanwhile
+            self._hold()
         on = state in ("waiting", "listening")
         self.dot.setVisible(on)
         self.mic.setText("Listening\u2026" if state == "listening" else "Talk")
@@ -182,6 +239,7 @@ class ChatPage(Page):
         while self.list.count() > 1:
             self.list.takeAt(1).widget().deleteLater()
         self.bubble = None
+        self.drop()
         self.cleared.emit()
         self.entry.setFocus()
 
