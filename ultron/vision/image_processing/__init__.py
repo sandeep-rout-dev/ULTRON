@@ -9,7 +9,7 @@ from ctypes import wintypes
 from pathlib import Path
 
 import numpy as np
-from PySide6.QtCore import QBuffer, QByteArray, QIODevice
+from PySide6.QtCore import QBuffer, QByteArray, QIODevice, Qt
 from PySide6.QtGui import QGuiApplication, QImage, QImageReader
 
 KINDS = (".png", ".jpg", ".jpeg", ".bmp")
@@ -82,7 +82,18 @@ def windows() -> list[tuple[int, str]]:
 
 
 def look_at_window(handle: int) -> np.ndarray:
-    """What one window shows, also when another window is in front of it."""
+    """What one window shows, also when another window is in front of it, as big as it is on the screen."""
+    user32 = ctypes.windll.user32
+    user32.SetThreadDpiAwarenessContext.restype = ctypes.c_void_p
+    before = user32.SetThreadDpiAwarenessContext(ctypes.c_void_p(-4))     # real screen sizes, whoever asks
+    try:
+        return _look_at_window(handle)
+    finally:
+        if before:
+            user32.SetThreadDpiAwarenessContext(ctypes.c_void_p(before))
+
+
+def _look_at_window(handle: int) -> np.ndarray:
     import pywintypes  # noqa: F401  (first: once PyTorch is loaded, Anaconda's older copy would be found instead)
     import win32gui
     import win32ui
@@ -113,11 +124,31 @@ def look_at_window(handle: int) -> np.ndarray:
             win32gui.DeleteObject(bitmap.GetHandle())
     if not ok or not bits.any():
         raise VisionError("That window doesn't let itself be looked at.")
+    shrink = _unscaled(handle)                           # a window that ignores display scaling draws itself smaller
     edge = wintypes.RECT()                               # leave out the invisible border Windows adds for resizing
     if ctypes.windll.dwmapi.DwmGetWindowAttribute(handle, 9, ctypes.byref(edge), ctypes.sizeof(edge)) == 0:
-        seen = bits[max(edge.top - top, 0):edge.bottom - top, max(edge.left - left, 0):edge.right - left]
+        cut = [round(n * shrink) for n in (max(edge.top - top, 0), edge.bottom - top, max(edge.left - left, 0), edge.right - left)]
+        seen = bits[cut[0]:cut[1], cut[2]:cut[3]]
         bits = seen if seen.size else bits
+    elif shrink < 1:
+        bits = bits[:round(h * shrink), :round(w * shrink)]
+    if shrink < 1:                                       # as big as it is on the screen
+        image = to_qimage(np.ascontiguousarray(bits))
+        bits = from_qimage(image.scaled(round(image.width() / shrink), round(image.height() / shrink), mode=Qt.SmoothTransformation))
     return bits
+
+
+def _unscaled(handle: int) -> float:
+    """How much smaller than on the screen the window draws itself when asked for a picture (1: the same)."""
+    try:
+        own = ctypes.windll.user32.GetDpiForWindow(wintypes.HWND(handle))
+        x, y = ctypes.c_uint(), ctypes.c_uint()
+        screen = ctypes.windll.user32.MonitorFromWindow(wintypes.HWND(handle), 2)
+        if not own or ctypes.windll.shcore.GetDpiForMonitor(wintypes.HMONITOR(screen), 0, ctypes.byref(x), ctypes.byref(y)) != 0 or not x.value:
+            return 1.0
+        return min(1.0, own / x.value)
+    except (AttributeError, OSError):
+        return 1.0
 
 
 def look_at_screen() -> np.ndarray:

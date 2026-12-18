@@ -16,6 +16,7 @@ from PySide6.QtGui import QColor, QFont, QFontDatabase, QImage, QPainter  # noqa
 from PySide6.QtWidgets import QApplication, QFileDialog, QInputDialog, QMessageBox  # noqa: E402
 
 from ultron.interface.pages.vision import VisionPage  # noqa: E402
+from ultron.paths import TEXT_READER  # noqa: E402
 
 from ultron.vision import image_processing as ip  # noqa: E402
 from ultron.vision.camera import Camera  # noqa: E402
@@ -239,6 +240,68 @@ def test_cancelling_looks_at_nothing(page, monkeypatch):
     page.window_button.click()
     assert asked == [["The whole screen", "Notes", "Notes (2)"]]
     assert page.reader.pictures == [] and logged(page) == ""
+
+
+FORM = """Add-Type -AssemblyName System.Windows.Forms
+$f = New-Object Windows.Forms.Form
+$f.Text = 'ULTRON scaling check'; $f.Width = 700; $f.Height = 300; $f.BackColor = 'White'
+$t = New-Object Windows.Forms.Timer; $t.Interval = 20000; $t.Add_Tick({ $f.Close() }); $t.Start()
+[void]$f.ShowDialog()"""
+
+
+def test_a_window_that_ignores_display_scaling_is_seen_whole():
+    import subprocess
+    shell = subprocess.Popen(["powershell", "-NoProfile", "-Command", FORM])        # Windows PowerShell windows ignore scaling
+    try:
+        for _ in range(60):
+            time.sleep(0.25)
+            found = [h for h, t in ip.windows() if t == "ULTRON scaling check"]
+            if found:
+                break
+        assert found, "the check window did not open"
+        time.sleep(0.5)
+        picture = ip.look_at_window(found[0])
+        h, w, _ = picture.shape
+        inside = picture[h // 3:h - 4, 4:w - 4]
+        assert (inside.max(axis=2) > 200).mean() > 0.97                       # white all over: nothing left black
+        assert w > 600 and h > 250
+    finally:
+        shell.kill()
+
+
+def test_the_chosen_reader_reads_and_is_named(tmp_path, monkeypatch):
+    first, second = FakeReader("from the first"), FakeReader("from the second")
+    second.name = "Other reader"
+    p = VisionPage(tmp_path / "log.jsonl", tmp_path / "space", [first, second], has_camera=False)
+    try:
+        assert [p.choice.itemText(i) for i in range(p.choice.count())] == ["Test reader", "Other reader"]
+        p.read(draw("x"))
+        soon(lambda: p.text.toPlainText())
+        assert "from the first" in p.text.toPlainText() and "Test reader" in p.state.text()
+        p.choice.setCurrentIndex(1)
+        p.read(draw("x"))
+        soon(lambda: "second" in p.text.toPlainText())
+        assert "Other reader" in p.state.text() and len(first.pictures) == len(second.pictures) == 1
+    finally:
+        p.close_all()
+
+
+def test_our_own_reader_is_first_only_when_its_model_is_there(tmp_path, monkeypatch):
+    import ultron.paths as paths
+    from ultron.interface.pages.vision import ready_readers
+    monkeypatch.setattr(paths, "TEXT_READER", tmp_path / "none.pt")
+    names = [r.name for r in ready_readers()]
+    assert names == ["Windows' reader"]
+    monkeypatch.setattr(paths, "TEXT_READER", tmp_path / "best.pt")
+    (tmp_path / "best.pt").write_bytes(b"")
+    assert [r.name for r in ready_readers()] == ["ULTRON's own reader", "Windows' reader"]
+
+
+@pytest.mark.skipif(not TEXT_READER.exists(), reason="ULTRON's own reader is not trained on this computer")
+def test_our_own_reader_reads_through_the_page():
+    from ultron.interface.pages.vision import LazyOwnReader
+    lines = LazyOwnReader(TEXT_READER).read(draw("Save the report before lunch"))
+    assert "Save the report before lunch" in " ".join(a.text for a in lines)
 
 
 def test_reading_the_chosen_window(page, monkeypatch):

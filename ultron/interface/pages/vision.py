@@ -10,7 +10,7 @@ from pathlib import Path
 import numpy as np
 from PySide6.QtCore import Qt, QTimer, Signal
 from PySide6.QtGui import QGuiApplication, QPixmap
-from PySide6.QtWidgets import (QFileDialog, QHBoxLayout, QInputDialog, QLabel, QMessageBox, QPlainTextEdit, QPushButton,
+from PySide6.QtWidgets import (QComboBox, QFileDialog, QHBoxLayout, QInputDialog, QLabel, QMessageBox, QPlainTextEdit, QPushButton,
                                QSizePolicy)
 
 from ...agents.tools.base import ToolError
@@ -23,6 +23,27 @@ from ...vision.screen_analysis import WindowsReader, page_text
 from .common import Page, label
 
 SCREEN = "The whole screen"
+
+
+class LazyOwnReader:
+    """ULTRON's own reader, loaded at its first picture so the window opens as fast as before."""
+    name = "ULTRON's own reader"
+
+    def __init__(self, path: Path):
+        self.path, self._reader, self._lock = path, None, threading.Lock()
+
+    def read(self, picture: np.ndarray):
+        with self._lock:                                 # one picture at a time
+            if self._reader is None:
+                from ...vision.text_reader import OwnReader
+                self._reader = OwnReader.from_file(self.path)
+            return self._reader.read(picture)
+
+
+def ready_readers() -> list:
+    """Ours first when its model is there: it took over from Windows' reader on 2026-12-18 (Phase 11 plan)."""
+    from ...paths import TEXT_READER
+    return ([LazyOwnReader(TEXT_READER)] if TEXT_READER.exists() else []) + [WindowsReader()]
 
 
 class Preview(QLabel):
@@ -57,7 +78,9 @@ class VisionPage(Page):
 
     def __init__(self, log: Path, workspace: Path, reader=None, camera=None, has_camera: bool | None = None):
         super().__init__()
-        self.log, self.workspace, self.reader = AuditLog(log), workspace, reader or WindowsReader()
+        self.log, self.workspace = AuditLog(log), workspace
+        self.readers = list(reader) if isinstance(reader, (list, tuple)) else [reader] if reader else ready_readers()
+        self.by = ""                                     # the reader of the picture on show
         self.camera = (camera or Camera)(self._frame.emit, self._camera_state.emit, self._camera_failed.emit)
         self.picture: np.ndarray | None = None
         self.number = 0                                  # goes up with every picture, so a late answer is dropped
@@ -81,6 +104,10 @@ class VisionPage(Page):
             row.addWidget(b)
         row.addStretch()
         row.addWidget(self.dot)
+        row.addWidget(label("Reader:", "muted"))
+        self.choice = QComboBox()
+        self.choice.addItems([r.name for r in self.readers])
+        row.addWidget(self.choice)
         self.box.addLayout(row)
         self.preview = Preview()
         self.box.addWidget(self.preview, 3)
@@ -104,6 +131,10 @@ class VisionPage(Page):
         self._camera_state.connect(self._camera)
         self._camera_failed.connect(lambda why: self.state.setText(f"The camera did not work: {why}."))
         self._buttons()
+
+    @property
+    def reader(self):
+        return self.readers[max(0, self.choice.currentIndex())]
 
     def _buttons(self):
         some = bool(self.text.toPlainText().strip())
@@ -163,10 +194,12 @@ class VisionPage(Page):
         self.preview.show_picture(picture)
         self.state.setText("Reading…")
         self._buttons()
+        reader = self.reader
+        self.by = reader.name
 
         def work(number=self.number):
             try:
-                said = self.reader.read(picture)
+                said = reader.read(picture)
             except Exception as e:
                 said = e if isinstance(e, ip.VisionError) else ip.VisionError(f"It could not be read ({type(e).__name__}).")
             self._read_done.emit(number, said)
@@ -178,10 +211,10 @@ class VisionPage(Page):
         if isinstance(said, Exception):
             self.state.setText(str(said))
         elif not said:
-            self.state.setText(f"{self.reader.name} found no text.")
+            self.state.setText(f"{self.by} found no text.")
         else:
             self.text.setPlainText(page_text(said))
-            self.state.setText(f"Read by {self.reader.name}. It can make mistakes, so check names and numbers.")
+            self.state.setText(f"Read by {self.by}. It can make mistakes, so check names and numbers.")
 
     # ---------------------------------------------------------------- the camera
     def photo(self):
@@ -252,6 +285,7 @@ class VisionPage(Page):
     def close_all(self):
         self.camera.stop()
         self.clear()
-        close = getattr(self.reader, "close", None)
-        if close:
-            close()
+        for r in self.readers:
+            close = getattr(r, "close", None)
+            if close:
+                close()

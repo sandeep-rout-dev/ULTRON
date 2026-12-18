@@ -64,6 +64,33 @@ Found on the way: in the app, ULTRON's tools for reading, pressing, typing in an
 
 Our own reader has two parts. The first finds the lines of text with plain picture rules, no learning: on try-out pictures (not the test) it missed 25 of 3,046 pieces of text on screens and 13 of 1,827 on photo-like pages, in about 0.05 s a picture. The second is a network of 1.7 million numbers, trained from random weights, that reads one line at a time. Its practice lines are drawn while it trains, from the practice articles and fonts, so there is no end to them. A first check: from random weights it learned 32 lines exactly in 180 steps. On this laptop one step takes about half a second, so the planned 20,000 steps take about 3 hours. Training saves every 500 steps and goes on after a shutdown.
 
+**2026-12-18, our reader trained and both readers scored on the frozen tests.** Training took 3.8 hours: 20,000 steps, 1.28 million drawn lines, from random weights. At the end it got 0.25% of characters wrong on lines from the articles kept out of practice.
+
+| Frozen test | Windows' reader | ULTRON's own reader |
+|---|---|---|
+| 60 screens, character errors | 5.07% | **2.08%** |
+| — fonts our reader never practised | 5.15% | 2.92% |
+| — dark screens | 6.06% | 3.23% |
+| 60 photo-like pages, character errors | 5.33% | **3.44%** |
+| Median time, one 1920 × 1080 screen | 0.15 s | 0.44 s |
+
+Per kind of screen, ours did worst on lists (13% screens, 15% photo-like), where it reads the little icons and bullets as letters; Windows' did worst on tables, forms and code (9 to 12%). Results: `documentation/benchmarks/vision_{screen,photo}_v1_{windows,own}.json`.
+
+**Our reader takes over.** It meets mark 2 and is better than Windows' reader on the screen test, so by the rule above it is now the reader in use. Windows' reader stays one click away on the Vision page, and the page always says which reader read the picture.
+
+| Mark | Needed | Result | |
+|---|---|---|---|
+| 1 Screens, reader in use | ≤ 3.0% | 2.08% | ✅ |
+| 2 Screens, our own reader | ≤ 3.0% | 2.08% | ✅ |
+| 3 Photo-like pages, reader in use | ≤ 10% | 3.44% | ✅ |
+| 4 Speed, 1920 × 1080, reader in use | ≤ 3 s | 0.44 s | ✅ |
+| 5 Objects | ≥ 70% | not built yet | ⏳ |
+| 6 Program tests | all pass | 515 pass | ✅ |
+
+**Be careful with these numbers.** The test pictures are drawn by the same kind of code as our reader's practice pictures (other articles and other fonts, but the same way of drawing), so the test favours our reader. A small check on real windows, not part of the marks: four Windows windows with known text, in fonts at the size Windows draws them (Segoe UI 11, Consolas 11, Calibri 10, Tahoma 9), title bar included. Windows' reader got 2.2%, 12.2%, 15.7% and 14.5% of characters wrong; ours 3.4%, 3.4%, 14.4% and 40.6%. Most of Windows' errors were leaving out a file path; ours mixed up l and I in Calibri and read two close lines of small Tahoma as one, which spoiled both. So on real screens our reader is not clearly better, and small, tightly spaced text is its weak spot.
+
+Found on the way: a picture of a window that ignores display scaling (on this laptop, 150%) came out shifted, with the start of each line cut off, or small with a black area beside it. ULTRON now takes such a picture at the size it has on the screen, whichever program asks. Fixed, with a test that fails without the fix.
+
 ## Known limits
 - In the chat, ULTRON reads only the first 200 characters of a saved text file, because its model is small.
 - The screens and photos in the tests are drawn by the computer. A try-out on real photos is reported separately and isn't part of the marks.
