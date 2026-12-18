@@ -459,6 +459,46 @@ def test_spelling_out_what_the_network_says():
     assert spell(np.array([0, 0, 0])) == ""
 
 
+def tight(lines, size=15, step=16, family="Tahoma") -> np.ndarray:
+    """Small text with little room between lines, as many Windows programs draw it."""
+    QFontDatabase.addApplicationFont(f"C:/Windows/Fonts/{family.lower()}.ttf")
+    image = QImage(700, 40 + step * len(lines), QImage.Format_RGB888)
+    image.fill(QColor("white"))
+    p = QPainter(image)
+    p.setPen(QColor("black"))
+    f = QFont(family)
+    f.setPixelSize(size)
+    p.setFont(f)
+    for i, text in enumerate(lines):
+        p.drawText(20, 30 + step * i, text)
+    p.end()
+    return ip.from_qimage(image)
+
+
+def test_close_lines_whose_letters_touch_stay_apart():
+    from ultron.vision.text_reader.lines import find_lines
+    found = sorted(find_lines(tight(["Meeting notes for Friday", "Budget for the new laptop", "Send the report today"])), key=lambda f: f.cy)
+    assert len(found) == 3 and all(f.h < 25 and abs(f.angle) < 1 for f in found)
+
+
+def test_a_long_word_whose_letters_touch_is_kept():
+    from ultron.vision.text_reader.lines import find_lines
+    found = find_lines(tight(["File: C:\\Users\\Sandeep\\Documents\\plan_v2.docx"], step=20))
+    assert max(f.cx + f.w / 2 for f in found) > 300                          # the path, not only "File:"
+
+
+def test_box_edges_and_ruled_lines_are_not_text():
+    from ultron.vision.text_reader.lines import find_lines
+    image = QImage(800, 200, QImage.Format_RGB888)
+    image.fill(QColor("white"))
+    p = QPainter(image)
+    p.setPen(QColor("black"))
+    p.drawRect(20, 20, 600, 22)                                                # an empty box, as wide as a long word
+    p.drawLine(20, 120, 760, 120)
+    p.end()
+    assert find_lines(ip.from_qimage(image)) == []
+
+
 def test_lines_read_together_or_alone_are_read_the_same():
     """Lines of other widths in the same batch must not change what a line says."""
     from ultron.vision.text_reader import OwnReader, ReaderNet

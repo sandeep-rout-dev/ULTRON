@@ -8,6 +8,7 @@
 ### Changed
 - **ULTRON's own reader is the reader in use** on the Vision page (frozen screen test 2.08%, Windows' reader 5.07%; photo-like 3.44% against 5.33%). Windows' reader can be chosen on the page. On a small check with real windows ours was not clearly better.
 ### Fixed
+- Our own reader lost long words such as file paths, and glued close lines together, in small text (real windows, kept set: 51.3% of characters wrong before, 11.2% after; frozen screens 2.08% to 0.58%). `scripts/check_real_windows.py` checks real windows.
 - A picture of a window that ignores display scaling came out shifted and cut, or small with a black area.
 - Reading, pressing, typing in and closing windows (Phase 13 tools) failed in the app once the chat model was loaded.
 ### Added (Phase 10, 2026-12-15 to 18)

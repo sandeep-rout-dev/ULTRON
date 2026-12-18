@@ -1,0 +1,138 @@
+{
+ "set": "try",
+ "evaluated": "2026-12-18 21:50",
+ "character_errors_percent": {
+  "Windows' reader": 14.42,
+  "ULTRON's own reader": 23.03
+ },
+ "rows": [
+  {
+   "font": "Segoe UI",
+   "size": 11,
+   "reader": "Windows' reader",
+   "wrong": 7,
+   "written": 323,
+   "read": "IJLTRON reading check Segoe Ul 11 o x Meeting notes for Friday, 18 December 2026 Budget for the new laptop: Rs 54,990 (approved) Send the report to the team before 5:30 pm. File: C:\\Users\\Sandeep\\Documents\\plan_v2.docx 1. Check the battery settings 2. Update Python to version 3.12.8 The quick brown fox jumps over the lazy dog."
+  },
+  {
+   "font": "Segoe UI",
+   "size": 11,
+   "reader": "ULTRON's own reader",
+   "wrong": 11,
+   "written": 323,
+   "read": "- 0 × i[l ULTRON reading check Segoe UI 11 Meeting notes for Friday, 18 December 2026 Budget for the new laptop: Rs 54,990 (approved) Send the report to the team before 5:30 pm. File: C:\\Users\\Sandeep\\Documents\\plan_v2.docx 1, Check the battery settings 2. Update Python to version 3.12.8 The quick brown fox jumps over the lazy dog."
+  },
+  {
+   "font": "Consolas",
+   "size": 11,
+   "reader": "Windows' reader",
+   "wrong": 39,
+   "written": 323,
+   "read": "IJLTRON reading check Consolas 11 o x Meeting notes for Friday, 18 December 2026 Budget for the new laptop: Rs 54,990 (approved) Send the report to the team before 5:30 pm. File: C: docx 1. Check the battery settings 2. Update Python to version 3.12.8 The quick brown fox jumps over the lazy dog."
+  },
+  {
+   "font": "Consolas",
+   "size": 11,
+   "reader": "ULTRON's own reader",
+   "wrong": 11,
+   "written": 323,
+   "read": "- 0 × ill ULTRON reading check Consolas 11 Meeting notes for Friday, 18 December 2026 Budget\"for the new laptop: Rs 54,990 (approved) Send the report to the team before 5:30 pm. File: C:\\Users\\Sandeep\\Documents\\plan_v2.docx 1. Check the battery settings 2. Update Python to version 3.12.8 The quick brown fox jumps over the lazy dog."
+  },
+  {
+   "font": "Calibri",
+   "size": 10,
+   "reader": "Windows' reader",
+   "wrong": 50,
+   "written": 322,
+   "read": "IJLTRON reading check Calibri 10 o x Meeting notes for Friday, 18 December 2026 Budget for the new laptop: Rs 54,990 (approved) Send the report to the team before 5:30 prn, File: 1. Check the battery settings 2. Update Python to version 3,12.8 The quick brown fox jumps over the lazy dog."
+  },
+  {
+   "font": "Calibri",
+   "size": 10,
+   "reader": "ULTRON's own reader",
+   "wrong": 46,
+   "written": 322,
+   "read": "ill ULTRON reading check Calibri 10 - 0 × Meeting notes for Friday, 18 December 2026 Budget for the new Iaptop: Rs 54,990 (approved) $end the report to the team before 5:30 pm. Fi|e: Ian_v2.docx 1, Check the battery settings 2, Update Python to version 3.12.8 The quick brown fox jumps over the Iary dog."
+  },
+  {
+   "font": "Tahoma",
+   "size": 9,
+   "reader": "Windows' reader",
+   "wrong": 46,
+   "written": 320,
+   "read": "IJLTRON reading check Tahoma 9 o x Meeting notes for Friday, 18 December 2026 Budget for the new laptop: Rs 54,990 (approved) Send the report to the team before 5:30 pm. File: 1. Check the battery settings 2. Update Python to version 3.12.8 The quick brown fox jumps over the lazy dog."
+  },
+  {
+   "font": "Tahoma",
+   "size": 9,
+   "reader": "ULTRON's own reader",
+   "wrong": 129,
+   "written": 320,
+   "read": "ill ULTRON reading check Tahoma 9 - 0 × SE:\":es... Send the report to the team before 5:30 pm. File: 1, Check the battery settings 2. Update Python to version 3.12.8 The quick brown fox jumps over the lazy dog."
+  },
+  {
+   "font": "Segoe UI",
+   "size": 8,
+   "reader": "Windows' reader",
+   "wrong": 57,
+   "written": 322,
+   "read": "IJLTRON reading check Segoe IJI 8 o x Meeting notes for Friday, 18 December 2026 Budget for the new laptop: Rs 54,990 (approved) Send the report to the team beßre 5:30 pm. 1. Check the battery settings 2. update Python to version 3.12.8 The quick brown fox jumps over the lazy dog."
+  },
+  {
+   "font": "Segoe UI",
+   "size": 8,
+   "reader": "ULTRON's own reader",
+   "wrong": 58,
+   "written": 322,
+   "read": "ill ULTRON reading check Segoe UI 8 - 0 × Meeting notes for Friday, 18 December 2026 Budget for the new laptop: Rs 54,990 (approved) Send the report to the team before 5:30 pm. 1, Check the battery settings 2, Update Python to version 3.12.8 The quick brown fox jumps over the lazy dog."
+  },
+  {
+   "font": "Tahoma",
+   "size": 8,
+   "reader": "Windows' reader",
+   "wrong": 48,
+   "written": 320,
+   "read": "IJLTRON reading check Tahoma 8 o x Meeting notes for Friday, 18 December 2026 Bud get for the new laptop: Rs 54,990 (approved) Send the report to the team before 5:30 pm. File: 1. Check the battery settings 2. Update Python to version 3.12.8 The quick brown foxjumps over the lazy dog."
+  },
+  {
+   "font": "Tahoma",
+   "size": 8,
+   "reader": "ULTRON's own reader",
+   "wrong": 166,
+   "written": 320,
+   "read": "ill ULTRON reading check Tahoma 8 - 0 × notes for Friday, 18 December 2026 2E 5%5sss%Msip' [!slstsf0b;tel=-aaa 2. Update Python to version 3.12.8 The quick brown fox jumps over the lazy dog."
+  },
+  {
+   "font": "Calibri",
+   "size": 9,
+   "reader": "Windows' reader",
+   "wrong": 87,
+   "written": 321,
+   "read": "IJLTRON reading check Calibri 9 o x Meeting notes for Fri day, 13 Budgetfor the new I aptop: Rs 54,990 (apprmed) Send the reportto the team before 5:30 1, Check the battery settings 2, Update Python to versi on3.12.8 The qui ck brown foxjumps overthe lay dog"
+  },
+  {
+   "font": "Calibri",
+   "size": 9,
+   "reader": "ULTRON's own reader",
+   "wrong": 67,
+   "written": 321,
+   "read": "ill ULTRON reading check Calibri 9 - 0 × Meeting notes for Friday,18 December2026 Budgetfor the new|aptop: Rs54,990 (approved) $end the reportto the team before5:30 pm. Fi|e: 1, Check the batterysettings 2, Update Python to version3.12.8 The quick brown foxjumps over thelazy dog"
+  },
+  {
+   "font": "Lucida Console",
+   "size": 9,
+   "reader": "Windows' reader",
+   "wrong": 38,
+   "written": 328,
+   "read": "IJLTRON reading check Lucida Console 9 o x Meeting notes for Friday, 18 December 2026 Budget for the new laptop: Rs 54 , 990 (approved) Send the report to the team before 5:30 pm. File: an_v2.docx I. Check the battery settings 2. Update Python to version 3.12.8 The quick brown fox jumps over the lazy dog."
+  },
+  {
+   "font": "Lucida Console",
+   "size": 9,
+   "reader": "ULTRON's own reader",
+   "wrong": 106,
+   "written": 328,
+   "read": "ill ULTRON reading check Lucida Console 9 - 0 × Meeting_notes for Friday, 18 December _2026 !li°[(.°r5:.\"g !sii;!9.ii°9't Fi1e:`C:\\Users\\sandeep\\Documents\\p1an_v2.docx 1. Check the battery settings 2. Update Python_to version 3.12.8 Thequ7ck brown fox jumps over the 1azy dog."
+  }
+ ]
+}

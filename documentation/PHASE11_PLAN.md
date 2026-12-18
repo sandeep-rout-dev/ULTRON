@@ -91,6 +91,19 @@ Per kind of screen, ours did worst on lists (13% screens, 15% photo-like), where
 
 Found on the way: a picture of a window that ignores display scaling (on this laptop, 150%) came out shifted, with the start of each line cut off, or small with a black area beside it. ULTRON now takes such a picture at the size it has on the screen, whichever program asks. Fixed, with a test that fails without the fix.
 
+**2026-12-18, small text on real windows.** A proper check of real windows came first, `scripts/check_real_windows.py`: Windows PowerShell windows (they ignore display scaling, like many older programs) showing known text drawn by Windows itself, title bar included. A *try* set (8 windows: Segoe UI 11 and 8, Consolas 11, Calibri 10 and 9, Tahoma 9 and 8, Lucida Console 9) was used while fixing. A *kept* set (6 windows: Arial 9, Verdana 8, Times New Roman 10, Courier New 10, Microsoft Sans Serif 8.25, Georgia 10, with other text) was written and committed before any fix, scored once before (only its totals looked at) and once after.
+
+Two causes were found, both in the line finder, not in the trained reader. At small sizes the letters of a word touch, so a mark is a whole word: a long word such as a file path broke the rule "a mark is at most 12 times as wide as it is tall" and was thrown away, and a letter that touched one on the next line (the tail of a g, say) glued two or three lines into one. Now a very wide mark is kept when it has the up-and-down strokes of writing (box edges and ruled lines are still left out), and a mark much taller than the page's usual one is cut halfway between the middles of the lines beside it, or, with no ordinary words beside it, at its emptiest middle row. Tests for each, which failed before the fix.
+
+| Characters wrong | Before | After | Windows' reader |
+|---|---|---|---|
+| Try windows (used while fixing) | 23.0% | 5.4% | 14.4% |
+| **Kept windows** (scored once) | 51.3% | **11.2%** | 5.8% |
+| Frozen screens | 2.08% | **0.58%** | 5.07% |
+| Frozen photo-like pages | 3.44% | 3.42% | 5.33% |
+
+On the kept windows ours is now as good as or better than Windows' reader in Arial 9, Times New Roman 10, Courier New 10 and Georgia 10, but still fails Verdana 8 (27%; two lines are still glued) and Microsoft Sans Serif 8.25 (26%), so over all real windows Windows' reader is still better. The rest of our errors are single letters: l, I, 1 and | mixed up, $ for S, lost spaces, and the title-bar buttons read as "- 0 ×". Those come from the reader's practice, so they need another training (about 4 hours), not a change to the line finder. Results: `documentation/benchmarks/real_windows_*.json` and `vision_{screen,photo}_v1_own_lines2.json`.
+
 ## Known limits
 - In the chat, ULTRON reads only the first 200 characters of a saved text file, because its model is small.
 - The screens and photos in the tests are drawn by the computer. A try-out on real photos is reported separately and isn't part of the marks.

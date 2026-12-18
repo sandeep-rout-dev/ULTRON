@@ -1,0 +1,106 @@
+{
+ "set": "kept",
+ "evaluated": "2026-12-18 21:59",
+ "character_errors_percent": {
+  "Windows' reader": 5.77,
+  "ULTRON's own reader": 11.18
+ },
+ "rows": [
+  {
+   "font": "Arial",
+   "size": 9,
+   "reader": "Windows' reader",
+   "wrong": 17,
+   "written": 354,
+   "read": "IJLTRON reading check Arial 9 o x Shopping list for the weekend (Saturday 9 am) Rice 5 kg. milk 2 1, eggs x12, bananas -total Rs 1,245.50 Call the bank about account 0042-7781 before noon. Download: httpswexampIe.orgfliIes/setup_2026.exe - Water the plants every 3 days - Read chapter 7 of \"Clean Code\" and take notes Jackdaws love my big sphinx ot quartz!"
+  },
+  {
+   "font": "Arial",
+   "size": 9,
+   "reader": "ULTRON's own reader",
+   "wrong": 13,
+   "written": 354,
+   "read": "ill ULTRON reading check Arial 9 - 0 × Shopping list for the weekend (Saturday 9 am) Rice 5 kg, milk 2I, eggs x12, bananas - total Rs 1,245.50 Call the bank about account 0042-7781 before noon. Download: https://lexample.org/files/setup_2026.exe - Water the plants every 3 days - Read chapter 7 of \"Clean Code\" and take notes Jackdaws love my big sphinx of quartz!"
+  },
+  {
+   "font": "Verdana",
+   "size": 8,
+   "reader": "Windows' reader",
+   "wrong": 11,
+   "written": 356,
+   "read": "IJLTRON reading check Verdana 8 o x Shopping list for the weekend (Saturday 9 am) Rice S kg. milk 2 1, eggs x12, bananas - total Rs 1,245.50 Call the bank about account 0042-7781 before noon. Download: https://example.org/files/setup_2026.exe - Water the plants every 3 days - Read chapter 7 of \"Clean Code • and take notes Jackdaws love my big sphinx of quartz!"
+  },
+  {
+   "font": "Verdana",
+   "size": 8,
+   "reader": "ULTRON's own reader",
+   "wrong": 97,
+   "written": 356,
+   "read": "ill ULTRON reading check Verdana 8 - 0 × S9!\":°.\"\"'!2'{s°!!:laas.s Call the bank about account 0042-7781 before noon. Download: https://example.org/files/setup_2026.exe - Water the plants every 3 days - Read chapter 7 of \"Clean Code\" and take notes Jackdaws love my big sphinx of quartz!"
+  },
+  {
+   "font": "Times New Roman",
+   "size": 10,
+   "reader": "Windows' reader",
+   "wrong": 22,
+   "written": 365,
+   "read": "IJLTRON reading check Times New Roman IO o x Shopping list for the weekend (Saturday 9 am) Rice kg, milk 2 1, eggs x12, bananas -total Rs 1,245.30 Call the bank about account 0042-7781 before noow Dovmload: https:nexample.orgfilestsetup 2026.exe - Water the plants every 3 days - Read chapter 7 of \"Clean Code\" and take notes Jackdaws love my big sphinx of quartz!"
+  },
+  {
+   "font": "Times New Roman",
+   "size": 10,
+   "reader": "ULTRON's own reader",
+   "wrong": 11,
+   "written": 365,
+   "read": "ill ULTRON reading check Times New Roman 10 - 0 × Shopping list for the weekend (Saturday 9 am) Rice 5 kg, milk 2 l, eggs x12, bananas -total Rs 1,245.50 Call the bank about account 0042-7781 before noon. Download: https://example.org/files/setup_2026.exe - Water the plants every 3 days - Read chapter 7 of \"Clean Code\" and take notes Jackdaws love my big sphinx of quartz!"
+  },
+  {
+   "font": "Courier New",
+   "size": 10,
+   "reader": "Windows' reader",
+   "wrong": 30,
+   "written": 361,
+   "read": "IJLTRON reading check Courier New IO o x Shopping the weekend (Saturday 9 am) Rice S kg, milk 2 1, eggs *12, bananas - total Rs 1,24S.so Cali the bank about account 0042-7781 before noon. Download: https://exampie.org/fiies/setup 2026 .exe - Water the plants every 3 days - Read chapter 7 oz \"Clean Code\" and take notes Jackdaws love my big sphinx of quartz !"
+  },
+  {
+   "font": "Courier New",
+   "size": 10,
+   "reader": "ULTRON's own reader",
+   "wrong": 10,
+   "written": 361,
+   "read": "ill ULTRON reading check Courier New 10 - 0 × Shopping list for the weekend (Saturday 9 am) Rice 5 kg, milk 2 l, eggs x12, bananas - total Rs 1,245.50 Call the bank about account 0042-7781 before noon. Download: https://example.org/files/setup_2026.exe - Water the plants every 3 days - Read chapter 7 of \"Clean Code\" and take notes Jackdaws love my big sphinx of quartz!"
+  },
+  {
+   "font": "Microsoft Sans Serif",
+   "size": 8.25,
+   "reader": "Windows' reader",
+   "wrong": 32,
+   "written": 372,
+   "read": "IJLTRON reading check Microsoft Sans Serif 825 o x Shopping list for the weekend (Saturday 9 am) Rice 5k . milk 21. eggs x12. bananas •total Rs 1.24550 Call the gank about account 0042-7781 before noon. Download: https.'//example.orwfiles/setup_202€.exe • Water the plants every 3 days • Read chapter 7 of •Clean Code• and take notes Jockdaw•s love my big sphinx of quarü!"
+  },
+  {
+   "font": "Microsoft Sans Serif",
+   "size": 8.25,
+   "reader": "ULTRON's own reader",
+   "wrong": 98,
+   "written": 372,
+   "read": "ill ULTRON reading check Microsoft Sans Serif 8.25 - 0 × Shopping list for the weekend (Saturday 9 am) Rice 5 kg, milk 2 1, eggs x12, bananas,- total Rs 1,245.50 noon. 8ssnuso5on5ituis Download: - Water the plants every 3 days • Read chapter 7 of \"Clean Code\" and take notes Jackdaws love my big sphinx of quartz!"
+  },
+  {
+   "font": "Georgia",
+   "size": 10,
+   "reader": "Windows' reader",
+   "wrong": 13,
+   "written": 357,
+   "read": "IJLTRON reading check Georgia IO o x Shopping list for the weekend (Saturday 9 am) Rice 5 kg, milk 2 1, eggs xt2, bananas - total Rs 1,245-50 Call the bank about account 0042-7781 before noon. Download: https://example.org/fiIes/setup_2026.exe - Water the plants every 3 davs - Read chapter 7 of \"Clean Code\" and take notes Jackdaws love my big sphinx of quartz!"
+  },
+  {
+   "font": "Georgia",
+   "size": 10,
+   "reader": "ULTRON's own reader",
+   "wrong": 13,
+   "written": 357,
+   "read": "ill ULTRON reading check Georgia 10 - 0 × Shopping list for the weekend (Saturday 9 am) Rice 5 kg, milk 21, eggs x12, bananas - total Rs 1,245.50 Call the bank about account o042-7781 before noon. Download: https://example.org/files/setup_2026.exe - Water the plants every 3 days - Read chapter 7 of \"Clean Code\" and take notes Jackdaws love my big sphinx of quartz!"
+  }
+ ]
+}

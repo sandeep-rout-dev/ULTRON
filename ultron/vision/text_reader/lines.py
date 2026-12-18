@@ -30,10 +30,66 @@ def marks(grey: np.ndarray) -> np.ndarray:
     noise = float(np.median(edge))
     strong = cv2.blur(cv2.dilate(edge, np.ones((15, 15), np.uint8)), (25, 25))          # how sharp edges are around here
     ink = ((edge > 14 + 2.2 * noise) & (edge > 0.33 * strong)).astype(np.uint8)
-    n, _, stats, _ = cv2.connectedComponentsWithStats(ink, connectivity=8)
+    n, label, stats, _ = cv2.connectedComponentsWithStats(ink, connectivity=8)
     x, y, w, h, area = stats[1:].T
-    ok = (h <= TALLEST) & (w <= 12 * np.maximum(h, 12)) & (area >= 5) & (np.maximum(w, h) >= 3)
-    return np.stack([x, y, x + w, y + h], 1)[ok].astype(np.float32)
+    usual = float(np.median(h[(h >= SHORTEST) & (h <= TALLEST)])) if ((h >= SHORTEST) & (h <= TALLEST)).any() else 0.0
+    out = []
+    plain = (h >= 0.6 * usual) & (h <= 1.3 * usual) & (area >= 5)          # ordinary words: where the lines run
+    for k in np.flatnonzero((h <= TALLEST) & (area >= 5) & (np.maximum(w, h) >= 3)):
+        mine = label[y[k]:y[k] + h[k], x[k]:x[k] + w[k]] == k + 1
+        parts = [(0, 0, w[k], h[k])]
+        if usual and h[k] > 1.6 * usual:                 # small text: a letter can touch one on the next line
+            near = plain & (x < x[k] + w[k] + 10 * usual) & (x + w > x[k] - 10 * usual)
+            mids = y[near] + h[near] / 2 - y[k]
+            parts = _between(mine, np.sort(mids[(mids > 0) & (mids < h[k])]), usual)
+        for a, b, c, d in parts:
+            if c - a <= 12 * max(d - b, 12) or _writing(mine[b:d, a:c]):
+                out.append((x[k] + a, y[k] + b, x[k] + c, y[k] + d))
+    return np.array(out, np.float32).reshape(-1, 4)
+
+
+def _writing(mine: np.ndarray) -> bool:
+    """A mark much wider than tall: a long word whose letters touch, not a ruled line or the edge of a box."""
+    h, w = mine.shape
+    if h < 12:
+        return False
+    middle = mine[h // 3:h - h // 3].astype(np.int8)
+    strokes = (np.diff(middle, axis=1) == 1).sum(axis=1)                    # where ink starts, along each row
+    return float(np.median(strokes)) >= 0.25 * w / h
+
+
+def _between(mine: np.ndarray, mids: np.ndarray, usual: float) -> list[tuple[int, int, int, int]]:
+    """A mark as tall as two lines or more, cut halfway between the middles of the lines it reaches into."""
+    groups = np.split(mids, np.flatnonzero(np.diff(mids) > 0.6 * usual) + 1) if len(mids) else []
+    if len(groups) < 2:
+        return _apart(mine, usual)                       # no ordinary words beside it: look at the mark alone
+    centres = [float(np.median(g)) for g in groups]
+    cuts = [0] + [int(round((a + b) / 2)) for a, b in zip(centres, centres[1:])] + [mine.shape[0]]
+    out = []
+    for top, bottom in zip(cuts, cuts[1:]):
+        ys, xs = np.nonzero(mine[top:bottom])
+        if len(ys):
+            out.append((int(xs.min()), top + int(ys.min()), int(xs.max()) + 1, top + int(ys.max()) + 1))
+    return out
+
+
+def _apart(mine: np.ndarray, usual: float) -> list[tuple[int, int, int, int]]:
+    """A mark as tall as two lines or more, cut at the emptiest row between them: (x0, y0, x1, y1) of each part."""
+    h = mine.shape[0]
+    rows = mine.sum(axis=1)
+    lo, hi = int(0.3 * h), int(0.7 * h) + 1
+    m = lo + int(np.argmin(rows[lo:hi]))
+    if rows[m] > 0.5 * float(np.median(rows[rows > 0])) or m < 0.6 * usual or h - m - 1 < 0.6 * usual:
+        return [(0, 0, mine.shape[1], h)]                # one tall line of writing, a heading say: leave it whole
+    out = []
+    for part, top in ((mine[:m], 0), (mine[m + 1:], m + 1)):
+        ys, xs = np.nonzero(part)
+        if not len(ys):
+            continue
+        part = part[ys.min():ys.max() + 1, xs.min():xs.max() + 1]
+        inner = _apart(part, usual) if part.shape[0] > 1.6 * usual else [(0, 0, part.shape[1], part.shape[0])]
+        out += [(a + xs.min(), b + top + ys.min(), c + xs.min(), d + top + ys.min()) for a, b, c, d in inner]
+    return out
 
 
 def chain(boxes: np.ndarray) -> list[np.ndarray]:
