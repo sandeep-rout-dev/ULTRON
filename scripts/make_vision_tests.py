@@ -33,13 +33,13 @@ from ultron.vision.text_reader import practice as P  # noqa: E402
 EVAL, PICTURES = ROOT / "config" / "eval", DATA / "datasets" / "vision_tests"
 
 
-def make(which: str, seed: int, prose: list[str], folder: Path) -> dict:
+def make(which: str, seed: int, prose: list[str], folder: Path, new_fonts: list[str]) -> dict:
     items = []
     folder.mkdir(parents=True, exist_ok=True)
     for i in range(60):
         r = random.Random(f"{seed}-{which}-{i}")
         new = i % 2 == 1
-        name = (P.TEST_FONTS if new else P.COMMON_FONTS)[(i // 2) % 8]
+        name = (new_fonts if new else P.COMMON_FONTS)[(i // 2) % 8]
         photo = which == "photo"
         drawn = P.page(r, P.Words(r, prose), P.KINDS[(i // 2) % 6], name, r.randint(22, 40) if photo else r.randint(13, 30),
                        r.random() < (0.1 if photo else 0.5), *((1400, 1000) if photo else (1920, 1080)))
@@ -68,7 +68,8 @@ def main() -> None:
         out = (Path(args.try_out) if args.try_out else EVAL) / f"vision_{which}_test_v1.json"
         if out.exists() and not args.try_out:
             raise SystemExit(f"{out} exists already and is frozen")
-        test = make(which, 900 if args.try_out else 1112, prose, Path(args.try_out) if args.try_out else PICTURES)
+        test = make(which, 900 if args.try_out else 1112, prose, Path(args.try_out) if args.try_out else PICTURES,
+                    P.PRACTICE_FONTS[8:16] if args.try_out else P.TEST_FONTS)          # the tests' own fonts stay unseen until the end
         out.write_text(json.dumps(test, indent=1, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
         print(out, test["characters"], "characters", hashlib.sha256(out.read_bytes()).hexdigest()[:8])
 

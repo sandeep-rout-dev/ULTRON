@@ -60,6 +60,10 @@ First look at Windows' reader, on two made-up pictures (not a score): a receipt 
 
 Found on the way: in the app, ULTRON's tools for reading, pressing, typing in and closing windows (Phase 13) had stopped working once the chat model was loaded, because PyTorch made Python find an older Windows library. The Phase 13 real run did not load the model, so it missed this. Fixed, with a test.
 
+**2026-12-18, the tests frozen and our own reader built (not trained yet).** The camera package is installed (`opencv-python-headless` 5.1.0.95, checked against PyPI); the camera itself has not been opened yet. The two tests are frozen: 60 screens and 60 photo-like pages, drawn from Wikipedia articles and 8 fonts that practice never sees. Neither reader has been scored on them yet.
+
+Our own reader has two parts. The first finds the lines of text with plain picture rules, no learning: on try-out pictures (not the test) it missed 25 of 3,046 pieces of text on screens and 13 of 1,827 on photo-like pages, in about 0.05 s a picture. The second is a network of 1.7 million numbers, trained from random weights, that reads one line at a time. Its practice lines are drawn while it trains, from the practice articles and fonts, so there is no end to them. A first check: from random weights it learned 32 lines exactly in 180 steps. On this laptop one step takes about half a second, so the planned 20,000 steps take about 3 hours. Training saves every 500 steps and goes on after a shutdown.
+
 ## Known limits
 - In the chat, ULTRON reads only the first 200 characters of a saved text file, because its model is small.
 - The screens and photos in the tests are drawn by the computer. A try-out on real photos is reported separately and isn't part of the marks.

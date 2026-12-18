@@ -15,3 +15,4 @@ VOICES = DATA / "voices"                                 # Piper voices (.onnx +
 PIPER = DATA / "envs" / "piper" / "Scripts" / "python.exe"  # Piper runs in its own environment (GPL), never imported
 WAKE_WORD = DATA / "models" / "wake_word" / "best.pt"    # ULTRON's own "Hey ULTRON" model
 LIBRISPEECH = DATA / "datasets" / "librispeech" / "LibriSpeech"
+TEXT_READER = DATA / "models" / "text_reader" / "best.pt" # ULTRON's own text reader (Phase 11)

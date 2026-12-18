@@ -2,7 +2,9 @@
 
 ## [Unreleased]
 ### Added (Phase 11, 2026-12-18)
-- Vision page: reads the text in a window, the whole screen or a picture file with the reader built into Windows, offline. It looks only when a button is pressed, pictures are never saved, every look is logged without its content, and text in a picture can't start anything. Camera code is ready; its package is not installed yet.
+- Vision page: reads the text in a window, the whole screen or a picture file with the reader built into Windows, offline. It looks only when a button is pressed, pictures are never saved, every look is logged without its content, and text in a picture can't start anything. Camera code is ready and its package (`opencv-python-headless`) is installed.
+- Two frozen vision tests (60 screens, 60 photo-like pages) and `scripts/evaluate_vision.py`.
+- ULTRON's own text reader: a line finder and a 1.7M-parameter line reader, with `scripts/train_text_reader.py` (drawn practice lines, saves every 500 steps, goes on after a shutdown). Not trained yet.
 ### Fixed
 - Reading, pressing, typing in and closing windows (Phase 13 tools) failed in the app once the chat model was loaded.
 ### Added (Phase 10, 2026-12-15 to 18)

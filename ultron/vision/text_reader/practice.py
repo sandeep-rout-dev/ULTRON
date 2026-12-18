@@ -12,7 +12,7 @@ from dataclasses import dataclass, field
 
 import cv2
 import numpy as np
-from PySide6.QtCore import QRectF
+from PySide6.QtCore import QPointF, QRectF
 from PySide6.QtGui import QColor, QFont, QFontMetricsF, QImage, QPainter
 
 from ...paths import DATA
@@ -274,3 +274,66 @@ def like_a_photo(r: random.Random, drawn: Drawn) -> tuple[np.ndarray, np.ndarray
     b = np.clip(b, 0, 255).astype(np.uint8)
     _, jpg = cv2.imencode(".jpg", b[:, :, ::-1], [cv2.IMWRITE_JPEG_QUALITY, r.randint(50, 92)])
     return cv2.imdecode(jpg, cv2.IMREAD_COLOR)[:, :, ::-1].copy(), matrix
+
+
+# ---------------------------------------------------------------------------- practice lines
+WIDEST = 720                        # pixels along a cut-out line; longer practice lines lose words
+
+
+def practice_line(r: random.Random, words: Words, fonts: list[str] = PRACTICE_FONTS) -> tuple[np.ndarray, str]:
+    """One line as the line finder would cut it out of a screen or a photo, and what it says."""
+    from .lines import HEIGHT, Found, cut
+    name = r.choice(COMMON_FONTS) if r.random() < 0.3 else r.choice(fonts)
+    photo = r.random() < 0.45
+    size = r.randint(18, 46) if photo else r.randint(11, 40)
+    f = font(name, size, r.random() < 0.15, r.random() < 0.07)
+    fm = QFontMetricsF(f)
+    text = " ".join(words.anything().split())
+    while True:
+        ink = fm.tightBoundingRect(text)
+        if ink.width() / max(ink.height(), 0.5 * fm.height()) * HEIGHT * 0.8 <= WIDEST:
+            break
+        text = text.rsplit(" ", 1)[0] if " " in text else text[: len(text) // 2]
+    if ink.width() < 1 or ink.height() < 1:
+        return practice_line(r, words, fonts)
+    back, pen = colours(r, r.random() < (0.15 if photo else 0.45))
+    edge = size
+    w, h = int(ink.width() + 2 * edge + 20), int(fm.height() + 2 * edge)
+    image = QImage(w, h, QImage.Format_RGB32)
+    image.fill(back)
+    p = QPainter(image)
+    p.setFont(f)
+    p.setPen(pen)
+    x, y = edge - ink.x() + r.random(), edge + fm.ascent() + r.random()
+    p.drawText(QPointF(x, y), text)
+    gap = size * r.uniform(1.2, 2.2)
+    for up in (-1, 1):                                   # the lines above and below peep in
+        if r.random() < 0.6:
+            p.drawText(QPointF(x + r.uniform(-0.8 * edge, 2 * edge), y + up * gap), words.few(2, 9))
+    p.end()
+    grey = cv2.cvtColor(from_qimage(image), cv2.COLOR_RGB2GRAY)
+    cx, cy, angle = x + ink.x() + ink.width() / 2, y + ink.y() + ink.height() / 2, 0.0
+    if photo:
+        angle = r.uniform(-7, 7)
+        zoom = r.uniform(0.65, 1.15) if size > 24 else r.uniform(0.95, 1.2)
+        m = cv2.getRotationMatrix2D((w / 2, h / 2), -angle, zoom)
+        m[0, 1] += r.uniform(-0.08, 0.08)                # leaning, as when seen from the side
+        tall = int(h * zoom + w * abs(np.sin(np.radians(angle))) * zoom) + 4
+        m[1, 2] += (tall - h) / 2
+        grey = cv2.warpAffine(grey, m, (int(w * max(zoom, 1)) + 8, tall), flags=cv2.INTER_AREA, borderMode=cv2.BORDER_REPLICATE)
+        cx, cy = m @ [cx, cy, 1]
+        ink = QRectF(0, 0, ink.width() * zoom, ink.height() * zoom)
+        a = grey.astype(np.float32) * r.uniform(0.55, 1.0)
+        a *= np.linspace(1, r.uniform(0.75, 1.0), a.shape[1], dtype=np.float32)[:: r.choice([1, -1])]
+        a = cv2.GaussianBlur(a, (0, 0), r.uniform(0.35, 1.5))
+        a += np.random.default_rng(r.getrandbits(32)).normal(0, r.uniform(1, 12), a.shape).astype(np.float32)
+        grey = np.clip(a, 0, 255).astype(np.uint8)
+        if r.random() < 0.7:
+            grey = cv2.imdecode(cv2.imencode(".jpg", grey, [cv2.IMWRITE_JPEG_QUALITY, r.randint(40, 95)])[1], cv2.IMREAD_GRAYSCALE)
+        angle += r.gauss(0, 0.5)
+    tall = ink.height()
+    if r.random() < 0.5:                                 # the finder evens out heights over a page
+        tall = max(tall, r.uniform(0.6, 1.0) * fm.height() * ink.height() / max(fm.tightBoundingRect(text).height(), 1))
+    tall *= r.uniform(0.94, 1.12)
+    line = cut(grey, Found(cx + r.gauss(0, 0.03) * tall, cy + r.gauss(0, 0.03) * tall, ink.width() * r.uniform(0.995, 1.01) + r.uniform(0, 0.1) * tall, tall, angle))
+    return line, text

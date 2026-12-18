@@ -371,3 +371,49 @@ def test_fonts_and_articles_for_the_tests_are_never_practised():
     assert not set(P.TEST_FONTS) & set(P.PRACTICE_FONTS) and "MS Reference Sans Serif" not in P.PRACTICE_FONTS
     parts = [P.part(f"Article {i}") for i in range(5000)]
     assert 60 < parts.count("test") < 140 and 60 < parts.count("choose") < 140
+
+
+# ---------------------------------------------------------------------------- our own reader
+def test_lines_are_found_and_cut_out_the_same_in_light_and_dark():
+    from ultron.vision.text_reader.lines import HEIGHT, cut, find_lines
+    import cv2
+    cuts = []
+    for dark in (False, True):
+        a = draw("Meet Priya at 5 pm", "Total: 240 rupees", dark=dark)
+        found = sorted(find_lines(a), key=lambda f: f.cy)
+        assert len(found) == 2 and all(abs(f.angle) < 1 and 15 < f.h < 45 for f in found)
+        cuts.append(cut(cv2.cvtColor(a, cv2.COLOR_RGB2GRAY), found[0]))
+        assert cuts[-1].shape[0] == HEIGHT and np.median(cuts[-1]) == pytest.approx(0, abs=0.05) and cuts[-1].max() > 0.8   # ink is always 1
+    assert abs(cuts[0].shape[1] - cuts[1].shape[1]) <= 4
+    assert find_lines(np.full((200, 300, 3), 255, np.uint8)) == []
+
+
+def test_spelling_out_what_the_network_says():
+    from ultron.vision.text_reader import CHARS, spell
+    c = {ch: i + 1 for i, ch in enumerate(CHARS)}
+    assert len(set(CHARS)) == len(CHARS)
+    assert spell(np.array([0, c["h"], c["h"], 0, c["e"], c["l"], c["l"], 0, c["l"], c["o"], 0])) == "hello"
+    assert spell(np.array([0, 0, 0])) == ""
+
+
+def test_lines_read_together_or_alone_are_read_the_same():
+    """Lines of other widths in the same batch must not change what a line says."""
+    from ultron.vision.text_reader import OwnReader, ReaderNet
+    torch.manual_seed(0)
+    reader, rng = OwnReader(ReaderNet(32)), np.random.default_rng(0)
+    lines = [rng.random((32, w), dtype=np.float32) for w in (40, 300, 90)]
+    assert reader.read_lines([]) == []
+    assert [len(t) > 0 for t in reader.read_lines(lines)] == [len(reader.read_lines([a])[0]) > 0 for a in lines]
+
+
+def test_practice_lines_say_what_they_show():
+    import random
+    from ultron.vision.text_reader import CHARS
+    from ultron.vision.text_reader import practice as P
+    r = random.Random(1)
+    words = P.Words(r, ["The quick brown fox jumps over the lazy dog near the river bank."])
+    for _ in range(60):
+        line, text = P.practice_line(r, words, ["Segoe UI"])
+        assert text and set(text) <= set(CHARS) and text == " ".join(text.split())
+        assert line.shape[0] == 32 and line.shape[1] <= 1000 and np.isfinite(line).all()
+        assert (line.shape[1] + 1) // 2 >= len(text)                       # room for every letter
