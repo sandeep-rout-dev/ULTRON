@@ -1,10 +1,11 @@
 """Read real Windows windows with known text, with both readers. Not a frozen test: a check on real screens.
 
-  python scripts/check_real_windows.py --set try|kept [--out result.json]
+  python scripts/check_real_windows.py --set try|kept|kept2 [--out result.json]
 
 Each window is a Windows PowerShell window (it ignores display scaling, like many older programs) that shows the text
 below in one font and size, drawn by Windows itself. "try" is used while improving the reader; "kept" is only looked at
-once, at the end, so its score is fair. The title is counted as part of the text.
+once, at the end, so its score is fair. "kept" was used up on 2026-12-18 (the small-text fix); "kept2" was written on
+2026-12-22, before the second training of the reader was built. The title is counted as part of the text.
 """
 from __future__ import annotations
 
@@ -41,8 +42,19 @@ Download: https://example.org/files/setup_2026.exe
 - Read chapter 7 of "Clean Code" and take notes
 Jackdaws love my big sphinx of quartz!"""
 
+KEPT2_TEXT = """Library card 5519-0382, valid until 30 June 2027
+Please return "Little Women" and 3 other books by Monday.
+Late fee: Rs 12 per day (first 2 days free)
+Folder: D:\\Photos\\Holiday\\Goa_2025\\IMG_1187.jpg
+* Bill paid online - receipt no. 1I7l-B0O8
+* Ask Lily, Ian and Bill about lunch at 1:15 pm
+Pack my box with five dozen liquor jugs."""
+
+TEXTS = {"try": TRY_TEXT, "kept": KEPT_TEXT, "kept2": KEPT2_TEXT}
 SETS = {"try": [("Segoe UI", 11), ("Consolas", 11), ("Calibri", 10), ("Tahoma", 9), ("Segoe UI", 8), ("Tahoma", 8), ("Calibri", 9), ("Lucida Console", 9)],
-        "kept": [("Arial", 9), ("Verdana", 8), ("Times New Roman", 10), ("Courier New", 10), ("Microsoft Sans Serif", 8.25), ("Georgia", 10)]}
+        "kept": [("Arial", 9), ("Verdana", 8), ("Times New Roman", 10), ("Courier New", 10), ("Microsoft Sans Serif", 8.25), ("Georgia", 10)],
+        "kept2": [("Segoe UI", 9), ("Microsoft Sans Serif", 8), ("Arial", 8), ("Verdana", 9), ("Trebuchet MS", 9), ("Candara", 10), ("Lucida Console", 8),
+                  ("Corbel", 9), ("Constantia", 10), ("Consolas", 9)]}
 
 FORM = r"""param($file, $font, $size, $title)
 Add-Type -AssemblyName System.Windows.Forms, System.Drawing
@@ -57,24 +69,26 @@ $t = New-Object Windows.Forms.Timer; $t.Interval = 30000; $t.Add_Tick({ $f.Close
 """
 
 
-def picture_of(folder: Path, text: str, font: str, size: float):
+def pictures_of(folder: Path, text: str, looks: list[tuple[str, float]]) -> list:
+    """(title, picture) of a window for every font and size. The windows open together, which saves waiting."""
     (folder / "text.txt").write_text(text, encoding="utf-8")
     (folder / "form.ps1").write_text(FORM, encoding="utf-8")
-    title = f"ULTRON reading check {font} {size}"
-    shell = subprocess.Popen(["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", str(folder / "form.ps1"),
-                              str(folder / "text.txt"), font, str(size), title])
+    titles = [f"ULTRON reading check {font} {size}" for font, size in looks]
+    shells = [subprocess.Popen(["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", str(folder / "form.ps1"),
+                                str(folder / "text.txt"), font, str(size), title]) for (font, size), title in zip(looks, titles)]
     try:
-        for _ in range(80):
+        for _ in range(100):
             time.sleep(0.25)
-            found = [h for h, t in ip.windows() if t == title]
-            if found:
+            open_now = {t: h for h, t in ip.windows()}
+            if all(t in open_now for t in titles):
                 break
         else:
-            raise SystemExit(f"the window for {font} did not open")
-        time.sleep(1.0)
-        return title, ip.look_at_window(found[0])
+            raise SystemExit("some windows did not open")
+        time.sleep(1.5)
+        return [(t, ip.look_at_window(open_now[t])) for t in titles]
     finally:
-        shell.kill()
+        for shell in shells:
+            shell.kill()
 
 
 def main() -> None:
@@ -86,11 +100,10 @@ def main() -> None:
     sys.stdout.reconfigure(encoding="utf-8")
     from ultron.vision.text_reader import OwnReader
     readers = [WindowsReader(), OwnReader.from_file(args.model or None)]
-    text = TRY_TEXT if args.set == "try" else KEPT_TEXT
+    text = TEXTS[args.set]
     rows = []
     with tempfile.TemporaryDirectory() as folder:
-        for font, size in SETS[args.set]:
-            title, picture = picture_of(Path(folder), text, font, size)
+        for (font, size), (title, picture) in zip(SETS[args.set], pictures_of(Path(folder), text, SETS[args.set])):
             truth = plain(" ".join((title + " " + text).split()))
             for r in readers:
                 said = plain(" ".join(page_text(r.read(picture)).split()))
