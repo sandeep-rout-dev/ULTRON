@@ -280,11 +280,12 @@ def like_a_photo(r: random.Random, drawn: Drawn) -> tuple[np.ndarray, np.ndarray
 WIDEST = 720                        # pixels along a cut-out line; longer practice lines lose words
 
 
-def practice_line(r: random.Random, words: Words, fonts: list[str] = PRACTICE_FONTS) -> tuple[np.ndarray, str]:
-    """One line as the line finder would cut it out of a screen or a photo, and what it says."""
+def practice_line(r: random.Random, words: Words, fonts: list[str] = PRACTICE_FONTS, photo: bool | None = None) -> tuple[np.ndarray, str]:
+    """One line as the line finder would cut it out of a screen or a photo (45% unless photo says which), and what it says."""
     from .lines import HEIGHT, Found, cut
     name = r.choice(COMMON_FONTS) if r.random() < 0.3 else r.choice(fonts)
-    photo = r.random() < 0.45
+    if photo is None:
+        photo = r.random() < 0.45
     size = r.randint(18, 46) if photo else r.randint(11, 40)
     f = font(name, size, r.random() < 0.15, r.random() < 0.07)
     fm = QFontMetricsF(f)
@@ -295,7 +296,7 @@ def practice_line(r: random.Random, words: Words, fonts: list[str] = PRACTICE_FO
             break
         text = text.rsplit(" ", 1)[0] if " " in text else text[: len(text) // 2]
     if ink.width() < 1 or ink.height() < 1:
-        return practice_line(r, words, fonts)
+        return practice_line(r, words, fonts, photo)
     back, pen = colours(r, r.random() < (0.15 if photo else 0.45))
     edge = size
     w, h = int(ink.width() + 2 * edge + 20), int(fm.height() + 2 * edge)

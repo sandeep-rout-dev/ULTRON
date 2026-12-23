@@ -42,10 +42,15 @@ class ReaderNet(nn.Module):
         return self.say(self.along(self.look(x).squeeze(2))).transpose(1, 2)
 
 
+def as_labels(text: str) -> str:
+    """What the network learns to say: three dots and the one sign for them look the same, so they are one sign."""
+    return text.replace("...", "…")
+
+
 def spell(best: np.ndarray) -> str:
     """The network's best guess for each place along the line -> the text."""
     new = np.concatenate(([True], best[1:] != best[:-1]))
-    return "".join(CHARS[i - 1] for i in best[new & (best > 0)])
+    return "".join(CHARS[i - 1] for i in best[new & (best > 0)]).replace("…", "...")
 
 
 class OwnReader:

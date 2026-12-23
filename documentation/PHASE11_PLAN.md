@@ -74,7 +74,7 @@ Our own reader has two parts. The first finds the lines of text with plain pictu
 | 60 photo-like pages, character errors | 5.33% | **3.44%** |
 | Median time, one 1920 × 1080 screen | 0.15 s | 0.44 s |
 
-Per kind of screen, ours did worst on lists (13% screens, 15% photo-like), where it reads the little icons and bullets as letters; Windows' did worst on tables, forms and code (9 to 12%). Results: `documentation/benchmarks/vision_{screen,photo}_v1_{windows,own}.json`.
+Per kind of screen, ours did worst on lists (13% screens, 15% photo-like); Windows' did worst on tables, forms and code (9 to 12%). (This first said that ours reads little icons and bullets as letters there. That was a wrong guess: the line finder was the cause on screens, and lists fell to 0.5% once it was fixed, see below.) Results: `documentation/benchmarks/vision_{screen,photo}_v1_{windows,own}.json`.
 
 **Our reader takes over.** It meets mark 2 and is better than Windows' reader on the screen test, so by the rule above it is now the reader in use. Windows' reader stays one click away on the Vision page, and the page always says which reader read the picture.
 
@@ -103,6 +103,31 @@ Two causes were found, both in the line finder, not in the trained reader. At sm
 | Frozen photo-like pages | 3.44% | 3.42% | 5.33% |
 
 On the kept windows ours is now as good as or better than Windows' reader in Arial 9, Times New Roman 10, Courier New 10 and Georgia 10, but still fails Verdana 8 (27%; two lines are still glued) and Microsoft Sans Serif 8.25 (26%), so over all real windows Windows' reader is still better. The rest of our errors are single letters: l, I, 1 and | mixed up, $ for S, lost spaces, and the title-bar buttons read as "- 0 ×". Those come from the reader's practice, so they need another training (about 4 hours), not a change to the line finder. Results: `documentation/benchmarks/real_windows_*.json` and `vision_{screen,photo}_v1_own_lines2.json`.
+
+**2026-12-24, plan for a second training of our reader (written before it starts).** Asked for by the user, who agreed to up to about 4 hours of training.
+
+*What was found first.* Four investigations looked for the causes of the errors left on real windows. Most were again the line finder's, not the reader's: text inside boxes (lists, text fields, buttons, speech bubbles) caused 61% of the errors in windows that follow display scaling and 83% in those that ignore it. The line finder now takes box outlines and ruled lines out of the picture first, looks again at marks that are too tall, too wide or hollow, and draws tighter boxes. With the same reader, no training:
+
+| Characters wrong | Old line finder | New line finder | Windows' reader |
+|---|---|---|---|
+| 96 fresh windows (seed 303) | 5.46% | **1.00%** | 5.57% |
+| 96 other fresh windows (seed 404) | 6.48% | **1.25%** | 4.93% |
+| Try-out screens | 0.24% | 0.10% | |
+| Try-out photo-like pages | 2.57% | 0.52% | |
+
+These windows are of four kinds (older programs that ignore display scaling, the same with display scaling, WPF programs, browser pages), opened far off the screen. Text is compared where it stands, because comparing a window as one long text charges even a perfect reader about 10 points when a list stands beside a form. The fresh windows were only used to choose between versions of the line finder, so they are not the final score. An independent review of the new code then found, and tests now guard, three more faults: text inside circles (badges, numbered steps, initials) and single characters right beside the lines of a table were lost, and a photo full of small marks could take minutes.
+
+*What training has to fix.* What is left are the reader's own mistakes: icons and tick boxes read as letters or "[]", underlined text, "II" read as "I|", and the smallest print of older programs. In its first training it never saw any of these. New practice lines (`practice_windows.py`, `symbols.py`, `windows_text.py`) are small pieces of windows drawn by Windows itself the way real programs draw (GDI, GDI+ and Qt), with icons, tick boxes, frames, tables, underlines and text cursors, enlarged the way ULTRON enlarges windows that ignore scaling, and cut out by the same line finder as in real use. Icons alone are labelled "nothing", with as many real single letters and digits beside them, so that it doesn't learn to skip those.
+
+*The training.* On from the first reader's numbers, not from random weights: 10,000 steps of 64 lines (30 from windows, 18 photo-like, 8 screens as before, 4 icons, 4 single signs), about 2 hours. The test fonts and test articles stay out of it. The new reader is written beside the one in use, never over it.
+
+*The rule.* Both readers are scored with the same new line finder. The new one takes over only if **all** of these hold:
+1. frozen screens: at most 3.0% (mark 2), and at most 0.3 points worse than the first reader;
+2. frozen photo-like pages: at most 10% (mark 3), and at most 0.5 points worse than the first reader;
+3. real windows: fewer characters wrong than the first reader on a new set of 96 windows that nobody has looked at. Its seed is the first 8 hexadecimal digits of the new model file's SHA-256, so it can't be known or picked before the training is over;
+4. at most 3 s for a 1920 × 1080 screen (mark 4), and all program tests pass.
+
+Against Windows' reader the difference on those 96 windows is reported with its 95% band: *better* if the whole band is below 0, *as good* if it stays below +1 point, otherwise *not settled*. The set `kept2` of `scripts/check_real_windows.py`, written on 2026-12-22 and never scored by any reader, is scored once as well. Whatever comes out is reported.
 
 ## Known limits
 - In the chat, ULTRON reads only the first 200 characters of a saved text file, because its model is small.

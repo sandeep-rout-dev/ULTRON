@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import os
 import time
+from pathlib import Path
 
 import numpy as np
 import pytest
@@ -21,6 +22,8 @@ from ultron.paths import TEXT_READER  # noqa: E402
 from ultron.vision import image_processing as ip  # noqa: E402
 from ultron.vision.camera import Camera  # noqa: E402
 from ultron.vision.screen_analysis import Line, WindowsReader, page_text  # noqa: E402
+
+ROOT = Path(__file__).resolve().parents[1]
 
 
 @pytest.fixture(scope="session", autouse=True)
@@ -431,7 +434,9 @@ def test_tilted_pages_are_scored_and_ordered_right(reader):
 
 def test_fonts_and_articles_for_the_tests_are_never_practised():
     from ultron.vision.text_reader import practice as P
-    assert not set(P.TEST_FONTS) & set(P.PRACTICE_FONTS) and "MS Reference Sans Serif" not in P.PRACTICE_FONTS
+    from ultron.vision.text_reader import practice_windows as W
+    practised = {*P.PRACTICE_FONTS, *P.COMMON_FONTS, *W.WINDOW_FONTS, *W.OLD_FONTS}
+    assert not practised & {*P.TEST_FONTS, "MS Reference Sans Serif", "Lucida Sans Typewriter"}
     parts = [P.part(f"Article {i}") for i in range(5000)]
     assert 60 < parts.count("test") < 140 and 60 < parts.count("choose") < 140
 
@@ -452,11 +457,12 @@ def test_lines_are_found_and_cut_out_the_same_in_light_and_dark():
 
 
 def test_spelling_out_what_the_network_says():
-    from ultron.vision.text_reader import CHARS, spell
+    from ultron.vision.text_reader import CHARS, as_labels, spell
     c = {ch: i + 1 for i, ch in enumerate(CHARS)}
     assert len(set(CHARS)) == len(CHARS)
     assert spell(np.array([0, c["h"], c["h"], 0, c["e"], c["l"], c["l"], 0, c["l"], c["o"], 0])) == "hello"
     assert spell(np.array([0, 0, 0])) == ""
+    assert as_labels("Open... now…") == "Open… now…" and spell(np.array([c["O"], 0, c["…"], c["…"]])) == "O..."     # they look the same: one sign
 
 
 def tight(lines, size=15, step=16, family="Tahoma") -> np.ndarray:
@@ -499,6 +505,157 @@ def test_box_edges_and_ruled_lines_are_not_text():
     assert find_lines(ip.from_qimage(image)) == []
 
 
+def framed(paint, dark=False, width=700, height=260) -> np.ndarray:
+    """A bit of a program's window: paint(painter, pen of the letters, pen of the frames)."""
+    QFontDatabase.addApplicationFont("C:/Windows/Fonts/segoeui.ttf")
+    image = QImage(width, height, QImage.Format_RGB888)
+    image.fill(QColor("#202020" if dark else "white"))
+    p = QPainter(image)
+    f = QFont("Segoe UI")
+    f.setPixelSize(18)
+    p.setFont(f)
+    paint(p, QColor("white" if dark else "black"), QColor("#808080" if dark else "#7a7a7a"))
+    p.end()
+    return ip.from_qimage(image)
+
+
+@pytest.mark.parametrize("dark", [False, True])
+@pytest.mark.parametrize("gap", [2, 5])
+def test_text_inside_boxes_is_found_without_the_box(dark, gap):
+    from ultron.vision.text_reader.lines import find_lines
+    texts, wide = ["Milk 2 litres", "Bread and butter", "Cancel the order"], []
+
+    def paint(p, ink, frame):
+        for i, text in enumerate(texts):                                       # text boxes with the letters close to the left side
+            y = 20 + 70 * i
+            box = p.fontMetrics().tightBoundingRect(text)
+            wide.append(box.width())
+            p.setPen(frame)
+            p.drawRect(30, y, box.width() + 120, 24 + 2 * gap)
+            p.setPen(ink)
+            p.drawText(30 + gap - box.x() + 1, y + gap + 18, text)
+    found = sorted(find_lines(framed(paint, dark)), key=lambda f: f.cy)
+    assert len(found) == 3
+    for i, f in enumerate(found):
+        assert abs(f.cy - (20 + 70 * i + 12 + gap)) < 7 and 12 < f.h < 24 and abs(f.w - wide[i]) < 6 and abs(f.angle) < 1
+
+
+def test_text_in_a_list_beside_a_form_keeps_its_columns():
+    from ultron.vision.text_reader.lines import find_lines
+
+    def paint(p, ink, frame):
+        p.setPen(frame)
+        p.drawRect(20, 20, 220, 200)
+        p.drawRoundedRect(400, 60, 120, 34, 6, 6)
+        p.setPen(ink)
+        for i, text in enumerate(["report.docx", "photo.png", "notes.txt", "budget.xlsx"]):
+            p.drawText(24, 48 + 26 * i, text)
+        p.drawText(430, 83, "Save")
+    found = find_lines(framed(paint))
+    left, right = [f for f in found if f.cx < 240], [f for f in found if f.cx > 240]
+    assert len(left) == 4 and len(right) == 1 and abs(right[0].cx - 450) < 12 and right[0].w < 60
+
+
+def test_a_photo_beside_text_does_not_spoil_its_lines():
+    from ultron.vision.text_reader.lines import find_lines
+    texts = ["Our garden in spring", "The roses came early", "Tea at four o'clock"]
+
+    def paint(p, ink, frame):
+        p.setPen(ink)
+        for i, text in enumerate(texts):
+            p.drawText(330, 60 + 40 * i, text)
+    picture = framed(paint)
+    rough = np.random.default_rng(3).integers(0, 256, (12, 15, 3), dtype=np.uint8)
+    picture[20:200, 20:300] = soft_patch(rough, 280, 180)
+    lines = [f for f in find_lines(picture) if f.cx - f.w / 2 > 310]
+    assert len(lines) == 3 and all(130 < f.w < 220 and 12 < f.h < 26 and abs(f.angle) < 1 for f in lines)
+
+
+def soft_patch(small: np.ndarray, width: int, height: int) -> np.ndarray:
+    """A soft patch of colours, like a photo."""
+    from PySide6.QtCore import Qt
+    return ip.from_qimage(ip.to_qimage(small).scaled(width, height, mode=Qt.SmoothTransformation))
+
+
+def test_the_dot_of_a_large_i_is_no_line_of_its_own():
+    from ultron.vision.text_reader.lines import find_lines
+    assert len(find_lines(draw("Visiting hours in this building", size=40))) == 1
+
+
+def text_at(p, x, y, text, size=13, ink="black", bold=False):
+    """Writes text with its middle at (x, y)."""
+    from PySide6.QtCore import QRectF, Qt
+    f = QFont("Segoe UI")
+    f.setPixelSize(size)
+    f.setBold(bold)
+    p.setFont(f)
+    p.setPen(QColor(ink))
+    p.drawText(QRectF(x - 100, y - 20, 200, 40), Qt.AlignCenter, text)
+
+
+def found_at(found, x, y, tall) -> bool:
+    return any(abs(f.cx - x) < 4 and abs(f.cy - y) < 4 and f.h < tall for f in found)
+
+
+@pytest.mark.parametrize("filled", [False, True])
+def test_text_in_a_circle_is_found_and_the_circle_is_not(filled):
+    """Badges, numbered steps, initials."""
+    from PySide6.QtCore import QPointF, Qt
+    from ultron.vision.text_reader.lines import find_lines
+    image = QImage(760, 200, QImage.Format_RGB32)
+    image.fill(QColor("white"))
+    p = QPainter(image)
+    p.setRenderHint(QPainter.Antialiasing)
+    want = [(40 + 90 * i, text, across) for i, (text, across) in enumerate([("12", 40), ("PK", 40), ("3", 32), ("7", 24), ("5", 20), ("99", 28)])]
+    for x, text, across in want:
+        p.setPen(Qt.NoPen if filled else QColor("black"))
+        p.setBrush(QColor("#0067c0") if filled else Qt.NoBrush)
+        p.drawEllipse(QPointF(x, 50), across / 2, across / 2)
+        text_at(p, x, 50, text, 14 if across == 40 else 12, "white" if filled else "black")
+    for k in range(3):
+        text_at(p, 200 + 200 * k, 140, "Choose a folder")
+    p.end()
+    found = find_lines(ip.from_qimage(image))
+    assert len(found) == len(want) + 3
+    assert [text for x, text, _ in want if not found_at(found, x, 50, 20)] == []
+
+
+@pytest.mark.parametrize("gap", [2, 4])
+def test_single_letters_beside_the_lines_of_a_table_are_found(gap):
+    from PySide6.QtGui import QFontMetricsF
+    from ultron.vision.text_reader.lines import find_lines
+    image = QImage(520, 200, QImage.Format_RGB32)
+    image.fill(QColor("white"))
+    p = QPainter(image)
+    for i in range(8):
+        p.fillRect(20, 20 + 22 * i, 481, 1, QColor("#c8c8c8"))
+    for j in range(7):
+        p.fillRect(20 + 80 * j, 20, 1, 155, QColor("#c8c8c8"))
+    f = QFont("Segoe UI")
+    f.setPixelSize(12)
+    want = []
+    for i in range(7):
+        for j in range(6):
+            text = "7812I0A345"[(3 * i + j) % 10]
+            wide = QFontMetricsF(f).tightBoundingRect(text).width()
+            want.append((20 + 80 * (j + 1) - gap - wide / 2, 31.5 + 22 * i, text))
+            text_at(p, want[-1][0], want[-1][1], text, 12)
+    p.end()
+    found = find_lines(ip.from_qimage(image))
+    assert [t for x, y, t in want if not found_at(found, x, y, 20)] == [] and len(found) == len(want)
+
+
+def test_a_picture_full_of_small_marks_does_not_take_minutes():
+    """A photo of leaves or gravel. Joining used to start over after every pair."""
+    from ultron.vision.text_reader import lines as L
+    r = np.random.default_rng(0)
+    boxes = np.array([(x, y, x + 9, y + 12) for x, y in zip(r.uniform(0, 4000, 6000), r.uniform(0, 3000, 6000))], np.float32)
+    start = time.time()
+    groups = L.join(boxes, L.chain(boxes))
+    assert sorted(np.concatenate(groups)) == list(range(len(boxes)))               # none lost, none twice
+    assert time.time() - start < 20                       # about 2 s here; it took minutes
+
+
 def test_lines_read_together_or_alone_are_read_the_same():
     """Lines of other widths in the same batch must not change what a line says."""
     from ultron.vision.text_reader import OwnReader, ReaderNet
@@ -509,14 +666,111 @@ def test_lines_read_together_or_alone_are_read_the_same():
     assert [len(t) > 0 for t in reader.read_lines(lines)] == [len(reader.read_lines([a])[0]) > 0 for a in lines]
 
 
+@pytest.mark.parametrize("way", ["Gdi", "GdiPlus"])
+def test_text_drawn_as_older_programs_do(way):
+    from ultron.vision.text_reader import windows_text as W
+    tool = getattr(W, way)()
+    for back, ink in (((255, 255, 255), (0, 0, 0)), ((30, 30, 40), (230, 230, 220))):
+        picture, base = tool.draw("Hxn", "Tahoma", 24, ink=ink, back=back)
+        x0, y0, x1, y1 = W.ink_box(picture, back)
+        assert abs(y1 - base) <= 1 and 12 < y1 - y0 < 24 < x1 - x0                  # the letters stand on the line it names
+        assert tuple(picture[0, 0]) == back and np.abs(picture[y0:y1, x0:x1].astype(int) - ink).max(2).min() < 40
+        assert np.array_equal(picture, tool.draw("Hxn", "Tahoma", 24, ink=ink, back=back)[0])
+    assert W.ink_box(tool.draw("   ", "Tahoma", 24)[0], (255, 255, 255)) is None
+    assert tool.draw("x", "No Such Font", 12) is None and tool.draw("x" * 5000, "Tahoma", 12) is None
+
+
+def test_drawing_with_many_fonts_does_not_use_up_windows():
+    import ctypes
+
+    from ultron.vision.text_reader import windows_text as W
+    held = lambda: ctypes.windll.user32.GetGuiResources(ctypes.c_void_p(-1), 0)      # noqa: E731  (GDI things this program holds)
+    tool, plus = W.Gdi(), W.GdiPlus()
+    before = held()
+    for px in range(8, 60):
+        for style in range(16):
+            tool.draw("abc", "Arial", px, bool(style & 1), bool(style & 2), quality=3 + style // 4)
+            tool.draw("abc", f"No Such Font {px}", px)
+            plus.draw("abc", "Arial", px + style / 16)
+    assert held() - before <= W.MOST_FONTS + 5
+
+
 def test_practice_lines_say_what_they_show():
     import random
     from ultron.vision.text_reader import CHARS
     from ultron.vision.text_reader import practice as P
     r = random.Random(1)
     words = P.Words(r, ["The quick brown fox jumps over the lazy dog near the river bank."])
-    for _ in range(60):
-        line, text = P.practice_line(r, words, ["Segoe UI"])
+    for k in range(60):
+        line, text = P.practice_line(r, words, ["Segoe UI"], photo=(None, True, False)[k % 3])
         assert text and set(text) <= set(CHARS) and text == " ".join(text.split())
         assert line.shape[0] == 32 and line.shape[1] <= 1000 and np.isfinite(line).all()
         assert (line.shape[1] + 1) // 2 >= len(text)                       # room for every letter
+
+
+def test_a_found_line_is_labelled_with_what_can_be_seen_in_it():
+    from ultron.vision.text_reader import practice_windows as W
+    from ultron.vision.text_reader.lines import Found
+    rows = [W.Row("Open the file", 20, 40, [(20, 60), (66, 90), (96, 120)]), W.Row("Save it", 20, 70, [(20, 56), (62, 72)])]
+    page = W.Page(np.zeros((90, 200, 3), np.uint8), rows, 20.0, [(130, 24, 146, 40), (170, 24, 186, 40)])
+
+    def seen(x0, x1, y0, y1, angle=0.0):
+        return W.label(Found((x0 + x1) / 2, (y0 + y1) / 2, x1 - x0, y1 - y0, angle), page)
+    assert seen(20, 120, 24, 45) == "Open the file" and seen(20, 72, 54, 75) == "Save it"
+    assert seen(20, 90, 24, 45) == "Open the"                  # a piece: the words in it
+    assert seen(20, 147, 24, 45) == "Open the file"            # an icon beside it is not said
+    assert seen(168, 188, 24, 45) == ""                        # an icon alone says nothing
+    for no_honest_answer in ((20, 120, 24, 75), (20, 78, 24, 45), (20, 120, 24, 45, 15.0), (20, 120, 76, 88)):      # two lines, a cut word, a slope, no text
+        assert seen(*no_honest_answer) is None
+
+
+@pytest.mark.parametrize("kind", ["gdi", "gdi+", "qt"])
+def test_words_stand_where_a_drawn_page_says(kind):
+    """The labels rest on this."""
+    import random
+    from ultron.vision.text_reader import practice_windows as W
+    for px in (12, 16, 30):
+        page = W.draw_page(random.Random(3), lambda: "mnm nmn mmm nn", ["Segoe UI"], kind=kind, size=(px, 1.0), lines=3, clear=True)
+        assert [q.text for q in page.rows] == ["mnm nmn mmm nn"] * 3
+        for q in page.rows:
+            ink = np.flatnonzero((page.picture[round(q.base - 0.6 * px):round(q.base)].max(2) < 140).any(0))
+            spaces = sorted(zip(ink[1:] - ink[:-1], (ink[1:] + ink[:-1]) / 2))[-3:]                      # the widest gaps
+            real = [ink[0], *sorted(x for _, x in spaces), ink[-1]]
+            said = [q.spans[0][0], *[(a + b) / 2 for (_, a), (b, _) in zip(q.spans, q.spans[1:])], q.spans[-1][1]]
+            assert np.abs(np.subtract(real, said)).max() < 0.3 * px + 1, (kind, px, real, said)          # GDI+ itself is this unsure in small print
+
+
+def test_icons_are_practised_as_nothing_and_single_signs_as_themselves():
+    """In a process of its own: the fonts of the icons need Qt's real Windows side. No window is opened."""
+    import subprocess
+    import sys
+    code = """
+import random
+from PySide6.QtWidgets import QApplication
+app = QApplication([])
+from ultron.vision.text_reader import practice as P, practice_windows as W
+r = random.Random(4)
+words = P.Words(r, ["The quick brown fox jumps over the lazy dog near the river bank."])
+icons, signs, lines = [[a for _ in range(25) for a in make()] for make in (lambda: W.not_texts(r), lambda: W.lone_signs(r), lambda: W.windows_lines(r, words))]
+assert len(icons) > 20 and {t for _, t in icons} == {""}
+assert len(signs) > 20 and {len(t) for _, t in signs} == {1}
+assert len(lines) > 40 and all(t and set(t) <= set(P.CHARS) and a.shape[1] // 2 >= len(t) + 2 for a, t in lines)
+assert all(a.shape[0] == 32 for a, _ in icons + signs + lines)
+"""
+    p = subprocess.run([sys.executable, "-c", code], env={**os.environ, "QT_QPA_PLATFORM": "windows"}, cwd=ROOT, capture_output=True, text=True, timeout=120)
+    assert p.returncode == 0, p.stderr[-2000:]
+
+
+def test_training_never_writes_over_a_reader(tmp_path, monkeypatch):
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("train_text_reader", ROOT / "scripts" / "train_text_reader.py")
+    train = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(train)
+    in_use, done = tmp_path / "best.pt", tmp_path / "v2.pt"                  # stand-ins: the real one is never at risk here
+    for f in (in_use, done):
+        f.write_bytes(b"a reader")
+    monkeypatch.setattr("ultron.paths.TEXT_READER", in_use)
+    for out, why in ((in_use, "in use"), (tmp_path / "x" / ".." / "best.pt", "in use"), (done, "finished"), (tmp_path / "x.part", "end in .pt"), ("", "--out")):
+        with pytest.raises(SystemExit, match=why):
+            train.main(["--out", str(out), "--steps", "1"])
+    assert in_use.read_bytes() == done.read_bytes() == b"a reader"
