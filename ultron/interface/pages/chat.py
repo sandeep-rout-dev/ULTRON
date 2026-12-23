@@ -79,6 +79,7 @@ class ChatPage(Page):
         self.check.setVisible(False)
         self.box.addWidget(self.check)
         self.last_heard = ""                               # what was heard, while it is still as it was heard
+        self.spoken = False                              # whether the last message sent is exactly what was heard
         self.left = 0
         self.countdown = QTimer(self)
         self.countdown.setInterval(1000)
@@ -165,6 +166,8 @@ class ChatPage(Page):
             return
         self._hold()
         self.entry.clear()
+        self.spoken = bool(self.last_heard) and text == self.last_heard.strip()
+        self.last_heard = ""
         self._submit(text)
 
     def heard(self, text: str):

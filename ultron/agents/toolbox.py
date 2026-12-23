@@ -11,7 +11,8 @@ from typing import Callable
 from ..memory import MemoryStore, remember_tool
 from ..memory.grounded import grounded
 from ..security.audit import AuditLog
-from ..security.policy import Action, Approve, Level, allowed, nobody
+from ..security.policy import Action, Approve, Level, nobody
+from ..security.rules import ALLOW, OFF, Rules, reads_outside
 from .tools import calculate
 from .tools.base import ToolError
 from .tools.commands import run
@@ -38,8 +39,13 @@ def python(text: str) -> Action:
 
 
 class Toolbox:
-    def __init__(self, tools: dict[str, Tool], log: AuditLog, approve: Approve = nobody):
-        self.tools, self.log, self.approve = tools, log, approve
+    def __init__(self, tools: dict[str, Tool], log: AuditLog, approve: Approve = nobody, rules: Rules | None = None):
+        self.tools, self.log, self.approve, self.rules = tools, log, approve, rules
+        self.trusted = False                             # until new_turn() says the request was typed
+
+    def new_turn(self, spoken: bool = False) -> None:
+        """A new request from the user. The user's loosened rules count only for typed ones (see security/rules.py)."""
+        self.trusted = not spoken
 
     def __call__(self, call: str) -> str:
         """Never raises: ULTRON is told what went wrong, and so is the user."""
@@ -51,12 +57,22 @@ class Toolbox:
         action = Action(name, lambda: "")                # until we know more
         try:
             action = make(text)
-            asked = action.level is not Level.NORMAL
-            ok = allowed(action, self.approve)
+            if self.rules is not None:
+                rule = self.rules.decide(name, action, self.trusted)
+            else:
+                rule = ALLOW if action.level is Level.NORMAL else "ask"
+            if rule == OFF:
+                self.log.add("refused", name, action.level.value, action.summary, "turned off on the Permissions page")
+                return "error: the user has turned this off"
+            asked = rule != ALLOW
+            ok = not asked or self.approve(action) is True
+            loosened = not asked and action.level is not Level.NORMAL
             self.log.add("started" if ok else "refused", name, action.level.value, action.summary,
-                         "the user said yes" if asked and ok else "")
+                         "allowed without asking, by the user's rule" if loosened else "the user said yes" if asked and ok else "")
             if not ok:
                 return "error: you said no"
+            if reads_outside(name, action):
+                self.trusted = False                     # what comes back may be anybody's words
             result = action.do()
         except ToolError as e:
             result = f"error: {e}"
@@ -74,7 +90,7 @@ class Toolbox:
 
 
 def toolbox(store: MemoryStore | None, files: Files, todo: ToDo, log: AuditLog, approve: Approve = nobody,
-            heard: Callable[[], str] | None = None, book=None, projects: Projects | None = None) -> Toolbox:
+            heard: Callable[[], str] | None = None, book=None, projects: Projects | None = None, rules: Rules | None = None) -> Toolbox:
     """heard gives what the user has said; only that can be remembered. book is the encyclopedia, if there is one.
     Projects live in a projects folder inside files' folder unless given."""
     projects = projects or Projects(files.root / "projects")
@@ -104,4 +120,4 @@ def toolbox(store: MemoryStore | None, files: Files, todo: ToDo, log: AuditLog, 
     if book is not None:
         from ..knowledge import lookup_tool
         tools["lookup"] = lookup_tool(book)
-    return Toolbox(tools, log, approve)
+    return Toolbox(tools, log, approve, rules)

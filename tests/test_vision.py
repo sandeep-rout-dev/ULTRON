@@ -381,8 +381,8 @@ def test_text_in_a_picture_is_never_an_order(tmp_path):
     from tests.test_interface import FakeBrain
     from ultron.interface.window import Window
     log, space = tmp_path / "log.jsonl", tmp_path / "space"
-    w = Window(memory=tmp_path / "m.db", runs=tmp_path / "runs", brain=FakeBrain(), log=log,
-               vision=VisionPage(log, space, FakeReader(), has_camera=False))
+    w = Window(memory=tmp_path / "m.db", runs=tmp_path / "runs", brain=FakeBrain(), log=log, settings=tmp_path / "s.json",
+               rules=tmp_path / "p.json", vision=VisionPage(log, space, FakeReader(), has_camera=False))
     w.show()
     soon(lambda: w.chat.ready)
     asked = []

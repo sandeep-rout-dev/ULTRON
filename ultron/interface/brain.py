@@ -16,9 +16,10 @@ class Brain(QObject):
     asking = Signal(int, str)       # may ULTRON do this? answer() replies
     failed = Signal(str)
 
-    def __init__(self, checkpoint: Path, memory: Path, threads: int = 8):
+    def __init__(self, checkpoint: Path, memory: Path, threads: int = 8, rules: Path | None = None):
         super().__init__()
-        self.checkpoint, self.memory, self.threads = checkpoint, memory, threads
+        self.checkpoint, self.memory, self.threads, self.rules = checkpoint, memory, threads, rules
+        self._spoken = False
         self.chat = None
         self._stop, self._answered = threading.Event(), threading.Event()
         self._question, self._yes = 0, False
@@ -37,15 +38,17 @@ class Brain(QObject):
             from ultron.core.language_model import load_model, read_meta
             from ultron.knowledge import encyclopedia
             from ultron.memory import MemoryStore, recall
-            from ultron.paths import AUDIT, TODO, WORKSPACE
+            from ultron.paths import AUDIT, PERMISSIONS, TODO, WORKSPACE
             from ultron.security.audit import AuditLog
+            from ultron.security.rules import Rules
             torch.set_num_threads(self.threads)
             tok = find_tokenizer(self.checkpoint, None)
             model, _ = load_model(self.checkpoint, expected_tokenizer_fingerprint=tok.fingerprint)
             store = MemoryStore(self.memory)             # opened here: a SQLite connection belongs to one thread
             chat = ChatSession(model, tok, GenerationConfig(max_new_tokens=256, temperature=0.0, repetition_penalty=1.0),
                                recall=lambda text: [m.text for m in recall(store, text)])
-            box = chat.run_tool = toolbox(store, Files(WORKSPACE), ToDo(TODO), AuditLog(AUDIT), self._approve, chat.heard, encyclopedia())
+            box = chat.run_tool = toolbox(store, Files(WORKSPACE), ToDo(TODO), AuditLog(AUDIT), self._approve, chat.heard, encyclopedia(),
+                                          rules=Rules(self.rules or PERMISSIONS))
             meta = read_meta(self.checkpoint)
             self.chat = chat
             self.ready.emit({"name": meta.get("run") or self.checkpoint.parent.name, "params": meta["num_params"],
@@ -55,6 +58,7 @@ class Brain(QObject):
 
     @Slot(str)
     def ask(self, text: str):
+        self.chat.run_tool.new_turn(spoken=self._spoken)
         stopped, turn = False, self.chat.send(text)
         try:
             for x in turn:
@@ -90,8 +94,9 @@ class Brain(QObject):
 
     # These three are safe to call from any thread. begin() comes before each ask, in the window's
     # thread, so that a stop pressed before the reply has started still counts.
-    def begin(self):
+    def begin(self, spoken: bool = False):
         self._stop.clear()
+        self._spoken = spoken
 
     def stop(self):
         self._stop.set()

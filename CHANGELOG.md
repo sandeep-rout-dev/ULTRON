@@ -1,6 +1,9 @@
 # Changelog
 
 ## [Unreleased]
+### Added (Phase 12, 2026-12-24)
+- **Permissions page.** Every kind of action ULTRON can take, in three groups. Any can be made to ask first or turned off. Five can be let run without asking: setting an environment variable, a commit on this computer, a web server for this computer only, and closing a program's windows (the program can still offer to save). Deleting or replacing data, installing, sending over the internet, Windows services, ending programs, pressing or typing in other programs, and running commands or project code always ask, as the brief requires. A loosened rule counts only for a typed request, and only until ULTRON has read a file, a window or a command's output in that request. Every change and every action allowed this way is logged; ULTRON itself can't change the rules (`ultron/security/rules.py`, `C:/ULTRON_DATA/permissions.json`).
+- **Settings page.** Speak replies and listen for "Hey ULTRON" from the start, how long what was heard waits before it is sent, the reader chosen first, processor threads, and where ULTRON's files are (`C:/ULTRON_DATA/settings.json`).
 ### Changed (Phase 11, 2026-12-24)
 - **Text reader v2 is the reader in use** (v1 kept as `v1.pt`). Second training, 1.6 hours, on from v1 with practice lines drawn the way real programs draw them (GDI, GDI+, Qt), with icons, tick boxes, frames and enlarged small print. Frozen screens 0.12% (v1 0.15%), photo-like 0.33% (v1 0.44%), 96 new real windows 0.33% (v1 1.12%, Windows' reader 5.02%).
 - Line finder: text inside boxes, lists, tables and circles is found without its frame (96 used-up windows: 5.46% to 1.00% with the same reader); a photo full of small marks no longer takes minutes.

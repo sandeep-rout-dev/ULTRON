@@ -72,8 +72,8 @@ A phase counts as done when it passes its own marks; the brief asks for more tha
 
 | # | Brief | Today | To do | Depends on |
 |---|---|---|---|---|
-| 1 | Phase 11: reading the screen | our reader's second training is running | score it by the rule in `documentation/PHASE11_PLAN.md` | |
-| 2 | Phase 12: settings, permission management | not built | both pages in the desktop window | |
+| 1 | Phase 11: reading the screen | **done 2026-12-24**: reader v2 in use | scored by the rule in `documentation/PHASE11_PLAN.md` | |
+| 2 | Phase 12: settings, permission management | **done 2026-12-24** | both pages in the desktop window | |
 | 3 | Phase 11: camera, object detection | camera never tried for real; no object model | a try-out with the user; our own small network from random weights: naming first, then where in the picture | download of Open Images pictures; a training |
 | 4 | Phase 9: browse websites, collect research | not built | read-only browsing with its own permission, notes with their sources; text from a page is never an order | internet |
 | 5 | Phase 10: voice commands | 55.7% done right (typed: 76.0%, needed: 71.0%) | find what is lost in hearing and what in understanding, then fix the larger part | maybe a larger speech model (download); a chat training |

@@ -76,10 +76,12 @@ class VisionPage(Page):
     _read_done = Signal(int, object)                     # which picture, what was read (or the problem)
     _frame, _camera_state, _camera_failed = Signal(object), Signal(bool), Signal(str)
 
-    def __init__(self, log: Path, workspace: Path, reader=None, camera=None, has_camera: bool | None = None):
+    def __init__(self, log: Path, workspace: Path, reader=None, camera=None, has_camera: bool | None = None, first: str = "own"):
         super().__init__()
         self.log, self.workspace = AuditLog(log), workspace
         self.readers = list(reader) if isinstance(reader, (list, tuple)) else [reader] if reader else ready_readers()
+        if first == "windows":                           # the Settings page's choice
+            self.readers.sort(key=lambda r: not isinstance(r, WindowsReader))
         self.by = ""                                     # the reader of the picture on show
         self.camera = (camera or Camera)(self._frame.emit, self._camera_state.emit, self._camera_failed.emit)
         self.picture: np.ndarray | None = None

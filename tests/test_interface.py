@@ -27,8 +27,9 @@ class FakeBrain(QObject):
         super().__init__()
         self.resets, self._stop, self.answers = 0, threading.Event(), []
 
-    def begin(self):
+    def begin(self, spoken=False):
         self._stop.clear()
+        self.spoken = spoken
 
     def stop(self):
         self._stop.set()
@@ -82,7 +83,8 @@ def until(test, seconds=5):
 @pytest.fixture
 def window(tmp_path):
     app = QApplication.instance() or QApplication([])
-    w = Window(memory=tmp_path / "m.db", runs=tmp_path / "runs", brain=FakeBrain(), log=tmp_path / "log.jsonl")
+    w = Window(memory=tmp_path / "m.db", runs=tmp_path / "runs", brain=FakeBrain(), log=tmp_path / "log.jsonl",
+               settings=tmp_path / "settings.json", rules=tmp_path / "permissions.json")
     w.show()
     until(lambda: w.chat.ready)
     yield w
@@ -175,7 +177,7 @@ def test_memory_page(window, monkeypatch):
 
 
 def test_every_page_opens(window):
-    for i in range(6):
+    for i in range(len(window.nav.buttons())):
         window.nav.button(i).click()
         wait(20)
         assert window.stack.currentIndex() == i
@@ -330,7 +332,7 @@ def voiced(tmp_path):
         made.append(FakeVoice(heard, state, speaker))
         return made[-1]
     w = Window(memory=tmp_path / "m.db", runs=tmp_path / "runs", brain=FakeBrain(), log=tmp_path / "log.jsonl",
-               voice=voice, speaker=FakeSpeaker, wake_ready=True)
+               voice=voice, speaker=FakeSpeaker, wake_ready=True, settings=tmp_path / "settings.json", rules=tmp_path / "permissions.json")
     w.show()
     until(lambda: w.chat.ready)
     yield w, made
@@ -500,3 +502,118 @@ def test_replies_are_spoken_only_when_asked(voiced):
     assert w.speaker.said == ["It is <b>4</b>."]
     w.chat.quiet.click()
     assert w.speaker.stops == 1
+
+
+# ---------------------------------------------------------------------------- permissions and settings (Phase 12)
+def test_the_permissions_page_shows_every_kind_and_its_limits(window):
+    from ultron.security.rules import KINDS
+    p = window.permissions
+    window.stack.setCurrentWidget(p)
+    assert set(p.boxes) == {k.tool for k in KINDS}
+    texts = lambda tool: [p.boxes[tool].itemText(i) for i in range(p.boxes[tool].count())]       # noqa: E731
+    assert texts("delete_file") == ["Asks first", "Off"] and texts("run") == ["Asks first", "Off"]
+    assert texts("env") == ["Asks first", "Runs without asking", "Off"] and texts("calculator") == ["Runs without asking", "Asks first", "Off"]
+
+
+@pytest.mark.parametrize("answer", [QMessageBox.No, QMessageBox.Yes])
+def test_loosening_needs_a_yes_and_is_logged(window, monkeypatch, tmp_path, answer):
+    from ultron.security.rules import Rules
+    asked = []
+    monkeypatch.setattr(QMessageBox, "question", lambda *a: asked.append(a[2]) or answer)
+    p = window.permissions
+    p.boxes["env"].setCurrentIndex(p.boxes["env"].findData("allow"))
+    assert len(asked) == 1 and "without asking" in asked[0] and "spoke" in asked[0]
+    rules = Rules(tmp_path / "permissions.json").read()
+    log = [r["summary"] for r in window.activity.log.read()]
+    if answer == QMessageBox.Yes:
+        assert rules == {"env": "allow"} and p.boxes["env"].currentData() == "allow" and "Runs without asking" in log[-1]
+    else:
+        assert rules == {} and p.boxes["env"].currentData() == "default" and log == []
+
+
+def test_making_things_stricter_needs_no_question_and_can_be_undone(window, monkeypatch, tmp_path):
+    from ultron.security.rules import Rules
+    asked = []
+    monkeypatch.setattr(QMessageBox, "question", lambda *a: asked.append(a[2]) or QMessageBox.Yes)
+    p = window.permissions
+    p.boxes["delete_file"].setCurrentIndex(p.boxes["delete_file"].findData("off"))
+    p.boxes["calculator"].setCurrentIndex(p.boxes["calculator"].findData("ask"))
+    assert asked == [] and Rules(tmp_path / "permissions.json").read() == {"delete_file": "off", "calculator": "ask"}
+    p.reset_button.click()
+    assert len(asked) == 1 and Rules(tmp_path / "permissions.json").read() == {}
+    assert p.boxes["delete_file"].currentData() == "default"
+    assert [r["summary"] for r in window.activity.log.read()][-1] == "Permissions set back to the defaults"
+
+
+def test_a_damaged_permissions_file_is_shown(window, tmp_path):
+    (tmp_path / "permissions.json").write_text("{oops", encoding="utf-8")
+    window.stack.setCurrentWidget(window.permissions)
+    window.permissions.refresh()
+    assert window.permissions.warning.isVisible() and "safe defaults" in window.permissions.warning.text()
+
+
+def test_settings_last_until_the_next_start(tmp_path):
+    from ultron.interface.settings import Settings
+    app = QApplication.instance() or QApplication([])
+
+    def start():
+        w = Window(memory=tmp_path / "m.db", runs=tmp_path / "runs", brain=FakeBrain(), log=tmp_path / "log.jsonl",
+                   settings=tmp_path / "settings.json", rules=tmp_path / "permissions.json", wake_ready=False)
+        w.show()
+        until(lambda: w.chat.ready)
+        return w
+    w = start()
+    assert not w.chat.speak_box.isChecked() and w.chat.CHECK == 5
+    w.settings.speak.setChecked(True)
+    w.settings.seconds.setValue(9)
+    w.settings.reader.setCurrentIndex(w.settings.reader.findData("windows"))
+    w.settings.threads.setCurrentIndex(w.settings.threads.findData(4))
+    assert w.chat.CHECK == 9                              # this one counts at once
+    w.close()
+    app.processEvents()
+    assert Settings(tmp_path / "settings.json").read() == {"speak_replies": True, "listen_at_start": False, "check_seconds": 9,
+                                                           "reader": "windows", "threads": 4}
+    w = start()
+    assert w.chat.speak_box.isChecked() and w.chat.CHECK == 9 and w.settings.speak.isChecked()
+    assert type(w.vision.readers[0]).__name__ == "WindowsReader"
+    w.close()
+    app.processEvents()
+
+
+@pytest.mark.parametrize("content", ['{"check_seconds": 99, "threads": "lots", "reader": "own"}', "[", '{"speak_replies": 1}'])
+def test_damaged_settings_mean_the_defaults(tmp_path, content):
+    from ultron.interface.settings import DEFAULTS, Settings
+    (tmp_path / "s.json").write_text(content, encoding="utf-8")
+    assert Settings(tmp_path / "s.json").read() == DEFAULTS
+    with pytest.raises(ValueError):
+        Settings(tmp_path / "s.json").set("threads", 64)
+
+
+def test_listening_from_the_start_needs_the_setting(tmp_path):
+    from ultron.interface.settings import Settings
+    app = QApplication.instance() or QApplication([])
+    made = []
+    Settings(tmp_path / "s.json").set("listen_at_start", True)
+    w = Window(memory=tmp_path / "m.db", runs=tmp_path / "runs", brain=FakeBrain(), log=tmp_path / "log.jsonl", settings=tmp_path / "s.json",
+               rules=tmp_path / "p.json", voice=lambda *a: made.append(FakeVoice(*a)) or made[-1], speaker=FakeSpeaker, wake_ready=True)
+    assert w.chat.wake_box.isChecked() and made and made[0].orders == ["wake True"]
+    w.close()
+    app.processEvents()
+
+
+def test_only_a_message_sent_as_heard_counts_as_spoken(voiced):
+    w, made = voiced
+    w.chat.mic.click()
+    made[0].heard("open notepad")
+    until(lambda: not w.chat.countdown.isActive())
+    until(lambda: w.chat.ready and not w.chat.busy)
+    assert w.brain.spoken is True
+    made[0].heard("open paint")
+    QTest.keyClicks(w.chat.entry, " now")                    # changed by hand: typed
+    w.chat.send()
+    until(lambda: not w.chat.busy)
+    assert w.brain.spoken is False
+    w.chat.entry.setPlainText("open paint")
+    w.chat.send()
+    until(lambda: not w.chat.busy)
+    assert w.brain.spoken is False

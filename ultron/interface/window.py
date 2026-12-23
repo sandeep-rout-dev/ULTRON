@@ -7,15 +7,18 @@ from PySide6.QtCore import QObject, Qt, QThread, Signal
 from PySide6.QtGui import QKeySequence, QShortcut
 from PySide6.QtWidgets import QButtonGroup, QHBoxLayout, QMainWindow, QMessageBox, QPushButton, QStackedWidget, QVBoxLayout, QWidget
 
-from ..paths import AUDIT, CHAT_MODEL, CHECKPOINTS, MEMORY, WAKE_WORD, WORKSPACE
+from ..paths import AUDIT, CHAT_MODEL, CHECKPOINTS, MEMORY, PERMISSIONS, SETTINGS, WAKE_WORD, WORKSPACE
 from .brain import Brain
 from .pages.activity import ActivityPage
 from .pages.chat import ChatPage
 from .pages.common import label
 from .pages.memory import MemoryPage
+from .pages.permissions import PermissionsPage
+from .pages.settings import SettingsPage
 from .pages.status import StatusPage
 from .pages.training import TrainingPage
 from .pages.vision import VisionPage
+from .settings import Settings
 
 
 class VoiceBridge(QObject):
@@ -43,15 +46,19 @@ class Window(QMainWindow):
 
     def __init__(self, checkpoint: Path = CHAT_MODEL, memory: Path = MEMORY, runs: Path = CHECKPOINTS, brain=None,
                  log: Path = AUDIT, voice=default_voice, speaker=default_speaker, wake_ready: bool | None = None,
-                 vision=None, workspace: Path = WORKSPACE):
+                 vision=None, workspace: Path = WORKSPACE, settings: Path = SETTINGS, rules: Path = PERMISSIONS):
         super().__init__()
         self.setWindowTitle("ULTRON")
         self.resize(1080, 740)
         self.setMinimumSize(760, 560)
-        self.chat = ChatPage(WAKE_WORD.exists() if wake_ready is None else wake_ready)
+        wake_ready = WAKE_WORD.exists() if wake_ready is None else wake_ready
+        s = Settings(settings).read()
+        self.chat = ChatPage(wake_ready)
+        self.chat.CHECK = s["check_seconds"]
         self.memory, self.training, self.status = MemoryPage(memory), TrainingPage(runs), StatusPage()
         self.activity = ActivityPage(log)
-        self.vision = vision or VisionPage(log, workspace)
+        self.vision = vision or VisionPage(log, workspace, first=s["reader"])
+        self.permissions, self.settings = PermissionsPage(rules, log), SettingsPage(settings, wake_ready)
 
         side = QWidget()
         side.setObjectName("side")
@@ -64,7 +71,8 @@ class Window(QMainWindow):
         bar.addWidget(self.state)
         self.stack, self.nav = QStackedWidget(), QButtonGroup(self)
         for i, (name, page) in enumerate([("Chat", self.chat), ("Vision", self.vision), ("Memory", self.memory), ("Activity", self.activity),
-                                          ("Training", self.training), ("Status", self.status)]):
+                                          ("Training", self.training), ("Status", self.status), ("Permissions", self.permissions),
+                                          ("Settings", self.settings)]):
             self.stack.addWidget(page)
             b = QPushButton(name)
             b.setObjectName("nav")
@@ -82,7 +90,7 @@ class Window(QMainWindow):
         row.addWidget(self.stack, 1)
         self.setCentralWidget(body)
 
-        self.brain, self.worker = brain or Brain(checkpoint, memory), QThread(self)
+        self.brain, self.worker = brain or Brain(checkpoint, memory, s["threads"], rules), QThread(self)
         self.brain.moveToThread(self.worker)
         self._load.connect(self.brain.load)
         self._ask.connect(self.brain.ask)
@@ -111,6 +119,10 @@ class Window(QMainWindow):
         self.chat.speak_box.toggled.connect(lambda on: on and self._speaker().warm())
         self.brain.finished.connect(self._speak)
         QShortcut(QKeySequence(Qt.Key_Escape), self, activated=self._escape)
+        self.chat.speak_box.setChecked(s["speak_replies"])
+        self.settings.seconds.valueChanged.connect(lambda n: setattr(self.chat, "CHECK", n))
+        if s["listen_at_start"] and wake_ready:          # the user chose this on the Settings page
+            self.chat.wake_box.setChecked(True)
 
     def _speaker(self):
         if self.speaker is None:
@@ -136,7 +148,7 @@ class Window(QMainWindow):
         self._hush()
 
     def _send(self, text: str):
-        self.brain.begin()
+        self.brain.begin(self.chat.spoken)
         self._ask.emit(text)
 
     def _stop(self):

@@ -4,7 +4,8 @@
     PRIVILEGED    changes to the computer                                           asks first
     HIGH_IMPACT   deleting or replacing something, closing programs                 asks first
 
-A yes covers one action only. There is no "always allow", and no answer means no.
+A yes covers one action only, and no answer means no. On the Permissions page the user can make any kind of action
+stricter, and a few looser, within the limits in rules.py.
 """
 from __future__ import annotations
 
