@@ -39,6 +39,7 @@ def main():
     ap.add_argument("--checkpoint", required=True)
     ap.add_argument("--out", required=True)
     ap.add_argument("--threads", type=int, default=8)
+    ap.add_argument("--test", default=str(TEST), help="another frozen test of the same kind, such as config/eval/web_test_v1.json")
     args = ap.parse_args()
     torch.set_num_threads(args.threads)
     sys.stdout.reconfigure(encoding="utf-8")
@@ -47,7 +48,7 @@ def main():
     model, _ = load_model(ck, expected_tokenizer_fingerprint=tok.fingerprint)
     cfg = GenerationConfig(max_new_tokens=100, temperature=0, repetition_penalty=1.0)
     tasks, answers = {}, []
-    for ex in T.load_test(TEST):
+    for ex in T.load_test(Path(args.test)):
         with tempfile.TemporaryDirectory() as tmp:
             box, effects = world(ex.expect["setup"], Path(tmp))
             try:

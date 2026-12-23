@@ -13,6 +13,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
+from ...agents.browser import Browser
 from ...agents.toolbox import Toolbox, toolbox
 from ...agents.tools import computer as pc
 from ...agents.tools.base import ToolError
@@ -189,4 +190,43 @@ def world(setup: dict, folder: Path) -> tuple[Toolbox, dict]:
                      "git": projects.git, "server": projects.server}.items():
         box.tools[tool] = fn
     box.tools["code"] = lambda t: Action(projects.code(t).summary, lambda: f"opened {projects.folder(t).name} in VS Code")
+    web = Browser(files.root / "research", public=lambda host: True, opener=_web(setup))     # a stand-in web: nothing goes online
+    box.tools["browse"], box.tools["search"] = web.browse, web.search
     return box, effects
+
+
+class _Page:
+    def __init__(self, body: str, kind: str, where: str):
+        import email.message
+        self.body, self.where, self.headers = body.encode("utf-8"), where, email.message.Message()
+        self.headers["Content-Type"] = kind + "; charset=utf-8"
+
+    def read(self, n=-1):
+        return self.body[:n] if n > 0 else self.body
+
+    def geturl(self):
+        return self.where
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *a):
+        return False
+
+
+def _web(setup: dict):
+    """The pages {address: [title, text]} and Wikipedia searches {words: [titles]} of this setup."""
+    import html
+    import urllib.parse
+    pages, hits = setup.get("pages", {}), {k.lower(): v for k, v in setup.get("hits", {}).items()}
+
+    def opener(request, timeout):
+        url = request.full_url
+        if url.startswith("https://en.wikipedia.org/w/api.php?"):
+            words = urllib.parse.parse_qs(urllib.parse.urlsplit(url).query)["srsearch"][0].lower()
+            return _Page(json.dumps({"query": {"search": [{"title": t} for t in hits.get(words, [])]}}), "application/json", url)
+        if url not in pages:
+            raise OSError("no such page")
+        title, text = pages[url]
+        return _Page(f"<html><head><title>{html.escape(title)}</title></head><body><p>{html.escape(text)}</p></body></html>", "text/html", url)
+    return opener

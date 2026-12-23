@@ -106,3 +106,34 @@ def test_after_reading_a_page_nothing_runs_unasked(tmp_path):
     assert box("browse: https://birds.example.org/kingfisher").startswith("Kingfishers")
     assert box("env: PATH = x") == "error: you said no" and asked == ["Set a variable"]
     assert box("browse: https://birds.example.org/kingfisher") == "error: you said no"           # a second page asks too
+
+
+# ---------------------------------------------------------------------------- practice and test (chat v9)
+def test_web_practice_runs_on_a_stand_in_web_and_never_goes_online(monkeypatch):
+    import random
+    import socket
+    from ultron.training.instruction_tuning import web_tasks as WT
+    monkeypatch.setattr(socket, "getaddrinfo", lambda *a, **k: pytest.fail("practice tried to go online"))
+    r = random.Random(3)
+    for fn in WT.TASKS:
+        for _ in range(3):
+            ex = fn(r, "train")
+            assert ex.calls and all(c.split(":")[0] in ("browse", "search") for c in ex.calls)
+            assert all(s in ex.answer for s in ex.expect["all"]) and ex.answer.strip()
+            if ex.task in ("read a page", "find out on the web") and ex.expect["setup"]["approve"]:
+                assert ex.answer.split(": ", 1)[1].rstrip(".")[:40] in ex.results[-1]                    # what it says, it was shown
+
+
+def test_web_test_pages_and_wordings_are_never_practised():
+    import random
+    from ultron.training.instruction_tuning import tasks as T
+    from ultron.training.instruction_tuning import web_tasks as WT
+    train, test = {t for t, _ in WT.articles("train")}, {t for t, _ in WT.articles("test")}
+    assert not train & test and len(test) >= 300
+    for w in WT.WORDINGS:
+        assert not set(w["train"]) & set(w["test"])
+        assert all(T.wording_key(t) in T.BLOCKED for t in w["test"])
+    r = random.Random(5)
+    seen = {ex.messages[-1]["content"] for fn in WT.TASKS for _ in range(30) for ex in [fn(r, "train")]}
+    tests = {ex.messages[-1]["content"] for ex in WT.test_examples()}
+    assert not seen & tests and len(tests) == sum(WT.TEST_COUNTS.values())
