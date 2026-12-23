@@ -82,6 +82,34 @@ A phase counts as done when it passes its own marks; the brief asks for more tha
 
 **Out of reach on this laptop:** designing and writing whole applications by itself ("a complete e-commerce website", Android apps). That takes a model hundreds of times larger, which means rented computers (D3). Templates can give a working start, and are described as templates.
 
+## Master brief V2: phases 14 to 39, merged (2026-12-24)
+The user's second brief adds phases 14 to 39 and asks to cut what is already built or overlaps. Both briefs are kept word for word on this laptop in `C:/ULTRON_DATA/briefs/`. They start after gaps 1 to 6 above. Every rule of the first brief still holds.
+
+**Already built, so not built again:** KV cache, grouped-query attention, RoPE, PyTorch's fused attention (the FlashAttention-style path), token streaming, bf16 mixed precision, gradient accumulation and clipping, training that goes on after a shutdown, checkpoint fingerprints and backups (16, 19, 32, 38); keyword retrieval with BM25 for the encyclopedia and memory (14); SFT, instruction and multi-turn tuning (18); permission modes, UAC, audit log, sandbox, text in a picture never an order (29); frozen tests with pass marks written first, a 95% band for comparisons, about 540 program tests (24); memory with preferences, history, correction, deletion and its page (35); approvals and the activity page (36). What is left of those phases goes into the milestones below.
+
+**26 phases become 13 milestones:**
+
+| Milestone | From phases | What is new | Needs |
+|---|---|---|---|
+| M1 Measuring and tracking | 24, 31, 39 | one place for all tests and results; model, dataset and experiment registry; regression alarms; security tests. Phase 39 becomes a standing rule: reproduce a weakness, test a fix, keep it only with evidence (how this project already works) | |
+| M2 Security | 29 | passwords and keys stored with Windows' own encryption; prompt-injection and memory-poisoning test sets; checks on packages; red-team runs | before M3 and M4, which bring in outside text |
+| M3 Knowledge engine | 14, 15, part of 28, codebase part of 33 | reading PDF, DOCX, HTML and code; our own embedding model and reranker from random weights; hybrid search; sources and citations; new documents added as they change; then a knowledge graph with links between facts | trainings (hours) |
+| M4 Agents and connections | 20, 21, 22, 37 | several agents with checked messages, measured against one agent; MCP client and server; agent-to-agent links only with agents the user allows; one layer that decides: answer, look up, use memory, run a tool, ask | |
+| M5 Senses | 25, 26, 27, what is left of 10 and 11 | voice: speech heard while it is spoken, noise, who is speaking, interrupting. Vision: objects, regions, buttons and boxes on screen, documents. Then images and text in one model | trainings; video is slow on this laptop |
+| M6 Working with you | 35, 36 | project context, how long memories are kept, plans and progress shown, tasks that go on after an interruption | |
+| M7 Everyday reliability | 38 | installer, updates, crash recovery, a test and a production copy | |
+| (ULTRON-small, 34M) | | the bigger brain, only on the user's word | about 160 to 190 hours |
+| M8 Model research | 16, part of 19 | compared at small size: mixture of experts, latent attention, sliding-window attention, Mamba-style and hybrid models, adaptive computation; kept only if they measure better | many short trainings |
+| M9 Faster answers | 19 | 8-bit and 4-bit weights, prefix cache, speculative decoding, measured: first word, words per second, memory | |
+| M10 Training after pre-training | 18, 23, part of 28 | preference data (the user rates answers), DPO, IPO, KTO, rewards from checkers (maths, tests), GRPO, rejection sampling, distillation, LoRA, checks for forgetting, rollback. Never trained on its own unchecked answers | the bigger brain first |
+| M11 Reasoning | 17, 34 | checkers and solvers (maths, logic, constraints), several tries with voting, search, a controller that decides when to think longer; results marked verified, computed or unverified | M10 |
+| M12 Software engineering | 33 | understanding a whole project, tests and coverage, docs, CI; publishing and deploying always ask | the bigger brain |
+| M13 Looking inside the model | 30 | activations, attention, ablations, patching: why behaviour changes after training | |
+
+**Parked until there is hardware for it:** training on several GPUs or computers, FSDP, tensor and pipeline parallelism (32): this laptop has one AMD graphics chip that PyTorch can't use on Windows; it needs rented GPUs (decision D3). Continuous batching, paged attention and many requests at once (19): they help a server with many users, not one person on one laptop. Video understanding and object tracking (27): they can be tried, but only slowly on the processor.
+
+**Order:** M1 to M7 do not depend on the size of the brain, so they come first. M8 to M13 improve the brain itself; done on today's 13.8M model, most of their training would have to be repeated on ULTRON-small, so they come after it. When ULTRON-small trains is the user's decision.
+
 ## Milestone E: Scaling (ongoing)
 - Train small locally; base on rented GPU (pending D3).
 - Larger and better data, synthetic data experiments (pending D2), DPO, RL from verifiable rewards (tests pass, math correct).
