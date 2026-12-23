@@ -67,6 +67,21 @@ Each phase ends with a **gate**: tests pass, a report is written in `documentati
 - Phase 10 voice: mic capture, own wake-word model, local STT/TTS (pending D4), voice commands into the agent.
 - Phase 11 vision: screenshots, OCR + UIA fusion for screen understanding, camera input, own small CNN detector (research).
 
+## Gaps against the original brief (user's decision, 2026-12-24: close them)
+A phase counts as done when it passes its own marks; the brief asks for more than those marks measure. These parts are still missing, in the order they are taken. Each gets a short plan with pass marks before it is built. Downloads and long trainings are asked for one by one.
+
+| # | Brief | Today | To do | Depends on |
+|---|---|---|---|---|
+| 1 | Phase 11: reading the screen | our reader's second training is running | score it by the rule in `documentation/PHASE11_PLAN.md` | |
+| 2 | Phase 12: settings, permission management | not built | both pages in the desktop window | |
+| 3 | Phase 11: camera, object detection | camera never tried for real; no object model | a try-out with the user; our own small network from random weights: naming first, then where in the picture | download of Open Images pictures; a training |
+| 4 | Phase 9: browse websites, collect research | not built | read-only browsing with its own permission, notes with their sources; text from a page is never an order | internet |
+| 5 | Phase 10: voice commands | 55.7% done right (typed: 76.0%, needed: 71.0%) | find what is lost in hearing and what in understanding, then fix the larger part | maybe a larger speech model (download); a chat training |
+| 6 | Phases 9 and 13: write programs, fix errors | Python and web templates; fixes missing packages only | more templates (a small shop, a desktop program, an API) and more error fixes that a procedure can make safely | |
+| 7 | All: understanding and coding | 13.8M parameters | ULTRON-small, 34M (`documentation/SMALL_V1_PLAN.md`), then its chat training and every test again | about 160 to 190 hours; only on the user's word |
+
+**Out of reach on this laptop:** designing and writing whole applications by itself ("a complete e-commerce website", Android apps). That takes a model hundreds of times larger, which means rented computers (D3). Templates can give a working start, and are described as templates.
+
 ## Milestone E: Scaling (ongoing)
 - Train small locally; base on rented GPU (pending D3).
 - Larger and better data, synthetic data experiments (pending D2), DPO, RL from verifiable rewards (tests pass, math correct).
