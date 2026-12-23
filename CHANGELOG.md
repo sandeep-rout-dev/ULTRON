@@ -1,6 +1,11 @@
 # Changelog
 
 ## [Unreleased]
+### Changed (Phase 11, 2026-12-24)
+- **Text reader v2 is the reader in use** (v1 kept as `v1.pt`). Second training, 1.6 hours, on from v1 with practice lines drawn the way real programs draw them (GDI, GDI+, Qt), with icons, tick boxes, frames and enlarged small print. Frozen screens 0.12% (v1 0.15%), photo-like 0.33% (v1 0.44%), 96 new real windows 0.33% (v1 1.12%, Windows' reader 5.02%).
+- Line finder: text inside boxes, lists, tables and circles is found without its frame (96 used-up windows: 5.46% to 1.00% with the same reader); a photo full of small marks no longer takes minutes.
+### Added (Phase 11, 2026-12-24)
+- `scripts/check_real_windows.py --seed-from MODEL`: 96 windows and pages of six kinds made from a seed (older programs, programs that follow display scaling, WPF, browser pages), opened off the screen and counted by place, with a 95% band for each difference.
 ### Added (Phase 11, 2026-12-18)
 - Vision page: reads the text in a window, the whole screen or a picture file with the reader built into Windows, offline. It looks only when a button is pressed, pictures are never saved, every look is logged without its content, and text in a picture can't start anything. Camera code is ready and its package (`opencv-python-headless`) is installed.
 - Two frozen vision tests (60 screens, 60 photo-like pages) and `scripts/evaluate_vision.py`.

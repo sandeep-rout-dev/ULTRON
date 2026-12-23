@@ -129,6 +129,29 @@ These windows are of four kinds (older programs that ignore display scaling, the
 
 Against Windows' reader the difference on those 96 windows is reported with its 95% band: *better* if the whole band is below 0, *as good* if it stays below +1 point, otherwise *not settled*. The set `kept2` of `scripts/check_real_windows.py`, written on 2026-12-22 and never scored by any reader, is scored once as well. Whatever comes out is reported.
 
+**2026-12-24, result of the second training: the new reader takes over.** Training took 1.6 hours: 10,000 steps, 640,000 drawn lines, on from the first reader. Both readers were scored with the same new line finder, by the rule above.
+
+| Characters wrong | Windows' reader | First reader (v1) | **New reader (v2)** | Needed |
+|---|---|---|---|---|
+| Frozen screens (60) | 5.07% | 0.15% | **0.12%** | at most 3.0%, at most 0.3 points worse than v1 |
+| Frozen photo-like pages (60) | 5.33% | 0.44% | **0.33%** | at most 10%, at most 0.5 points worse than v1 |
+| 96 new real windows and pages (seed `71752d81`, from v2's fingerprint) | 5.02% | 1.12% | **0.33%** | fewer than v1 |
+| `kept2`: 10 real windows, scored once | 17.72% | 3.76% | **1.62%** | (reported) |
+| Median time, one 1920 × 1080 screen, nothing else running | | 0.40 s | **0.38 s** | at most 3 s |
+
+All four conditions hold, and the 545 program tests pass, so **v2 is now the reader in use** (`C:/ULTRON_DATA/models/text_reader/v2.pt`; the first one is kept as `v1.pt`). On the 96 new windows v2 gets 0.79 points fewer wrong than v1 (95% band 0.60 to 1.02) and 4.69 fewer than Windows' reader (95% band 3.88 to 5.56): **better**, by the rule written before training. By kind: older programs 0.27% and 0.57%, programs that follow display scaling 0.46%, WPF 0.15%, browser pages 0.42% and 0.14%. In `kept2`, Windows' reader is mostly charged for leaving out file paths and lines in very small print; ours is worst in Lucida Console 8 (3.5%). Results: `documentation/benchmarks/vision_{screen,photo}_v2_own.json`, `vision_{screen,photo}_v1_own_lines3.json`, `real_windows_fresh_v2.json`, `real_windows_kept2.json`.
+
+| Mark | Needed | Result | |
+|---|---|---|---|
+| 1 Screens, reader in use | ≤ 3.0% | 0.12% | ✅ |
+| 2 Screens, our own reader | ≤ 3.0% | 0.12% | ✅ |
+| 3 Photo-like pages, reader in use | ≤ 10% | 0.33% | ✅ |
+| 4 Speed, 1920 × 1080, reader in use | ≤ 3 s | 0.38 s | ✅ |
+| 5 Objects | ≥ 70% | not built yet | ⏳ |
+| 6 Program tests | all pass | 545 pass | ✅ |
+
+What this does not show: the frozen tests and the new windows are drawn by programs on this laptop, with text written for the check, not photos or screens from daily use. An underscore at the bottom of a line is still sometimes lost ("my_file" read as "my file"), and a few text fields with small round corners lose their text (11 of 800 in a drawn check). Phase 11 is not done until mark 5.
+
 ## Known limits
 - In the chat, ULTRON reads only the first 200 characters of a saved text file, because its model is small.
 - The screens and photos in the tests are drawn by the computer. A try-out on real photos is reported separately and isn't part of the marks.

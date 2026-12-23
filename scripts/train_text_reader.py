@@ -5,7 +5,7 @@ Practice lines are drawn on this computer while it trains, so no line is seen tw
 tests' fonts and articles are never used. Progress is saved every 500 steps; the same command goes on from there after a
 shutdown. The reader in use is never written over: a new one stands beside it until it has been scored.
 
-Usage: python scripts/train_text_reader.py --start C:/ULTRON_DATA/models/text_reader/best.pt --out C:/ULTRON_DATA/models/text_reader/v2.pt
+Usage: python scripts/train_text_reader.py --start C:/ULTRON_DATA/models/text_reader/v2.pt --out C:/ULTRON_DATA/models/text_reader/v3.pt
        ... --trial 60      (measure the speed, save nothing)
 """
 from __future__ import annotations

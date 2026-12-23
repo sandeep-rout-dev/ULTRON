@@ -1,0 +1,251 @@
+{
+ "evaluated": "2026-12-24 03:32",
+ "set": "kept2",
+ "character_errors_percent": {
+  "Windows": 17.72,
+  "best": 3.76,
+  "v2": 1.62
+ },
+ "rows": [
+  {
+   "font": "Segoe UI",
+   "size": 9,
+   "reader": "Windows",
+   "wrong": 46,
+   "written": 362,
+   "read": "ULTRON reading check Segoe Ul 9 o x Library card 5519-0382, valid until 30 June 2027 Please return \"Little Women\" and 3 other books by Monday. Late fee: Rs 12 per day (first 2 days free) Folder: .jpg • Bill paid online - receipt no. 1171-8008 • Ask Lily, Ian and Bill about lunch at 1:15 pm Pack my box with five dozen liquor jugs."
+  },
+  {
+   "font": "Segoe UI",
+   "size": 9,
+   "reader": "best",
+   "wrong": 9,
+   "written": 362,
+   "read": "ULTRON reading check Segoe UI 9 - 0 × Library card 5519-0382, valid until 30 June 2027 Please return \"Little Women\" and 3 other books by Monday. Late fee: Rs 12 per day (first 2 days free) Folder: D:\\Photos\\Holiday\\Goa_2025\\IMG_1187.jpg * Bill paid online - receipt no. 117I-B0O8 * Ask Lily, lan and Bill about lunch at 1:15 pm Pack my box with five dozen liquor jugs."
+  },
+  {
+   "font": "Segoe UI",
+   "size": 9,
+   "reader": "v2",
+   "wrong": 3,
+   "written": 362,
+   "read": "ULTRON reading check Segoe UI 9 Library card 5519-0382, valid until 30 June 2027 Please return \"Little Women\" and 3 other books by Monday. Late fee: Rs 12 per day (first 2 days free) Folder: D:\\Photos\\Holiday\\Goa_2025\\IMG_1187.jpg * Bill paid online - receipt no. 117I-B0O8 * Ask Lily, lan and Bill about lunch at 1:15 pm Pack my box with five dozen liquor jugs."
+  },
+  {
+   "font": "Microsoft Sans Serif",
+   "size": 8,
+   "reader": "Windows",
+   "wrong": 73,
+   "written": 374,
+   "read": "ULTRON reading check Microsoft Sans Serif 8 o x Library card 5519-0382. valid until 30 2027 Please return •Little Women• and 3 other by Monday Late fee Rs 12 per day (first 2 da s free) Folder: D:iPhotosi.HolidayiGoa • paid online • receptno • Ask Lily. Ian and 3111 about lunch at 1:15 \"1 Pack my box with five dozen liquor Jugs,"
+  },
+  {
+   "font": "Microsoft Sans Serif",
+   "size": 8,
+   "reader": "best",
+   "wrong": 14,
+   "written": 374,
+   "read": "ULTRON reading check Microsoft Sans Serif 8 - 0 × Library card 5519-0382, valid until 30 June 2027 Please return \"Little Women\" and 3 other books by Monday. Late fee: Rs 12 per day (first 2 days free), Folder: D:\\Photos\\Holiday\\Goa_2025\\IMG_1187.jpg • Bill paid online - receipt no.107I-B0O8 •Ask Lily, lan and Bill about lunch at 1:15 pm Pack my box with five dozen liquor jugs."
+  },
+  {
+   "font": "Microsoft Sans Serif",
+   "size": 8,
+   "reader": "v2",
+   "wrong": 4,
+   "written": 374,
+   "read": "ULTRON reading check Microsoft Sans Serif 8 Library card 5519-0382, valid until 30 June 2027 Please return \"Little Women\" and 3 other books by Monday. Late fee: Rs 12 per day (first 2 days free) Folder: D:\\Photos\\Holiday\\Goa_2025\\IMG_1187.jpg • Bill paid online - receipt no. 1i7-B0O8 * Ask Lily, lan and Bill about lunch at 1:15 pm Pack my box with five dozen liquor jugs."
+  },
+  {
+   "font": "Arial",
+   "size": 8,
+   "reader": "Windows",
+   "wrong": 70,
+   "written": 359,
+   "read": "ULTRON reading check Arial 8 o x Library card 5519-0382. valid until 30June 2027 Pl e return \"Little Women\" and 3 other books by Monday. Late fee. Rs 12 per day (first 2 days tree) F o lder: •Bill paid online. receptno. 1171-3008 • Ask Lily, Ian and Bill about lunch at 1 U pm pack my box With five dozen liquor lugs."
+  },
+  {
+   "font": "Arial",
+   "size": 8,
+   "reader": "best",
+   "wrong": 18,
+   "written": 359,
+   "read": "ULTRON reading check Arial 8 - 0 × Library card 5519-0382, valid until 30 June 2027 Pleasereturn \"Little Women\"and 3 other books by Monday. Late fee: Rs 12 per day (first 2 days free) Folder: D:\\Photos\\Hoiiday\\Goa_2025\\IMG_1187.jpg *Bill paid online-receiptno. 117I-B0O8 *Ask Lily, lan and Bill about lunch at 1:15 pm Pack my box with fivedozen liquor jugs."
+  },
+  {
+   "font": "Arial",
+   "size": 8,
+   "reader": "v2",
+   "wrong": 8,
+   "written": 359,
+   "read": "ULTRON reading check Arial 8 Library card 5519-0382, valid until 30 June 2027 Please return \"Little Women\"and 3 other books by Monday. Late fee: Rs 12 per day (first 2 days free) Folder: D:\\Photos\\Holiday\\Goa_2025\\IMG_1187.jpg *Bill paid online-receipt no. 117I-B0O8 *Ask Lily, lan and Bill about lunch at 1:15 pm Pack my box with five dozen liquor jugs."
+  },
+  {
+   "font": "Verdana",
+   "size": 9,
+   "reader": "Windows",
+   "wrong": 50,
+   "written": 361,
+   "read": "ULTRON reading check Verdana 9 o x Library card 5519-0382, valid until 30 June 2027 Please return \"Little women\" and 3 other books by Monday. Late fee: Rs 12 per day (first 2 days free) Folder: D: Bill paid online - receipt no. 1171-8008 Ask Lily, Ian and Bill about lunch at 1:15 pm Pack my box with five dozen liquor jugs."
+  },
+  {
+   "font": "Verdana",
+   "size": 9,
+   "reader": "best",
+   "wrong": 13,
+   "written": 361,
+   "read": "l ULTRON reading check Verdana 9 - 0 × Library card 5519-0382, valid until 30 June 2027 Please return \"Little Women\" and 3 other books by Monday. Late fee: Rs 12 per day (first 2 days free) Folder: D:\\Photos\\Holiday\\Goa_2025\\IMG_1187.jpg \" Bill paid online - receipt no. 117|-B008 \" Ask Lily, Ian and Bill about lunch at 1:15 pm Pack my box with five dozen liquor jugs."
+  },
+  {
+   "font": "Verdana",
+   "size": 9,
+   "reader": "v2",
+   "wrong": 5,
+   "written": 361,
+   "read": "ULTRON reading check Verdana 9 Library card 5519-0382, valid until 30 June 2027 Please return \"Little Women\" and 3 other books by Monday. Late fee: Rs 12 per day (first 2 days free) Folder: D:\\Photos\\Holiday\\Goa_2025\\IMG_1187.jpg Bill paid online - receipt no. 117l-B0O8 Ask Lily, Ian and Bill about lunch at 1:15 pm Pack my box with five dozen liquor jugs."
+  },
+  {
+   "font": "Trebuchet MS",
+   "size": 9,
+   "reader": "Windows",
+   "wrong": 53,
+   "written": 366,
+   "read": "ULTRON reading check Trebuchet MS 9 o x Library card 5519-0382, valid until 30 June 2027 Please return •Little Women• and 3 other books by Monday. Late fee: Rs 12 per day (first 2 days free) Folder: • Bill paid online • receipt no. 1171•B008 • Ask Lily, Ian and Bill about lunch at 1:15 pm Pack my box with five dozen liquor jugs."
+  },
+  {
+   "font": "Trebuchet MS",
+   "size": 9,
+   "reader": "best",
+   "wrong": 8,
+   "written": 366,
+   "read": "ULTRON reading check Trebuchet MS 9 - 0 × Library card 5519-0382, valid until 30 June 2027 Please return \"Little Women\" and 3 other books by Monday. Late fee: Rs 12 per day (first 2 days free) Folder: D:\\Photos\\Holiday\\Goa_2025\\IMG_1187.jpg * Bill paid online - receipt no. 1I7l-B008 * Ask Lily, lan and Bill about lunch at 1:15 pm Pack my box with five dozen liquor jugs."
+  },
+  {
+   "font": "Trebuchet MS",
+   "size": 9,
+   "reader": "v2",
+   "wrong": 3,
+   "written": 366,
+   "read": "ULTRON reading check Trebuchet MS 9 Library card 5519-0382, valid until 30 June 2027 Please return \"Little Women\" and 3 other books by Monday. Late fee: Rs 12 per day (first 2 days free) Folder: D:\\Photos\\Holiday\\Goa_2025\\IMG_1187.jpg * Bill paid online - receipt no. 1l7l-B008 * Ask Lily, lan and Bill about lunch at 1:15 pm Pack my box with five dozen liquor jugs."
+  },
+  {
+   "font": "Candara",
+   "size": 10,
+   "reader": "Windows",
+   "wrong": 54,
+   "written": 362,
+   "read": "ULTRON reading check Candara 10 o x Library card 5519-0382, valid until 30 June 2027 Please return \"Little Women\" and 3 other books by Monday. Late fee: Rs 12 per day (first 2 days free) Folder: * Bill paid online • receipt no. 1171-8008 * Ask Lily, Ian and Bill about lunch at pm Pack my box with five dozen liquor jugs."
+  },
+  {
+   "font": "Candara",
+   "size": 10,
+   "reader": "best",
+   "wrong": 9,
+   "written": 362,
+   "read": "ULTRON reading check Candara 10 - 0 × Library card 5519-0382, valid until 30 June 2027 Please return \"Little Women\" and 3 other books by Monday. Late fee: Rs 12 per day (first 2 days free) Folder: D:\\Photos\\Holiday\\Goa_2025\\IMG_1187.jpg * Bill paid online -receipt no. 1|7l-BoO8 * Ask Lily, Ian and Bill about lunch at 1:15 pm Pack my box with five dozen liquor jugs."
+  },
+  {
+   "font": "Candara",
+   "size": 10,
+   "reader": "v2",
+   "wrong": 4,
+   "written": 362,
+   "read": "ULTRON reading check Candara 10 Library card 5519-0382, valid until 30 June 2027 Please return \"Little Women\" and 3 other books by Monday. Late fee: Rs 12 per day (first 2 days free) Folder: D:\\Photos\\Holiday\\Goa_2025\\IMG_1187.jpg *Bill paid online - receipt no. 1l7l-BoO8 * Ask Lily, lan and Bill about lunch at 1:15 pm Pack my box with five dozen liquor jugs."
+  },
+  {
+   "font": "Lucida Console",
+   "size": 8,
+   "reader": "Windows",
+   "wrong": 116,
+   "written": 368,
+   "read": "ULTRON reading check Lucida Console 8 o x Library card 5519-0382, valid until 30 June 2027 Please return \"Little women\" and 3 other books by Monday. der: • paid online - receipt no. 1171-3008 • Ask Lily, Ian and about lunch at I: IS pm pack my box with five dozen 1 Iquor jugs."
+  },
+  {
+   "font": "Lucida Console",
+   "size": 8,
+   "reader": "best",
+   "wrong": 34,
+   "written": 368,
+   "read": "ULTRON reading check Lucida Console 8 - 0 × Library card 5519-0382, vaid unt11 30 June 2027 Please return \"Little Women\" and 3 other books by Monday. Late fee: Rs,_12 per gay_(first_2_days_free) Foider: D:\\Photos\\Ho71day\\Goa_2025\\IMG_1187.jpg • Bi11 paid on1ine - receipt no. 1I71-B008 • Ask L1ly, Ian_ and B111_about Tunch at 1:15 pm Pack my box with five dozen 1iquor jugs."
+  },
+  {
+   "font": "Lucida Console",
+   "size": 8,
+   "reader": "v2",
+   "wrong": 13,
+   "written": 368,
+   "read": "ULTRON reading check Lucida Console 8 Library card 5519-0382, valid until 30 June 2027 Please return \"Little Women\" and 3 other books by Monday. Late fee: Rs 12 per day (first 2 days _free) Folder: D:\\Photos\\Ho7iday\\Goa_202S\\IMG_1187.jpg Bil7 paid online - receipt no. 1171-B008 Ask Lily, Ian and Bil1 about unch at 1:15 pm Pack my box with five dozen liquor jugs."
+  },
+  {
+   "font": "Corbel",
+   "size": 9,
+   "reader": "Windows",
+   "wrong": 70,
+   "written": 360,
+   "read": "ULTRON reading check Corbel 9 o x Library card 5529-0382, valid until 30 June 2027 Please return \"Little Wamen• and 3 other books by Mnday, Late fee: Rs per day (fist 2 days free) Folder: Bill paid online • receipt no. 1171•3008 Ask Lily, Ian and Bill about lunch at t\" pm Pack my box with tve dozen liquor jugs,"
+  },
+  {
+   "font": "Corbel",
+   "size": 9,
+   "reader": "best",
+   "wrong": 11,
+   "written": 360,
+   "read": "ULTRON reading check Corbel 9 - 0 × Library card 5519-0382, valid unti| 30 June 2027 Please return \"Little Women\" and 3 other books by Monday. Late fee: Rs 12 per day (first 2 days free) Folder: D:\\Photos\\Holiday\\Goa_2025\\IMG_1187.jpg * Bill paid online - receipt no, 1l7l-BoO8 * Ask Lily, lan and Bill about lunch at 1:15 pm Pack my box with five dozen liquor jugs."
+  },
+  {
+   "font": "Corbel",
+   "size": 9,
+   "reader": "v2",
+   "wrong": 5,
+   "written": 360,
+   "read": "ULTRON reading check Corbel 9 Library card 5519-0382, valid until 30 June 2027 Please return \"Little Women\" and 3 other books by Monday. Late fee: Rs 12 per day (first 2 days free) Folder: D:\\Photos\\Holiday\\Goa_2025\\IMG_1187.jpg * Bill paid online - receipt no. 1l7l-BoO8 *Ask Lily, lan and Bill about lunchat 1:15 pm Pack my box with five dozen liquor jugs."
+  },
+  {
+   "font": "Constantia",
+   "size": 10,
+   "reader": "Windows",
+   "wrong": 55,
+   "written": 365,
+   "read": "ULTRON reading check Constantia 10 o x Library card 5*9-0382, valid until 30 June 2027 Please return \"Little Women\" and 3 other books by Monday. Late fee: Rs per day (first 2 days free) Folder: • Bill paid online - receipt no. 1171-B008 Ask Lily, Ian and Bill about lunch at 1:15 pm Pack my box with five dozen liquor jugs."
+  },
+  {
+   "font": "Constantia",
+   "size": 10,
+   "reader": "best",
+   "wrong": 12,
+   "written": 365,
+   "read": "ULTRON reading check Constantia 10 - 0 × Library card 5519-0382, valid until 30 June 2027 Please return \"Little Women\" and 3 other books by Monday. Late fee: Rs 12 per day (first 2 days free) Folder: D:\\Photos\\Holiday\\Goa_2025\\IMG_187.jpg \" Bill paid online - receipt no. 1l7l-BoO8 \" Ask Lily, lan and Bill about lunch at 1:15 pm Pack my box with five dozen liquor jugs."
+  },
+  {
+   "font": "Constantia",
+   "size": 10,
+   "reader": "v2",
+   "wrong": 7,
+   "written": 365,
+   "read": "ULTRON reading check Constantia 10 Library card 5519-0382, valid until 30 June 2027 Please return \"Little Women\" and 3 other books by Monday. Late fee: Rs 12 per day (first 2 days free) Folder: D:\\Photos\\Holiday\\Goa_2025\\IMG_187.jpg Bill paid online - receipt no. 1l7l-BoO8 Ask Lily, Ian and Bill about lunch at 1:15 pm Pack my box with five dozen liquor jugs."
+  },
+  {
+   "font": "Consolas",
+   "size": 9,
+   "reader": "Windows",
+   "wrong": 58,
+   "written": 362,
+   "read": "ULTRON reading check Consolas 9 o x Library card 5519-0382, valid until 30 June 2ø27 Please return \"Little Women\" and 3 other books by Monday. Late fee: Rs 12 per day (first 2 days free) Folder: D: • paid online - receipt no. 1171-3008 • Ask Lily, Ian and about lunch at 1:15 pm Pack my box with five dozen liquor jugs."
+  },
+  {
+   "font": "Consolas",
+   "size": 9,
+   "reader": "best",
+   "wrong": 9,
+   "written": 362,
+   "read": "ULTRON reading check Consolas 9 - 0 × Library card 5519-0382, valid until 30 June 2027 Please return \"Little Women\" and 3 other books by Monday. Late fee: Rs 12 per day (first 2 days free) Folder: D:\\Photos\\Holiday\\Goa_2025\\IMG_1187.jpg * Bill paid online - receipt no. 1171-B008 * Ask Lily, Ian and Bill about lunch at 1:15 pm Pack my box with five dozen liquor jugs."
+  },
+  {
+   "font": "Consolas",
+   "size": 9,
+   "reader": "v2",
+   "wrong": 7,
+   "written": 362,
+   "read": "ULTRON reading check Consolas 9 Library card 5519-0382, valid until 30 June 2027 Please return \"Little Women\" and 3 other books by Monday. Late fee: Rs 12 per day (first 2 days free) Folder: D:\\Photos\\Holiday\\Goa_2025\\IMG_1187.jpg Bill paid online - receipt no. 1171-B008 Ask Lily, Ian and Bill about lunch at 1:15 pm Pack my box with five dozen liquor jugs."
+  }
+ ]
+}
