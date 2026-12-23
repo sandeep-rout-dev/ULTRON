@@ -49,3 +49,32 @@ def score(read, pieces: list[dict], matrix=None) -> tuple[int, int]:
         wrong += changes(plain(" ".join(t for _, t in sorted(row["read"]))), should)
         written += len(should)
     return wrong, written
+
+
+def by_place(read: list, written: list, no_text: list[tuple] = ()) -> tuple[int, int]:
+    """-> (changes needed, characters written), for a window with several columns. Both are lists of Line in picture pixels.
+
+    Every read line is held against the written pieces it stands on; lines and pieces that touch are compared together, as one
+    text in reading order. So it costs nothing to read columns in another order, to join a label with its value or to split a
+    line at a wide gap; a missed piece costs its characters, a line read where nothing is written costs its own.
+    no_text: places (x0, y0, x1, y1) that hold signs only, such as the buttons of a title bar; what is read there doesn't count."""
+    from .screen_analysis import page_text
+    read = [a for a in read if not any(x0 <= a.x + a.w / 2 <= x1 and y0 <= a.y + a.h / 2 <= y1 for x0, y0, x1, y1 in no_text)]
+    boss = list(range(len(written) + len(read)))
+
+    def top(i):
+        while boss[i] != i:
+            i = boss[i]
+        return i
+    for i, a in enumerate(written):
+        for j, b in enumerate(read, len(written)):
+            across, along = min(a.y + a.h, b.y + b.h) - max(a.y, b.y), min(a.x + a.w, b.x + b.w) - max(a.x, b.x)
+            if across > 0.5 * min(a.h, b.h) and along > 0.3 * min(a.w, b.w):
+                boss[top(j)] = top(i)
+    groups: dict[int, tuple[list, list]] = {}
+    for i, a in enumerate([*written, *read]):
+        groups.setdefault(top(i), ([], []))[i >= len(written)].append(a)
+
+    def text(lines):
+        return plain(" ".join(page_text(lines).split())) if lines else ""
+    return sum(changes(text(r), text(w)) for w, r in groups.values()), sum(len(plain(a.text)) for a in written)

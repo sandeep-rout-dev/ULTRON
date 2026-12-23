@@ -415,6 +415,26 @@ def test_score_compares_text_where_it_stands():
     assert score([*right, Line("ghost", 10, 400, 50, 20)], page) == (5, 15)                          # text that isn't there
 
 
+def test_a_window_with_columns_is_counted_by_place():
+    from ultron.vision.scoring import by_place
+    written = [Line("notes.txt", 10, 10, 80, 20), Line("budget.xlsx", 10, 40, 90, 20), Line("Name:", 200, 12, 50, 20), Line("Asha", 300, 12, 40, 20)]
+    size = sum(len(a.text) for a in written)
+    assert by_place(list(reversed(written)), written) == (0, size)                              # the order of columns costs nothing
+    joined = [*written[:2], Line("Name: Asha", 200, 12, 140, 20)]
+    assert by_place(joined, written) == (0, size)                                               # nor does joining a label with its value
+    assert by_place(written[1:], written) == (len("notes.txt"), size)                           # a missed piece costs its letters
+    assert by_place([*written, Line("ab", 500, 300, 20, 20)], written) == (2, size)             # as does something read where nothing stands
+    assert by_place([*written, Line("X", 500, 5, 20, 20)], written, [(480, 0, 600, 30)]) == (0, size)      # but not on the title bar's buttons
+
+
+def test_a_difference_between_readers_comes_with_its_certainty():
+    from ultron.vision.window_check import difference
+    rows = [{"kind": k, "chars": 100, "wrong": {"a": i % 3, "b": 5 + i % 4}} for k in ("old", "new") for i in range(20)]
+    d, lo, hi = difference(rows, "a", "b")
+    assert lo < d < hi < 0 and d == pytest.approx(sum(r["wrong"]["a"] - r["wrong"]["b"] for r in rows) / 40)
+    assert difference(rows, "a", "a") == (0, 0, 0)
+
+
 def test_tilted_pages_are_scored_and_ordered_right(reader):
     """The same page, tilted like a photo: places must still match."""
     import random
