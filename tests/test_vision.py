@@ -665,6 +665,30 @@ def test_single_letters_beside_the_lines_of_a_table_are_found(gap):
     assert [t for x, y, t in want if not found_at(found, x, y, 20)] == [] and len(found) == len(want)
 
 
+@pytest.mark.parametrize("radius,high,size", [(4, 24, 12), (4, 32, 14), (6, 36, 18), (5, 40, 16)])
+def test_boxes_with_round_corners_leave_nothing_behind(radius, high, size):
+    """The bows at the ends of a text field were read as "(" and "["."""
+    from PySide6.QtCore import QRectF
+    from ultron.vision.text_reader.lines import find_lines
+    image, f = QImage(700, 320, QImage.Format_RGB32), QFont("Segoe UI")
+    image.fill(QColor("white"))
+    f.setPixelSize(size)
+    p, texts = QPainter(image), ["Name", "Open the file", "7", "12 items", "I agree"]
+    p.setRenderHint(QPainter.Antialiasing)
+    p.setFont(f)
+    for i in range(10):
+        x, y = 25 + 330 * (i % 2), 15 + 58 * (i // 2)
+        p.setPen(QColor("#828282"))
+        p.drawRoundedRect(QRectF(x + 0.5, y + 0.5, 260, high), radius, radius)
+        p.setPen(QColor("black"))
+        p.drawText(x + (6 if i % 2 else 12), y + round(high / 2 + 0.36 * size), texts[i // 2])
+    p.end()
+    found = find_lines(ip.from_qimage(image))
+    assert len(found) == 10 and all(f.h < 1.8 * size for f in found)
+    left = sorted(round(f.cx - f.w / 2 - 25) % 330 for f in found)
+    assert 3 <= left[0] and left[-1] <= 16                # every line starts with its first letter
+
+
 def test_a_picture_full_of_small_marks_does_not_take_minutes():
     """A photo of leaves or gravel. Joining used to start over after every pair."""
     from ultron.vision.text_reader import lines as L

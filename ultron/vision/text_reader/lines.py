@@ -91,23 +91,27 @@ def _without_frames(ink: np.ndarray, soft: np.ndarray, usual: float) -> bool:
     if not sides:
         return True
     side = cv2.morphologyEx(along, cv2.MORPH_OPEN, np.ones((max(int(1.15 * usual), 9), 1), np.uint8))
-    square = []
+    stands = []                                           # the column of a straight side
     for at, _, top, bottom in sides:                      # square corners: the side stands right at the end
         a, b = max(at - 4, 0), at + 4
         here = side[top:bottom, a:b]
-        square.append(here.any(1).mean() > 0.6)
-        if square[-1]:
+        stands.append(a + int(here.sum(0).argmax()) if here.any(1).mean() > 0.6 else None)
+        if stands[-1] is not None:
             ink[top:bottom, a:b][cv2.dilate(here, np.ones((1, 3), np.uint8)) > 0] = 0
     _, label, st, _ = cv2.connectedComponentsWithStats(ink, connectivity=8)
-    for straight, (at, out, top, bottom) in zip(square, sides):          # round corners: a bow outside the end, from top to bottom, or bits of it
-        far = 5 if straight else int(min(1.8 * usual, 0.6 * (bottom - top)))
+    for line, (at, out, top, bottom) in zip(stands, sides):              # round corners: a bow outside the end, from top to bottom, or bits of it
+        far = 12 if line is not None else int(min(1.8 * usual, 0.6 * (bottom - top)))
         a, b = (max(at - far, 0), at + 4) if out < 0 else (max(at - 4, 0), at + far)
         for k in np.unique(label[max(top - 2, 0):bottom + 2, a:b]):
             x0, y0, x1, y1 = st[k, 0], st[k, 1], st[k, 0] + st[k, 2], st[k, 1] + st[k, 3]
             if not k or x0 < a - 1 or x1 > b + 1 or y0 < top - 4 or y1 > bottom + 4:
                 continue
-            if x1 - x0 <= 2 or y1 <= top + 8 or y0 >= bottom - 8 if straight else (y1 - y0 > 0.7 * (bottom - top) or y0 <= top + 5 or y1 >= bottom - 5):
-                ink[label == k] = 0                       # beside a straight side only what is left of it and of the corners: the rest is text in a table
+            if line is not None:                          # what is left of the side crosses its column, or is a speck in the corner; text in a table does not
+                bit = x1 - x0 <= 2 or x0 < line < x1 - 1 or y1 <= top + 8 or y0 >= bottom - 8
+            else:
+                bit = y1 - y0 > 0.7 * (bottom - top) or y0 <= top + 5 or y1 >= bottom - 5
+            if bit:
+                ink[label == k] = 0
     return True
 
 
