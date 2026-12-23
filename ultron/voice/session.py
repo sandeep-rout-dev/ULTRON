@@ -12,6 +12,7 @@ import numpy as np
 from .audio import RATE
 from .microphone import Endpointer, Microphone
 from .text_norm import normalize
+from .names import fit, hints, ordinary
 from .tidy import tidy
 
 # What Whisper tends to "hear" in noise or silence. Dropped when the whole transcript is one of these.
@@ -28,8 +29,8 @@ class VoiceSession:
     def __init__(self, heard: Callable[[str], None], state: Callable[[str], None] = lambda s: None,
                  speaker=None, mic: Microphone | None = None, transcriber: Callable | None = None,
                  wake: Callable | None = None,
-                 endpointer: Callable[[], Endpointer] = Endpointer, give_up: float = 8.0):
-        self.heard, self.on_state = heard, state
+                 endpointer: Callable[[], Endpointer] = Endpointer, give_up: float = 8.0, names: Callable[[], list[str]] | None = None):
+        self.heard, self.on_state, self.names = heard, state, names       # names: what is on the computer now (voice/names.py)
         self.speaker = speaker
         self.mic = mic or Microphone()
         self._make_stt, self._make_wake = transcriber, wake  # functions that load them, called on first use
@@ -136,7 +137,8 @@ class VoiceSession:
     def transcribe(self, audio: np.ndarray) -> str:
         if self._stt is None:
             self._stt = self._make_stt()
-        text = self._stt(audio).text.strip()
+        names = self.names() if self.names else []
+        text = (self._stt(audio, hotwords=hints(names)) if names else self._stt(audio)).text.strip()
         if normalize(text) in PHANTOMS and len(audio) < 3 * RATE:
             return ""
-        return tidy(text)
+        return fit(tidy(text), names, ordinary()) if names else tidy(text)

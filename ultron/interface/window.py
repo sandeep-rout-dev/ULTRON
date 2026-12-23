@@ -28,12 +28,15 @@ class VoiceBridge(QObject):
 
 def default_voice(heard, state, speaker):
     """The real thing: microphone, Whisper and the wake word, all loaded on first use."""
+    from ..paths import TODO
+    from ..voice.names import names_here
     from ..voice.session import VoiceSession
     from ..voice.speech_to_text import Transcriber
     from ..voice.wake_word import WakeWord
 
     return VoiceSession(heard, state, speaker=speaker, transcriber=Transcriber,
-                        wake=(lambda: WakeWord.from_file(WAKE_WORD)) if WAKE_WORD.exists() else None)
+                        wake=(lambda: WakeWord.from_file(WAKE_WORD)) if WAKE_WORD.exists() else None,
+                        names=lambda: names_here(WORKSPACE, TODO))
 
 
 def default_speaker():

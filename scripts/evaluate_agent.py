@@ -77,9 +77,17 @@ def score(expect: dict, calls: list[str], reply: str) -> dict:
     return {"tool": tool, "calls": same, "success": same and all(x.lower() in low for x in expect["all"])}
 
 
-def spoken(examples, voice: str) -> dict[str, str]:
-    """Every request, said by a Windows voice and written down by ULTRON's speech model: {typed: heard}."""
+def names_in(setup: dict) -> list[str]:
+    """What the live app would find on the computer for this request (voice/names.py): its files, folders and to-dos,
+    and the programs ULTRON knows. Never the request's own words."""
+    return [*pc.APPS, *setup.get("files", {}), *setup.get("folders", []), *setup.get("tasks", [])]
+
+
+def spoken(examples, voice: str, names: bool = False) -> dict[tuple, str]:
+    """Every request, said by a Windows voice and written down by ULTRON's speech model: {(typed, names): heard}.
+    With names, the speech model is given the names on the computer, as the live app does since 2026-12-24."""
     from ultron.voice.audio import resample
+    from ultron.voice.names import fit, hints, ordinary
     from ultron.voice.speech_to_text import Transcriber
     from ultron.voice.text_to_speech import WindowsVoice
     from ultron.voice.tidy import tidy
@@ -87,9 +95,15 @@ def spoken(examples, voice: str) -> dict[str, str]:
     clips = []
     for i in range(0, len(texts), 50):
         clips += WindowsVoice(voice).synth_many(texts[i:i + 50])
-    stt = Transcriber()
-    out = {t: tidy(stt(resample(a, r)).text) for t, (a, r) in zip(texts, clips)}   # as the live app does
-    same = sum(t.strip().lower() == h.strip().lower() for t, h in out.items())
+    stt, sound, out = Transcriber(), dict(zip(texts, clips)), {}
+    for ex in examples:
+        t = ex.messages[-1]["content"]
+        here = tuple(names_in(ex.expect["setup"])) if names else ()
+        if (t, here) not in out:
+            a, r = sound[t]
+            heard = tidy((stt(resample(a, r), hotwords=hints(list(here))) if here else stt(resample(a, r))).text)
+            out[t, here] = fit(heard, list(here), ordinary()) if here else heard          # as the live app does
+    same = sum(t.strip().lower() == h.strip().lower() for (t, _), h in out.items())
     print(f"spoken by {voice}: {len(out)} requests, {same} written down exactly as typed", flush=True)
     return out
 
@@ -101,6 +115,7 @@ def main():
     ap.add_argument("--threads", type=int, default=8)
     ap.add_argument("--spoken", default="", help="say each request with this Windows voice (e.g. \"Microsoft David\") "
                     "and give the model what the speech model wrote down (Phase 10)")
+    ap.add_argument("--names", action="store_true", help="with --spoken: give the speech model the names on the computer")
     args = ap.parse_args()
     torch.set_num_threads(args.threads)
     sys.stdout.reconfigure(encoding="utf-8")
@@ -110,10 +125,11 @@ def main():
     cfg = GenerationConfig(max_new_tokens=100, temperature=0, repetition_penalty=1.0)
     tasks, answers = {}, []
     examples = T.load_test(TEST)
-    heard = spoken(examples, args.spoken) if args.spoken else {}
+    heard = spoken(examples, args.spoken, args.names) if args.spoken else {}
     for ex in examples:
         if args.spoken:
-            ex.messages = [*ex.messages[:-1], {**ex.messages[-1], "content": heard[ex.messages[-1]["content"]]}]
+            key = (ex.messages[-1]["content"], tuple(names_in(ex.expect["setup"])) if args.names else ())
+            ex.messages = [*ex.messages[:-1], {**ex.messages[-1], "content": heard[key]}]
         with tempfile.TemporaryDirectory() as tmp:
             box = world(ex.expect["setup"], Path(tmp))
             try:

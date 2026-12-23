@@ -13,6 +13,7 @@ from ..memory.grounded import grounded
 from ..security.audit import AuditLog
 from ..security.policy import Action, Approve, Level, nobody
 from ..security.rules import ALLOW, OFF, Rules, reads_outside
+from .browser import Browser
 from .tools import calculate
 from .tools.base import ToolError
 from .tools.commands import run
@@ -90,10 +91,12 @@ class Toolbox:
 
 
 def toolbox(store: MemoryStore | None, files: Files, todo: ToDo, log: AuditLog, approve: Approve = nobody,
-            heard: Callable[[], str] | None = None, book=None, projects: Projects | None = None, rules: Rules | None = None) -> Toolbox:
+            heard: Callable[[], str] | None = None, book=None, projects: Projects | None = None, rules: Rules | None = None,
+            web: Browser | None = None) -> Toolbox:
     """heard gives what the user has said; only that can be remembered. book is the encyclopedia, if there is one.
     Projects live in a projects folder inside files' folder unless given."""
     projects = projects or Projects(files.root / "projects")
+    web = web or Browser(files.root / "research")
     tools = {
         "calculator": simple("calculator", calculate),
         "computer": computer, "open_app": open_app, "close_app": close_app,
@@ -108,6 +111,7 @@ def toolbox(store: MemoryStore | None, files: Files, todo: ToDo, log: AuditLog, 
         "new_project": projects.new, "setup_project": projects.setup, "run_project": projects.run,
         "test_project": projects.test, "install_package": projects.install_package,
         "code": projects.code, "git": projects.git, "server": projects.server,
+        "browse": web.browse, "search": web.search,                     # the web, one page at a time
     }
     if store:
         save = remember_tool(store)

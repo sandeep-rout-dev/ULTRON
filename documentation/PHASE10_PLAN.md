@@ -145,3 +145,15 @@ The first run of the frozen test was stopped by a 10-minute limit after both sco
 - Except for the wake word (v3), everything is measured on recorded audiobooks and computer voices, not on the user's own voice and microphone. In the user's 12 recorded sentences, the speech model misheard some words ("Notepad" as "note card").
 - English only. Whisper `.en` models don't understand Hindi or Odia; the multilingual models are larger and slower.
 - The chat model is still the weak part: hearing a command right does not make v5 understand it.
+
+### Mark 6, third try: names on the computer (2026-12-24): missed
+Most spoken losses are made-up names (file names, to-dos) that no speech model can guess from sound. Since 2026-12-24 the speech model is given the names that are really on the computer when it listens: the files and folders in ULTRON's folder, its projects, the open to-dos and the programs it knows, written as a sentence (`ultron/voice/names.py`). Afterwards a word that is nearly such a name, and not an ordinary word, is replaced by it. Worked out on spoken *practice* requests only (120 a voice, the frozen test never used for it):
+
+| Practice requests | Plain | With names |
+|---|---|---|
+| David: written exactly as typed | 60 of 120 | 68 |
+| David: names of things on the computer heard right | 72 of 90 | 85 |
+| Ravi: written exactly as typed | 49 of 120 | 68 |
+| Ravi: names heard right | 62 of 90 | 85 |
+
+On the frozen test (David's voice, chat v8, `agent_v1_chat_v8_spoken_names.json`): **56.8%** (before: 55.7%; typed 76.0%; needed 71.0%). It helps where the thing named is there (ticking off a to-do: 7 to 13 of 15), but most of the test's spoken losses are names of new files, which can't be known beforehand, numbers read out, and code read aloud. Reading the misses showed a bug in the correction step: with a program called Camera on the list, "camera.txt" lost its ending, and "street.txt" became "store". It is fixed, with tests, and on the practice requests the fixed version changes nothing for the worse. The frozen test was not scored again: its misses have now been read, so a new score would be partly tuned to it. Mark 6 stays missed.

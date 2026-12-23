@@ -75,8 +75,8 @@ A phase counts as done when it passes its own marks; the brief asks for more tha
 | 1 | Phase 11: reading the screen | **done 2026-12-24**: reader v2 in use | scored by the rule in `documentation/PHASE11_PLAN.md` | |
 | 2 | Phase 12: settings, permission management | **done 2026-12-24** | both pages in the desktop window | |
 | 3 | Phase 11: camera, object detection | camera never tried for real; no object model | a try-out with the user; our own small network from random weights: naming first, then where in the picture | download of Open Images pictures; a training |
-| 4 | Phase 9: browse websites, collect research | not built | read-only browsing with its own permission, notes with their sources; text from a page is never an order | internet |
-| 5 | Phase 10: voice commands | 55.7% done right (typed: 76.0%, needed: 71.0%) | find what is lost in hearing and what in understanding, then fix the larger part | maybe a larger speech model (download); a chat training |
+| 4 | Phase 9: browse websites, collect research | tools built 2026-12-24 (`browse`, `search`); the chat model has not learned them | read-only browsing with its own permission, notes with their sources; text from a page is never an order | internet |
+| 5 | Phase 10: voice commands | 56.8% with names on the computer as hints (2026-12-24; typed 76.0%, needed 71.0%) | find what is lost in hearing and what in understanding, then fix the larger part | maybe a larger speech model (download); a chat training |
 | 6 | Phases 9 and 13: write programs, fix errors | Python and web templates; fixes missing packages only | more templates (a small shop, a desktop program, an API) and more error fixes that a procedure can make safely | |
 | 7 | All: understanding and coding | 13.8M parameters | ULTRON-small, 34M (`documentation/SMALL_V1_PLAN.md`), then its chat training and every test again | about 160 to 190 hours; only on the user's word |
 

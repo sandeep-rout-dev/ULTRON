@@ -57,6 +57,9 @@ KINDS = [
     Kind("server", "Start a project's web server, visible to this computer only", "loosen", Level.PRIVILEGED,
          "Nobody else can reach it, and it can be stopped."),
     Kind("close_app", "Close a program's windows", "loosen", Level.HIGH_IMPACT, "The program can still offer to save."),
+    Kind("search", "Search Wikipedia", "loosen", Level.PRIVILEGED, "Wikipedia sees the words searched for and this computer's internet address."),
+    Kind("browse", "Read a web page and keep its text with its source", "loosen", Level.PRIVILEGED,
+         "The site sees the address and this computer's internet address. Nothing is sent but the address."),
     Kind("close_window", "Close one window", "loosen", Level.HIGH_IMPACT, "The program can still offer to save."),
     Kind("write_file", "Create a file in its own folder (replacing one always asks)", "always", None, "Replacing a file deletes what was in it."),
     Kind("delete_file", "Move a file to the Recycle Bin", "always", None, "Your brief: deleting data needs a yes."),
@@ -75,14 +78,15 @@ KINDS = [
 BY_TOOL = {k.tool: k for k in KINDS}
 # tools that can bring text from outside ULTRON into the conversation when they read something; running code always can
 OUTSIDE = {"lookup", "computer", "installed", "list_files", "read_file", "list_tasks", "read_window", "run", "run_project",
-           "test_project", "git", "env", "service", "server"}
+           "test_project", "git", "env", "service", "server", "browse", "search"}
 RUNS = {"run", "run_project", "test_project"}
+WEB = {"browse", "search"}
 
 
 def reads_outside(tool: str, action: Action) -> bool:
     """After this, loosened rules stop counting for the rest of the request. Setting a variable, a quiet commit and
-    starting a server answer only in ULTRON's own words; reading, and running code, do not."""
-    return tool in RUNS or (tool in OUTSIDE and action.level is Level.NORMAL)
+    starting a server answer only in ULTRON's own words; reading, the web, and running code do not."""
+    return tool in RUNS or tool in WEB or (tool in OUTSIDE and action.level is Level.NORMAL)
 
 
 def choices(tool: str) -> list[str]:

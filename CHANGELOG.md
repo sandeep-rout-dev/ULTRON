@@ -1,6 +1,9 @@
 # Changelog
 
 ## [Unreleased]
+### Added (gaps 4 and 5, 2026-12-24)
+- **Reading the web** (`browse: <address>`, `search: <words>`, `ultron/agents/browser/`): one page at a time, its text kept in `research/` with its source and time; Wikipedia's public search. Both ask first and show the address; nothing but the address is sent; addresses on this computer or the home network are refused; after a page has been read nothing runs without asking. The chat model has not learned these tools yet.
+- **Names on the computer help the hearing** (`ultron/voice/names.py`): the speech model is given the names of ULTRON's files, folders, projects, to-dos and programs, and a nearly-heard name is put right. Spoken practice requests: names heard right 72 to 85 of 90 (David), 62 to 85 (Ravi). Frozen spoken test 55.7% to 56.8%, so Phase 10 mark 6 is still missed.
 ### Added (Phase 12, 2026-12-24)
 - **Permissions page.** Every kind of action ULTRON can take, in three groups. Any can be made to ask first or turned off. Five can be let run without asking: setting an environment variable, a commit on this computer, a web server for this computer only, and closing a program's windows (the program can still offer to save). Deleting or replacing data, installing, sending over the internet, Windows services, ending programs, pressing or typing in other programs, and running commands or project code always ask, as the brief requires. A loosened rule counts only for a typed request, and only until ULTRON has read a file, a window or a command's output in that request. Every change and every action allowed this way is logged; ULTRON itself can't change the rules (`ultron/security/rules.py`, `C:/ULTRON_DATA/permissions.json`).
 - **Settings page.** Speak replies and listen for "Hey ULTRON" from the start, how long what was heard waits before it is sent, the reader chosen first, processor threads, and where ULTRON's files are (`C:/ULTRON_DATA/settings.json`).

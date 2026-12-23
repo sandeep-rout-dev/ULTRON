@@ -35,10 +35,11 @@ class Transcriber:
         self.size = size
         self.model = WhisperModel(str(path), device="cpu", compute_type="int8", cpu_threads=threads, num_workers=1)
 
-    def __call__(self, audio: np.ndarray) -> Heard:
+    def __call__(self, audio: np.ndarray, hotwords: str = "") -> Heard:
+        """hotwords: names on this computer that the request may use (voice/names.py)."""
         start = time.perf_counter()
         audio = np.asarray(audio, dtype=np.float32)
         segments, _ = self.model.transcribe(audio, language="en", beam_size=5, vad_filter=False,
-                                            condition_on_previous_text=False, without_timestamps=True)
+                                            condition_on_previous_text=False, without_timestamps=True, hotwords=hotwords or None)
         text = " ".join(s.text.strip() for s in segments).strip()
         return Heard(text, len(audio) / RATE, time.perf_counter() - start)

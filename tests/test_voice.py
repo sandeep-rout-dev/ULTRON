@@ -200,8 +200,8 @@ class FakeSTT:
     def __init__(self, text="open notepad"):
         self.text, self.calls = text, 0
 
-    def __call__(self, audio):
-        self.calls += 1
+    def __call__(self, audio, hotwords=""):
+        self.calls, self.hotwords = self.calls + 1, hotwords
         return Heard(self.text)
 
 
@@ -230,10 +230,10 @@ def utterance():
     return np.concatenate([quiet(0.5), tone(1.0) + quiet(1.0, seed=9), quiet(1.2, seed=10)])
 
 
-def make(stt=None, speaker=None, wake=None, give_up=8.0):
+def make(stt=None, speaker=None, wake=None, give_up=8.0, names=None):
     heard, states, mic = [], [], FakeMic()
     s = VoiceSession(heard.append, states.append, speaker=speaker, mic=mic,
-                     transcriber=lambda: stt or FakeSTT(), wake=(lambda: wake) if wake else None, give_up=give_up)
+                     transcriber=lambda: stt or FakeSTT(), wake=(lambda: wake) if wake else None, give_up=give_up, names=names)
     return s, mic, heard, states
 
 
@@ -402,4 +402,48 @@ def test_the_session_tidies_what_it_heard():
     assert wait_for(lambda: mic.on)
     mic.say(utterance())
     assert wait_for(lambda: heard == ["Read notes.txt, ULTRON."])
+    s.close()
+
+
+# ---------------------------------------------------------------------------- names on this computer
+def test_names_are_offered_as_a_sentence_made_up_file_names_first():
+    from ultron.voice.names import MOST_HINTS, hints
+    assert hints(["Notepad", "zakozol.txt", "study hammer", "ZAKOZOL.txt"]) == "Names on this computer: zakozol.txt, Notepad, study hammer."
+    assert hints([]) == "" and hints([f"f{i}.txt" for i in range(500)]).count(",") == MOST_HINTS - 1
+
+
+def test_a_misheard_name_that_is_there_is_put_right():
+    from ultron.voice.names import fit, ordinary
+    names, words = ["zakozol.txt", "today.txt", "Notepad", "study hammer"], ordinary()
+    assert fit("Show me zackazoll.txt.", names, words) == "Show me zakozol.txt."
+    assert fit("what does the file today txt say", names, words) == "what does the file today.txt say"
+    assert fit("What does today. Txt say?", names, words) == "What does today.txt say?"
+    assert fit("Open the window and read the paper.", names, words) == "Open the window and read the paper."      # ordinary words stay
+    assert fit("Show me mirror.txt", names, words) == "Show me mirror.txt"                                       # nothing like it is there
+    assert {"window", "paper", "today", "open"} <= words and "zakozol" not in words
+    with_apps = ["camera", "store", "summer.md", "zakozol.txt"]
+    assert fit("Put it into camera.txt and street.txt.", with_apps, words) == "Put it into camera.txt and street.txt."     # never a program's name
+    assert fit("trashsummer.md", with_apps, words) == "trash summer.md" and fit("open zakozol", with_apps, words) == "open zakozol"
+    assert fit("Read zakozol.md", with_apps, words) == "Read zakozol.md"                    # another ending is another file
+
+
+def test_names_on_this_computer(tmp_path):
+    from ultron.agents.tools.todo import ToDo
+    from ultron.voice.names import names_here
+    (tmp_path / "work" / "projects" / "shop").mkdir(parents=True)
+    (tmp_path / "work" / "zakozol.txt").write_text("x")
+    ToDo(tmp_path / "todo.db").add("study hammer").do()
+    got = names_here(tmp_path / "work", tmp_path / "todo.db")
+    assert {"zakozol.txt", "projects", "shop", "study hammer", "notepad"} <= {g.lower() for g in got}
+    assert "notepad" in {g.lower() for g in names_here(tmp_path / "nowhere", tmp_path / "nowhere.db")}
+
+
+def test_the_session_uses_the_names_that_are_there():
+    stt = FakeSTT("Read zackazoll dot text.")
+    s, mic, heard, states = make(stt=stt, names=lambda: ["zakozol.txt", "Notepad"])
+    s.talk()
+    assert wait_for(lambda: mic.on)
+    mic.say(utterance())
+    assert wait_for(lambda: heard == ["Read zakozol.txt."])
+    assert stt.hotwords == "Names on this computer: zakozol.txt, Notepad."
     s.close()
