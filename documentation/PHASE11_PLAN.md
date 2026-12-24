@@ -157,3 +157,10 @@ What this does not show: the frozen tests and the new windows are drawn by progr
 - The screens and photos in the tests are drawn by the computer. A try-out on real photos is reported separately and isn't part of the marks.
 - English and the usual signs only; no Hindi or Odia.
 - Our own reader may well not match Windows', which many people built over years. That is why both are kept.
+
+### Naming objects: the photos and the frozen test (2026-12-24)
+**Photos.** The user approved the download after seeing its size, source and licence. 21,895 photos were fetched (6.4 GB passed through, only copies of at most 256 pixels a side were kept): 2,000 of each thing for practice, up to 100 for choosing (55 books, 40 laptops, that is all there are), 100 for the test. Labels are Open Images' human-verified ones; a photo is used only when exactly one of the 10 things is marked as in it, and only when its listed licence is CC BY 2.0. Authors and pages are in `credits.jsonl` beside the photos. No photo is in git.
+
+**The test is frozen** (`config/eval/vision_object_test_v1.json`, 1,000 photos with fingerprints), before any object model was written. Known before scoring, from looking at the *choosing* photos only: the labels are rough. Some say a thing is in the photo, not that it is what the photo mainly shows (a tiny person, a bag marked "book"), so even a person would not reach 100%. Two test photos have a near copy among the practice photos; the practice copies are left out, the test stays as it is. For 602 test photos the same photographer also has a practice photo.
+
+**Fixed before training.** One network from random weights. Everything is chosen on the choosing photos. "Not sure" is said when the best guess is below a limit; the limit is the highest one that costs at most 2 points of right names on the choosing photos. The test is scored once, with that limit on. If it misses 70%, the network is not put into the Vision page.
