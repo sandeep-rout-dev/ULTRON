@@ -1,4 +1,7 @@
+import importlib.util
+import json
 import math
+from pathlib import Path
 
 import numpy as np
 import pytest
@@ -321,3 +324,69 @@ def test_latest_is_also_saved_by_the_clock(tiny_tok, tmp_path):
         t.run()
         assert saved.count("latest") == (6 + 1 if many else 1)            # every step and at the end, or only at the end
 
+
+
+def test_pick_files_reads_only_the_named_span():
+    from ultron.training.datasets.registry import REGISTRY, pick_files
+    src = REGISTRY["fineweb_edu"]
+    assert pick_files(src) == list(src.files)
+    assert pick_files(src, [7, 14]) == list(src.files[7:14])
+    with pytest.raises(ValueError):
+        pick_files(src, [7, 99])
+    with pytest.raises(ValueError):
+        pick_files(src, [5, 5])
+
+
+def _join_module():
+    spec = importlib.util.spec_from_file_location("join_shards", Path(__file__).parents[1] / "scripts/join_shards.py")
+    js = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(js)
+    return js
+
+
+def _half(d, tokens, fp="abc", mix="m"):
+    w = ShardWriter(d / "train.bin")
+    w.write(np.array(tokens, dtype=np.uint16))
+    w.close({"tokenizer_fingerprint": fp, "split": "train", "mix": mix})
+    v = ShardWriter(d / "val_wikipedia.bin")
+    v.write(np.array([9, 9], dtype=np.uint16))
+    v.close({"source": "wikipedia"})
+    (d / "data_report.json").write_text(json.dumps({"mix": mix}))
+
+
+def test_join_shards_appends_and_survives_a_cut(tmp_path):
+    js = _join_module()
+    a, b, out = tmp_path / "a", tmp_path / "b", tmp_path / "out"
+    a.mkdir(), b.mkdir()
+    _half(a, [1, 2, 3], mix="first")
+    _half(b, [4, 5], mix="second")
+    # a join cut off after the move, with half of the second part appended twice
+    state = {"first": json.loads((a / "train.json").read_text()), "second": json.loads((b / "train.json").read_text())}
+    out.mkdir()
+    (out / "join_state.json").write_text(json.dumps(state))
+    (a / "train.bin").rename(out / "train.bin")
+    (a / "train.json").unlink()
+    with (out / "train.bin").open("ab") as fh:
+        np.array([4, 4, 4], dtype=np.uint16).tofile(fh)
+    meta = js.join(a, b, out, log=lambda m: None)
+    assert np.fromfile(out / "train.bin", dtype=np.uint16).tolist() == [1, 2, 3, 4, 5]
+    assert meta["tokens"] == 5 and meta["mix"] == "first + second"
+    assert (out / "val_wikipedia.bin").exists() and (out / "val_wikipedia_part2.bin").exists()
+    assert js.join(a, b, out, log=lambda m: None)["tokens"] == 5      # running again changes nothing
+
+
+def test_join_shards_refuses_other_tokenizer_or_broken_file(tmp_path):
+    js = _join_module()
+    a, b = tmp_path / "a", tmp_path / "b"
+    a.mkdir(), b.mkdir()
+    _half(a, [1, 2, 3], fp="one")
+    _half(b, [4, 5], fp="two")
+    with pytest.raises(SystemExit):
+        js.join(a, b, tmp_path / "out", log=lambda m: None)
+    assert (a / "train.bin").exists()                                  # nothing was moved
+    _half(b, [4, 5], fp="one")
+    with (b / "train.bin").open("ab") as fh:
+        fh.write(b"\x00")                                              # a half-written file
+    with pytest.raises(SystemExit):
+        js.join(a, b, tmp_path / "out2", log=lambda m: None)
+    assert (a / "train.bin").exists()

@@ -25,7 +25,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from ultron.core.tokenizer import UltronTokenizer  # noqa: E402
-from ultron.training.datasets.registry import REGISTRY, iter_documents  # noqa: E402
+from ultron.training.datasets.registry import REGISTRY, iter_documents, pick_files  # noqa: E402
 from ultron.training.preprocessing.clean import CleanConfig, Cleaner  # noqa: E402
 from ultron.training.preprocessing.dedup import ExactDeduper, MinHashDeduper  # noqa: E402
 from ultron.training.preprocessing.shards import ParallelEncoder, ShardWriter, split_of  # noqa: E402
@@ -38,7 +38,7 @@ def clean_stream(name, spec, exact, minhash, stats):
     cleaner = Cleaner(CleanConfig(**spec.get("clean", {})))
     cleaner.stats = stats  # shared, so counts survive when the source stops at its budget
     use_minhash = spec.get("dedup", "exact") == "minhash"
-    for raw in iter_documents(src, DATA_ROOT):
+    for raw in iter_documents(src, DATA_ROOT, pick_files(src, spec.get("files"))):
         text = cleaner(raw)
         if text is None:
             continue
@@ -130,6 +130,7 @@ def main():
             val_w.close({"source": name, "tokenizer_fingerprint": tok.fingerprint, "split": "val"})
             report["sources"][name] = {
                 "license": src.license, "llm_generated": src.llm_generated, "budget_tokens": budget,
+                "files": [u.rsplit("/", 1)[-1] for u in pick_files(src, spec.get("files"))],
                 "train_tokens": train_tokens, "val_tokens": val_w.tokens, "val_docs": val_w.docs,
                 "seconds": round(time.time() - t0), "budget_reached": train_tokens >= budget,
                 "filter_stats": dict(stats)}

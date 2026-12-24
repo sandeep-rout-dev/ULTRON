@@ -1,6 +1,8 @@
 # Changelog
 
 ## [Unreleased]
+### Changed (ULTRON-medium, 2026-12-25)
+- **20B training tokens instead of 10B** (the user's choice), spending limit $75. The model stays 492M parameters. The second 10B comes from files the first half never opened (FineWeb-Edu 7-13, Wikipedia 15-28, CodeParrot 6-11, OpenWebMath 4-8): a data recipe can now name `files: [start, end]` of a source (`config/data/medium_mix_extra10b.yaml`), and `scripts/join_shards.py` puts two prepared datasets into one `train.bin` without extra disk, checking the tokenizer and sizes, and finishing a join that was cut off.
 ### Added (ULTRON-medium, 2026-12-24)
 - **Training on a rented GPU**: the trainer and the chat trainer take `device` (`cpu`, `cuda`, `auto`), `compile` and `save_minutes`. `scripts/gpu_run.py` drives a rented machine over SSH: it sends the code and data in checked parts (a broken upload goes on), starts or resumes runs, shows state and spending, copies weights home checked, and stops at a spending limit. It never rents or pays. Plan: `documentation/MEDIUM_V1_PLAN.md` (492M parameters, approved).
 ### Added (Phase 11, 2026-12-24)

@@ -44,8 +44,9 @@ REGISTRY: dict[str, DatasetSource] = {
     "wikipedia": DatasetSource(
         name="wikipedia", license="CC BY-SA 3.0 / GFDL", kind="parquet",
         files=tuple(f"{HF}/wikimedia/wikipedia/resolve/main/20231101.en/train-{i:05d}-of-00041.parquet"
-                    for i in range(15)),       # 0: micro, 1-2: small_v1, 3-14: medium_v1 (user's yes 2026-12-24)
-        description="English Wikipedia, 2023-11-01 dump, first 15 of 41 shards (about 2.6B tokens)."),
+                    for i in range(29)),       # 0: micro, 1-2: small_v1, 3-14: medium_v1 (user's yes 2026-12-24),
+                                               # 15-28: medium_v1's second 10B (user's yes 2026-12-25)
+        description="English Wikipedia, 2023-11-01 dump, first 29 of 41 shards (about 5B tokens)."),
     "simplewiki": DatasetSource(
         name="simplewiki", license="CC BY-SA 4.0", kind="jsonl",
         files=("C:/ULTRON_DATA/datasets/simplewiki/simplewiki-20261201.jsonl",), local=True,
@@ -54,19 +55,25 @@ REGISTRY: dict[str, DatasetSource] = {
     "fineweb_edu": DatasetSource(
         name="fineweb_edu", license="ODC-BY", kind="parquet",
         files=tuple(f"{HF}/HuggingFaceFW/fineweb-edu/resolve/main/sample/10BT/{i:03d}_00000.parquet"
-                    for i in range(7)),        # 0: micro, 1: small_v1, 2-6: medium_v1 (user's yes 2026-12-24)
-        description="Educational web pages filtered for quality, 10BT sample, first seven of 14 shards (~6.4B tokens)."),
+                    for i in range(14)),       # 0: micro, 1: small_v1, 2-6: medium_v1 (user's yes 2026-12-24),
+                                               # 7-13: medium_v1's second 10B (user's yes 2026-12-25)
+        description="Educational web pages filtered for quality, 10BT sample, all 14 shards (~12B tokens)."),
     "codeparrot": DatasetSource(
         name="codeparrot", license="each file's own licence; only MIT, Apache-2.0, BSD, ISC, Unlicense and CC0 are read",
         kind="jsonl", text_field="content", keep_field="license",
         keep_values=("mit", "apache-2.0", "bsd-2-clause", "bsd-3-clause", "isc", "unlicense", "cc0-1.0"),
-        files=tuple(f"{HF}/transformersbook/codeparrot/resolve/main/file-{i:012d}.json.gz" for i in range(6)),
+        files=tuple(f"{HF}/transformersbook/codeparrot/resolve/main/file-{i:012d}.json.gz" for i in range(12)),
+        # 0-5: medium_v1 (user's yes 2026-12-24), 6-11: medium_v1's second 10B (user's yes 2026-12-25)
         description="Python files from GitHub with each repository's licence (CodeParrot); medium_v1, user's yes 2026-12-24."),
     "open_web_math": DatasetSource(
         name="open_web_math", license="ODC-BY", kind="parquet",
         files=tuple(f"{HF}/open-web-math/open-web-math/resolve/main/data/train-{name}.parquet" for name in (
             "00000-of-00114-5a023365406cb9c4", "00001-of-00114-e32fc2813a15f61c",
-            "00002-of-00114-1429d96b99aec578", "00003-of-00114-e7fc257ef044bc03")),
+            "00002-of-00114-1429d96b99aec578", "00003-of-00114-e7fc257ef044bc03",
+            # 4-8: medium_v1's second 10B (user's yes 2026-12-25)
+            "00004-of-00114-3158c787ea8296d3", "00005-of-00114-c525c7efee442287",
+            "00006-of-00114-c82ec070af45d226", "00007-of-00114-36c74b525c9694d4",
+            "00008-of-00114-bf41cf8843148a70")),
         description="Web pages with mathematics, formulas kept (OpenWebMath); medium_v1, user's yes 2026-12-24."),
     # Chat data for instruction tuning (read by training/instruction_tuning/sources.py)
     "dolly": DatasetSource(
@@ -88,6 +95,20 @@ REGISTRY: dict[str, DatasetSource] = {
         files=("C:/ULTRON_DATA/datasets/tokenizer_dev/heldout.jsonl",), local=True,
         description="Held-out part of local_dev."),
 }
+
+
+def pick_files(source: DatasetSource, span=None) -> list[str]:
+    """The source's files, or only files[start:end] when a mix gives `files: [start, end]`.
+
+    A second build can then read only files the first one never opened, so no
+    document is trained on twice.
+    """
+    if span is None:
+        return list(source.files)
+    start, end = span
+    if not (0 <= start < end <= len(source.files)):
+        raise ValueError(f"{source.name}: files {span} is outside its {len(source.files)} files")
+    return list(source.files[start:end])
 
 
 def local_path(source: DatasetSource, file: str, root: Path) -> Path:

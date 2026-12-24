@@ -10,7 +10,7 @@ the key C:/Users/<you>/.ssh/vast_ultron, and runs scripts/gpu/remote.py there.
   python scripts/gpu_run.py start pretrain config/train/medium_v1.yaml
   python scripts/gpu_run.py status /workspace/runs/medium_v1
   python scripts/gpu_run.py fetch /workspace/runs/medium_v1 latest
-  python scripts/gpu_run.py watch /workspace/runs/medium_v1 --every 180 --limit 60
+  python scripts/gpu_run.py watch /workspace/runs/medium_v1 --every 180 --limit 75
   python scripts/gpu_run.py stop /workspace/runs/medium_v1
 
 Data goes up in 1 GB parts, each checked; a part already there is not sent again, so a broken upload goes on
@@ -280,7 +280,7 @@ def main(argv: list[str] | None = None) -> None:
     w = sub.add_parser("watch")
     w.add_argument("out_dir")
     w.add_argument("--every", type=float, default=180, help="minutes between copies home")
-    w.add_argument("--limit", type=float, default=60, help="dollars: at this, the run is asked to save and stop")
+    w.add_argument("--limit", type=float, default=75, help="dollars: at this, the run is asked to save and stop")
     a = ap.parse_args(argv)
 
     if a.cmd == "connect":

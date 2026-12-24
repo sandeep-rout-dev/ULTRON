@@ -1,0 +1,33 @@
+# ULTRON-medium v1's second ~10B tokens (the user chose 20B in all on 2026-12-25).
+# Reads only files that medium_mix_10b.yaml never opened (`files: [start, end]` of each source's
+# list in the registry), so no document is trained on twice. Same tokenizer and the same
+# deterministic train/val split. scripts/join_shards.py then puts both halves into one train.bin.
+# Expected from the measured rates: FineWeb-Edu ~911M a file (file 13 is a quarter size),
+# Wikipedia ~170M a file, CodeParrot ~312M of permissive Python a file, OpenWebMath ~150M a file.
+name: medium_v1_extra10b
+tokenizer: config/tokenizers/ultron-8192-micro_v1.json   # reused, not retrained
+train_tokenizer: false
+vocab_size: 8192
+out_dir: C:/ULTRON_DATA/shards/medium_v1_extra10b
+val_fraction: 0.005
+val_max_tokens_per_source: 1000000
+workers: 12                      # 4 of the 16 threads stay free for the user
+sources:
+  wikipedia:
+    files: [15, 29]
+    train_tokens: 2200000000
+    dedup: minhash
+  fineweb_edu:
+    files: [7, 14]
+    train_tokens: 5400000000
+    dedup: minhash
+  codeparrot:                    # only MIT, Apache-2.0, BSD, ISC, Unlicense or CC0 files are read (registry)
+    files: [6, 12]
+    train_tokens: 1500000000
+    dedup: minhash
+    clean: {min_alpha_ratio: 0.4, max_dup_line_ratio: 0.5, min_words: 20}
+  open_web_math:
+    files: [4, 9]
+    train_tokens: 650000000
+    dedup: minhash
+    clean: {min_alpha_ratio: 0.4}

@@ -25,26 +25,30 @@ The user chose (2026-12-24) a much bigger brain, about 500M parameters, trained 
 | Tokenizer | ULTRON's own 8,192-token BPE | **the same**, unchanged: every chat practice set, frozen test and tool keeps working, and losses can be compared with micro |
 | Parts | RoPE, SwiGLU, RMSNorm, tied embeddings | the same parts, already built and tested (Phase 3) |
 
-## The data (about 10 billion tokens)
-| Source | Tokens | Licence | On disk now |
-|---|---|---|---|
-| FineWeb-Edu (educational web pages, `sample-10BT`) | ~6.0B | ODC-BY | 2 of the ~7 files needed |
-| English Wikipedia | ~2.0B | CC BY-SA 3.0 / GFDL | 6 of 41 files |
-| Simple English Wikipedia, all of it | ~0.06B | CC BY-SA 4.0 | yes |
-| Python code, permissive licences only | ~1.0B | to be chosen; source and licence are shown to the user before downloading | no |
-| Mathematics web pages (OpenWebMath) | ~0.5B | ODC-BY | no |
-| TinyStories | ~0.2B | CDLA-Sharing-1.0 | yes |
+## The data (about 20 billion tokens)
+First planned at 10B. On 2026-12-25 the user chose 20B and a $75 limit. The model size stays 492M; it reads twice as much.
 
-- **New downloads:** about 25–30 GB. Each one is asked for first, with its size and licence, and recorded with its SHA-256 like every download so far.
-- **Building the data:** done on this laptop with the existing cleaning, de-duplication and fixed train/held-out split. That takes about 10 hours and goes on after a shutdown. It comes to about 20 GB of prepared tokens.
-- **Disk:** 123 GB free now. Downloads plus prepared data take about 50 GB.
+| Source | Tokens | Licence | Files |
+|---|---|---|---|
+| FineWeb-Edu (educational web pages, `sample-10BT`) | ~11.6B | ODC-BY | all 14 |
+| English Wikipedia | ~4.2B | CC BY-SA 3.0 / GFDL | 29 of 41 |
+| Simple English Wikipedia, all of it | ~0.06B | CC BY-SA 4.0 | 1 |
+| Python code (CodeParrot), MIT, Apache-2.0, BSD, ISC, Unlicense and CC0 files only | ~2.5B | each file's own | 12 of 184 |
+| Mathematics web pages (OpenWebMath) | ~1.2B | ODC-BY | 9 of 114 |
+| TinyStories | ~0.2B | CDLA-Sharing-1.0 | 2 |
+
+- **Built in two halves:** `config/data/medium_mix_10b.yaml`, then `config/data/medium_mix_extra10b.yaml`, which reads only files the first half never opened, so no document is trained on twice. `scripts/join_shards.py` then puts both into one `train.bin` (`C:/ULTRON_DATA/shards/medium_v1_20b`).
+
+- **New downloads:** about 36 GB in two parts (17 GB, then 19 GB). Each one is asked for first, with its size and licence, and recorded with its SHA-256 like every download so far.
+- **Building the data:** done on this laptop with the existing cleaning, de-duplication and fixed train/held-out split. Each half takes about 5 hours. A half that is cut off by a shutdown starts again from its beginning. It comes to about 40 GB of prepared tokens.
+- **Disk:** 123 GB free at the start. Downloads plus prepared data take about 76 GB.
 - No test question or answer is ever put into the data. The existing check that no held-out document is in the training data runs again.
 
 ## Training
 - **Where:** one rented NVIDIA H100 SXM on Vast.ai, under the user's own account.
   - Interruptible (bid), PyTorch template, 150 GB disk. The account and SSH key were set up on 2026-12-24.
   - The user adds credit and presses *Make Bid*. ULTRON never rents, bids or pays.
-- **How:** about 20,000 steps of ~0.5M tokens each.
+- **How:** about 40,000 steps of ~0.5M tokens each.
   - AdamW, peak learning rate 3e-4 with warm-up (1%) and cosine decay to 10%.
   - Weight decay 0.1, gradient clipping 1.0, bf16, PyTorch's fused attention.
 - **Saves:**
@@ -58,7 +62,7 @@ The user chose (2026-12-24) a much bigger brain, about 500M parameters, trained 
   - a tiny model end to end: train, save, stop, resume, chat-train, copy home
   - then 15 minutes of the real 492M model to measure its speed
   - The full run starts only if all of this works. The measured speed gives the real cost, which is reported before going on.
-- **Expected time:** about 22–30 hours on one H100 for 10B tokens.
+- **Expected time:** about 44–60 hours on one H100 for 20B tokens (22–30 hours for each 10B).
 
 ## Chat training ("medium chat v1")
 - **Where:** the same rented machine, right after the base model, about 1–2 hours.
@@ -72,12 +76,12 @@ The user chose (2026-12-24) a much bigger brain, about 500M parameters, trained 
 | | Estimate |
 |---|---|
 | Rehearsal | about $1–2 |
-| Base model, interruptible H100 at a ~$0.90–1.20 bid | about $25–40 |
+| Base model (20B tokens), interruptible H100 at a ~$0.90–1.20 bid | about $48–65 |
 | Chat training | about $1–3 |
 | Bandwidth (data in, model out) | a few dollars |
-| **Total** | **about $30–50** |
+| **Total** | **about $52–72** |
 
-- **Spending limit: $60 in all.** If interruptions or a slower speed would take it past $60, the run is paused and the user is asked.
+- **Spending limit: $75 in all** (raised from $60 when the user chose 20B tokens on 2026-12-25). If interruptions or a slower speed would take it past $75, the run is paused and the user is asked.
 - On-demand H100s were $3.4–3.8/hr on 2026-12-24 (about $100 for the run). They are used only on the user's word.
 
 ## Pass marks (written before anything is downloaded or trained)
@@ -114,7 +118,7 @@ The user chose (2026-12-24) a much bigger brain, about 500M parameters, trained 
 2. Code: the GPU trainer, the set-up and resume script, copying saves home, and tests.
 3. Downloads, each asked for first. Then build the data on the laptop (~10 h).
 4. The user adds credit and bids on an H100. Then the rehearsal (~1 h) and its speed and cost report.
-5. Base model (~22–30 h), then chat training (~1–2 h), then copy home and delete the machine and its storage.
+5. Base model (~44–60 h), then chat training (~1–2 h), then copy home and delete the machine and its storage.
 6. Score once, write the report, and switch to the new brain only if every mark holds.
 
 ## Progress
@@ -137,3 +141,8 @@ The user chose (2026-12-24) a much bigger brain, about 500M parameters, trained 
 - Cheapest interruptible machine: $0.685/hr ($0.546 suggested GPU bid + $0.139 for the disk). On-demand: $3.69/hr.
 - Internet is $38.67 per TB each way, so about $1–2 for this run.
 
+**2026-12-25, 20B tokens instead of 10B (the user's choice), limit $75.**
+- The model stays 492M parameters; it reads about 40 tokens per parameter instead of 20. The pass marks are unchanged.
+- Downloaded on 2026-12-24 (~17 GB, each file checked): the files for the first 10B. The first half was being built that night.
+- Asked for on 2026-12-25 (~19 GB more): FineWeb-Edu files 7–13, Wikipedia 15–28, CodeParrot 6–11, OpenWebMath 4–8. Built as the second half, then joined.
+- 600M parameters was weighed and not taken unless the user asks: about 22% more GPU time (could pass $75) and about 20% slower answers on the laptop, for a small gain.
