@@ -1,0 +1,14 @@
+# Chat v9 (documentation/CHAT_V9_PLAN.md): v8's recipe plus practice in reading the web (browse, search).
+run_name: micro_chat_v9
+tokenizer: config/tokenizers/ultron-8192-micro_v1.json
+base_checkpoint: C:/ULTRON_DATA/checkpoints/micro_v1/best
+data_dir: C:/ULTRON_DATA/shards/chat_v9
+out_dir: C:/ULTRON_DATA/checkpoints/micro_chat_v9
+epochs: 3               # one pass more than v7, so the older skills get more practice too
+batch_tokens: 4096
+grad_accum: 2
+lr: 0.0003
+min_lr: 0.00003
+warmup_steps: 100
+eval_every: 250
+checkpoint_every: 50    # about every 2-3 minutes, so an interruption loses little
