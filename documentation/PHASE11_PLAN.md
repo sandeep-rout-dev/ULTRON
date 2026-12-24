@@ -166,3 +166,34 @@ What this does not show: the frozen tests and the new windows are drawn by progr
 **Fixed before training.** One network from random weights. Everything is chosen on the choosing photos. "Not sure" is said when the best guess is below a limit; the limit is the highest one that costs at most 2 points of right names on the choosing photos. The test is scored once, with that limit on. If it misses 70%, the network is not put into the Vision page.
 
 **The network and its training.** 6.4 million parameters, a residual network with squeeze-and-excitation weights (`ultron/vision/objects/`), photos at 128 x 128. `scripts/train_objects.py`: 70 rounds through 19,995 practice photos, each time cropped, mirrored, tilted and recoloured differently, half the batches blended with other photos. About 3.7 hours at 0.62 s a step on 8 threads. A tiny run stopped halfway and gone on with ends with the same network as one that was not stopped (test). `scripts/evaluate_objects.py` scores the frozen test and refuses photos that are not the frozen ones.
+
+### Result: naming objects passes (2026-12-24)
+Trained in 2.8 hours from random weights. The choosing photos picked size 128 (79.3% right names) and "not sure" below 0.36. The frozen test was then scored once: **80.1% right names (70% needed), "not sure" 6.8%**, 85.9% right when it does give a name, 0.024 s a photo. File: `documentation/benchmarks/vision_objects_v1.json`.
+
+| Thing | Right of 100 | Most often taken for |
+|---|---|---|
+| car | 96 | not sure 3 |
+| cup | 96 | bottle 2, not sure 2 |
+| cat | 89 | dog 7 |
+| dog | 88 | cat 9 |
+| laptop | 85 | not sure 5, person 4 |
+| bicycle | 83 | person 11 |
+| bottle | 75 | not sure 10, person 6 |
+| book | 73 | chair 8, not sure 8 |
+| chair | 68 | not sure 14, person 8 |
+| person | 48 | not sure 20, car 8, dog 6 |
+
+**What this does not show.** *Person* is weak: fewer than half are named right. Photos by a photographer who also has a practice photo do a little better (81.6% of 602) than the others (77.9% of 398), so 77.9% is the fairer guess for new photos. Every test photo shows one of the 10 things; a photo of anything else may still get one of the 10 names, and how often was not measured. It names the picture as a whole; it does not find where the thing is.
+
+**On the Vision page.** *What is this?* names the picture already on show, only when pressed. The answer stands beside the button, never in the text box, and always lists the 10 things it knows. Found on the way: the page keeps pictures red-green-blue and the network was trained on blue-green-red, which changed the name of 43 of 299 choosing photos. The page now swaps them, and all 299 come out exactly as in the scoring (test).
+
+| Mark | Needed | Result | |
+|---|---|---|---|
+| 1 Screens, reader in use | ≤ 3.0% | 0.12% | ✅ |
+| 2 Screens, our own reader | ≤ 3.0% | 0.12% | ✅ |
+| 3 Photo-like pages, reader in use | ≤ 10% | 0.33% | ✅ |
+| 4 Speed, 1920 × 1080, reader in use | ≤ 3 s | 0.38 s | ✅ |
+| 5 Objects | ≥ 70% | 80.1% | ✅ |
+| 6 Program tests | all pass | 625 pass | ✅ |
+
+**Phase 11 meets all its marks.** Still open, and not part of the marks: the try-out of the real camera with the user, and finding where in a picture a thing is.

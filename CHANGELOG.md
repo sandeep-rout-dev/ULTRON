@@ -1,6 +1,8 @@
 # Changelog
 
 ## [Unreleased]
+### Added (Phase 11, 2026-12-24)
+- **Naming objects**: ULTRON's own network (6.4M parameters, random weights, 19,995 Open Images photos, 2.8 hours) names which of 10 everyday things a picture mainly shows, or says "not sure". Frozen test of 1,000 photos, scored once: 80.1% right (70% needed). *Person* is weak (48 of 100). On the Vision page: *What is this?*. With this Phase 11 meets all its marks.
 ### Changed (gap 5, 2026-12-24)
 - **Spoken requests are tidied further** (`ultron/voice/tidy.py`, `names.py`): sums said in words or lakhs, simple code read aloud ("print, 52 plus 14" -> `print(52 + 14)`), endings said as letters ("ruler TXT"), a command word run into a file name, "disc", "versus code", the colon after a file name, and a nearly-heard to-do of several words that is on the list. Fresh spoken practice requests: 217 to 227 of 270 right (David), 211 to 220 (Ravi), none worse. Frozen spoken test 56.8% to 62.2% (needed 71.0%; partly tuned, see `documentation/PHASE10_PLAN.md`), so Phase 10 mark 6 is still missed.
 - `scripts/spoken_agent_dev.py`: spoken practice requests scored typed and heard, to see what the hearing loses.

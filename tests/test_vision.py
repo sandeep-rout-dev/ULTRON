@@ -18,7 +18,7 @@ from PySide6.QtGui import QColor, QFont, QFontDatabase, QImage, QPainter  # noqa
 from PySide6.QtWidgets import QApplication, QFileDialog, QInputDialog, QMessageBox  # noqa: E402
 
 from ultron.interface.pages.vision import VisionPage  # noqa: E402
-from ultron.paths import TEXT_READER  # noqa: E402
+from ultron.paths import DATA, OBJECTS, TEXT_READER  # noqa: E402
 
 from ultron.vision import image_processing as ip  # noqa: E402
 from ultron.vision.camera import Camera  # noqa: E402
@@ -336,6 +336,82 @@ def test_a_late_answer_for_an_older_picture_is_dropped(page):
     time.sleep(0.5)
     QApplication.processEvents()
     assert page.text.toPlainText() == ""
+
+
+class FakeNamer:
+    def __init__(self):
+        self.said, self.pictures, self.slow = "cup", [], 0.0
+
+    def name(self, picture):
+        self.pictures.append(picture)
+        time.sleep(self.slow)
+        if isinstance(self.said, Exception):
+            raise self.said
+        return self.said, 0.9
+
+
+@pytest.fixture
+def naming(tmp_path):
+    p = VisionPage(tmp_path / "log.jsonl", tmp_path / "space", FakeReader(), has_camera=False, namer=FakeNamer())
+    p.show()
+    yield p
+    p.close_all()
+    p.close()
+
+
+def test_a_picture_is_named_only_when_asked_and_never_in_the_text(naming):
+    assert not naming.name_button.isEnabled()                                     # nothing to name yet
+    picture = draw("x")
+    naming.read(picture)
+    soon(lambda: naming.text.toPlainText())
+    assert naming.namer.pictures == [] and naming.thing.text() == ""
+    text = naming.text.toPlainText()
+    naming.name_button.click()
+    soon(lambda: "cup" in naming.thing.text() and naming.name_button.isEnabled())
+    assert naming.thing.text().startswith("This looks like a cup, but it can be wrong.") and "bicycle" in naming.thing.text()
+    assert naming.namer.pictures[0] is picture and naming.text.toPlainText() == text
+    naming.namer.said = "not sure"
+    naming.name_button.click()
+    soon(lambda: naming.thing.text().startswith("Not sure what this is."))
+    naming.namer.said = ValueError("x")
+    naming.name_button.click()
+    soon(lambda: "could not be named" in naming.thing.text())
+    naming.clear()
+    assert naming.thing.text() == "" and not naming.name_button.isEnabled()
+
+
+def test_a_late_name_for_an_older_picture_is_dropped(naming):
+    naming.namer.slow = 0.3
+    naming.read(draw("first"))
+    naming.name_it()
+    naming.read(draw("second"))
+    time.sleep(0.5)
+    QApplication.processEvents()
+    assert naming.thing.text() == "" and naming.name_button.isEnabled()
+
+
+def test_without_the_network_there_is_no_naming_button(tmp_path, monkeypatch):
+    import ultron.paths as paths
+    monkeypatch.setattr(paths, "OBJECTS", tmp_path / "none.pt")
+    p = VisionPage(tmp_path / "log.jsonl", tmp_path / "space", FakeReader(), has_camera=False)
+    p.show()
+    assert p.namer is None and not p.name_button.isVisible()
+    p.close()
+
+
+CHOOSING = DATA / "datasets" / "open_images" / "pictures" / "validation"
+
+
+@pytest.mark.skipif(not OBJECTS.exists() or not CHOOSING.exists(), reason="the object network or its photos are not on this computer")
+def test_a_photo_opened_on_the_page_is_named_as_in_the_scoring():
+    """The same colours and the same way up as in scripts/evaluate_objects.py."""
+    from ultron.interface.pages.vision import LazyNamer
+    from ultron.vision.objects import ObjectNamer
+    from ultron.vision.objects.practice import read
+    page, scoring = LazyNamer(OBJECTS), ObjectNamer.load(OBJECTS)
+    for f in sorted(CHOOSING.glob("*.jpg"))[:40]:
+        (said, sure), (right, chance) = page.name(ip.open_picture(str(f))), scoring.name(read(f))
+        assert said == right and abs(sure - chance) < 1e-3, f.name
 
 
 def test_photo_turns_the_camera_on_then_off(page):

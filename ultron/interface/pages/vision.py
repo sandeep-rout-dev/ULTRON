@@ -1,4 +1,4 @@
-"""The Vision page: look at a window, a picture file or a camera photo, and read the text in it.
+"""The Vision page: look at a window, a picture file or a camera photo, read the text in it, and name what it shows.
 
 It looks only when a button is pressed. Pictures stay in memory. The text goes into a box on this page and nowhere else:
 this page has no way to reach the chat, the tools, the memory or a permission question."""
@@ -46,6 +46,32 @@ def ready_readers() -> list:
     return ([LazyOwnReader(TEXT_READER)] if TEXT_READER.exists() else []) + [WindowsReader()]
 
 
+class LazyNamer:
+    """ULTRON's own network for naming 10 everyday things, loaded the first time it is asked."""
+
+    def __init__(self, path: Path):
+        self.path, self._namer, self._lock = path, None, threading.Lock()
+
+    def name(self, picture: np.ndarray) -> tuple[str, float]:
+        with self._lock:
+            if self._namer is None:
+                from ...vision.objects import ObjectNamer
+                self._namer = ObjectNamer.load(self.path)
+            return self._namer.name(picture[:, :, ::-1])         # this page's pictures are red-green-blue, the network's blue-green-red
+
+
+def ready_namer() -> LazyNamer | None:
+    from ...paths import OBJECTS
+    return LazyNamer(OBJECTS) if OBJECTS.exists() else None
+
+
+def in_words(said: str) -> str:
+    """The answer, always with what it can't know: anything that is not one of the 10 things may still get one of their names."""
+    from ...vision.objects import NOT_SURE, THINGS
+    knows = f"It knows only these 10 things: {', '.join(THINGS)}."
+    return f"Not sure what this is. {knows}" if said == NOT_SURE else f"This looks like a {said}, but it can be wrong. {knows}"
+
+
 class Preview(QLabel):
     """The picture, as big as fits."""
 
@@ -74,14 +100,17 @@ class Preview(QLabel):
 class VisionPage(Page):
     TITLE = "Vision"
     _read_done = Signal(int, object)                     # which picture, what was read (or the problem)
+    _named = Signal(int, object)                         # which picture, what it shows (or the problem)
     _frame, _camera_state, _camera_failed = Signal(object), Signal(bool), Signal(str)
 
-    def __init__(self, log: Path, workspace: Path, reader=None, camera=None, has_camera: bool | None = None, first: str = "own"):
+    def __init__(self, log: Path, workspace: Path, reader=None, camera=None, has_camera: bool | None = None, first: str = "own",
+                 namer=None):
         super().__init__()
         self.log, self.workspace = AuditLog(log), workspace
         self.readers = list(reader) if isinstance(reader, (list, tuple)) else [reader] if reader else ready_readers()
         if first == "windows":                           # the Settings page's choice
             self.readers.sort(key=lambda r: not isinstance(r, WindowsReader))
+        self.namer = namer or ready_namer()
         self.by = ""                                     # the reader of the picture on show
         self.camera = (camera or Camera)(self._frame.emit, self._camera_state.emit, self._camera_failed.emit)
         self.picture: np.ndarray | None = None
@@ -115,6 +144,16 @@ class VisionPage(Page):
         self.box.addWidget(self.preview, 3)
         self.state = label("", "muted", True)
         self.box.addWidget(self.state)
+        row = QHBoxLayout()
+        self.name_button = QPushButton("What is this?")
+        self.name_button.setToolTip("Name what the picture mainly shows. It knows 10 everyday things.")
+        self.name_button.clicked.connect(self.name_it)
+        self.name_button.setVisible(self.namer is not None)
+        self.thing = label("", "muted", True)
+        self.thing.setMinimumHeight(2 * self.thing.fontMetrics().lineSpacing() + 6)    # the answer takes two lines
+        row.addWidget(self.name_button)
+        row.addWidget(self.thing, 1)
+        self.box.addLayout(row)
         self.text = QPlainTextEdit()
         self.text.setPlaceholderText("The text ULTRON reads appears here. You can correct it before you copy or save it.")
         self.text.textChanged.connect(self._buttons)
@@ -129,6 +168,7 @@ class VisionPage(Page):
             row.addWidget(b)
         self.box.addLayout(row)
         self._read_done.connect(self._show)
+        self._named.connect(self._show_name)
         self._frame.connect(self._live)
         self._camera_state.connect(self._camera)
         self._camera_failed.connect(lambda why: self.state.setText(f"The camera did not work: {why}."))
@@ -143,6 +183,7 @@ class VisionPage(Page):
         self.copy_button.setEnabled(some)
         self.save_button.setEnabled(some)
         self.clear_button.setEnabled(some or self.picture is not None)
+        self.name_button.setEnabled(self.picture is not None)
 
     def _allowed(self, what: str) -> bool:
         """Every look is written down first. If that fails, ULTRON doesn't look."""
@@ -218,6 +259,28 @@ class VisionPage(Page):
             self.text.setPlainText(page_text(said))
             self.state.setText(f"Read by {self.by}. It can make mistakes, so check names and numbers.")
 
+    # ---------------------------------------------------------------- what it shows
+    def name_it(self):
+        """The picture already on show: this takes no new look."""
+        if self.picture is None or self.namer is None:
+            return
+        self.name_button.setEnabled(False)
+        self.thing.setText("Looking…")
+
+        def work(number=self.number, picture=self.picture):
+            try:
+                said = self.namer.name(picture)[0]
+            except Exception as e:
+                said = e
+            self._named.emit(number, said)
+        threading.Thread(target=work, daemon=True).start()
+
+    def _show_name(self, number: int, said):
+        if number != self.number:
+            return
+        self.thing.setText(f"It could not be named ({type(said).__name__})." if isinstance(said, Exception) else in_words(said))
+        self.name_button.setEnabled(True)
+
     # ---------------------------------------------------------------- the camera
     def photo(self):
         """First press: camera on, live picture. Second press: the photo, camera off."""
@@ -261,6 +324,7 @@ class VisionPage(Page):
         self.preview.show_picture(None)
         self.text.clear()
         self.state.setText("")
+        self.thing.setText("")
         self._buttons()
 
     def save(self):
