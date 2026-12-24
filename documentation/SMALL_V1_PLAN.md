@@ -1,5 +1,7 @@
 # ULTRON-small v1 plan: a bigger base model
 
+**Replaced on 2026-12-24** by `MEDIUM_V1_PLAN.md` (492M parameters on a rented GPU), at the user's choice. ULTRON-small was never trained past step 55.
+
 Written 2026-12-11, before any small_v1 data was built or any training started. The user chose option B: a 34M-parameter model on 1B tokens, about 8 days on this laptop.
 
 ## Why
