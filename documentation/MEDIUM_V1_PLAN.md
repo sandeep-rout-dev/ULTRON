@@ -1,4 +1,4 @@
-# ULTRON-medium v1: a 492M-parameter brain, trained on a rented GPU
+# ULTRON-medium v1: a 695M-parameter brain, trained on a rented GPU
 
 **Status:** approved by the user on 2026-12-24. Nothing below is built, downloaded or rented yet.
 
@@ -19,14 +19,14 @@ The user chose (2026-12-24) a much bigger brain, about 500M parameters, trained 
 ## The model
 | | micro (in use) | **medium v1** |
 |---|---|---|
-| Parameters | 13.8M | **492M** |
-| Width × layers | 384 × 6 | **1,280 × 28**, 20 heads, 4 key-value heads (grouped-query attention) |
+| Parameters | 13.8M | **695M** (first planned at 492M; the user chose ~700M on 2026-12-25) |
+| Width × layers | 384 × 6 | **1,536 × 28**, 24 heads of 64, 4 key-value heads (grouped-query attention), SwiGLU hidden size 4,096 |
 | Context | 512 tokens | **1,024 tokens** (longer web pages, projects and chats) |
 | Tokenizer | ULTRON's own 8,192-token BPE | **the same**, unchanged: every chat practice set, frozen test and tool keeps working, and losses can be compared with micro |
 | Parts | RoPE, SwiGLU, RMSNorm, tied embeddings | the same parts, already built and tested (Phase 3) |
 
 ## The data (about 20 billion tokens)
-First planned at 10B. On 2026-12-25 the user chose 20B and a $75 limit. The model size stays 492M; it reads twice as much.
+First planned at 10B. On 2026-12-25 the user chose 20B tokens, then a ~700M model, with a $100 limit. That is about 29 tokens per parameter.
 
 | Source | Tokens | Licence | Files |
 |---|---|---|---|
@@ -49,20 +49,20 @@ First planned at 10B. On 2026-12-25 the user chose 20B and a $75 limit. The mode
   - Interruptible (bid), PyTorch template, 150 GB disk. The account and SSH key were set up on 2026-12-24.
   - The user adds credit and presses *Make Bid*. ULTRON never rents, bids or pays.
 - **How:** about 40,000 steps of ~0.5M tokens each.
-  - AdamW, peak learning rate 3e-4 with warm-up (1%) and cosine decay to 10%.
+  - AdamW, peak learning rate 2.5e-4 (what GPT-3's 760M model used at this batch size; 3e-4 was planned for 492M) with warm-up (1%) and cosine decay to 10%.
   - Weight decay 0.1, gradient clipping 1.0, bf16, PyTorch's fused attention.
 - **Saves:**
   - Every ~20 minutes to the machine's disk. If the machine is taken back or paused, the run carries on from the last save; resuming was already tested on the laptop.
-  - Every ~3 hours, the weights (about 1 GB) are copied home to `C:/ULTRON_DATA/checkpoints/medium_v1/`. If the host fails, at most a few hours are lost.
+  - Every ~3 hours, the weights (about 1.4 GB) are copied home to `C:/ULTRON_DATA/checkpoints/medium_v1/`. If the host fails, at most a few hours are lost.
 - **Code to add first, with tests on the laptop:**
   - the trainer on a GPU: device choice, bf16 on CUDA, `torch.compile`, and reading the prepared data fast enough
   - one script that sets up the rented machine and starts or resumes the run
   - copying saves home
 - **Rehearsal (first ~1 hour on the H100, about $1–2):**
   - a tiny model end to end: train, save, stop, resume, chat-train, copy home
-  - then 15 minutes of the real 492M model to measure its speed
+  - then 15 minutes of the real 695M model to measure its speed
   - The full run starts only if all of this works. The measured speed gives the real cost, which is reported before going on.
-- **Expected time:** about 44–60 hours on one H100 for 20B tokens (22–30 hours for each 10B).
+- **Expected time:** about 62–85 hours on one H100 for 20B tokens (about 3–3.5 days). A 492M model would have taken 44–60 hours.
 
 ## Chat training ("medium chat v1")
 - **Where:** the same rented machine, right after the base model, about 1–2 hours.
@@ -75,13 +75,13 @@ First planned at 10B. On 2026-12-25 the user chose 20B and a $75 limit. The mode
 ## Cost
 | | Estimate |
 |---|---|
-| Rehearsal | about $1–2 |
-| Base model (20B tokens), interruptible H100 at a ~$0.90–1.20 bid | about $48–65 |
-| Chat training | about $1–3 |
+| Rehearsal | about $1–3 |
+| Base model (695M, 20B tokens), interruptible H100 at a ~$0.90–1.20 bid | about $68–93 |
+| Chat training | about $2–4 |
 | Bandwidth (data in, model out) | a few dollars |
-| **Total** | **about $52–72** |
+| **Total** | **about $73–100** |
 
-- **Spending limit: $75 in all** (raised from $60 when the user chose 20B tokens on 2026-12-25). If interruptions or a slower speed would take it past $75, the run is paused and the user is asked.
+- **Spending limit: $100 in all** ($60 at first; $75 when the user chose 20B tokens; $100 when they chose ~700M, both on 2026-12-25). If interruptions or a slower speed would take it past $100, the run is paused and the user is asked.
 - On-demand H100s were $3.4–3.8/hr on 2026-12-24 (about $100 for the run). They are used only on the user's word.
 
 ## Pass marks (written before anything is downloaded or trained)
@@ -112,13 +112,14 @@ First planned at 10B. On 2026-12-25 the user chose 20B and a $75 limit. The mode
 - Spoken requests lose mostly at hearing, not understanding. A bigger brain helps only with the understanding part.
 - The 8,192-token vocabulary was made without code, so code takes more tokens than it would with a code-aware tokenizer.
 - Replies on this laptop will be slower than v8's. Mark 10 sets the lowest speed allowed.
+- Mark 10 is unchanged for 695M. If the full-precision model misses it, a version with 8-bit weights may be tried (no new training). It is used only if it meets every mark itself, scored the same way.
 
 ## Order
 1. The user approves this plan.
 2. Code: the GPU trainer, the set-up and resume script, copying saves home, and tests.
 3. Downloads, each asked for first. Then build the data on the laptop (~10 h).
 4. The user adds credit and bids on an H100. Then the rehearsal (~1 h) and its speed and cost report.
-5. Base model (~44–60 h), then chat training (~1–2 h), then copy home and delete the machine and its storage.
+5. Base model (~62–85 h), then chat training (~1–2 h), then copy home and delete the machine and its storage.
 6. Score once, write the report, and switch to the new brain only if every mark holds.
 
 ## Progress
@@ -142,7 +143,7 @@ First planned at 10B. On 2026-12-25 the user chose 20B and a $75 limit. The mode
 - Internet is $38.67 per TB each way, so about $1–2 for this run.
 
 **2026-12-25, 20B tokens instead of 10B (the user's choice), limit $75.**
-- The model stays 492M parameters; it reads about 40 tokens per parameter instead of 20. The pass marks are unchanged.
+- At first the model was to stay 492M parameters, reading about 40 tokens per parameter instead of 20. The pass marks are unchanged.
 - Downloaded on 2026-12-24 (~17 GB, each file checked): the files for the first 10B. The first half was being built that night.
 - Asked for on 2026-12-25 (~19 GB more): FineWeb-Edu files 7–13, Wikipedia 15–28, CodeParrot 6–11, OpenWebMath 4–8. Built as the second half, then joined.
-- 600M parameters was weighed and not taken unless the user asks: about 22% more GPU time (could pass $75) and about 20% slower answers on the laptop, for a small gain.
+- Then the user chose **~700M parameters** (695M: 1,536 × 28) and a **$100 limit**, after being told it costs about 41% more GPU time (~$73–100 in all) and answers about 40% slower on the laptop unless sped up later (8-bit weights, the small brain guessing ahead). The pass marks are unchanged. The data does not depend on the model size.
