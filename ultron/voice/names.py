@@ -12,6 +12,7 @@ from functools import lru_cache
 from pathlib import Path
 
 WORD = re.compile(r"[A-Za-z0-9][\w\-]*(?:\.[A-Za-z0-9]+)?")
+PHRASE = 0.85                                             # how close a heard run must be to a name of several words
 MOST_HINTS = 60                                           # Whisper's prompt holds about 220 tokens
 
 
@@ -64,6 +65,31 @@ def fit(text: str, names: list[str], ordinary: set[str]) -> str:
     for name in files.values():                           # 'today txt' or 'today. Txt' for today.txt, when that file is there
         st, end = name.rsplit(".", 1)
         text = re.sub(rf"\b{re.escape(st)}[\s.]+{re.escape(end)}\b", name, text, flags=re.IGNORECASE)
+    return _phrases(text, [n for n in other.values() if " " in n.strip()])
+
+
+def _letters(words: list[str]) -> str:
+    return "".join(c for w in words for c in w.lower() if c.isalnum())
+
+
+def _phrases(text: str, names: list[str]) -> str:
+    """A run of words that sounds nearly like a to-do or a program of more than one word that is there becomes it:
+    'tick off right about zebra' with 'write about zebra' on the list -> 'tick off write about zebra'. The run must have as
+    many words, and be close letter for letter, so 'read about zebra' stays."""
+    for name in sorted(names, key=len, reverse=True):
+        want = name.split()
+        spans = list(re.finditer(r"[A-Za-z0-9']+", text))           # 'tick-paint' is two words here
+        for i in range(len(spans) - len(want) + 1):
+            run = spans[i:i + len(want)]
+            words = [m.group(0) for m in run]
+            if [w.lower() for w in words] == [w.lower() for w in want]:
+                if words != want:
+                    text = text[:run[0].start()] + name + text[run[-1].end():]
+                break
+            if (_close(_letters(words), _letters(want)) >= PHRASE and _close(words[0].lower(), want[0].lower()) >= 0.6
+                    and _close(words[-1].lower(), want[-1].lower()) >= 0.8):
+                text = text[:run[0].start()] + name + text[run[-1].end():]
+                break
     return text
 
 

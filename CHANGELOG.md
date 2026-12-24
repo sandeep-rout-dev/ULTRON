@@ -1,6 +1,9 @@
 # Changelog
 
 ## [Unreleased]
+### Changed (gap 5, 2026-12-24)
+- **Spoken requests are tidied further** (`ultron/voice/tidy.py`, `names.py`): sums said in words or lakhs, simple code read aloud ("print, 52 plus 14" -> `print(52 + 14)`), endings said as letters ("ruler TXT"), a command word run into a file name, "disc", "versus code", the colon after a file name, and a nearly-heard to-do of several words that is on the list. Fresh spoken practice requests: 217 to 227 of 270 right (David), 211 to 220 (Ravi), none worse. Frozen spoken test 56.8% to 62.2% (needed 71.0%; partly tuned, see `documentation/PHASE10_PLAN.md`), so Phase 10 mark 6 is still missed.
+- `scripts/spoken_agent_dev.py`: spoken practice requests scored typed and heard, to see what the hearing loses.
 ### Added (gap 6, 2026-12-24)
 - **Three new project templates**: `api` (a JSON API for a list of items in SQLite), `desktop` (a to-do list in a window) and `shop` (products, a cart and orders in SQLite, on this computer only; no payments). Standard library only, each with its own tests; the API and the shop start with the server tool, the desktop window with `run_project`.
 - **`fix_project`** fixes the last error a project's tests or run stopped with, only where the fix is not a guess: a slip Python names the fix for ("Did you mean: 'total'?", also when unittest drops the suggestion), a missing `:` after `def`, `if`, `for` and the like, and tabs mixed with spaces. It always asks and shows the exact change. Real check on seeded slips in all five templates (`scripts/check_project_fixes.py`): 62 of 64 fixed (96.9%, 90% needed), 34 of 34 other errors refused with no file changed, every fix changed only the file it named.

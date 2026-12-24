@@ -396,6 +396,66 @@ def test_tidy_makes_spoken_requests_look_typed():
     assert tidy("  Open Notepad  ") == "Open Notepad"
 
 
+
+def test_tidy_puts_back_file_endings_said_as_letters():
+    from ultron.voice.tidy import tidy
+    assert tidy("What does ruler TXT say?") == "What does ruler.txt say?"
+    assert tidy("Could you make a file happy TXT that says read about green?") == "Could you make a file happy.txt that says read about green?"
+    assert tidy("Open notes MD") == "Open notes.md"
+    assert tidy("I read the PDF") == "I read the PDF"                       # an ending after 'the' is not a file name
+    assert tidy("Tell me about MD and PY") == "Tell me about MD and PY"
+
+
+def test_tidy_splits_a_command_word_run_into_a_file_name():
+    from ultron.voice.tidy import tidy
+    assert tidy("openschool.txt and read it.") == "open school.txt and read it."
+    assert tidy("Please write it to the filepibotos.txt") == "Please write it to the file pibotos.txt"
+    assert tidy("readmatease.md") == "read matease.md"
+    assert tidy("Open readme.md") == "Open readme.md"                       # too short to be a name of its own
+    assert tidy("Open notebook.txt") == "Open notebook.txt"                 # an ordinary word stays whole
+
+
+def test_tidy_reads_numbers_said_aloud():
+    from ultron.voice.tidy import tidy
+    assert tidy("Workout 754 plus 2 lacks 10,346 and save it") == "Workout 754 + 210346 and save it"
+    assert tidy("What is 431 plus 8 lacks 52554?") == "What is 431 + 852554?"
+    assert tidy("What is 431 plus 852,554?") == "What is 431 + 852554?"
+    assert tidy("Would you do 64 slash 4 and 9 times 3, then 7 minus 2?") == "Would you do 64 / 4 and 9 * 3, then 7 - 2?"
+    assert tidy("10 divided by 5 and 44 slash slash 9 and 67% 8") == "10 / 5 and 44 // 9 and 67 % 8"
+    assert tidy("I have 3 lakh rupees") == "I have 300000 rupees"
+    assert tidy("Buy 3, 4 apples, plus milk") == "Buy 3, 4 apples, plus milk"          # 'plus' only between two numbers
+
+
+def test_tidy_reads_code_said_aloud():
+    from ultron.voice.tidy import tidy
+    assert tidy("Run print, 52 plus 14.") == "Run print(52 + 14)"
+    assert tidy("Run this code, print, 67% 8.") == "Run this code, print(67 % 8)"
+    assert tidy("Python, print, 44 slash slash 9.") == "Python, print(44 // 9)"
+    assert tidy("Hey ULTRON, what does print, max, 38, 13, print?") == "Hey ULTRON, what does print(max(38, 13)) print?"
+    assert tidy("Now, execute print, sum, 73, 20.") == "Now, execute print(sum([73, 20]))"
+    assert tidy("What does print, empty dot upper, print?") == "What does print('empty'.upper()) print?"
+    assert tidy("Run the code print, kitchen.upper.") == "Run the code print('kitchen'.upper())"
+    assert tidy("Python, print, lens, pocket.") == "Python, print(len('pocket'))"
+    assert tidy("Run print, mirror.") == "Run print(mirror)"
+    assert tidy("Print my report, please.") == "Print my report, please."          # printing a page is not code
+    assert tidy("Print the photo.") == "Print the photo."
+
+
+def test_tidy_puts_right_a_few_computer_words():
+    from ultron.voice.tidy import tidy
+    assert tidy("Is my disc full, please.") == "Is my disk full, please."
+    assert tidy("Close versus code for me.") == "Close vs code for me."
+    assert tidy("Close VS Code") == "Close vs code"
+
+
+def test_tidy_puts_back_the_colon_after_a_file_name():
+    from ultron.voice.tidy import tidy
+    assert tidy("Can you please save a note in soldier.md, bring eggs.") == "Can you please save a note in soldier.md: bring eggs."
+    assert tidy("Read notes.txt, ULTRON.") == "Read notes.txt, ULTRON."
+    assert tidy("Open school.txt, and read it.") == "Open school.txt, and read it."
+    assert tidy("Put it in today.txt, please.") == "Put it in today.txt, please."
+    assert tidy("Read a.txt, b.txt and c.txt") == "Read a.txt, b.txt and c.txt"
+
 def test_the_session_tidies_what_it_heard():
     s, mic, heard, states = make(stt=FakeSTT("Read Notes dot text, Ultron."))
     s.talk()
@@ -426,6 +486,17 @@ def test_a_misheard_name_that_is_there_is_put_right():
     assert fit("trashsummer.md", with_apps, words) == "trash summer.md" and fit("open zakozol", with_apps, words) == "open zakozol"
     assert fit("Read zakozol.md", with_apps, words) == "Read zakozol.md"                    # another ending is another file
 
+
+
+def test_a_misheard_to_do_that_is_there_is_put_right():
+    from ultron.voice.names import fit, ordinary
+    names, words = ["write about zebra", "buy the phone", "vs code", "paint my car"], ordinary()
+    assert fit("Tick off right about zebra.", names, words) == "Tick off write about zebra."
+    assert fit("Tick by the phone off my list.", names, words) == "Tick buy the phone off my list."
+    assert fit("Close VS Code", names, words) == "Close vs code"
+    assert fit("Add read about zebra to my list.", names, words) == "Add read about zebra to my list."   # another word, another task
+    assert fit("Paint my house.", names, words) == "Paint my house."
+    assert fit("ULTRON, tick-paint my car of my list.", names, words) == "ULTRON, tick-paint my car of my list."      # already there, the command word kept
 
 def test_names_on_this_computer(tmp_path):
     from ultron.agents.tools.todo import ToDo
