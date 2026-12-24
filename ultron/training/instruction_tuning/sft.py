@@ -26,7 +26,7 @@ from ...core.inference.chat import reply
 from ...core.language_model import (load_model, load_training_state, read_meta, recover_checkpoint, rng_state,
                                     save_checkpoint, set_aside, set_rng_state)
 from ...core.language_model.model import IGNORE_INDEX
-from ..trainer.trainer import load_optimizer, lr_at, make_optimizer
+from ..trainer.trainer import load_optimizer, lr_at, make_optimizer, pick_device
 from .data import ChatData
 
 SAMPLE_PROMPTS = ["Hello!", "What is your name?", "What is 7 + 5?", "Tell me a story about a puppy.",
@@ -55,6 +55,8 @@ class SFTConfig:
     bf16: bool = True
     fused_adamw: bool = True
     seed: int = 1337
+    device: str = "cpu"                 # "cpu" | "cuda" | "auto", as in pretraining
+    save_minutes: float = 0.0           # also save 'latest' this often
 
 
 class SFTTrainer:
@@ -62,6 +64,7 @@ class SFTTrainer:
         self.cfg, self.tok, self.log = cfg, tokenizer, log
         torch.set_num_threads(cfg.threads)
         torch.manual_seed(cfg.seed)
+        self.device = pick_device(cfg.device)
         self.out = Path(cfg.out_dir)
         if self.out.resolve() in (Path(cfg.base_checkpoint).resolve(), *Path(cfg.base_checkpoint).resolve().parents):
             raise ValueError("out_dir must not contain the base checkpoint")
@@ -78,7 +81,7 @@ class SFTTrainer:
         latest = recover_checkpoint(self.out / "latest", log) if resume else None
         resuming = latest is not None
         source = latest if resuming else Path(cfg.base_checkpoint)
-        self.model, _ = load_model(source, expected_tokenizer_fingerprint=tokenizer.fingerprint)
+        self.model, _ = load_model(source, device=self.device, expected_tokenizer_fingerprint=tokenizer.fingerprint)
         self.opt = make_optimizer(self.model, cfg)
         if resuming:
             st = load_training_state(latest)
@@ -91,7 +94,7 @@ class SFTTrainer:
         (self.out / "train_config.json").write_text(json.dumps(asdict(cfg), indent=2))
 
     def _amp(self):
-        return torch.autocast("cpu", dtype=torch.bfloat16) if self.cfg.bf16 else nullcontext()
+        return torch.autocast(self.device.type, dtype=torch.bfloat16) if self.cfg.bf16 else nullcontext()
 
     def _jsonl(self, name: str, record: dict):
         with (self.out / name).open("a", encoding="utf-8") as f:
@@ -113,7 +116,7 @@ class SFTTrainer:
         for name, data in self.vals.items():
             total, n = 0.0, 0
             for b in data.batches(self.cfg.batch_tokens, 0, 0):
-                x, y = data.tensors(b)
+                x, y = (t.to(self.device) for t in data.tensors(b))
                 k = int((y != IGNORE_INDEX).sum())
                 with self._amp():
                     _, loss = self.model(x, y)
@@ -142,7 +145,7 @@ class SFTTrainer:
 
     def _train_step(self) -> tuple[float, float, int]:
         cfg = self.cfg
-        group = [self.train.tensors(b) for b in
+        group = [tuple(t.to(self.device) for t in self.train.tensors(b)) for b in
                  self.plan[self.step * cfg.grad_accum:(self.step + 1) * cfg.grad_accum]]
         counts = [int((y != IGNORE_INDEX).sum()) for _, y in group]
         total = 0.0
@@ -166,7 +169,7 @@ class SFTTrainer:
         cfg = self.cfg
         self.log(f"run {cfg.run_name}: {self.model.num_params():,} params | {len(self.train):,} conversations x "
                  f"{cfg.epochs} epochs | {self.max_steps:,} steps | val {({k: len(v) for k, v in self.vals.items()})}")
-        stop_file, reason = self.out / "STOP", "finished"
+        stop_file, reason, last_save = self.out / "STOP", "finished", time.time()
         t_last, tok_since, loss_since, steps_since = time.time(), 0, 0.0, 0
         self.model.train()
         try:
@@ -195,8 +198,9 @@ class SFTTrainer:
                     t_last, tok_since, loss_since, steps_since = time.time(), 0, 0.0, 0
                 if self.step % cfg.eval_every == 0 and self.step < self.max_steps:
                     self._report()
-                if self.step % cfg.checkpoint_every == 0:
+                if self.step % cfg.checkpoint_every == 0 or (cfg.save_minutes and time.time() - last_save >= 60 * cfg.save_minutes):
                     self._save("latest", resumable=True)
+                    last_save = time.time()
         except KeyboardInterrupt:
             reason = "interrupted (Ctrl+C)"
         # As in pretraining: not in `finally`, so a crash never overwrites a good checkpoint.

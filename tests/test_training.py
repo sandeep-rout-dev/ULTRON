@@ -10,7 +10,7 @@ from ultron.training.datasets.registry import _iter_txt
 from ultron.training.preprocessing.clean import CleanConfig, Cleaner
 from ultron.training.preprocessing.dedup import ExactDeduper, MinHashDeduper
 from ultron.training.preprocessing.shards import ParallelEncoder, ShardWriter, split_of
-from ultron.training.trainer.trainer import TrainConfig, Trainer, lr_at, make_optimizer
+from ultron.training.trainer.trainer import TrainConfig, Trainer, lr_at, make_optimizer, pick_device
 
 GOOD = ("The little robot walked to the river every morning. It liked to watch the water move "
         "and count the stones on the bank before going home for breakfast.")
@@ -278,3 +278,46 @@ def test_trainer_refuses_mismatched_tokenizer(tiny_tok, tmp_path):
     other = UltronTokenizer.train(["different text entirely " * 30], vocab_size=290, log=lambda *_: None)
     with pytest.raises(ValueError, match="tokenized with"):
         Trainer(_cfg(tmp_path, "C"), other, resume=False, log=lambda *_: None)
+
+
+# ---------------------------------------------------------------- for a rented GPU (MEDIUM_V1_PLAN.md)
+def test_the_device_is_chosen_and_a_missing_gpu_is_said(monkeypatch):
+    monkeypatch.setattr(torch.cuda, "is_available", lambda: False)
+    assert pick_device("auto") == torch.device("cpu") and pick_device("cpu") == torch.device("cpu")
+    with pytest.raises(RuntimeError, match="no NVIDIA GPU"):
+        pick_device("cuda")
+    monkeypatch.setattr(torch.cuda, "is_available", lambda: True)
+    assert pick_device("auto") == torch.device("cuda")
+
+
+def test_compiled_training_learns_the_same_and_saves_plain_weights(tiny_tok, tmp_path):
+    """The compiled forward must train the very weights that are saved, and the saved names must be the plain
+    ones, or the checkpoint would not load into the model the chat and the tests use."""
+    tok, _ = tiny_tok
+    (tmp_path / "data").mkdir()
+    _make_data(tok, tmp_path / "data")
+    short = dict(total_tokens=4 * 32 * 2 * 12)
+    Trainer(_cfg(tmp_path, "plain", **short), tok, resume=False, log=lambda *_: None).run()
+    Trainer(_cfg(tmp_path, "compiled", compile=True, compile_backend="eager", **short), tok, resume=False,
+            log=lambda *_: None).run()
+    plain = torch.load(tmp_path / "plain" / "latest" / "model.pt", weights_only=True)
+    compiled = torch.load(tmp_path / "compiled" / "latest" / "model.pt", weights_only=True)
+    assert list(compiled) == list(plain) and not any(k.startswith("_orig_mod") for k in compiled)
+    for k in plain:
+        assert torch.allclose(plain[k], compiled[k], atol=1e-5), k
+    from ultron.core.language_model import load_model
+    load_model(tmp_path / "compiled" / "latest")                          # strict load into the plain model
+
+
+def test_latest_is_also_saved_by_the_clock(tiny_tok, tmp_path):
+    tok, _ = tiny_tok
+    (tmp_path / "data").mkdir()
+    _make_data(tok, tmp_path / "data")
+    for minutes, many in ((0.0, False), (1e-9, True)):
+        t = Trainer(_cfg(tmp_path, f"clock{minutes}", checkpoint_every=10 ** 6, eval_every=10 ** 6,
+                         total_tokens=4 * 32 * 2 * 6, save_minutes=minutes), tok, resume=False, log=lambda *_: None)
+        saved, save = [], t._save
+        t._save = lambda name, **kw: (saved.append(name), save(name, **kw))[1]
+        t.run()
+        assert saved.count("latest") == (6 + 1 if many else 1)            # every step and at the end, or only at the end
+

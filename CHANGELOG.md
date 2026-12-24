@@ -1,6 +1,8 @@
 # Changelog
 
 ## [Unreleased]
+### Added (ULTRON-medium, 2026-12-24)
+- **Training on a rented GPU**: the trainer and the chat trainer take `device` (`cpu`, `cuda`, `auto`), `compile` and `save_minutes`. `scripts/gpu_run.py` drives a rented machine over SSH: it sends the code and data in checked parts (a broken upload goes on), starts or resumes runs, shows state and spending, copies weights home checked, and stops at a spending limit. It never rents or pays. Plan: `documentation/MEDIUM_V1_PLAN.md` (492M parameters, approved).
 ### Added (Phase 11, 2026-12-24)
 - **Naming objects**: ULTRON's own network (6.4M parameters, random weights, 19,995 Open Images photos, 2.8 hours) names which of 10 everyday things a picture mainly shows, or says "not sure". Frozen test of 1,000 photos, scored once: 80.1% right (70% needed). *Person* is weak (48 of 100). On the Vision page: *What is this?*. With this Phase 11 meets all its marks.
 ### Changed (gap 5, 2026-12-24)

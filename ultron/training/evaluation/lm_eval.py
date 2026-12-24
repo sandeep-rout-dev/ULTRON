@@ -22,7 +22,7 @@ def evaluate(model, shards: dict, batches: int, batch_size: int, seq_len: int, s
              bf16: bool = True) -> dict:
     was_training = model.training
     model.eval()
-    ctx = torch.autocast("cpu", dtype=torch.bfloat16) if bf16 else nullcontext()
+    ctx = torch.autocast(model.device.type, dtype=torch.bfloat16) if bf16 else nullcontext()
     out = {}
     try:
         for name, shard in shards.items():

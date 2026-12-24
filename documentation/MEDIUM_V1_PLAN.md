@@ -116,3 +116,24 @@ The user chose (2026-12-24) a much bigger brain, about 500M parameters, trained 
 4. The user adds credit and bids on an H100. Then the rehearsal (~1 h) and its speed and cost report.
 5. Base model (~22–30 h), then chat training (~1–2 h), then copy home and delete the machine and its storage.
 6. Score once, write the report, and switch to the new brain only if every mark holds.
+
+## Progress
+**2026-12-24, code for the rented GPU (step 2).**
+- The trainer and the chat trainer run on `cpu`, `cuda` or `auto`. bf16 works on either. `torch.compile` is optional; the compiled step trains the same weights, which are saved under their plain names. A save can also be made every so many minutes.
+- `scripts/gpu_run.py` (on the laptop) and `scripts/gpu/remote.py` (on the machine) handle the rest:
+  - send the committed code
+  - send the data in checked 1 GB parts; a broken upload goes on where it stopped
+  - start or resume a run, and show its state and the money spent
+  - copy weights home, checked against their fingerprint
+  - stop at the spending limit
+- These were tested against a folder standing in for the machine, including a real tiny training run there. Only SSH itself is left for the rehearsal. 634 program tests pass.
+
+**Code and maths data chosen (not downloaded).**
+- Python code: CodeParrot (`transformersbook/codeparrot`), Python only, with each file's licence. Only MIT, Apache-2.0, BSD, ISC, Unlicense and CC0 files are kept. About 6 files (~1.5 GB) should give ~1B tokens.
+- The Stack v3 was set aside: it mixes all languages in each file, so ~28 GB would be downloaded for the same Python.
+- Maths: OpenWebMath, about 4 of its 114 files (~1 GB).
+
+**Vast.ai, 2026-12-24.** Search set to: 1 × H100 SXM, PyTorch template, 150 GB disk, at least 8 CPU cores and 64 GB memory, reliability 99% or more, fast internet.
+- Cheapest interruptible machine: $0.685/hr ($0.546 suggested GPU bid + $0.139 for the disk). On-demand: $3.69/hr.
+- Internet is $38.67 per TB each way, so about $1–2 for this run.
+

@@ -20,6 +20,11 @@ Robustness, because runs last hours on a laptop:
 * `best` checkpoint whenever validation loss improves.
 * Milestone checkpoints, copied to the backup folder and verified.
 * Create a file named STOP in the run folder (or press Ctrl+C) to save and exit cleanly.
+* With save_minutes, 'latest' is also saved every so many minutes: on a rented GPU a step takes seconds,
+  and an interruptible machine can be taken back at any time.
+
+Device: "cpu" (this laptop), "cuda" (a rented NVIDIA GPU) or "auto". Checkpoints are always stored on the
+CPU, so a run started on a GPU can be read, scored or resumed anywhere.
 """
 from __future__ import annotations
 
@@ -69,6 +74,10 @@ class TrainConfig:
     fused_adamw: bool = False           # single-kernel AdamW update; measured +2-9% on this laptop
     seed: int = 1337
     data_order: str = "random"          # "once": a shuffled pass that reads every block once (loader.py)
+    device: str = "cpu"                 # "cpu" | "cuda" | "auto" (cuda when there is one)
+    compile: bool = False               # torch.compile the training forward pass (GPU runs)
+    compile_backend: str = "inductor"   # "eager" in tests: same maths, no compiler needed
+    save_minutes: float = 0.0           # also save 'latest' this often (0 = only every checkpoint_every steps)
 
     @classmethod
     def from_dict(cls, d: dict) -> "TrainConfig":
@@ -93,6 +102,14 @@ def make_optimizer(model: UltronLM, cfg: TrainConfig) -> torch.optim.AdamW:
                              lr=cfg.lr, betas=cfg.betas, fused=cfg.fused_adamw or None)
 
 
+def pick_device(name: str) -> torch.device:
+    if name == "auto":
+        name = "cuda" if torch.cuda.is_available() else "cpu"
+    if name == "cuda" and not torch.cuda.is_available():
+        raise RuntimeError("device 'cuda' was asked for, but PyTorch sees no NVIDIA GPU here")
+    return torch.device(name)
+
+
 def load_optimizer(opt: torch.optim.Optimizer, state: dict) -> None:
     """Restore the moments, but keep the settings of the config: load_state_dict would silently bring back the
     weight decay, betas and fused flag the checkpoint was saved with."""
@@ -106,6 +123,10 @@ class Trainer:
     def __init__(self, cfg: TrainConfig, tokenizer, resume: bool = True, log=print):
         self.cfg, self.tok, self.log = cfg, tokenizer, log
         torch.set_num_threads(cfg.threads)
+        self.device = pick_device(cfg.device)
+        if self.device.type == "cuda":
+            torch.backends.cuda.matmul.allow_tf32 = True     # float32 parts of the step on tensor cores
+            torch.backends.cudnn.allow_tf32 = True
         self.out = Path(cfg.out_dir)
         self.out.mkdir(parents=True, exist_ok=True)
         data = Path(cfg.data_dir)
@@ -121,7 +142,7 @@ class Trainer:
         latest = recover_checkpoint(self.out / "latest", log) if resume else None
         self.step, self.best_val, self.elapsed = 0, float("inf"), 0.0
         if latest is not None:
-            self.model, meta = load_model(latest, expected_tokenizer_fingerprint=tokenizer.fingerprint)
+            self.model, meta = load_model(latest, device=self.device, expected_tokenizer_fingerprint=tokenizer.fingerprint)
             self.opt = make_optimizer(self.model, cfg)
             st = load_training_state(latest)
             load_optimizer(self.opt, st["optimizer"])
@@ -131,8 +152,10 @@ class Trainer:
         else:
             torch.manual_seed(cfg.seed)
             mcfg = get_config(cfg.model, vocab_size=tokenizer.vocab_size, **cfg.model_overrides)
-            self.model = UltronLM(mcfg)
+            self.model = UltronLM(mcfg).to(self.device)
             self.opt = make_optimizer(self.model, cfg)
+        # The compiled forward shares its weights with self.model, which is what is saved and scored.
+        self.forward = torch.compile(self.model, backend=cfg.compile_backend) if cfg.compile else self.model
         self.seq_len = cfg.seq_len or self.model.config.max_seq_len
         self.tokens_per_step = cfg.batch_size * self.seq_len * cfg.grad_accum
         self.max_steps = max(1, cfg.total_tokens // self.tokens_per_step)
@@ -174,10 +197,12 @@ class Trainer:
     def run(self) -> dict:
         cfg, model = self.cfg, self.model
         model.train()
-        amp = torch.autocast("cpu", dtype=torch.bfloat16) if cfg.bf16 else nullcontext()
+        amp = torch.autocast(self.device.type, dtype=torch.bfloat16) if cfg.bf16 else nullcontext()
+        on_gpu = self.device.type == "cuda"
+        last_save = time.time()
         self.log(f"run {cfg.run_name}: {model.config.name} {model.num_params():,} params | "
                  f"{self.tokens_per_step:,} tokens/step | {self.max_steps:,} steps | "
-                 f"train data {len(self.train):,} tokens | val sources {list(self.vals)}")
+                 f"train data {len(self.train):,} tokens | val sources {list(self.vals)} | {self.device}")
         stop_file = self.out / "STOP"
         t_last, tok_since = time.time(), 0
         reason = "finished"
@@ -191,14 +216,17 @@ class Trainer:
                 lr = lr_at(self.step, cfg, self.max_steps)
                 for g in self.opt.param_groups:
                     g["lr"] = lr
-                total = 0.0
+                total = torch.zeros((), device=self.device)
                 for micro in range(cfg.grad_accum):
                     x, y = self.train.batch(cfg.batch_size, self.seq_len, cfg.seed,
                                             self.step * cfg.grad_accum + micro, cfg.data_order)
+                    if on_gpu:
+                        x, y = x.pin_memory().to(self.device, non_blocking=True), y.pin_memory().to(self.device, non_blocking=True)
                     with amp:
-                        _, loss = model(x, y)
+                        _, loss = self.forward(x, y)
                     (loss / cfg.grad_accum).backward()
-                    total += loss.item() / cfg.grad_accum
+                    total += loss.detach().float() / cfg.grad_accum          # read once a step, not every micro-batch
+                total = total.item()
                 gnorm = torch.nn.utils.clip_grad_norm_(model.parameters(), cfg.grad_clip).item()
                 if not (math.isfinite(total) and math.isfinite(gnorm)):     # before the weights are touched
                     raise FloatingPointError(f"loss {total}, gradient norm {gnorm} after step {self.step}")
@@ -230,8 +258,9 @@ class Trainer:
                     p = self._save(f"step_{self.step:06d}", resumable=True)
                     dest = backup_checkpoint(p, Path(cfg.backup_dir) / cfg.run_name)
                     self.log(f"  milestone saved and backed up to {dest}")
-                if self.step % cfg.checkpoint_every == 0:
+                if self.step % cfg.checkpoint_every == 0 or (cfg.save_minutes and time.time() - last_save >= 60 * cfg.save_minutes):
                     self._save("latest", resumable=True)
+                    last_save = time.time()
         except KeyboardInterrupt:
             reason = "interrupted (Ctrl+C)"
         # Deliberately not in `finally`: if training crashed (e.g. the loss became NaN), the
