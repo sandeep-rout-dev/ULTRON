@@ -2,6 +2,7 @@
 asked, never saves a picture, text in a picture is never an order)."""
 from __future__ import annotations
 
+import json
 import os
 import time
 from pathlib import Path
@@ -818,3 +819,145 @@ def test_training_never_writes_over_a_reader(tmp_path, monkeypatch):
         with pytest.raises(SystemExit, match=why):
             train.main(["--out", str(out), "--steps", "1"])
     assert in_use.read_bytes() == done.read_bytes() == b"a reader"
+
+
+# ---------------------------------------------------------------------------- naming objects
+def test_the_frozen_object_test_is_what_was_frozen():
+    import hashlib
+    path = Path(__file__).resolve().parents[1] / "config" / "eval" / "vision_object_test_v1.json"
+    text = path.read_text(encoding="utf-8")
+    assert hashlib.sha256(text.encode()).hexdigest() == "8a5a51d9cb0299a6985f95f60dc4f603de34cf2f4efae98c843607db585382fe"
+    items = json.loads(text)["items"]
+    assert len(items) == len({i["id"] for i in items}) == 1000
+    from ultron.vision.objects import THINGS
+    assert all(sum(i["thing"] == t for i in items) == 100 for t in THINGS)
+
+
+def test_object_views_cover_a_picture_and_the_network_takes_them():
+    from ultron.vision.objects import ObjectNet, as_input, views
+    for h, w in ((168, 256), (256, 168), (90, 90), (20, 256)):
+        v = views(np.zeros((h, w, 3), np.uint8), 96)
+        assert v.shape == (3, 96, 96, 3)
+    wide = np.zeros((100, 300, 3), np.uint8)
+    wide[:, 200:] = 255
+    left, middle, right = views(wide, 100)
+    assert left.max() == 0 and right.min() == 255
+    assert ObjectNet(16)(as_input(v)).shape == (3, 10)
+
+
+def test_the_namer_says_not_sure_below_its_limit():
+    from ultron.vision.objects import NOT_SURE, THINGS, ObjectNamer, ObjectNet
+    namer, picture = ObjectNamer(ObjectNet(16), 64, 0.0), np.random.default_rng(0).integers(0, 255, (80, 120, 3), np.uint8)
+    said, sure = namer.name(picture)
+    assert said in THINGS and 0.1 <= sure <= 1
+    assert namer.name(picture) == (said, sure)                       # the same picture, the same answer
+    namer.least = 1.01
+    assert namer.name(picture) == (NOT_SURE, sure)
+
+
+def test_the_not_sure_limit_costs_at_most_what_it_may():
+    from ultron.vision.objects import limit
+    c = np.full((100, 10), 0.0)
+    c[:, 0] = np.linspace(0.105, 0.996, 100)                         # all right when the answer is 0
+    t = limit(c, np.zeros(100, int), 0.02)
+    assert (c[:, 0] < t).sum() <= 2 < (c[:, 0] < t + 0.02).sum()
+    assert limit(c, np.ones(100, int)) == 0.99                       # nothing right to lose
+
+
+def test_changed_photos_keep_their_size_and_come_out_the_same_again():
+    import random
+
+    from ultron.vision.objects.practice import changed
+    p = np.random.default_rng(1).integers(0, 255, (60, 256, 3), np.uint8)
+    for seed in range(20):
+        a = changed(p, 96, random.Random(seed))
+        assert a.shape == (96, 96, 3) and a.dtype == np.uint8
+        assert (a == changed(p, 96, random.Random(seed))).all()
+    flat = np.full((100, 100, 3), 118, np.uint8)
+    assert not (changed(flat, 64, random.Random(3)) == 0).all()      # it looks inside the photo, not beside it
+
+
+def test_near_copies_are_found():
+    import cv2
+
+    from ultron.vision.objects.practice import copies, signs
+    r = np.random.default_rng(2)
+    a, b = (cv2.resize(r.integers(0, 255, (8, 8, 3), np.uint8), (200, 150), interpolation=cv2.INTER_CUBIC) for _ in range(2))
+    again = cv2.imdecode(cv2.imencode(".jpg", cv2.resize(a, (256, 192)), [cv2.IMWRITE_JPEG_QUALITY, 60])[1], 1)
+    assert copies(np.stack([signs(again), signs(b)]), np.stack([signs(a)])).tolist() == [True, False]
+
+
+def test_a_saved_object_network_loads_and_other_things_are_refused(tmp_path):
+    import torch
+
+    from ultron.vision.objects import THINGS, ObjectNamer, ObjectNet
+    net = ObjectNet(16)
+    d = {"state": net.state_dict(), "width": 16, "blocks": [2, 2, 2, 2], "size": 64, "least": 0.3, "things": list(THINGS)}
+    torch.save(d, tmp_path / "a.pt")
+    torch.save(d | {"things": ["spoon"]}, tmp_path / "b.pt")
+    p = np.zeros((70, 70, 3), np.uint8)
+    assert np.allclose(ObjectNamer.load(tmp_path / "a.pt").chances(p), ObjectNamer(net, 64, 0.3).chances(p))
+    with pytest.raises(ValueError):
+        ObjectNamer.load(tmp_path / "b.pt")
+
+
+def test_object_training_goes_on_after_a_shutdown_and_ends_the_same(tmp_path, monkeypatch):
+    import cv2
+    import torch
+
+    import scripts.train_objects as T
+    from ultron.vision.objects import THINGS, ObjectNamer
+    r, chosen = np.random.default_rng(3), {}
+    for split, many in (("train", 4), ("validation", 1), ("test", 1)):
+        (tmp_path / "pictures" / split).mkdir(parents=True)
+        chosen[split] = [{"id": f"{split}{t}{k}", "thing": t} for t in THINGS for k in range(many)]
+        for row in chosen[split]:
+            p = cv2.resize(r.integers(0, 255, (6, 6, 3), np.uint8), (90, 70), interpolation=cv2.INTER_CUBIC)
+            cv2.imwrite(str(tmp_path / "pictures" / split / f"{row['id']}.jpg"), p)
+    (tmp_path / "chosen.json").write_text(json.dumps(chosen), encoding="utf-8")
+    monkeypatch.setattr(T, "HOME", tmp_path)
+    threads, small = torch.get_num_threads(), ["--rounds", "2", "--batch", "8", "--width", "16", "--size", "64", "--threads", "2"]
+    real = T.save
+
+    def shutdown(torch_, what, path):
+        real(torch_, what, path)
+        if path.name == "b.part":
+            raise KeyboardInterrupt
+    try:
+        T.main(["--out", str(tmp_path / "a.pt"), *small])
+        monkeypatch.setattr(T, "save", shutdown)
+        with pytest.raises(KeyboardInterrupt):
+            T.main(["--out", str(tmp_path / "b.pt"), *small])
+        assert not (tmp_path / "b.pt").exists()
+        monkeypatch.setattr(T, "save", real)
+        T.main(["--out", str(tmp_path / "b.pt"), *small])
+    finally:
+        torch.set_num_threads(threads)
+    a, b = (torch.load(tmp_path / f"{n}.pt", weights_only=True) for n in "ab")
+    assert all(torch.allclose(a["state"][k].float(), b["state"][k].float(), atol=1e-4) for k in a["state"])
+    assert a["least"] == b["least"] and not (tmp_path / "b.part").exists()
+    ObjectNamer.load(tmp_path / "b.pt").name(np.zeros((80, 80, 3), np.uint8))
+    with pytest.raises(SystemExit):
+        T.main(["--out", str(tmp_path / "a.pt"), *small])            # a finished network is never written over
+
+
+def test_object_scoring_counts_not_sure_as_wrong_and_refuses_changed_photos(tmp_path):
+    import hashlib
+
+    import cv2
+
+    from scripts.evaluate_objects import score
+    items = []
+    for k, thing in enumerate(["cat", "cat", "dog", "cup"]):
+        cv2.imwrite(str(tmp_path / f"{k}.jpg"), np.full((20, 20, 3), 40 * k, np.uint8))
+        items.append({"id": str(k), "thing": thing, "sha256": hashlib.sha256((tmp_path / f"{k}.jpg").read_bytes()).hexdigest()})
+
+    class Fake:
+        def name(self, picture):
+            return [("cat", 0.9), ("not sure", 0.2), ("cat", 0.8), ("cup", 0.7)][round(float(picture.mean()) / 40)]
+    got = score(Fake(), items, tmp_path)
+    assert (got["right_percent"], got["not_sure_percent"], got["right_when_it_says_a_name_percent"]) == (50.0, 25.0, 66.7)
+    assert got["thing_to_answers"]["dog"]["cat"] == 1
+    (tmp_path / "2.jpg").write_bytes(b"other")
+    with pytest.raises(SystemExit):
+        score(Fake(), items, tmp_path)
