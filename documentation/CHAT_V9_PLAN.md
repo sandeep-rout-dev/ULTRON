@@ -24,3 +24,6 @@ Marks 2 to 7 allow at most 5 points below v8, so learning the web can't quietly 
 
 ## Known risk
 The model has 13.8 million parameters. More kinds of practice may push out older skills, as it did between v5 and v7.
+
+## Result (2026-12-24)
+Five of seven marks met; two missed: web test v1 **64.3%** (70% needed) and complete memory runs **40 of 60** (45 needed). Computer 65.7%, agent 73.3%, memory 81.8%, reasoning 80.8%, chat v2 85.8%, knowledge v2 49%. **v8 stays the chat model in use.** Report: [training_runs/micro_chat_v9.md](training_runs/micro_chat_v9.md).

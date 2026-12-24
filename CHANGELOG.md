@@ -1,6 +1,8 @@
 # Changelog
 
 ## [Unreleased]
+### Tried (2026-12-24)
+- **Chat v9, trained to read the web, is not used**: it missed two of its seven marks (web test 64.3%, 70% needed; complete memory runs 40 of 60, 45 needed). It reads a page well (20 of 20) but swaps "search" with "find out". v8 stays. Report: `documentation/training_runs/micro_chat_v9.md`.
 ### Added (gaps 4 and 5, 2026-12-24)
 - **Reading the web** (`browse: <address>`, `search: <words>`, `ultron/agents/browser/`): one page at a time, its text kept in `research/` with its source and time; Wikipedia's public search. Both ask first and show the address; nothing but the address is sent; addresses on this computer or the home network are refused; after a page has been read nothing runs without asking. The chat model has not learned these tools yet.
 - **Names on the computer help the hearing** (`ultron/voice/names.py`): the speech model is given the names of ULTRON's files, folders, projects, to-dos and programs, and a nearly-heard name is put right. Spoken practice requests: names heard right 72 to 85 of 90 (David), 62 to 85 (Ravi). Frozen spoken test 55.7% to 56.8%, so Phase 10 mark 6 is still missed.
