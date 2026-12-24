@@ -1,0 +1,35 @@
+# Data for ULTRON-medium v1 (documentation/MEDIUM_V1_PLAN.md): about 10B tokens, downloads approved 2026-12-24.
+# Same tokenizer and the same deterministic train/val split (val_fraction 0.005) as micro_v1 and small_v1, so their
+# held-out documents never enter training and the losses compare directly.
+# Measured with this tokenizer on 2026-12-24: one FineWeb-Edu file ~911M tokens, one Wikipedia file ~180M,
+# one CodeParrot file ~312M of permissively licensed Python, one OpenWebMath file ~150M.
+name: medium_v1_10b
+tokenizer: config/tokenizers/ultron-8192-micro_v1.json   # reused, not retrained
+train_tokenizer: false
+vocab_size: 8192
+out_dir: C:/ULTRON_DATA/shards/medium_v1_10b
+val_fraction: 0.005
+val_max_tokens_per_source: 1000000
+workers: 12                      # 4 of the 16 threads stay free for the user
+sources:
+  wikipedia:
+    train_tokens: 2000000000
+    dedup: minhash
+  simplewiki:
+    train_tokens: 80000000       # more than there is (about 62M), so every article gets in
+    dedup: minhash
+  fineweb_edu:
+    train_tokens: 6180000000
+    dedup: minhash
+  codeparrot:                    # only files under MIT, Apache-2.0, BSD, ISC, Unlicense or CC0 are read (registry)
+    train_tokens: 1000000000
+    dedup: minhash
+    clean: {min_alpha_ratio: 0.4, max_dup_line_ratio: 0.5, min_words: 20}   # code repeats short lines (return, else:)
+  open_web_math:
+    train_tokens: 520000000
+    dedup: minhash
+    clean: {min_alpha_ratio: 0.4}                                           # formulas are mostly symbols
+  tinystories:
+    train_tokens: 200000000
+    dedup: exact
+    clean: {min_chars: 50, min_words: 8}

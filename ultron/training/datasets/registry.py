@@ -7,6 +7,7 @@ size and SHA-256 in a manifest next to the file.
 """
 from __future__ import annotations
 
+import gzip
 import hashlib
 import json
 import time
@@ -29,6 +30,8 @@ class DatasetSource:
     text_field: str = "text"        # for parquet / jsonl
     llm_generated: bool = False     # written by another AI model (see decision D2)
     local: bool = False
+    keep_field: str | None = None   # only rows whose keep_field is one of keep_values are read
+    keep_values: tuple[str, ...] = ()
 
 
 REGISTRY: dict[str, DatasetSource] = {
@@ -40,10 +43,9 @@ REGISTRY: dict[str, DatasetSource] = {
         description="Short children's stories in simple English, written by GPT-4 (approved by user 2026-12-06)."),
     "wikipedia": DatasetSource(
         name="wikipedia", license="CC BY-SA 3.0 / GFDL", kind="parquet",
-        files=(f"{HF}/wikimedia/wikipedia/resolve/main/20231101.en/train-00000-of-00041.parquet",
-               f"{HF}/wikimedia/wikipedia/resolve/main/20231101.en/train-00001-of-00041.parquet",    # 2nd and 3rd: small_v1
-               f"{HF}/wikimedia/wikipedia/resolve/main/20231101.en/train-00002-of-00041.parquet"),
-        description="English Wikipedia, 2023-11-01 dump, first three of 41 shards."),
+        files=tuple(f"{HF}/wikimedia/wikipedia/resolve/main/20231101.en/train-{i:05d}-of-00041.parquet"
+                    for i in range(15)),       # 0: micro, 1-2: small_v1, 3-14: medium_v1 (user's yes 2026-12-24)
+        description="English Wikipedia, 2023-11-01 dump, first 15 of 41 shards (about 2.6B tokens)."),
     "simplewiki": DatasetSource(
         name="simplewiki", license="CC BY-SA 4.0", kind="jsonl",
         files=("C:/ULTRON_DATA/datasets/simplewiki/simplewiki-20261201.jsonl",), local=True,
@@ -51,9 +53,21 @@ REGISTRY: dict[str, DatasetSource] = {
                     "(scripts/export_simplewiki.py). Simple language and many facts; for ULTRON-small."),
     "fineweb_edu": DatasetSource(
         name="fineweb_edu", license="ODC-BY", kind="parquet",
-        files=(f"{HF}/HuggingFaceFW/fineweb-edu/resolve/main/sample/10BT/000_00000.parquet",
-               f"{HF}/HuggingFaceFW/fineweb-edu/resolve/main/sample/10BT/001_00000.parquet"),   # 2nd shard: small_v1
-        description="Educational web pages filtered for quality, 10BT sample, first two shards."),
+        files=tuple(f"{HF}/HuggingFaceFW/fineweb-edu/resolve/main/sample/10BT/{i:03d}_00000.parquet"
+                    for i in range(7)),        # 0: micro, 1: small_v1, 2-6: medium_v1 (user's yes 2026-12-24)
+        description="Educational web pages filtered for quality, 10BT sample, first seven of 14 shards (~6.4B tokens)."),
+    "codeparrot": DatasetSource(
+        name="codeparrot", license="each file's own licence; only MIT, Apache-2.0, BSD, ISC, Unlicense and CC0 are read",
+        kind="jsonl", text_field="content", keep_field="license",
+        keep_values=("mit", "apache-2.0", "bsd-2-clause", "bsd-3-clause", "isc", "unlicense", "cc0-1.0"),
+        files=tuple(f"{HF}/transformersbook/codeparrot/resolve/main/file-{i:012d}.json.gz" for i in range(6)),
+        description="Python files from GitHub with each repository's licence (CodeParrot); medium_v1, user's yes 2026-12-24."),
+    "open_web_math": DatasetSource(
+        name="open_web_math", license="ODC-BY", kind="parquet",
+        files=tuple(f"{HF}/open-web-math/open-web-math/resolve/main/data/train-{name}.parquet" for name in (
+            "00000-of-00114-5a023365406cb9c4", "00001-of-00114-e32fc2813a15f61c",
+            "00002-of-00114-1429d96b99aec578", "00003-of-00114-e7fc257ef044bc03")),
+        description="Web pages with mathematics, formulas kept (OpenWebMath); medium_v1, user's yes 2026-12-24."),
     # Chat data for instruction tuning (read by training/instruction_tuning/sources.py)
     "dolly": DatasetSource(
         name="dolly", license="CC BY-SA 3.0", kind="jsonl", text_field="response",
@@ -142,9 +156,12 @@ def iter_documents(source: DatasetSource, root: Path, files: list[str] | None = 
         if source.kind == "txt":
             yield from _iter_txt(path, source.separator)
         elif source.kind == "jsonl":
-            with path.open(encoding="utf-8") as fh:
+            opener = gzip.open if path.suffix == ".gz" else open
+            with opener(path, "rt", encoding="utf-8") as fh:
                 for line in fh:
-                    yield json.loads(line)[source.text_field]
+                    row = json.loads(line)
+                    if source.keep_field is None or row.get(source.keep_field) in source.keep_values:
+                        yield row[source.text_field]
         elif source.kind == "parquet":
             import pyarrow.parquet as pq
             pf = pq.ParquetFile(path)
