@@ -109,7 +109,7 @@ def toolbox(store: MemoryStore | None, files: Files, todo: ToDo, log: AuditLog, 
         "read_window": read_window, "click": click, "type": type_text, "close_window": close_window,
         "run": lambda text: run(text, files.root), "install": install, "env": env, "service": service,
         "new_project": projects.new, "setup_project": projects.setup, "run_project": projects.run,
-        "test_project": projects.test, "install_package": projects.install_package,
+        "test_project": projects.test, "install_package": projects.install_package, "fix_project": projects.fix,
         "code": projects.code, "git": projects.git, "server": projects.server,
         "browse": web.browse, "search": web.search,                     # the web, one page at a time
     }

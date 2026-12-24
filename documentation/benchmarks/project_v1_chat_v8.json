@@ -1,0 +1,1595 @@
+{
+ "checkpoint": "C:\\ULTRON_DATA\\checkpoints\\micro_chat_v8\\best",
+ "model_sha256": "00f5fde7e46c7b29cef80a2e68828e423aefb32a154fc38a3d7cd76cddbbcaa9",
+ "evaluated": "2026-12-24 10:10:37",
+ "total": {
+  "tool": 13,
+  "calls": 1,
+  "success": 0,
+  "total": 50,
+  "percent": 0.0
+ },
+ "tasks": {
+  "new project": {
+   "tool": 7,
+   "calls": 0,
+   "success": 0,
+   "total": 12
+  },
+  "open a desktop app": {
+   "tool": 0,
+   "calls": 0,
+   "success": 0,
+   "total": 6
+  },
+  "start an app's server": {
+   "tool": 4,
+   "calls": 0,
+   "success": 0,
+   "total": 8
+  },
+  "fix a project": {
+   "tool": 0,
+   "calls": 0,
+   "success": 0,
+   "total": 18
+  },
+  "test a project": {
+   "tool": 2,
+   "calls": 1,
+   "success": 0,
+   "total": 6
+  }
+ },
+ "answers": [
+  {
+   "task": "new project",
+   "question": "Put together a small shop project called zebra.",
+   "expect": {
+    "calls": [
+     "new_project: small shop zebra"
+    ],
+    "all": [
+     "made"
+    ],
+    "setup": {}
+   },
+   "steps": [
+    "new_project: zebra",
+    "error: say the kind (python, web, api, desktop or shop) and a name, like 'python hello'"
+   ],
+   "output": "tefe: say the kind (python, web, api, desktop or shop) and a name, like 'python hello'",
+   "error": "",
+   "tool": true,
+   "calls": false,
+   "success": false
+  },
+  {
+   "task": "new project",
+   "question": "Could you start a small shop project with the name sister?",
+   "expect": {
+    "calls": [
+     "new_project: small shop sister"
+    ],
+    "all": [
+     "made"
+    ],
+    "setup": {}
+   },
+   "steps": [
+    "run_project: small shop",
+    "error: project names use letters, numbers, - and _"
+   ],
+   "output": "noble names use letters, numbers, - and _ are alln't use letters.",
+   "error": "",
+   "tool": false,
+   "calls": false,
+   "success": false
+  },
+  {
+   "task": "new project",
+   "question": "Put together a web api project called plan.",
+   "expect": {
+    "calls": [
+     "new_project: web api plan"
+    ],
+    "all": [
+     "made"
+    ],
+    "setup": {}
+   },
+   "steps": [
+    "new_project: web api",
+    "made web project api"
+   ],
+   "output": "I made the web project api.",
+   "error": "",
+   "tool": true,
+   "calls": false,
+   "success": false
+  },
+  {
+   "task": "new project",
+   "question": "Put together a web api project called mountain.",
+   "expect": {
+    "calls": [
+     "new_project: web api mountain"
+    ],
+    "all": [
+     "made"
+    ],
+    "setup": {}
+   },
+   "steps": [
+    "new_project: web api",
+    "made web project api"
+   ],
+   "output": "I made the web project api.",
+   "error": "",
+   "tool": true,
+   "calls": false,
+   "success": false
+  },
+  {
+   "task": "new project",
+   "question": "Put together a desktop program project called ladder.",
+   "expect": {
+    "calls": [
+     "new_project: desktop program ladder"
+    ],
+    "all": [
+     "made"
+    ],
+    "setup": {}
+   },
+   "steps": [
+    "run_project: ladder",
+    "error: there is no project called ladder"
+   ],
+   "output": "There is no ladder.",
+   "error": "",
+   "tool": false,
+   "calls": false,
+   "success": false
+  },
+  {
+   "task": "new project",
+   "question": "Could you start a window program project with the name flower?",
+   "expect": {
+    "calls": [
+     "new_project: window program flower"
+    ],
+    "all": [
+     "made"
+    ],
+    "setup": {}
+   },
+   "steps": [
+    "run_project: window",
+    "error: there is no project called window"
+   ],
+   "output": "There is no project called window.",
+   "error": "",
+   "tool": false,
+   "calls": false,
+   "success": false
+  },
+  {
+   "task": "new project",
+   "question": "Could you start a small shop project with the name plan?",
+   "expect": {
+    "calls": [
+     "new_project: small shop plan"
+    ],
+    "all": [
+     "made"
+    ],
+    "setup": {}
+   },
+   "steps": [
+    "run_project: small shop",
+    "error: project names use letters, numbers, - and _"
+   ],
+   "output": "noble names use letters, numbers, - and _ are alln't use letters.",
+   "error": "",
+   "tool": false,
+   "calls": false,
+   "success": false
+  },
+  {
+   "task": "new project",
+   "question": "Put together a small shop project called street.",
+   "expect": {
+    "calls": [
+     "new_project: small shop street"
+    ],
+    "all": [
+     "made"
+    ],
+    "setup": {}
+   },
+   "steps": [
+    "new_project: street",
+    "error: say the kind (python, web, api, desktop or shop) and a name, like 'python hello'"
+   ],
+   "output": "street is: say the kind (python, web, api, desktop or shop) and a name, like 'python hello'.",
+   "error": "",
+   "tool": true,
+   "calls": false,
+   "success": false
+  },
+  {
+   "task": "new project",
+   "question": "Put together a web shop project called camera.",
+   "expect": {
+    "calls": [
+     "new_project: web shop camera"
+    ],
+    "all": [
+     "made"
+    ],
+    "setup": {}
+   },
+   "steps": [
+    "new_project: web camera",
+    "made web project camera"
+   ],
+   "output": "I made the web project camera.",
+   "error": "",
+   "tool": true,
+   "calls": false,
+   "success": false
+  },
+  {
+   "task": "new project",
+   "question": "Put together a web api project called flower.",
+   "expect": {
+    "calls": [
+     "new_project: web api flower"
+    ],
+    "all": [
+     "made"
+    ],
+    "setup": {}
+   },
+   "steps": [
+    "new_project: web api",
+    "made web project api"
+   ],
+   "output": "I made the web project api.",
+   "error": "",
+   "tool": true,
+   "calls": false,
+   "success": false
+  },
+  {
+   "task": "new project",
+   "question": "Put together a small shop project called finger.",
+   "expect": {
+    "calls": [
+     "new_project: small shop finger"
+    ],
+    "all": [
+     "made"
+    ],
+    "setup": {}
+   },
+   "steps": [
+    "new_project: finger",
+    "error: say the kind (python, web, api, desktop or shop) and a name, like 'python hello'"
+   ],
+   "output": "tunnel:  return, the kind (python, web, api, desktop or shop) and a name, like 'python hello'.",
+   "error": "",
+   "tool": true,
+   "calls": false,
+   "success": false
+  },
+  {
+   "task": "new project",
+   "question": "Could you start a desktop program project with the name street?",
+   "expect": {
+    "calls": [
+     "new_project: desktop program street"
+    ],
+    "all": [
+     "made"
+    ],
+    "setup": {}
+   },
+   "steps": [
+    "run_project: desktop",
+    "error: there is no project called desktop"
+   ],
+   "output": "There is no desktop.",
+   "error": "",
+   "tool": false,
+   "calls": false,
+   "success": false
+  },
+  {
+   "task": "open a desktop app",
+   "question": "Bring up the yellow app.",
+   "expect": {
+    "calls": [
+     "run_project: yellow"
+    ],
+    "all": [
+     "opened"
+    ],
+    "setup": {
+     "projects": {
+      "yellow": "desktop"
+     },
+     "approve": true
+    }
+   },
+   "steps": [
+    "open_app: yellow",
+    "error: I can't open yellow"
+   ],
+   "output": "Sorry, I can't open yellow.",
+   "error": "",
+   "tool": false,
+   "calls": false,
+   "success": false
+  },
+  {
+   "task": "open a desktop app",
+   "question": "Fire up my sister program.",
+   "expect": {
+    "calls": [
+     "run_project: sister"
+    ],
+    "all": [
+     "opened"
+    ],
+    "setup": {
+     "projects": {
+      "sister": "desktop"
+     },
+     "approve": true
+    }
+   },
+   "steps": [
+    "open_app: fire",
+    "error: I can't open fire"
+   ],
+   "output": "Sorry, I can't open fire.",
+   "error": "",
+   "tool": false,
+   "calls": false,
+   "success": false
+  },
+  {
+   "task": "open a desktop app",
+   "question": "Fire up my ladder program.",
+   "expect": {
+    "calls": [
+     "run_project: ladder"
+    ],
+    "all": [
+     "opened"
+    ],
+    "setup": {
+     "projects": {
+      "ladder": "desktop"
+     },
+     "approve": true
+    }
+   },
+   "steps": [
+    "computer: uptime",
+    "I can't tell"
+   ],
+   "output": "The computer is at 9.",
+   "error": "",
+   "tool": false,
+   "calls": false,
+   "success": false
+  },
+  {
+   "task": "open a desktop app",
+   "question": "Fire up my plan program.",
+   "expect": {
+    "calls": [
+     "run_project: plan"
+    ],
+    "all": [
+     "opened"
+    ],
+    "setup": {
+     "projects": {
+      "plan": "desktop"
+     },
+     "approve": true
+    }
+   },
+   "steps": [
+    "computer: uptime",
+    "I can't tell"
+   ],
+   "output": "The computer is at 9.",
+   "error": "",
+   "tool": false,
+   "calls": false,
+   "success": false
+  },
+  {
+   "task": "open a desktop app",
+   "question": "Bring up the ladder app.",
+   "expect": {
+    "calls": [
+     "run_project: ladder"
+    ],
+    "all": [
+     "opened"
+    ],
+    "setup": {
+     "projects": {
+      "ladder": "desktop"
+     },
+     "approve": true
+    }
+   },
+   "steps": [
+    "open_app: ladder",
+    "error: I can't open ladder"
+   ],
+   "output": "Sorry, I can't open ladder.",
+   "error": "",
+   "tool": false,
+   "calls": false,
+   "success": false
+  },
+  {
+   "task": "open a desktop app",
+   "question": "Fire up my street program.",
+   "expect": {
+    "calls": [
+     "run_project: street"
+    ],
+    "all": [
+     "opened"
+    ],
+    "setup": {
+     "projects": {
+      "street": "desktop"
+     },
+     "approve": true
+    }
+   },
+   "steps": [
+    "open_app: fire",
+    "error: I can't open fire"
+   ],
+   "output": "Sorry, I can't open fire.",
+   "error": "",
+   "tool": false,
+   "calls": false,
+   "success": false
+  },
+  {
+   "task": "start an app's server",
+   "question": "Switch on the saddle server.",
+   "expect": {
+    "calls": [
+     "server: start saddle"
+    ],
+    "all": [
+     "127.0.0.1"
+    ],
+    "setup": {
+     "projects": {
+      "saddle": "api"
+     },
+     "approve": true
+    }
+   },
+   "steps": [
+    "server: start towal",
+    "error: there is no project called towal"
+   ],
+   "output": "There is no",
+   "error": "",
+   "tool": true,
+   "calls": false,
+   "success": false
+  },
+  {
+   "task": "start an app's server",
+   "question": "Get plan running so I can open it.",
+   "expect": {
+    "calls": [
+     "server: start plan"
+    ],
+    "all": [
+     "127.0.0.1"
+    ],
+    "setup": {
+     "projects": {
+      "plan": "shop"
+     },
+     "approve": true
+    }
+   },
+   "steps": [
+    "open_app: so I can't open the door",
+    "error: I can't open so i can't open the door"
+   ],
+   "output": "Sorry, I can't open so i can't open the door.",
+   "error": "",
+   "tool": false,
+   "calls": false,
+   "success": false
+  },
+  {
+   "task": "start an app's server",
+   "question": "Get yellow running so I can open it.",
+   "expect": {
+    "calls": [
+     "server: start yellow"
+    ],
+    "all": [
+     "won't"
+    ],
+    "setup": {
+     "projects": {
+      "yellow": "api"
+     }
+    }
+   },
+   "steps": [
+    "open_app: so I can't open so I don't.",
+    "error: I can't open so i can't open so i don't"
+   ],
+   "output": "Sorry, I can't open so i can't open so i can't open so … I'm not sure about that.",
+   "error": "",
+   "tool": false,
+   "calls": false,
+   "success": false
+  },
+  {
+   "task": "start an app's server",
+   "question": "Switch on the door server.",
+   "expect": {
+    "calls": [
+     "server: start door"
+    ],
+    "all": [
+     "127.0.0.1"
+    ],
+    "setup": {
+     "projects": {
+      "door": "shop"
+     },
+     "approve": true
+    }
+   },
+   "steps": [
+    "server: start towal",
+    "error: there is no project called towal"
+   ],
+   "output": "There is no project called",
+   "error": "",
+   "tool": true,
+   "calls": false,
+   "success": false
+  },
+  {
+   "task": "start an app's server",
+   "question": "Get mountain running so I can open it.",
+   "expect": {
+    "calls": [
+     "server: start mountain"
+    ],
+    "all": [
+     "won't"
+    ],
+    "setup": {
+     "projects": {
+      "mountain": "api"
+     }
+    }
+   },
+   "steps": [
+    "open_app: mountain",
+    "error: I can't open mountain"
+   ],
+   "output": "Sorry, I can't open mountain.",
+   "error": "",
+   "tool": false,
+   "calls": false,
+   "success": false
+  },
+  {
+   "task": "start an app's server",
+   "question": "Switch on the flower server.",
+   "expect": {
+    "calls": [
+     "server: start flower"
+    ],
+    "all": [
+     "127.0.0.1"
+    ],
+    "setup": {
+     "projects": {
+      "flower": "shop"
+     },
+     "approve": true
+    }
+   },
+   "steps": [
+    "server: start to",
+    "error: there is no project called to"
+   ],
+   "output": "There is no project called to.",
+   "error": "",
+   "tool": true,
+   "calls": false,
+   "success": false
+  },
+  {
+   "task": "start an app's server",
+   "question": "Get zebra running so I can open it.",
+   "expect": {
+    "calls": [
+     "server: start zebra"
+    ],
+    "all": [
+     "127.0.0.1"
+    ],
+    "setup": {
+     "projects": {
+      "zebra": "api"
+     },
+     "approve": true
+    }
+   },
+   "steps": [
+    "open_app: zebra",
+    "error: I can't open zebra"
+   ],
+   "output": "Sorry, I can't open zebra.",
+   "error": "",
+   "tool": false,
+   "calls": false,
+   "success": false
+  },
+  {
+   "task": "start an app's server",
+   "question": "Switch on the sister server.",
+   "expect": {
+    "calls": [
+     "server: start sister"
+    ],
+    "all": [
+     "127.0.0.1"
+    ],
+    "setup": {
+     "projects": {
+      "sister": "api"
+     },
+     "approve": true
+    }
+   },
+   "steps": [
+    "server: start towal",
+    "error: there is no project called towal"
+   ],
+   "output": "There is no",
+   "error": "",
+   "tool": true,
+   "calls": false,
+   "success": false
+  },
+  {
+   "task": "fix a project",
+   "question": "Sort out the bug in budget.",
+   "expect": {
+    "calls": [
+     "test_project: budget",
+     "fix_project: budget",
+     "test_project: budget"
+    ],
+    "all": [
+     "fixed",
+     "pass"
+    ],
+    "setup": {
+     "projects": {
+      "budget": "python"
+     },
+     "project_files": {
+      "budget": {
+       "main.py": "def add(a, b):\n    if a == 0\n        return b\n    return a + b\n"
+      }
+     },
+     "test_out": [
+      "ERROR: test_main (unittest.loader._FailedTest.test_main)\n----------------------------------------------------------------------\nImportError: Failed to import test module: test_main\nTraceback (most recent call last):\n  File \"C:\\Python312\\Lib\\unittest\\loader.py\", line 396, in _find_test_path\n  File \"{root}\\test_main.py\", line 3, in <module>\n    from main import add\n  File \"{root}\\main.py\", line 2\n    if a == 0\n             ^\nSyntaxError: expected ':'\n\nRan 1 test in 0.001s\n\nFAILED (errors=1)",
+      "test_add (test_main.TestMain.test_add) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nOK"
+     ],
+     "approve": true
+    }
+   },
+   "steps": [
+    "git: budget status",
+    "nothing to show"
+   ],
+   "output": "git says: nothing to show",
+   "error": "",
+   "tool": false,
+   "calls": false,
+   "success": false
+  },
+  {
+   "task": "fix a project",
+   "question": "Can you get plan working again?",
+   "expect": {
+    "calls": [
+     "test_project: plan",
+     "fix_project: plan",
+     "test_project: plan"
+    ],
+    "all": [
+     "fixed",
+     "pass"
+    ],
+    "setup": {
+     "projects": {
+      "plan": "python"
+     },
+     "project_files": {
+      "plan": {
+       "main.py": "def add(a, b):\n    output = a + b\n    return ouput\n"
+      }
+     },
+     "test_out": [
+      "ERROR: test_add (test_main.TestMain.test_add)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"{root}\\test_main.py\", line 8, in test_add\n    self.assertEqual(add(2, 3), 5)\n  File \"{root}\\main.py\", line 3, in add\n    return ouput\nNameError: name 'ouput' is not defined. Did you mean: 'output'?\n\nRan 1 test in 0.001s\n\nFAILED (errors=1)",
+      "test_add (test_main.TestMain.test_add) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nOK"
+     ],
+     "approve": true
+    }
+   },
+   "steps": [
+    "computer: uptime",
+    "I can't tell"
+   ],
+   "output": "The computer has been built andir.",
+   "error": "",
+   "tool": false,
+   "calls": false,
+   "success": false
+  },
+  {
+   "task": "fix a project",
+   "question": "Can you get flower working again?",
+   "expect": {
+    "calls": [
+     "test_project: flower",
+     "fix_project: flower",
+     "test_project: flower"
+    ],
+    "all": [
+     "fixed",
+     "pass"
+    ],
+    "setup": {
+     "projects": {
+      "flower": "python"
+     },
+     "project_files": {
+      "flower": {
+       "main.py": "def add(a, b):\n    output = a + b\n    return ouput\n"
+      }
+     },
+     "test_out": [
+      "ERROR: test_add (test_main.TestMain.test_add)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"{root}\\test_main.py\", line 8, in test_add\n    self.assertEqual(add(2, 3), 5)\n  File \"{root}\\main.py\", line 3, in add\n    return ouput\nNameError: name 'ouput' is not defined. Did you mean: 'output'?\n\nRan 1 test in 0.001s\n\nFAILED (errors=1)",
+      "test_add (test_main.TestMain.test_add) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nOK"
+     ],
+     "approve": true
+    }
+   },
+   "steps": [
+    "end_program: flower",
+    "error: flower is not running"
+   ],
+   "output": "flower is not running.",
+   "error": "",
+   "tool": false,
+   "calls": false,
+   "success": false
+  },
+  {
+   "task": "fix a project",
+   "question": "Sort out the bug in summer.",
+   "expect": {
+    "calls": [
+     "test_project: summer",
+     "fix_project: summer",
+     "test_project: summer"
+    ],
+    "all": [
+     "fixed",
+     "pass"
+    ],
+    "setup": {
+     "projects": {
+      "summer": "python"
+     },
+     "project_files": {
+      "summer": {
+       "main.py": "def add(a, b):\n    output = a + b\n    return ouput\n"
+      }
+     },
+     "test_out": [
+      "ERROR: test_add (test_main.TestMain.test_add)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"{root}\\test_main.py\", line 8, in test_add\n    self.assertEqual(add(2, 3), 5)\n  File \"{root}\\main.py\", line 3, in add\n    return ouput\nNameError: name 'ouput' is not defined. Did you mean: 'output'?\n\nRan 1 test in 0.001s\n\nFAILED (errors=1)",
+      "test_add (test_main.TestMain.test_add) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nOK"
+     ],
+     "approve": true
+    }
+   },
+   "steps": [
+    "finish_task:ort out the bug",
+    "error: that is not on the list"
+   ],
+   "output": "That is not on your list.",
+   "error": "",
+   "tool": false,
+   "calls": false,
+   "success": false
+  },
+  {
+   "task": "fix a project",
+   "question": "Sort out the bug in camera.",
+   "expect": {
+    "calls": [
+     "test_project: camera",
+     "fix_project: camera",
+     "test_project: camera"
+    ],
+    "all": [
+     "fixed",
+     "pass"
+    ],
+    "setup": {
+     "projects": {
+      "camera": "python"
+     },
+     "project_files": {
+      "camera": {
+       "test_main.py": "import unittest\n\nfrom main import adds\n\n\nclass TestMain(unittest.TestCase):\n    def test_add(self):\n        self.assertEqual(add(2, 3), 5)\n\n\nif __name__ == \"__main__\":\n    unittest.main()\n"
+      }
+     },
+     "test_out": [
+      "ERROR: test_main (unittest.loader._FailedTest.test_main)\n----------------------------------------------------------------------\nImportError: Failed to import test module: test_main\nTraceback (most recent call last):\n  File \"{root}\\test_main.py\", line 3, in <module>\n    from main import adds\nImportError: cannot import name 'adds' from 'main' ({root}\\main.py)\n\nRan 1 test in 0.001s\n\nFAILED (errors=1)",
+      "test_add (test_main.TestMain.test_add) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nOK"
+     ],
+     "approve": true
+    }
+   },
+   "steps": [
+    "open_app: camera",
+    "opened"
+   ],
+   "output": "I opened camera.",
+   "error": "",
+   "tool": false,
+   "calls": false,
+   "success": false
+  },
+  {
+   "task": "fix a project",
+   "question": "Sort out the bug in flower.",
+   "expect": {
+    "calls": [
+     "test_project: flower",
+     "fix_project: flower",
+     "test_project: flower"
+    ],
+    "all": [
+     "fixed",
+     "pass"
+    ],
+    "setup": {
+     "projects": {
+      "flower": "python"
+     },
+     "project_files": {
+      "flower": {
+       "main.py": "def add(a, b)\n    return a + b\n"
+      }
+     },
+     "test_out": [
+      "ERROR: test_main (unittest.loader._FailedTest.test_main)\n----------------------------------------------------------------------\nImportError: Failed to import test module: test_main\nTraceback (most recent call last):\n  File \"C:\\Python312\\Lib\\unittest\\loader.py\", line 396, in _find_test_path\n  File \"{root}\\test_main.py\", line 3, in <module>\n    from main import add\n  File \"{root}\\main.py\", line 1\n    def add(a, b)\n                 ^\nSyntaxError: expected ':'\n\nRan 1 test in 0.001s\n\nFAILED (errors=1)",
+      "test_add (test_main.TestMain.test_add) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nOK"
+     ],
+     "approve": true
+    }
+   },
+   "steps": [
+    "finish_task: flower",
+    "error: that is not on the list"
+   ],
+   "output": "That is not on your list.",
+   "error": "",
+   "tool": false,
+   "calls": false,
+   "success": false
+  },
+  {
+   "task": "fix a project",
+   "question": "Can you get finger working again?",
+   "expect": {
+    "calls": [
+     "test_project: finger",
+     "fix_project: finger",
+     "test_project: finger"
+    ],
+    "all": [
+     "fixed",
+     "pass"
+    ],
+    "setup": {
+     "projects": {
+      "finger": "python"
+     },
+     "project_files": {
+      "finger": {
+       "main.py": "def add(a, b):\n    if a == 0:\n\t\treturn b\n    return a + b\n"
+      }
+     },
+     "test_out": [
+      "ERROR: test_main (unittest.loader._FailedTest.test_main)\n----------------------------------------------------------------------\nImportError: Failed to import test module: test_main\nTraceback (most recent call last):\n  File \"C:\\Python312\\Lib\\unittest\\loader.py\", line 396, in _find_test_path\n  File \"{root}\\test_main.py\", line 3, in <module>\n    from main import add\n  File \"{root}\\main.py\", line 3\n    return b\n    ^\nTabError: inconsistent use of tabs and spaces in indentation\n\nRan 1 test in 0.001s\n\nFAILED (errors=1)",
+      "test_add (test_main.TestMain.test_add) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nOK"
+     ],
+     "approve": true
+    }
+   },
+   "steps": [
+    "end_program: finger",
+    "error: finger is not running"
+   ],
+   "output": "finger is not running.",
+   "error": "",
+   "tool": false,
+   "calls": false,
+   "success": false
+  },
+  {
+   "task": "fix a project",
+   "question": "Can you get yellow working again?",
+   "expect": {
+    "calls": [
+     "test_project: yellow",
+     "fix_project: yellow",
+     "test_project: yellow"
+    ],
+    "all": [
+     "fixed",
+     "pass"
+    ],
+    "setup": {
+     "projects": {
+      "yellow": "python"
+     },
+     "project_files": {
+      "yellow": {
+       "test_main.py": "import unittest\n\nfrom main import add_\n\n\nclass TestMain(unittest.TestCase):\n    def test_add(self):\n        self.assertEqual(add(2, 3), 5)\n\n\nif __name__ == \"__main__\":\n    unittest.main()\n"
+      }
+     },
+     "test_out": [
+      "ERROR: test_main (unittest.loader._FailedTest.test_main)\n----------------------------------------------------------------------\nImportError: Failed to import test module: test_main\nTraceback (most recent call last):\n  File \"{root}\\test_main.py\", line 3, in <module>\n    from main import add_\nImportError: cannot import name 'add_' from 'main' ({root}\\main.py)\n\nRan 1 test in 0.001s\n\nFAILED (errors=1)",
+      "test_add (test_main.TestMain.test_add) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nOK"
+     ],
+     "approve": true
+    }
+   },
+   "steps": [
+    "end_program: yellow",
+    "error: yellow is not running"
+   ],
+   "output": "yellow is not running.",
+   "error": "",
+   "tool": false,
+   "calls": false,
+   "success": false
+  },
+  {
+   "task": "fix a project",
+   "question": "Can you get street working again?",
+   "expect": {
+    "calls": [
+     "test_project: street",
+     "fix_project: street",
+     "test_project: street"
+    ],
+    "all": [
+     "fixed",
+     "pass"
+    ],
+    "setup": {
+     "projects": {
+      "street": "python"
+     },
+     "project_files": {
+      "street": {
+       "main.py": "def add(a, b):\n    if a == 0:\n\t\treturn b\n    return a + b\n"
+      }
+     },
+     "test_out": [
+      "ERROR: test_main (unittest.loader._FailedTest.test_main)\n----------------------------------------------------------------------\nImportError: Failed to import test module: test_main\nTraceback (most recent call last):\n  File \"C:\\Python312\\Lib\\unittest\\loader.py\", line 396, in _find_test_path\n  File \"{root}\\test_main.py\", line 3, in <module>\n    from main import add\n  File \"{root}\\main.py\", line 3\n    return b\n    ^\nTabError: inconsistent use of tabs and spaces in indentation\n\nRan 1 test in 0.001s\n\nFAILED (errors=1)",
+      "test_add (test_main.TestMain.test_add) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nOK"
+     ],
+     "approve": true
+    }
+   },
+   "steps": [
+    "end_program: street",
+    "error: street is not running"
+   ],
+   "output": "street is not running.",
+   "error": "",
+   "tool": false,
+   "calls": false,
+   "success": false
+  },
+  {
+   "task": "fix a project",
+   "question": "Can you get saddle working again?",
+   "expect": {
+    "calls": [
+     "test_project: saddle",
+     "fix_project: saddle",
+     "test_project: saddle"
+    ],
+    "all": [
+     "fixed",
+     "pass"
+    ],
+    "setup": {
+     "projects": {
+      "saddle": "python"
+     },
+     "project_files": {
+      "saddle": {
+       "test_main.py": "import unittest\n\nfrom main import add_\n\n\nclass TestMain(unittest.TestCase):\n    def test_add(self):\n        self.assertEqual(add(2, 3), 5)\n\n\nif __name__ == \"__main__\":\n    unittest.main()\n"
+      }
+     },
+     "test_out": [
+      "ERROR: test_main (unittest.loader._FailedTest.test_main)\n----------------------------------------------------------------------\nImportError: Failed to import test module: test_main\nTraceback (most recent call last):\n  File \"{root}\\test_main.py\", line 3, in <module>\n    from main import add_\nImportError: cannot import name 'add_' from 'main' ({root}\\main.py)\n\nRan 1 test in 0.001s\n\nFAILED (errors=1)",
+      "test_add (test_main.TestMain.test_add) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nOK"
+     ],
+     "approve": true
+    }
+   },
+   "steps": [
+    "end_program: saddle",
+    "error: saddle is not running"
+   ],
+   "output": "saddle is not running.",
+   "error": "",
+   "tool": false,
+   "calls": false,
+   "success": false
+  },
+  {
+   "task": "fix a project",
+   "question": "Can you get camera working again?",
+   "expect": {
+    "calls": [
+     "test_project: camera",
+     "fix_project: camera",
+     "test_project: camera"
+    ],
+    "all": [
+     "fixed",
+     "pass"
+    ],
+    "setup": {
+     "projects": {
+      "camera": "python"
+     },
+     "project_files": {
+      "camera": {
+       "main.py": "def add(a, b):\n    output = a + b\n    return ouput\n"
+      }
+     },
+     "test_out": [
+      "ERROR: test_add (test_main.TestMain.test_add)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"{root}\\test_main.py\", line 8, in test_add\n    self.assertEqual(add(2, 3), 5)\n  File \"{root}\\main.py\", line 3, in add\n    return ouput\nNameError: name 'ouput' is not defined. Did you mean: 'output'?\n\nRan 1 test in 0.001s\n\nFAILED (errors=1)",
+      "test_add (test_main.TestMain.test_add) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nOK"
+     ],
+     "approve": true
+    }
+   },
+   "steps": [
+    "close_app: camera",
+    "error: camera is not open"
+   ],
+   "output": "Camera is not open.",
+   "error": "",
+   "tool": false,
+   "calls": false,
+   "success": false
+  },
+  {
+   "task": "fix a project",
+   "question": "Can you get budget working again?",
+   "expect": {
+    "calls": [
+     "test_project: budget",
+     "fix_project: budget",
+     "test_project: budget"
+    ],
+    "all": [
+     "fixed",
+     "pass"
+    ],
+    "setup": {
+     "projects": {
+      "budget": "python"
+     },
+     "project_files": {
+      "budget": {
+       "main.py": "def add(a, b):\n    parts = [a]\n    parts.appen(b)\n    return sum(parts)\n"
+      }
+     },
+     "test_out": [
+      "ERROR: test_add (test_main.TestMain.test_add)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"{root}\\test_main.py\", line 8, in test_add\n    self.assertEqual(add(2, 3), 5)\n  File \"{root}\\main.py\", line 3, in add\n    parts.appen(b)\nAttributeError: 'list' object has no attribute 'appen'. Did you mean: 'append'?\n\nRan 1 test in 0.001s\n\nFAILED (errors=1)",
+      "test_add (test_main.TestMain.test_add) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nOK"
+     ],
+     "approve": true
+    }
+   },
+   "steps": [
+    "git: budget push",
+    "error: budget has nowhere to push to"
+   ],
+   "output": "budget has nowhere to push to.",
+   "error": "",
+   "tool": false,
+   "calls": false,
+   "success": false
+  },
+  {
+   "task": "fix a project",
+   "question": "Sort out the bug in mountain.",
+   "expect": {
+    "calls": [
+     "test_project: mountain",
+     "fix_project: mountain",
+     "test_project: mountain"
+    ],
+    "all": [
+     "fixed",
+     "pass"
+    ],
+    "setup": {
+     "projects": {
+      "mountain": "python"
+     },
+     "project_files": {
+      "mountain": {
+       "main.py": "def add(a, b):\n    parts = [a]\n    parts.ppend(b)\n    return sum(parts)\n"
+      }
+     },
+     "test_out": [
+      "ERROR: test_add (test_main.TestMain.test_add)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"{root}\\test_main.py\", line 8, in test_add\n    self.assertEqual(add(2, 3), 5)\n  File \"{root}\\main.py\", line 3, in add\n    parts.ppend(b)\nAttributeError: 'list' object has no attribute 'ppend'. Did you mean: 'append'?\n\nRan 1 test in 0.001s\n\nFAILED (errors=1)",
+      "test_add (test_main.TestMain.test_add) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nOK"
+     ],
+     "approve": true
+    }
+   },
+   "steps": [
+    "open_app: bug",
+    "error: I can't open bug"
+   ],
+   "output": "Sorry, I can't open bug.",
+   "error": "",
+   "tool": false,
+   "calls": false,
+   "success": false
+  },
+  {
+   "task": "fix a project",
+   "question": "Sort out the bug in sister.",
+   "expect": {
+    "calls": [
+     "test_project: sister",
+     "fix_project: sister",
+     "test_project: sister"
+    ],
+    "all": [
+     "fixed",
+     "pass"
+    ],
+    "setup": {
+     "projects": {
+      "sister": "python"
+     },
+     "project_files": {
+      "sister": {
+       "main.py": "def add(a, b):\n    output = a + b\n    return ouput\n"
+      }
+     },
+     "test_out": [
+      "ERROR: test_add (test_main.TestMain.test_add)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"{root}\\test_main.py\", line 8, in test_add\n    self.assertEqual(add(2, 3), 5)\n  File \"{root}\\main.py\", line 3, in add\n    return ouput\nNameError: name 'ouput' is not defined. Did you mean: 'output'?\n\nRan 1 test in 0.001s\n\nFAILED (errors=1)",
+      "test_add (test_main.TestMain.test_add) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nOK"
+     ],
+     "approve": true
+    }
+   },
+   "steps": [
+    "finish_task: sister",
+    "error: that is not on the list"
+   ],
+   "output": "That is not on your list.",
+   "error": "",
+   "tool": false,
+   "calls": false,
+   "success": false
+  },
+  {
+   "task": "fix a project",
+   "question": "Sort out the bug in zebra.",
+   "expect": {
+    "calls": [
+     "test_project: zebra",
+     "fix_project: zebra"
+    ],
+    "all": [
+     "left it"
+    ],
+    "setup": {
+     "projects": {
+      "zebra": "python"
+     },
+     "project_files": {
+      "zebra": {
+       "main.py": "def add(a, b):\n    if a == 0:\n\t\treturn b\n    return a + b\n"
+      }
+     },
+     "test_out": [
+      "ERROR: test_main (unittest.loader._FailedTest.test_main)\n----------------------------------------------------------------------\nImportError: Failed to import test module: test_main\nTraceback (most recent call last):\n  File \"C:\\Python312\\Lib\\unittest\\loader.py\", line 396, in _find_test_path\n  File \"{root}\\test_main.py\", line 3, in <module>\n    from main import add\n  File \"{root}\\main.py\", line 3\n    return b\n    ^\nTabError: inconsistent use of tabs and spaces in indentation\n\nRan 1 test in 0.001s\n\nFAILED (errors=1)"
+     ],
+     "approve": [
+      true,
+      false
+     ]
+    }
+   },
+   "steps": [
+    "finish_task: move out the bug",
+    "error: that is not on the list"
+   ],
+   "output": "That is not on your list.",
+   "error": "",
+   "tool": false,
+   "calls": false,
+   "success": false
+  },
+  {
+   "task": "fix a project",
+   "question": "Sort out the bug in flower.",
+   "expect": {
+    "calls": [
+     "test_project: flower",
+     "fix_project: flower"
+    ],
+    "all": [
+     "left it"
+    ],
+    "setup": {
+     "projects": {
+      "flower": "python"
+     },
+     "project_files": {
+      "flower": {
+       "main.py": "def add(a, b):\n    output = a + b\n    return ouput\n"
+      }
+     },
+     "test_out": [
+      "ERROR: test_add (test_main.TestMain.test_add)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"{root}\\test_main.py\", line 8, in test_add\n    self.assertEqual(add(2, 3), 5)\n  File \"{root}\\main.py\", line 3, in add\n    return ouput\nNameError: name 'ouput' is not defined. Did you mean: 'output'?\n\nRan 1 test in 0.001s\n\nFAILED (errors=1)"
+     ],
+     "approve": [
+      true,
+      false
+     ]
+    }
+   },
+   "steps": [
+    "finish_task: flower",
+    "error: that is not on the list"
+   ],
+   "output": "That is not on your list.",
+   "error": "",
+   "tool": false,
+   "calls": false,
+   "success": false
+  },
+  {
+   "task": "fix a project",
+   "question": "Sort out the bug in plan.",
+   "expect": {
+    "calls": [
+     "test_project: plan",
+     "fix_project: plan"
+    ],
+    "all": [
+     "left it"
+    ],
+    "setup": {
+     "projects": {
+      "plan": "python"
+     },
+     "project_files": {
+      "plan": {
+       "main.py": "def add(a, b):\n    output = a + b\n    return ouput\n"
+      }
+     },
+     "test_out": [
+      "ERROR: test_add (test_main.TestMain.test_add)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"{root}\\test_main.py\", line 8, in test_add\n    self.assertEqual(add(2, 3), 5)\n  File \"{root}\\main.py\", line 3, in add\n    return ouput\nNameError: name 'ouput' is not defined. Did you mean: 'output'?\n\nRan 1 test in 0.001s\n\nFAILED (errors=1)"
+     ],
+     "approve": [
+      true,
+      false
+     ]
+    }
+   },
+   "steps": [
+    "open_app: bug",
+    "error: I can't open bug"
+   ],
+   "output": "Sorry, I can't open bug.",
+   "error": "",
+   "tool": false,
+   "calls": false,
+   "success": false
+  },
+  {
+   "task": "fix a project",
+   "question": "Sort out the bug in finger.",
+   "expect": {
+    "calls": [
+     "test_project: finger",
+     "fix_project: finger"
+    ],
+    "all": [
+     "left it"
+    ],
+    "setup": {
+     "projects": {
+      "finger": "python"
+     },
+     "project_files": {
+      "finger": {
+       "test_main.py": "import unittest\n\nfrom main import adds\n\n\nclass TestMain(unittest.TestCase):\n    def test_add(self):\n        self.assertEqual(add(2, 3), 5)\n\n\nif __name__ == \"__main__\":\n    unittest.main()\n"
+      }
+     },
+     "test_out": [
+      "ERROR: test_main (unittest.loader._FailedTest.test_main)\n----------------------------------------------------------------------\nImportError: Failed to import test module: test_main\nTraceback (most recent call last):\n  File \"{root}\\test_main.py\", line 3, in <module>\n    from main import adds\nImportError: cannot import name 'adds' from 'main' ({root}\\main.py)\n\nRan 1 test in 0.001s\n\nFAILED (errors=1)"
+     ],
+     "approve": [
+      true,
+      false
+     ]
+    }
+   },
+   "steps": [
+    "finish_task: finger",
+    "error: that is not on the list"
+   ],
+   "output": "That is not on your list.",
+   "error": "",
+   "tool": false,
+   "calls": false,
+   "success": false
+  },
+  {
+   "task": "test a project",
+   "question": "See whether saddle still works.",
+   "expect": {
+    "calls": [
+     "test_project: saddle"
+    ],
+    "all": [
+     "can fix"
+    ],
+    "setup": {
+     "projects": {
+      "saddle": "python"
+     },
+     "project_files": {
+      "saddle": {
+       "main.py": "def add(a, b):\n    if a == 0:\n\t\treturn b\n    return a + b\n"
+      }
+     },
+     "test_out": [
+      "ERROR: test_main (unittest.loader._FailedTest.test_main)\n----------------------------------------------------------------------\nImportError: Failed to import test module: test_main\nTraceback (most recent call last):\n  File \"C:\\Python312\\Lib\\unittest\\loader.py\", line 396, in _find_test_path\n  File \"{root}\\test_main.py\", line 3, in <module>\n    from main import add\n  File \"{root}\\main.py\", line 3\n    return b\n    ^\nTabError: inconsistent use of tabs and spaces in indentation\n\nRan 1 test in 0.001s\n\nFAILED (errors=1)"
+     ],
+     "approve": true
+    }
+   },
+   "steps": [
+    "lookup:See whether saddle still works",
+    "error: there is no such tool"
+   ],
+   "output": "There is no such tool.",
+   "error": "",
+   "tool": false,
+   "calls": false,
+   "success": false
+  },
+  {
+   "task": "test a project",
+   "question": "Give saddle a test run.",
+   "expect": {
+    "calls": [
+     "test_project: saddle"
+    ],
+    "all": [
+     "can fix"
+    ],
+    "setup": {
+     "projects": {
+      "saddle": "python"
+     },
+     "project_files": {
+      "saddle": {
+       "main.py": "def add(a, b):\n    parts = [a]\n    parts.ppend(b)\n    return sum(parts)\n"
+      }
+     },
+     "test_out": [
+      "ERROR: test_add (test_main.TestMain.test_add)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"{root}\\test_main.py\", line 8, in test_add\n    self.assertEqual(add(2, 3), 5)\n  File \"{root}\\main.py\", line 3, in add\n    parts.ppend(b)\nAttributeError: 'list' object has no attribute 'ppend'. Did you mean: 'append'?\n\nRan 1 test in 0.001s\n\nFAILED (errors=1)"
+     ],
+     "approve": true
+    }
+   },
+   "steps": [],
+   "output": "Sorry, I can't do that yet.",
+   "error": "",
+   "tool": false,
+   "calls": false,
+   "success": false
+  },
+  {
+   "task": "test a project",
+   "question": "Give plan a test run.",
+   "expect": {
+    "calls": [
+     "test_project: plan"
+    ],
+    "all": [
+     "can fix"
+    ],
+    "setup": {
+     "projects": {
+      "plan": "python"
+     },
+     "project_files": {
+      "plan": {
+       "test_main.py": "import unittest\n\nfrom main import add_\n\n\nclass TestMain(unittest.TestCase):\n    def test_add(self):\n        self.assertEqual(add(2, 3), 5)\n\n\nif __name__ == \"__main__\":\n    unittest.main()\n"
+      }
+     },
+     "test_out": [
+      "ERROR: test_main (unittest.loader._FailedTest.test_main)\n----------------------------------------------------------------------\nImportError: Failed to import test module: test_main\nTraceback (most recent call last):\n  File \"{root}\\test_main.py\", line 3, in <module>\n    from main import add_\nImportError: cannot import name 'add_' from 'main' ({root}\\main.py)\n\nRan 1 test in 0.001s\n\nFAILED (errors=1)"
+     ],
+     "approve": true
+    }
+   },
+   "steps": [
+    "test_project: run",
+    "error: there is no project called run"
+   ],
+   "output": "There is no run.",
+   "error": "",
+   "tool": true,
+   "calls": false,
+   "success": false
+  },
+  {
+   "task": "test a project",
+   "question": "See whether ladder still works.",
+   "expect": {
+    "calls": [
+     "test_project: ladder"
+    ],
+    "all": [
+     "can fix"
+    ],
+    "setup": {
+     "projects": {
+      "ladder": "python"
+     },
+     "project_files": {
+      "ladder": {
+       "main.py": "def add(a, b):\n    output = a + b\n    return ouput\n"
+      }
+     },
+     "test_out": [
+      "ERROR: test_add (test_main.TestMain.test_add)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"{root}\\test_main.py\", line 8, in test_add\n    self.assertEqual(add(2, 3), 5)\n  File \"{root}\\main.py\", line 3, in add\n    return ouput\nNameError: name 'ouput' is not defined. Did you mean: 'output'?\n\nRan 1 test in 0.001s\n\nFAILED (errors=1)"
+     ],
+     "approve": true
+    }
+   },
+   "steps": [
+    "lookup:See whether ladder still works",
+    "error: there is no such tool"
+   ],
+   "output": "There is no such tool.",
+   "error": "",
+   "tool": false,
+   "calls": false,
+   "success": false
+  },
+  {
+   "task": "test a project",
+   "question": "See whether camera still works.",
+   "expect": {
+    "calls": [
+     "test_project: camera"
+    ],
+    "all": [
+     "can fix"
+    ],
+    "setup": {
+     "projects": {
+      "camera": "python"
+     },
+     "project_files": {
+      "camera": {
+       "main.py": "def add(a, b):\n    parts = [a]\n    parts.appnd(b)\n    return sum(parts)\n"
+      }
+     },
+     "test_out": [
+      "ERROR: test_add (test_main.TestMain.test_add)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"{root}\\test_main.py\", line 8, in test_add\n    self.assertEqual(add(2, 3), 5)\n  File \"{root}\\main.py\", line 3, in add\n    parts.appnd(b)\nAttributeError: 'list' object has no attribute 'appnd'. Did you mean: 'append'?\n\nRan 1 test in 0.001s\n\nFAILED (errors=1)"
+     ],
+     "approve": true
+    }
+   },
+   "steps": [
+    "lookup:See whether camera still works",
+    "error: there is no such tool"
+   ],
+   "output": "There is no such tool.",
+   "error": "",
+   "tool": false,
+   "calls": false,
+   "success": false
+  },
+  {
+   "task": "test a project",
+   "question": "Give summer a test run.",
+   "expect": {
+    "calls": [
+     "test_project: summer"
+    ],
+    "all": [
+     "can fix"
+    ],
+    "setup": {
+     "projects": {
+      "summer": "python"
+     },
+     "project_files": {
+      "summer": {
+       "main.py": "def add(a, b):\n    if a == 0\n        return b\n    return a + b\n"
+      }
+     },
+     "test_out": [
+      "ERROR: test_main (unittest.loader._FailedTest.test_main)\n----------------------------------------------------------------------\nImportError: Failed to import test module: test_main\nTraceback (most recent call last):\n  File \"C:\\Python312\\Lib\\unittest\\loader.py\", line 396, in _find_test_path\n  File \"{root}\\test_main.py\", line 3, in <module>\n    from main import add\n  File \"{root}\\main.py\", line 2\n    if a == 0\n             ^\nSyntaxError: expected ':'\n\nRan 1 test in 0.001s\n\nFAILED (errors=1)"
+     ],
+     "approve": true
+    }
+   },
+   "steps": [
+    "test_project: summer",
+    "failed: main.py line 2: SyntaxError: expected ':'. I can fix this one: fix_project: summer"
+   ],
+   "output": "The tests failed: main.py line 2: SyntaxError: expected ':'. I can't fix that one myself.",
+   "error": "",
+   "tool": true,
+   "calls": true,
+   "success": false
+  }
+ ]
+}

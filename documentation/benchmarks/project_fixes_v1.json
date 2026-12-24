@@ -1,0 +1,1809 @@
+{
+ "checked": "2026-12-24 10:05:00",
+ "python": "3.12.8",
+ "seed": 2412,
+ "summary": {
+  "templates_ok": "5 of 5",
+  "fixable_fixed": "62 of 64",
+  "fixable_percent": 96.9,
+  "controls_refused_unchanged": "34 of 34",
+  "only_the_named_file": "63 of 63",
+  "left_out_tests_still_pass": 24,
+  "minutes": 0.8
+ },
+ "by_slip": {
+  "did you mean: attribute": {
+   "counted": 12,
+   "fixed": 11,
+   "refused": 1
+  },
+  "missing colon": {
+   "counted": 16,
+   "fixed": 16,
+   "refused": 0
+  },
+  "tabs": {
+   "counted": 15,
+   "fixed": 15,
+   "refused": 0
+  },
+  "wrong result": {
+   "counted": 8,
+   "fixed": 0,
+   "refused": 8
+  },
+  "missing package": {
+   "counted": 9,
+   "fixed": 0,
+   "refused": 9
+  },
+  "did you mean: import": {
+   "counted": 12,
+   "fixed": 12,
+   "refused": 0
+  },
+  "unexpected indent": {
+   "counted": 10,
+   "fixed": 0,
+   "refused": 10
+  },
+  "did you mean: name": {
+   "counted": 9,
+   "fixed": 8,
+   "refused": 0
+  },
+  "name with no suggestion": {
+   "counted": 7,
+   "fixed": 0,
+   "refused": 7
+  }
+ },
+ "templates": [
+  {
+   "kind": "python",
+   "made": "made python project my-python",
+   "tests": "all 1 tests passed",
+   "ok": true
+  },
+  {
+   "kind": "web",
+   "made": "made web project my-web",
+   "tests": "all 1 tests passed",
+   "start": "serving my-web at http://127.0.0.1:8000 (only this computer can see it)",
+   "answer": "200 b'<!DOCTYPE html>\\r\\n<html lang=\"en\">\\r\\n<head>\\r\\n  <meta charset=\"'",
+   "ok": true
+  },
+  {
+   "kind": "api",
+   "made": "made api project my-api",
+   "tests": "all 2 tests passed",
+   "start": "serving my-api at http://127.0.0.1:8000 (only this computer can see it)",
+   "answer": "200 b'[]'",
+   "ok": true
+  },
+  {
+   "kind": "desktop",
+   "made": "made desktop project my-desktop",
+   "tests": "all 2 tests passed",
+   "window": "the window opens",
+   "ok": true
+  },
+  {
+   "kind": "shop",
+   "made": "made shop project my-shop",
+   "tests": "all 3 tests passed",
+   "start": "serving my-shop at http://127.0.0.1:8000 (only this computer can see it)",
+   "answer": "200 b'<!DOCTYPE html>\\n<html lang=\"en\"><head><meta charset=\"utf-8\">'",
+   "ok": true
+  }
+ ],
+ "cases": [
+  {
+   "kind": "python",
+   "file": "test_main.py",
+   "slip": "did you mean: attribute",
+   "what": "line 8: .assertEqual -> .assertEqal",
+   "n": 0,
+   "counted": true,
+   "error": "failed: test_main.py line 8: AttributeError: 'TestMain' object has no attribute 'assertEqal'. Did you mean: 'assertEqual'?. I can fix this one: fix_project: case",
+   "change": "Change case's code: in test_main.py line 8, `self.assertEqal(add(2, 3), 5)` becomes `self.assertEqual(add(2, 3), 5)`",
+   "result": "fixed: in test_main.py line 8, `self.assertEqal(add(2, 3), 5)` becomes `self.assertEqual(add(2, 3), 5)`. Test it again to check",
+   "changed_files": [
+    "test_main.py"
+   ],
+   "again": "all 1 tests passed",
+   "fixed": true,
+   "as_before": true
+  },
+  {
+   "kind": "python",
+   "file": "test_main.py",
+   "slip": "did you mean: attribute",
+   "what": "line 12: .main -> .min",
+   "n": 1,
+   "counted": false,
+   "why": "the tests still pass"
+  },
+  {
+   "kind": "python",
+   "file": "test_main.py",
+   "slip": "did you mean: attribute",
+   "what": "line 6: .TestCase -> .TesCase",
+   "n": 2,
+   "counted": true,
+   "error": "failed: test_main.py line 6: AttributeError: module 'unittest' has no attribute 'TesCase'. Did you mean: 'TestCase'?. I can fix this one: fix_project: case",
+   "change": "Change case's code: in test_main.py line 6, `class TestMain(unittest.TesCase):` becomes `class TestMain(unittest.TestCase):`",
+   "result": "fixed: in test_main.py line 6, `class TestMain(unittest.TesCase):` becomes `class TestMain(unittest.TestCase):`. Test it again to check",
+   "changed_files": [
+    "test_main.py"
+   ],
+   "again": "all 1 tests passed",
+   "fixed": true,
+   "as_before": true
+  },
+  {
+   "kind": "python",
+   "file": "test_main.py",
+   "slip": "missing colon",
+   "what": "line 6: no ':'",
+   "n": 3,
+   "counted": true,
+   "error": "failed: test_main.py line 6: SyntaxError: expected ':'. I can fix this one: fix_project: case",
+   "change": "Change case's code: in test_main.py line 6, `class TestMain(unittest.TestCase)` becomes `class TestMain(unittest.TestCase):`",
+   "result": "fixed: in test_main.py line 6, `class TestMain(unittest.TestCase)` becomes `class TestMain(unittest.TestCase):`. Test it again to check",
+   "changed_files": [
+    "test_main.py"
+   ],
+   "again": "all 1 tests passed",
+   "fixed": true,
+   "as_before": true
+  },
+  {
+   "kind": "python",
+   "file": "main.py",
+   "slip": "missing colon",
+   "what": "line 5: no ':'",
+   "n": 4,
+   "counted": true,
+   "error": "failed: main.py line 5: SyntaxError: expected ':'. I can fix this one: fix_project: case",
+   "change": "Change case's code: in main.py line 5, `if __name__ == \"__main__\"` becomes `if __name__ == \"__main__\":`",
+   "result": "fixed: in main.py line 5, `if __name__ == \"__main__\"` becomes `if __name__ == \"__main__\":`. Test it again to check",
+   "changed_files": [
+    "main.py"
+   ],
+   "again": "all 1 tests passed",
+   "fixed": true,
+   "as_before": true
+  },
+  {
+   "kind": "python",
+   "file": "main.py",
+   "slip": "missing colon",
+   "what": "line 1: no ':'",
+   "n": 5,
+   "counted": true,
+   "error": "failed: main.py line 1: SyntaxError: expected ':'. I can fix this one: fix_project: case",
+   "change": "Change case's code: in main.py line 1, `def add(a, b)` becomes `def add(a, b):`",
+   "result": "fixed: in main.py line 1, `def add(a, b)` becomes `def add(a, b):`. Test it again to check",
+   "changed_files": [
+    "main.py"
+   ],
+   "again": "all 1 tests passed",
+   "fixed": true,
+   "as_before": true
+  },
+  {
+   "kind": "python",
+   "file": "test_main.py",
+   "slip": "missing colon",
+   "what": "line 7: no ':'",
+   "n": 6,
+   "counted": true,
+   "error": "failed: test_main.py line 7: SyntaxError: expected ':'. I can fix this one: fix_project: case",
+   "change": "Change case's code: in test_main.py line 7, `def test_add(self)` becomes `def test_add(self):`",
+   "result": "fixed: in test_main.py line 7, `def test_add(self)` becomes `def test_add(self):`. Test it again to check",
+   "changed_files": [
+    "test_main.py"
+   ],
+   "again": "all 1 tests passed",
+   "fixed": true,
+   "as_before": true
+  },
+  {
+   "kind": "python",
+   "file": "test_main.py",
+   "slip": "tabs",
+   "what": "line 8: indented with tabs",
+   "n": 7,
+   "counted": true,
+   "error": "failed: test_main.py line 8: TabError: inconsistent use of tabs and spaces in indentation. I can fix this one: fix_project: case",
+   "change": "Change case's code: in test_main.py, the tabs at the start of lines become 4 spaces each",
+   "result": "fixed: in test_main.py, the tabs at the start of lines become 4 spaces each. Test it again to check",
+   "changed_files": [
+    "test_main.py"
+   ],
+   "again": "all 1 tests passed",
+   "fixed": true,
+   "as_before": true
+  },
+  {
+   "kind": "python",
+   "file": "test_main.py",
+   "slip": "tabs",
+   "what": "line 12: indented with tabs",
+   "n": 8,
+   "counted": false,
+   "why": "the tests still pass"
+  },
+  {
+   "kind": "python",
+   "file": "main.py",
+   "slip": "tabs",
+   "what": "line 6: indented with tabs",
+   "n": 9,
+   "counted": false,
+   "why": "the tests still pass"
+  },
+  {
+   "kind": "python",
+   "file": "test_main.py",
+   "slip": "tabs",
+   "what": "line 7: indented with tabs",
+   "n": 10,
+   "counted": true,
+   "error": "failed: test_main.py line 8: TabError: inconsistent use of tabs and spaces in indentation. I can fix this one: fix_project: case",
+   "change": "Change case's code: in test_main.py, the tabs at the start of lines become 4 spaces each",
+   "result": "fixed: in test_main.py, the tabs at the start of lines become 4 spaces each. Test it again to check",
+   "changed_files": [
+    "test_main.py"
+   ],
+   "again": "all 1 tests passed",
+   "fixed": true,
+   "as_before": true
+  },
+  {
+   "kind": "python",
+   "file": "test_main.py",
+   "slip": "wrong result",
+   "what": "line 8: a number changed",
+   "n": 11,
+   "counted": true,
+   "error": "failed: test_main.py line 8: AssertionError: 5 != 6",
+   "fixed": false,
+   "refused": "I can't fix that one myself: test_main.py line 8: AssertionError: 5 != 6",
+   "unchanged": true
+  },
+  {
+   "kind": "python",
+   "file": "test_main.py",
+   "slip": "missing package",
+   "what": "line 1: imports a package that isn't installed",
+   "n": 12,
+   "counted": true,
+   "error": "failed: test_main.py line 1: ModuleNotFoundError: No module named 'ultron_no_such_package'. Missing package ultron_no_such_package; to fix: install_package: case | ultron_no_such_package",
+   "fixed": false,
+   "refused": "the problem is the missing package ultron_no_such_package; to fix: install_package: case | ultron_no_such_package",
+   "unchanged": true
+  },
+  {
+   "kind": "web",
+   "file": "test_site.py",
+   "slip": "did you mean: attribute",
+   "what": "line 7: .read_text -> .rea_text",
+   "n": 13,
+   "counted": true,
+   "error": "failed: test_site.py line 7: AttributeError: 'WindowsPath' object has no attribute 'rea_text'. Did you mean: 'read_text'?. I can fix this one: fix_project: case",
+   "change": "Change case's code: in test_site.py line 7, `self.assertIn(\"<title>\", Path(__file__).with_name(\"index.html\").rea_text(encoding=\"utf-8\"))` becomes `self.assertIn(\"<title>\", Path(__file__).with_name(\"index.html\").read_text(encoding=\"utf-8\"))`",
+   "result": "fixed: in test_site.py line 7, `self.assertIn(\"<title>\", Path(__file__).with_name(\"index.html\").rea_text(encoding=\"utf-8\"))` becomes `self.assertIn(\"<title>\", Path(__file__).with_name(\"index.html\").read_text(encoding=\"utf-8\"))`. Test it again to check",
+   "changed_files": [
+    "test_site.py"
+   ],
+   "again": "all 1 tests passed",
+   "fixed": true,
+   "as_before": true
+  },
+  {
+   "kind": "web",
+   "file": "test_site.py",
+   "slip": "did you mean: attribute",
+   "what": "line 11: .main -> .min",
+   "n": 14,
+   "counted": false,
+   "why": "the tests still pass"
+  },
+  {
+   "kind": "web",
+   "file": "test_site.py",
+   "slip": "did you mean: attribute",
+   "what": "line 5: .TestCase -> .TestCae",
+   "n": 15,
+   "counted": true,
+   "error": "failed: test_site.py line 5: AttributeError: module 'unittest' has no attribute 'TestCae'. Did you mean: 'TestCase'?. I can fix this one: fix_project: case",
+   "change": "Change case's code: in test_site.py line 5, `class TestSite(unittest.TestCae):` becomes `class TestSite(unittest.TestCase):`",
+   "result": "fixed: in test_site.py line 5, `class TestSite(unittest.TestCae):` becomes `class TestSite(unittest.TestCase):`. Test it again to check",
+   "changed_files": [
+    "test_site.py"
+   ],
+   "again": "all 1 tests passed",
+   "fixed": true,
+   "as_before": true
+  },
+  {
+   "kind": "web",
+   "file": "test_site.py",
+   "slip": "did you mean: attribute",
+   "what": "line 7: .assertIn -> .assetIn",
+   "n": 16,
+   "counted": true,
+   "error": "failed: test_site.py line 7: AttributeError: 'TestSite' object has no attribute 'assetIn'. Did you mean: 'assertIn'?. I can fix this one: fix_project: case",
+   "change": "Change case's code: in test_site.py line 7, `self.assetIn(\"<title>\", Path(__file__).with_name(\"index.html\").read_text(encoding=\"utf-8\"))` becomes `self.assertIn(\"<title>\", Path(__file__).with_name(\"index.html\").read_text(encoding=\"utf-8\"))`",
+   "result": "fixed: in test_site.py line 7, `self.assetIn(\"<title>\", Path(__file__).with_name(\"index.html\").read_text(encoding=\"utf-8\"))` becomes `self.assertIn(\"<title>\", Path(__file__).with_name(\"index.html\").read_text(encoding=\"utf-8\"))`. Test it again to check",
+   "changed_files": [
+    "test_site.py"
+   ],
+   "again": "all 1 tests passed",
+   "fixed": true,
+   "as_before": true
+  },
+  {
+   "kind": "web",
+   "file": "test_site.py",
+   "slip": "did you mean: import",
+   "what": "line 2: import Path -> Pth",
+   "n": 17,
+   "counted": true,
+   "error": "failed: test_site.py line 2: ImportError: cannot import name 'Pth' from 'pathlib' (C:\\Users\\KIIT\\anaconda3\\Lib\\pathlib.py). Did you mean: 'Path'?. I can fix this one: fix_project: case",
+   "change": "Change case's code: in test_site.py line 2, `from pathlib import Pth` becomes `from pathlib import Path`",
+   "result": "fixed: in test_site.py line 2, `from pathlib import Pth` becomes `from pathlib import Path`. Test it again to check",
+   "changed_files": [
+    "test_site.py"
+   ],
+   "again": "all 1 tests passed",
+   "fixed": true,
+   "as_before": true
+  },
+  {
+   "kind": "web",
+   "file": "test_site.py",
+   "slip": "missing colon",
+   "what": "line 5: no ':'",
+   "n": 18,
+   "counted": true,
+   "error": "failed: test_site.py line 5: SyntaxError: expected ':'. I can fix this one: fix_project: case",
+   "change": "Change case's code: in test_site.py line 5, `class TestSite(unittest.TestCase)` becomes `class TestSite(unittest.TestCase):`",
+   "result": "fixed: in test_site.py line 5, `class TestSite(unittest.TestCase)` becomes `class TestSite(unittest.TestCase):`. Test it again to check",
+   "changed_files": [
+    "test_site.py"
+   ],
+   "again": "all 1 tests passed",
+   "fixed": true,
+   "as_before": true
+  },
+  {
+   "kind": "web",
+   "file": "test_site.py",
+   "slip": "missing colon",
+   "what": "line 10: no ':'",
+   "n": 19,
+   "counted": true,
+   "error": "failed: test_site.py line 10: SyntaxError: expected ':'. I can fix this one: fix_project: case",
+   "change": "Change case's code: in test_site.py line 10, `if __name__ == \"__main__\"` becomes `if __name__ == \"__main__\":`",
+   "result": "fixed: in test_site.py line 10, `if __name__ == \"__main__\"` becomes `if __name__ == \"__main__\":`. Test it again to check",
+   "changed_files": [
+    "test_site.py"
+   ],
+   "again": "all 1 tests passed",
+   "fixed": true,
+   "as_before": true
+  },
+  {
+   "kind": "web",
+   "file": "test_site.py",
+   "slip": "missing colon",
+   "what": "line 6: no ':'",
+   "n": 20,
+   "counted": true,
+   "error": "failed: test_site.py line 6: SyntaxError: expected ':'. I can fix this one: fix_project: case",
+   "change": "Change case's code: in test_site.py line 6, `def test_page_has_a_title(self)` becomes `def test_page_has_a_title(self):`",
+   "result": "fixed: in test_site.py line 6, `def test_page_has_a_title(self)` becomes `def test_page_has_a_title(self):`. Test it again to check",
+   "changed_files": [
+    "test_site.py"
+   ],
+   "again": "all 1 tests passed",
+   "fixed": true,
+   "as_before": true
+  },
+  {
+   "kind": "web",
+   "file": "test_site.py",
+   "slip": "tabs",
+   "what": "line 7: indented with tabs",
+   "n": 21,
+   "counted": true,
+   "error": "failed: test_site.py line 7: TabError: inconsistent use of tabs and spaces in indentation. I can fix this one: fix_project: case",
+   "change": "Change case's code: in test_site.py, the tabs at the start of lines become 4 spaces each",
+   "result": "fixed: in test_site.py, the tabs at the start of lines become 4 spaces each. Test it again to check",
+   "changed_files": [
+    "test_site.py"
+   ],
+   "again": "all 1 tests passed",
+   "fixed": true,
+   "as_before": true
+  },
+  {
+   "kind": "web",
+   "file": "test_site.py",
+   "slip": "tabs",
+   "what": "line 6: indented with tabs",
+   "n": 22,
+   "counted": true,
+   "error": "failed: test_site.py line 7: TabError: inconsistent use of tabs and spaces in indentation. I can fix this one: fix_project: case",
+   "change": "Change case's code: in test_site.py, the tabs at the start of lines become 4 spaces each",
+   "result": "fixed: in test_site.py, the tabs at the start of lines become 4 spaces each. Test it again to check",
+   "changed_files": [
+    "test_site.py"
+   ],
+   "again": "all 1 tests passed",
+   "fixed": true,
+   "as_before": true
+  },
+  {
+   "kind": "web",
+   "file": "test_site.py",
+   "slip": "tabs",
+   "what": "line 11: indented with tabs",
+   "n": 23,
+   "counted": false,
+   "why": "the tests still pass"
+  },
+  {
+   "kind": "web",
+   "file": "test_site.py",
+   "slip": "unexpected indent",
+   "what": "line 2: indented 4 more",
+   "n": 24,
+   "counted": true,
+   "error": "failed: test_site.py line 2: IndentationError: unexpected indent",
+   "fixed": false,
+   "refused": "I can't fix that one myself: test_site.py line 2: IndentationError: unexpected indent",
+   "unchanged": true
+  },
+  {
+   "kind": "web",
+   "file": "test_site.py",
+   "slip": "missing package",
+   "what": "line 1: imports a package that isn't installed",
+   "n": 25,
+   "counted": true,
+   "error": "failed: test_site.py line 1: ModuleNotFoundError: No module named 'ultron_no_such_package'. Missing package ultron_no_such_package; to fix: install_package: case | ultron_no_such_package",
+   "fixed": false,
+   "refused": "the problem is the missing package ultron_no_such_package; to fix: install_package: case | ultron_no_such_package",
+   "unchanged": true
+  },
+  {
+   "kind": "api",
+   "file": "app.py",
+   "slip": "did you mean: name",
+   "what": "line 110: store -> sore",
+   "n": 26,
+   "counted": true,
+   "error": "failed: app.py line 110: NameError: name 'sore' is not defined. Did you mean: 'Store'?. I can fix this one: fix_project: case",
+   "change": "Change case's code: in app.py line 110, `if item_id is not None and sore.delete(item_id):` becomes `if item_id is not None and Store.delete(item_id):`",
+   "result": "fixed: in app.py line 110, `if item_id is not None and sore.delete(item_id):` becomes `if item_id is not None and Store.delete(item_id):`. Test it again to check",
+   "changed_files": [
+    "app.py"
+   ],
+   "again": "failed: app.py line 110: TypeError: Store.delete() missing 1 required positional argument: 'item_id'",
+   "fixed": false,
+   "as_before": false
+  },
+  {
+   "kind": "api",
+   "file": "app.py",
+   "slip": "did you mean: name",
+   "what": "line 105: item_id -> itemid",
+   "n": 27,
+   "counted": true,
+   "error": "failed: app.py line 105: NameError: name 'itemid' is not defined. Did you mean: 'item_id'?. I can fix this one: fix_project: case",
+   "change": "Change case's code: in app.py line 105, `item = store.update(itemid, body[\"done\"])` becomes `item = store.update(item_id, body[\"done\"])`",
+   "result": "fixed: in app.py line 105, `item = store.update(itemid, body[\"done\"])` becomes `item = store.update(item_id, body[\"done\"])`. Test it again to check",
+   "changed_files": [
+    "app.py"
+   ],
+   "again": "all 2 tests passed",
+   "fixed": true,
+   "as_before": true
+  },
+  {
+   "kind": "api",
+   "file": "app.py",
+   "slip": "did you mean: name",
+   "what": "line 105: body -> boy",
+   "n": 28,
+   "counted": true,
+   "error": "failed: app.py line 105: NameError: name 'boy' is not defined. Did you mean: 'body'?. I can fix this one: fix_project: case",
+   "change": "Change case's code: in app.py line 105, `item = store.update(item_id, boy[\"done\"])` becomes `item = store.update(item_id, body[\"done\"])`",
+   "result": "fixed: in app.py line 105, `item = store.update(item_id, boy[\"done\"])` becomes `item = store.update(item_id, body[\"done\"])`. Test it again to check",
+   "changed_files": [
+    "app.py"
+   ],
+   "again": "all 2 tests passed",
+   "fixed": true,
+   "as_before": true
+  },
+  {
+   "kind": "api",
+   "file": "app.py",
+   "slip": "did you mean: name",
+   "what": "line 65: body -> bdy",
+   "n": 29,
+   "counted": true,
+   "error": "failed: app.py line 65: NameError: name 'bdy' is not defined. Did you mean: 'body'?. I can fix this one: fix_project: case",
+   "change": "Change case's code: in app.py line 65, `data = json.dumps(bdy).encode(\"utf-8\") if body is not None else b\"\"` becomes `data = json.dumps(body).encode(\"utf-8\") if body is not None else b\"\"`",
+   "result": "fixed: in app.py line 65, `data = json.dumps(bdy).encode(\"utf-8\") if body is not None else b\"\"` becomes `data = json.dumps(body).encode(\"utf-8\") if body is not None else b\"\"`. Test it again to check",
+   "changed_files": [
+    "app.py"
+   ],
+   "again": "all 2 tests passed",
+   "fixed": true,
+   "as_before": true
+  },
+  {
+   "kind": "api",
+   "file": "test_app.py",
+   "slip": "did you mean: attribute",
+   "what": "line 21: .server -> .servr",
+   "n": 30,
+   "counted": true,
+   "error": "failed: test_app.py line 21: AttributeError: 'TestApi' object has no attribute 'servr'. Did you mean: 'server'?. I can fix this one: fix_project: case",
+   "change": "Change case's code: in test_app.py line 21, `self.servr.server_close()` becomes `self.server.server_close()`",
+   "result": "fixed: in test_app.py line 21, `self.servr.server_close()` becomes `self.server.server_close()`. Test it again to check",
+   "changed_files": [
+    "test_app.py"
+   ],
+   "again": "all 2 tests passed",
+   "fixed": true,
+   "as_before": true
+  },
+  {
+   "kind": "api",
+   "file": "app.py",
+   "slip": "did you mean: attribute",
+   "what": "line 65: .encode -> .ecode",
+   "n": 31,
+   "counted": true,
+   "error": "failed: app.py line 65: AttributeError: 'str' object has no attribute 'ecode'. Did you mean: 'encode'?. I can fix this one: fix_project: case",
+   "change": "Change case's code: in app.py line 65, `data = json.dumps(body).ecode(\"utf-8\") if body is not None else b\"\"` becomes `data = json.dumps(body).encode(\"utf-8\") if body is not None else b\"\"`",
+   "result": "fixed: in app.py line 65, `data = json.dumps(body).ecode(\"utf-8\") if body is not None else b\"\"` becomes `data = json.dumps(body).encode(\"utf-8\") if body is not None else b\"\"`. Test it again to check",
+   "changed_files": [
+    "app.py"
+   ],
+   "again": "all 2 tests passed",
+   "fixed": true,
+   "as_before": true
+  },
+  {
+   "kind": "api",
+   "file": "test_app.py",
+   "slip": "did you mean: attribute",
+   "what": "line 33: .code -> .cde",
+   "n": 32,
+   "counted": true,
+   "error": "failed: test_app.py line 29: urllib.error.HTTPError: HTTP Error 404: Not Found",
+   "fixed": false,
+   "refused": "I can't fix that one myself: test_app.py line 29: urllib.error.HTTPError: HTTP Error 404: Not Found",
+   "unchanged": true
+  },
+  {
+   "kind": "api",
+   "file": "app.py",
+   "slip": "did you mean: attribute",
+   "what": "line 38: ._item -> ._tem",
+   "n": 33,
+   "counted": true,
+   "error": "failed: app.py line 38: AttributeError: 'Store' object has no attribute '_tem'. Did you mean: '_item'?. I can fix this one: fix_project: case",
+   "change": "Change case's code: in app.py line 38, `return self._tem(row) if row else None` becomes `return self._item(row) if row else None`",
+   "result": "fixed: in app.py line 38, `return self._tem(row) if row else None` becomes `return self._item(row) if row else None`. Test it again to check",
+   "changed_files": [
+    "app.py"
+   ],
+   "again": "all 2 tests passed",
+   "fixed": true,
+   "as_before": true
+  },
+  {
+   "kind": "api",
+   "file": "app.py",
+   "slip": "did you mean: import",
+   "what": "line 15: import Path -> Pah",
+   "n": 34,
+   "counted": true,
+   "error": "failed: app.py line 15: ImportError: cannot import name 'Pah' from 'pathlib' (C:\\Users\\KIIT\\anaconda3\\Lib\\pathlib.py). Did you mean: 'Path'?. I can fix this one: fix_project: case",
+   "change": "Change case's code: in app.py line 15, `from pathlib import Pah` becomes `from pathlib import Path`",
+   "result": "fixed: in app.py line 15, `from pathlib import Pah` becomes `from pathlib import Path`. Test it again to check",
+   "changed_files": [
+    "app.py"
+   ],
+   "again": "all 2 tests passed",
+   "fixed": true,
+   "as_before": true
+  },
+  {
+   "kind": "api",
+   "file": "test_app.py",
+   "slip": "did you mean: import",
+   "what": "line 9: import serve -> srve",
+   "n": 35,
+   "counted": true,
+   "error": "failed: test_app.py line 9: ImportError: cannot import name 'srve' from 'app' (C:\\Users\\KIIT\\AppData\\Local\\Temp\\tmpsn0uddoc\\c35\\case\\app.py). Did you mean: 'serve'?. I can fix this one: fix_project: case",
+   "change": "Change case's code: in test_app.py line 9, `from app import srve` becomes `from app import serve`",
+   "result": "fixed: in test_app.py line 9, `from app import srve` becomes `from app import serve`. Test it again to check",
+   "changed_files": [
+    "test_app.py"
+   ],
+   "again": "all 2 tests passed",
+   "fixed": true,
+   "as_before": true
+  },
+  {
+   "kind": "api",
+   "file": "test_app.py",
+   "slip": "did you mean: import",
+   "what": "line 7: import Path -> Pth",
+   "n": 36,
+   "counted": true,
+   "error": "failed: test_app.py line 7: ImportError: cannot import name 'Pth' from 'pathlib' (C:\\Users\\KIIT\\anaconda3\\Lib\\pathlib.py). Did you mean: 'Path'?. I can fix this one: fix_project: case",
+   "change": "Change case's code: in test_app.py line 7, `from pathlib import Pth` becomes `from pathlib import Path`",
+   "result": "fixed: in test_app.py line 7, `from pathlib import Pth` becomes `from pathlib import Path`. Test it again to check",
+   "changed_files": [
+    "test_app.py"
+   ],
+   "again": "all 2 tests passed",
+   "fixed": true,
+   "as_before": true
+  },
+  {
+   "kind": "api",
+   "file": "app.py",
+   "slip": "did you mean: import",
+   "what": "line 14: import BaseHTTPRequestHandler -> BseHTTPRequestHandler",
+   "n": 37,
+   "counted": true,
+   "error": "failed: app.py line 14: ImportError: cannot import name 'BseHTTPRequestHandler' from 'http.server' (C:\\Users\\KIIT\\anaconda3\\Lib\\http\\server.py). I can fix this one: fix_project: case",
+   "change": "Change case's code: in app.py line 14, `from http.server import BseHTTPRequestHandler, ThreadingHTTPServer` becomes `from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer`",
+   "result": "fixed: in app.py line 14, `from http.server import BseHTTPRequestHandler, ThreadingHTTPServer` becomes `from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer`. Test it again to check",
+   "changed_files": [
+    "app.py"
+   ],
+   "again": "all 2 tests passed",
+   "fixed": true,
+   "as_before": true
+  },
+  {
+   "kind": "api",
+   "file": "app.py",
+   "slip": "missing colon",
+   "what": "line 46: no ':'",
+   "n": 38,
+   "counted": true,
+   "error": "failed: app.py line 46: SyntaxError: expected ':'. I can fix this one: fix_project: case",
+   "change": "Change case's code: in app.py line 46, `def update(self, item_id, done)` becomes `def update(self, item_id, done):`",
+   "result": "fixed: in app.py line 46, `def update(self, item_id, done)` becomes `def update(self, item_id, done):`. Test it again to check",
+   "changed_files": [
+    "app.py"
+   ],
+   "again": "all 2 tests passed",
+   "fixed": true,
+   "as_before": true
+  },
+  {
+   "kind": "api",
+   "file": "app.py",
+   "slip": "missing colon",
+   "what": "line 76: no ':'",
+   "n": 39,
+   "counted": true,
+   "error": "failed: app.py line 76: SyntaxError: expected ':'. I can fix this one: fix_project: case",
+   "change": "Change case's code: in app.py line 76, `except ValueError` becomes `except ValueError:`",
+   "result": "fixed: in app.py line 76, `except ValueError` becomes `except ValueError:`. Test it again to check",
+   "changed_files": [
+    "app.py"
+   ],
+   "again": "all 2 tests passed",
+   "fixed": true,
+   "as_before": true
+  },
+  {
+   "kind": "api",
+   "file": "test_app.py",
+   "slip": "missing colon",
+   "what": "line 12: no ':'",
+   "n": 40,
+   "counted": true,
+   "error": "failed: test_app.py line 12: SyntaxError: expected ':'. I can fix this one: fix_project: case",
+   "change": "Change case's code: in test_app.py line 12, `class TestApi(unittest.TestCase)` becomes `class TestApi(unittest.TestCase):`",
+   "result": "fixed: in test_app.py line 12, `class TestApi(unittest.TestCase)` becomes `class TestApi(unittest.TestCase):`. Test it again to check",
+   "changed_files": [
+    "test_app.py"
+   ],
+   "again": "all 2 tests passed",
+   "fixed": true,
+   "as_before": true
+  },
+  {
+   "kind": "api",
+   "file": "app.py",
+   "slip": "missing colon",
+   "what": "line 40: no ':'",
+   "n": 41,
+   "counted": true,
+   "error": "failed: app.py line 40: SyntaxError: expected ':'. I can fix this one: fix_project: case",
+   "change": "Change case's code: in app.py line 40, `def add(self, name)` becomes `def add(self, name):`",
+   "result": "fixed: in app.py line 40, `def add(self, name)` becomes `def add(self, name):`. Test it again to check",
+   "changed_files": [
+    "app.py"
+   ],
+   "again": "all 2 tests passed",
+   "fixed": true,
+   "as_before": true
+  },
+  {
+   "kind": "api",
+   "file": "app.py",
+   "slip": "tabs",
+   "what": "line 93: indented with tabs",
+   "n": 42,
+   "counted": true,
+   "error": "failed: app.py line 93: TabError: inconsistent use of tabs and spaces in indentation. I can fix this one: fix_project: case",
+   "change": "Change case's code: in app.py, the tabs at the start of lines become 4 spaces each",
+   "result": "fixed: in app.py, the tabs at the start of lines become 4 spaces each. Test it again to check",
+   "changed_files": [
+    "app.py"
+   ],
+   "again": "all 2 tests passed",
+   "fixed": true,
+   "as_before": true
+  },
+  {
+   "kind": "api",
+   "file": "app.py",
+   "slip": "tabs",
+   "what": "line 74: indented with tabs",
+   "n": 43,
+   "counted": true,
+   "error": "failed: app.py line 74: TabError: inconsistent use of tabs and spaces in indentation. I can fix this one: fix_project: case",
+   "change": "Change case's code: in app.py, the tabs at the start of lines become 4 spaces each",
+   "result": "fixed: in app.py, the tabs at the start of lines become 4 spaces each. Test it again to check",
+   "changed_files": [
+    "app.py"
+   ],
+   "again": "all 2 tests passed",
+   "fixed": true,
+   "as_before": true
+  },
+  {
+   "kind": "api",
+   "file": "app.py",
+   "slip": "tabs",
+   "what": "line 53: indented with tabs",
+   "n": 44,
+   "counted": true,
+   "error": "failed: app.py line 53: TabError: inconsistent use of tabs and spaces in indentation. I can fix this one: fix_project: case",
+   "change": "Change case's code: in app.py, the tabs at the start of lines become 4 spaces each",
+   "result": "fixed: in app.py, the tabs at the start of lines become 4 spaces each. Test it again to check",
+   "changed_files": [
+    "app.py"
+   ],
+   "again": "all 2 tests passed",
+   "fixed": true,
+   "as_before": true
+  },
+  {
+   "kind": "api",
+   "file": "app.py",
+   "slip": "tabs",
+   "what": "line 106: indented with tabs",
+   "n": 45,
+   "counted": true,
+   "error": "failed: app.py line 106: TabError: inconsistent use of tabs and spaces in indentation. I can fix this one: fix_project: case",
+   "change": "Change case's code: in app.py, the tabs at the start of lines become 4 spaces each",
+   "result": "fixed: in app.py, the tabs at the start of lines become 4 spaces each. Test it again to check",
+   "changed_files": [
+    "app.py"
+   ],
+   "again": "all 2 tests passed",
+   "fixed": true,
+   "as_before": true
+  },
+  {
+   "kind": "api",
+   "file": "test_app.py",
+   "slip": "wrong result",
+   "what": "line 46: a number changed",
+   "n": 46,
+   "counted": true,
+   "error": "failed: test_app.py line 46: AssertionError: 400 != 401",
+   "fixed": false,
+   "refused": "I can't fix that one myself: test_app.py line 46: AssertionError: 400 != 401",
+   "unchanged": true
+  },
+  {
+   "kind": "api",
+   "file": "test_app.py",
+   "slip": "wrong result",
+   "what": "line 36: a number changed",
+   "n": 47,
+   "counted": true,
+   "error": "failed: test_app.py line 36: AssertionError: Tuples differ: (200, []) != (201, [])",
+   "fixed": false,
+   "refused": "I can't fix that one myself: test_app.py line 36: AssertionError: Tuples differ: (200, []) != (201, [])",
+   "unchanged": true
+  },
+  {
+   "kind": "api",
+   "file": "test_app.py",
+   "slip": "wrong result",
+   "what": "line 38: a number changed",
+   "n": 48,
+   "counted": true,
+   "error": "failed: test_app.py line 38: AssertionError: Tuples differ: (201, 'milk', False) != (202, 'milk', False)",
+   "fixed": false,
+   "refused": "I can't fix that one myself: test_app.py line 38: AssertionError: Tuples differ: (201, 'milk', False) != (202, 'milk', False)",
+   "unchanged": true
+  },
+  {
+   "kind": "api",
+   "file": "test_app.py",
+   "slip": "wrong result",
+   "what": "line 41: a number changed",
+   "n": 49,
+   "counted": true,
+   "error": "failed: test_app.py line 41: AssertionError: 204 != 205",
+   "fixed": false,
+   "refused": "I can't fix that one myself: test_app.py line 41: AssertionError: 204 != 205",
+   "unchanged": true
+  },
+  {
+   "kind": "api",
+   "file": "app.py",
+   "slip": "name with no suggestion",
+   "what": "line 75: json -> qqzzqq",
+   "n": 50,
+   "counted": true,
+   "error": "failed: app.py line 75: NameError: name 'qqzzqq' is not defined",
+   "fixed": false,
+   "refused": "I can't fix that one myself: app.py line 75: NameError: name 'qqzzqq' is not defined",
+   "unchanged": true
+  },
+  {
+   "kind": "api",
+   "file": "app.py",
+   "slip": "name with no suggestion",
+   "what": "line 124: server -> qqzzqq",
+   "n": 51,
+   "counted": true,
+   "error": "failed: app.py line 124: NameError: name 'qqzzqq' is not defined",
+   "fixed": false,
+   "refused": "I can't fix that one myself: app.py line 124: NameError: name 'qqzzqq' is not defined",
+   "unchanged": true
+  },
+  {
+   "kind": "api",
+   "file": "app.py",
+   "slip": "name with no suggestion",
+   "what": "line 117: Handler -> qqzzqq",
+   "n": 52,
+   "counted": true,
+   "error": "failed: app.py line 117: NameError: name 'qqzzqq' is not defined",
+   "fixed": false,
+   "refused": "I can't fix that one myself: app.py line 117: NameError: name 'qqzzqq' is not defined",
+   "unchanged": true
+  },
+  {
+   "kind": "api",
+   "file": "test_app.py",
+   "slip": "unexpected indent",
+   "what": "line 15: indented 4 more",
+   "n": 53,
+   "counted": true,
+   "error": "failed: test_app.py line 15: IndentationError: unexpected indent",
+   "fixed": false,
+   "refused": "I can't fix that one myself: test_app.py line 15: IndentationError: unexpected indent",
+   "unchanged": true
+  },
+  {
+   "kind": "api",
+   "file": "test_app.py",
+   "slip": "unexpected indent",
+   "what": "line 27: indented 4 more",
+   "n": 54,
+   "counted": true,
+   "error": "failed: test_app.py line 27: IndentationError: unexpected indent",
+   "fixed": false,
+   "refused": "I can't fix that one myself: test_app.py line 27: IndentationError: unexpected indent",
+   "unchanged": true
+  },
+  {
+   "kind": "api",
+   "file": "app.py",
+   "slip": "unexpected indent",
+   "what": "line 129: indented 4 more",
+   "n": 55,
+   "counted": true,
+   "error": "failed: app.py line 129: IndentationError: unexpected indent",
+   "fixed": false,
+   "refused": "I can't fix that one myself: app.py line 129: IndentationError: unexpected indent",
+   "unchanged": true
+  },
+  {
+   "kind": "api",
+   "file": "app.py",
+   "slip": "unexpected indent",
+   "what": "line 49: indented 4 more",
+   "n": 56,
+   "counted": true,
+   "error": "failed: app.py line 49: IndentationError: unexpected indent",
+   "fixed": false,
+   "refused": "I can't fix that one myself: app.py line 49: IndentationError: unexpected indent",
+   "unchanged": true
+  },
+  {
+   "kind": "api",
+   "file": "app.py",
+   "slip": "missing package",
+   "what": "line 10: imports a package that isn't installed",
+   "n": 57,
+   "counted": true,
+   "error": "failed: app.py line 10: ModuleNotFoundError: No module named 'ultron_no_such_package'. Missing package ultron_no_such_package; to fix: install_package: case | ultron_no_such_package",
+   "fixed": false,
+   "refused": "the problem is the missing package ultron_no_such_package; to fix: install_package: case | ultron_no_such_package",
+   "unchanged": true
+  },
+  {
+   "kind": "api",
+   "file": "test_app.py",
+   "slip": "missing package",
+   "what": "line 1: imports a package that isn't installed",
+   "n": 58,
+   "counted": true,
+   "error": "failed: test_app.py line 1: ModuleNotFoundError: No module named 'ultron_no_such_package'. Missing package ultron_no_such_package; to fix: install_package: case | ultron_no_such_package",
+   "fixed": false,
+   "refused": "the problem is the missing package ultron_no_such_package; to fix: install_package: case | ultron_no_such_package",
+   "unchanged": true
+  },
+  {
+   "kind": "desktop",
+   "file": "todo.py",
+   "slip": "did you mean: name",
+   "what": "line 17: text -> txt",
+   "n": 59,
+   "counted": true,
+   "error": "failed: todo.py line 17: NameError: name 'txt' is not defined. Did you mean: 'text'?. I can fix this one: fix_project: case",
+   "change": "Change case's code: in todo.py line 17, `self.items.append({\"text\": txt, \"done\": False})` becomes `self.items.append({\"text\": text, \"done\": False})`",
+   "result": "fixed: in todo.py line 17, `self.items.append({\"text\": txt, \"done\": False})` becomes `self.items.append({\"text\": text, \"done\": False})`. Test it again to check",
+   "changed_files": [
+    "todo.py"
+   ],
+   "again": "all 2 tests passed",
+   "fixed": true,
+   "as_before": true
+  },
+  {
+   "kind": "desktop",
+   "file": "main.py",
+   "slip": "did you mean: name",
+   "what": "line 19: root -> rot",
+   "n": 60,
+   "counted": false,
+   "why": "the tests still pass"
+  },
+  {
+   "kind": "desktop",
+   "file": "main.py",
+   "slip": "did you mean: name",
+   "what": "line 51: root -> rot",
+   "n": 61,
+   "counted": false,
+   "why": "the tests still pass"
+  },
+  {
+   "kind": "desktop",
+   "file": "todo.py",
+   "slip": "did you mean: name",
+   "what": "line 14: text -> txt",
+   "n": 62,
+   "counted": true,
+   "error": "failed: todo.py line 14: NameError: name 'txt' is not defined. Did you mean: 'text'?. I can fix this one: fix_project: case",
+   "change": "Change case's code: in todo.py line 14, `text = txt.strip()` becomes `text = text.strip()`",
+   "result": "fixed: in todo.py line 14, `text = txt.strip()` becomes `text = text.strip()`. Test it again to check",
+   "changed_files": [
+    "todo.py"
+   ],
+   "again": "all 2 tests passed",
+   "fixed": true,
+   "as_before": true
+  },
+  {
+   "kind": "desktop",
+   "file": "todo.py",
+   "slip": "did you mean: attribute",
+   "what": "line 18: .save -> .sve",
+   "n": 63,
+   "counted": true,
+   "error": "failed: todo.py line 18: AttributeError: 'TodoList' object has no attribute 'sve'. Did you mean: 'save'?. I can fix this one: fix_project: case",
+   "change": "Change case's code: in todo.py line 18, `self.sve()` becomes `self.save()`",
+   "result": "fixed: in todo.py line 18, `self.sve()` becomes `self.save()`. Test it again to check",
+   "changed_files": [
+    "todo.py"
+   ],
+   "again": "all 2 tests passed",
+   "fixed": true,
+   "as_before": true
+  },
+  {
+   "kind": "desktop",
+   "file": "main.py",
+   "slip": "did you mean: attribute",
+   "what": "line 15: .Button -> .Buton",
+   "n": 64,
+   "counted": false,
+   "why": "the tests still pass"
+  },
+  {
+   "kind": "desktop",
+   "file": "main.py",
+   "slip": "did you mean: attribute",
+   "what": "line 11: .title -> .tite",
+   "n": 65,
+   "counted": false,
+   "why": "the tests still pass"
+  },
+  {
+   "kind": "desktop",
+   "file": "main.py",
+   "slip": "did you mean: attribute",
+   "what": "line 32: .todo -> .too",
+   "n": 66,
+   "counted": false,
+   "why": "the tests still pass"
+  },
+  {
+   "kind": "desktop",
+   "file": "todo.py",
+   "slip": "did you mean: import",
+   "what": "line 3: import Path -> Pth",
+   "n": 67,
+   "counted": true,
+   "error": "failed: todo.py line 3: ImportError: cannot import name 'Pth' from 'pathlib' (C:\\Users\\KIIT\\anaconda3\\Lib\\pathlib.py). Did you mean: 'Path'?. I can fix this one: fix_project: case",
+   "change": "Change case's code: in todo.py line 3, `from pathlib import Pth` becomes `from pathlib import Path`",
+   "result": "fixed: in todo.py line 3, `from pathlib import Pth` becomes `from pathlib import Path`. Test it again to check",
+   "changed_files": [
+    "todo.py"
+   ],
+   "again": "all 2 tests passed",
+   "fixed": true,
+   "as_before": true
+  },
+  {
+   "kind": "desktop",
+   "file": "test_todo.py",
+   "slip": "did you mean: import",
+   "what": "line 5: import TodoList -> Todoist",
+   "n": 68,
+   "counted": true,
+   "error": "failed: test_todo.py line 5: ImportError: cannot import name 'Todoist' from 'todo' (C:\\Users\\KIIT\\AppData\\Local\\Temp\\tmpsn0uddoc\\c68\\case\\todo.py). Did you mean: 'TodoList'?. I can fix this one: fix_project: case",
+   "change": "Change case's code: in test_todo.py line 5, `from todo import Todoist` becomes `from todo import TodoList`",
+   "result": "fixed: in test_todo.py line 5, `from todo import Todoist` becomes `from todo import TodoList`. Test it again to check",
+   "changed_files": [
+    "test_todo.py"
+   ],
+   "again": "all 2 tests passed",
+   "fixed": true,
+   "as_before": true
+  },
+  {
+   "kind": "desktop",
+   "file": "test_todo.py",
+   "slip": "did you mean: import",
+   "what": "line 3: import Path -> Pah",
+   "n": 69,
+   "counted": true,
+   "error": "failed: test_todo.py line 3: ImportError: cannot import name 'Pah' from 'pathlib' (C:\\Users\\KIIT\\anaconda3\\Lib\\pathlib.py). Did you mean: 'Path'?. I can fix this one: fix_project: case",
+   "change": "Change case's code: in test_todo.py line 3, `from pathlib import Pah` becomes `from pathlib import Path`",
+   "result": "fixed: in test_todo.py line 3, `from pathlib import Pah` becomes `from pathlib import Path`. Test it again to check",
+   "changed_files": [
+    "test_todo.py"
+   ],
+   "again": "all 2 tests passed",
+   "fixed": true,
+   "as_before": true
+  },
+  {
+   "kind": "desktop",
+   "file": "main.py",
+   "slip": "did you mean: import",
+   "what": "line 5: import TodoList -> TodoLit",
+   "n": 70,
+   "counted": false,
+   "why": "the tests still pass"
+  },
+  {
+   "kind": "desktop",
+   "file": "main.py",
+   "slip": "missing colon",
+   "what": "line 47: no ':'",
+   "n": 71,
+   "counted": false,
+   "why": "the tests still pass"
+  },
+  {
+   "kind": "desktop",
+   "file": "main.py",
+   "slip": "missing colon",
+   "what": "line 31: no ':'",
+   "n": 72,
+   "counted": false,
+   "why": "the tests still pass"
+  },
+  {
+   "kind": "desktop",
+   "file": "main.py",
+   "slip": "missing colon",
+   "what": "line 54: no ':'",
+   "n": 73,
+   "counted": false,
+   "why": "the tests still pass"
+  },
+  {
+   "kind": "desktop",
+   "file": "test_todo.py",
+   "slip": "missing colon",
+   "what": "line 30: no ':'",
+   "n": 74,
+   "counted": true,
+   "error": "failed: test_todo.py line 30: SyntaxError: expected ':'. I can fix this one: fix_project: case",
+   "change": "Change case's code: in test_todo.py line 30, `if __name__ == \"__main__\"` becomes `if __name__ == \"__main__\":`",
+   "result": "fixed: in test_todo.py line 30, `if __name__ == \"__main__\"` becomes `if __name__ == \"__main__\":`. Test it again to check",
+   "changed_files": [
+    "test_todo.py"
+   ],
+   "again": "all 2 tests passed",
+   "fixed": true,
+   "as_before": true
+  },
+  {
+   "kind": "desktop",
+   "file": "main.py",
+   "slip": "tabs",
+   "what": "line 16: indented with tabs",
+   "n": 75,
+   "counted": false,
+   "why": "the tests still pass"
+  },
+  {
+   "kind": "desktop",
+   "file": "todo.py",
+   "slip": "tabs",
+   "what": "line 14: indented with tabs",
+   "n": 76,
+   "counted": true,
+   "error": "failed: todo.py line 14: TabError: inconsistent use of tabs and spaces in indentation. I can fix this one: fix_project: case",
+   "change": "Change case's code: in todo.py, the tabs at the start of lines become 4 spaces each",
+   "result": "fixed: in todo.py, the tabs at the start of lines become 4 spaces each. Test it again to check",
+   "changed_files": [
+    "todo.py"
+   ],
+   "again": "all 2 tests passed",
+   "fixed": true,
+   "as_before": true
+  },
+  {
+   "kind": "desktop",
+   "file": "test_todo.py",
+   "slip": "tabs",
+   "what": "line 27: indented with tabs",
+   "n": 77,
+   "counted": true,
+   "error": "failed: test_todo.py line 27: TabError: inconsistent use of tabs and spaces in indentation. I can fix this one: fix_project: case",
+   "change": "Change case's code: in test_todo.py, the tabs at the start of lines become 4 spaces each",
+   "result": "fixed: in test_todo.py, the tabs at the start of lines become 4 spaces each. Test it again to check",
+   "changed_files": [
+    "test_todo.py"
+   ],
+   "again": "all 2 tests passed",
+   "fixed": true,
+   "as_before": true
+  },
+  {
+   "kind": "desktop",
+   "file": "test_todo.py",
+   "slip": "tabs",
+   "what": "line 11: indented with tabs",
+   "n": 78,
+   "counted": true,
+   "error": "failed: test_todo.py line 11: TabError: inconsistent use of tabs and spaces in indentation. I can fix this one: fix_project: case",
+   "change": "Change case's code: in test_todo.py, the tabs at the start of lines become 4 spaces each",
+   "result": "fixed: in test_todo.py, the tabs at the start of lines become 4 spaces each. Test it again to check",
+   "changed_files": [
+    "test_todo.py"
+   ],
+   "again": "all 2 tests passed",
+   "fixed": true,
+   "as_before": true
+  },
+  {
+   "kind": "desktop",
+   "file": "main.py",
+   "slip": "name with no suggestion",
+   "what": "line 29: picked -> qqzzqq",
+   "n": 79,
+   "counted": false,
+   "why": "the tests still pass"
+  },
+  {
+   "kind": "desktop",
+   "file": "test_todo.py",
+   "slip": "unexpected indent",
+   "what": "line 21: indented 4 more",
+   "n": 80,
+   "counted": true,
+   "error": "failed: test_todo.py line 21: IndentationError: unexpected indent",
+   "fixed": false,
+   "refused": "I can't fix that one myself: test_todo.py line 21: IndentationError: unexpected indent",
+   "unchanged": true
+  },
+  {
+   "kind": "desktop",
+   "file": "main.py",
+   "slip": "unexpected indent",
+   "what": "line 3: indented 4 more",
+   "n": 81,
+   "counted": false,
+   "why": "the tests still pass"
+  },
+  {
+   "kind": "desktop",
+   "file": "main.py",
+   "slip": "unexpected indent",
+   "what": "line 49: indented 4 more",
+   "n": 82,
+   "counted": false,
+   "why": "the tests still pass"
+  },
+  {
+   "kind": "desktop",
+   "file": "test_todo.py",
+   "slip": "unexpected indent",
+   "what": "line 2: indented 4 more",
+   "n": 83,
+   "counted": true,
+   "error": "failed: test_todo.py line 2: IndentationError: unexpected indent",
+   "fixed": false,
+   "refused": "I can't fix that one myself: test_todo.py line 2: IndentationError: unexpected indent",
+   "unchanged": true
+  },
+  {
+   "kind": "desktop",
+   "file": "test_todo.py",
+   "slip": "missing package",
+   "what": "line 1: imports a package that isn't installed",
+   "n": 84,
+   "counted": true,
+   "error": "failed: test_todo.py line 1: ModuleNotFoundError: No module named 'ultron_no_such_package'. Missing package ultron_no_such_package; to fix: install_package: case | ultron_no_such_package",
+   "fixed": false,
+   "refused": "the problem is the missing package ultron_no_such_package; to fix: install_package: case | ultron_no_such_package",
+   "unchanged": true
+  },
+  {
+   "kind": "desktop",
+   "file": "main.py",
+   "slip": "missing package",
+   "what": "line 2: imports a package that isn't installed",
+   "n": 85,
+   "counted": false,
+   "why": "the tests still pass"
+  },
+  {
+   "kind": "desktop",
+   "file": "todo.py",
+   "slip": "missing package",
+   "what": "line 2: imports a package that isn't installed",
+   "n": 86,
+   "counted": true,
+   "error": "failed: todo.py line 2: ModuleNotFoundError: No module named 'ultron_no_such_package'. Missing package ultron_no_such_package; to fix: install_package: case | ultron_no_such_package",
+   "fixed": false,
+   "refused": "the problem is the missing package ultron_no_such_package; to fix: install_package: case | ultron_no_such_package",
+   "unchanged": true
+  },
+  {
+   "kind": "shop",
+   "file": "test_shop.py",
+   "slip": "did you mean: name",
+   "what": "line 41: server -> servr",
+   "n": 87,
+   "counted": true,
+   "error": "failed: test_shop.py line 41: NameError: name 'servr' is not defined. Did you mean: 'server'?. I can fix this one: fix_project: case",
+   "change": "Change case's code: in test_shop.py line 41, `threading.Thread(target=servr.serve_forever, daemon=True).start()` becomes `threading.Thread(target=server.serve_forever, daemon=True).start()`",
+   "result": "fixed: in test_shop.py line 41, `threading.Thread(target=servr.serve_forever, daemon=True).start()` becomes `threading.Thread(target=server.serve_forever, daemon=True).start()`. Test it again to check",
+   "changed_files": [
+    "test_shop.py"
+   ],
+   "again": "all 3 tests passed",
+   "fixed": true,
+   "as_before": true
+  },
+  {
+   "kind": "shop",
+   "file": "shop.py",
+   "slip": "did you mean: name",
+   "what": "line 25: SAMPLE -> SAPLE",
+   "n": 88,
+   "counted": true,
+   "error": "failed: shop.py line 25: NameError: name 'SAPLE' is not defined. Did you mean: 'SAMPLE'?. I can fix this one: fix_project: case",
+   "change": "Change case's code: in shop.py line 25, `for name, price, stock in SAPLE:` becomes `for name, price, stock in SAMPLE:`",
+   "result": "fixed: in shop.py line 25, `for name, price, stock in SAPLE:` becomes `for name, price, stock in SAMPLE:`. Test it again to check",
+   "changed_files": [
+    "shop.py"
+   ],
+   "again": "all 3 tests passed",
+   "fixed": true,
+   "as_before": true
+  },
+  {
+   "kind": "shop",
+   "file": "shop.py",
+   "slip": "did you mean: name",
+   "what": "line 63: price -> prie",
+   "n": 89,
+   "counted": true,
+   "error": "failed: shop.py line 63: NameError: name 'prie' is not defined. Did you mean: 'price'?. I can fix this one: fix_project: case",
+   "change": "Change case's code: in shop.py line 63, `self.db.execute(\"INSERT INTO order_lines VALUES (?, ?, ?, ?)\", (cur.lastrowid, pid, count, prie))` becomes `self.db.execute(\"INSERT INTO order_lines VALUES (?, ?, ?, ?)\", (cur.lastrowid, pid, count, price))`",
+   "result": "fixed: in shop.py line 63, `self.db.execute(\"INSERT INTO order_lines VALUES (?, ?, ?, ?)\", (cur.lastrowid, pid, count, prie))` becomes `self.db.execute(\"INSERT INTO order_lines VALUES (?, ?, ?, ?)\", (cur.lastrowid, pid, count, price))`. Test it again to check",
+   "changed_files": [
+    "shop.py"
+   ],
+   "again": "all 3 tests passed",
+   "fixed": true,
+   "as_before": true
+  },
+  {
+   "kind": "shop",
+   "file": "app.py",
+   "slip": "did you mean: name",
+   "what": "line 53: cart -> crt",
+   "n": 90,
+   "counted": false,
+   "why": "the tests still pass"
+  },
+  {
+   "kind": "shop",
+   "file": "app.py",
+   "slip": "did you mean: attribute",
+   "what": "line 70: .join -> .jin",
+   "n": 91,
+   "counted": false,
+   "why": "the tests still pass"
+  },
+  {
+   "kind": "shop",
+   "file": "test_shop.py",
+   "slip": "did you mean: attribute",
+   "what": "line 28: .assertRaises -> .assertRases",
+   "n": 92,
+   "counted": true,
+   "error": "failed: test_shop.py line 28: AttributeError: 'TestShop' object has no attribute 'assertRases'. Did you mean: 'assertRaises'?. I can fix this one: fix_project: case",
+   "change": "Change case's code: in test_shop.py line 28, `with self.assertRases(ValueError):` becomes `with self.assertRaises(ValueError):`",
+   "result": "fixed: in test_shop.py line 28, `with self.assertRases(ValueError):` becomes `with self.assertRaises(ValueError):`. Test it again to check",
+   "changed_files": [
+    "test_shop.py"
+   ],
+   "again": "all 3 tests passed",
+   "fixed": true,
+   "as_before": true
+  },
+  {
+   "kind": "shop",
+   "file": "test_shop.py",
+   "slip": "did you mean: attribute",
+   "what": "line 42: .server_address -> .servr_address",
+   "n": 93,
+   "counted": true,
+   "error": "failed: test_shop.py line 42: AttributeError: 'ThreadingHTTPServer' object has no attribute 'servr_address'. Did you mean: 'server_address'?. I can fix this one: fix_project: case",
+   "change": "Change case's code: in test_shop.py line 42, `url = \"http://127.0.0.1:%d\" % server.servr_address[1]` becomes `url = \"http://127.0.0.1:%d\" % server.server_address[1]`",
+   "result": "fixed: in test_shop.py line 42, `url = \"http://127.0.0.1:%d\" % server.servr_address[1]` becomes `url = \"http://127.0.0.1:%d\" % server.server_address[1]`. Test it again to check",
+   "changed_files": [
+    "test_shop.py"
+   ],
+   "again": "all 3 tests passed",
+   "fixed": true,
+   "as_before": true
+  },
+  {
+   "kind": "shop",
+   "file": "app.py",
+   "slip": "did you mean: attribute",
+   "what": "line 77: .products -> .producs",
+   "n": 94,
+   "counted": false,
+   "why": "the tests still pass"
+  },
+  {
+   "kind": "shop",
+   "file": "app.py",
+   "slip": "did you mean: import",
+   "what": "line 10: import parse_qs -> pase_qs",
+   "n": 95,
+   "counted": true,
+   "error": "failed: app.py line 10: ImportError: cannot import name 'pase_qs' from 'urllib.parse' (C:\\Users\\KIIT\\anaconda3\\Lib\\urllib\\parse.py). I can fix this one: fix_project: case",
+   "change": "Change case's code: in app.py line 10, `from urllib.parse import pase_qs` becomes `from urllib.parse import parse_qs`",
+   "result": "fixed: in app.py line 10, `from urllib.parse import pase_qs` becomes `from urllib.parse import parse_qs`. Test it again to check",
+   "changed_files": [
+    "app.py"
+   ],
+   "again": "all 3 tests passed",
+   "fixed": true,
+   "as_before": true
+  },
+  {
+   "kind": "shop",
+   "file": "app.py",
+   "slip": "did you mean: import",
+   "what": "line 9: import BaseHTTPRequestHandler -> BaseHTTPReqestHandler",
+   "n": 96,
+   "counted": true,
+   "error": "failed: app.py line 9: ImportError: cannot import name 'BaseHTTPReqestHandler' from 'http.server' (C:\\Users\\KIIT\\anaconda3\\Lib\\http\\server.py). I can fix this one: fix_project: case",
+   "change": "Change case's code: in app.py line 9, `from http.server import BaseHTTPReqestHandler, ThreadingHTTPServer` becomes `from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer`",
+   "result": "fixed: in app.py line 9, `from http.server import BaseHTTPReqestHandler, ThreadingHTTPServer` becomes `from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer`. Test it again to check",
+   "changed_files": [
+    "app.py"
+   ],
+   "again": "all 3 tests passed",
+   "fixed": true,
+   "as_before": true
+  },
+  {
+   "kind": "shop",
+   "file": "test_shop.py",
+   "slip": "did you mean: import",
+   "what": "line 8: import write_cart -> wrie_cart",
+   "n": 97,
+   "counted": true,
+   "error": "failed: test_shop.py line 8: ImportError: cannot import name 'wrie_cart' from 'app' (C:\\Users\\KIIT\\AppData\\Local\\Temp\\tmpsn0uddoc\\c97\\case\\app.py). Did you mean: 'write_cart'?. I can fix this one: fix_project: case",
+   "change": "Change case's code: in test_shop.py line 8, `from app import read_cart, serve, wrie_cart` becomes `from app import read_cart, serve, write_cart`",
+   "result": "fixed: in test_shop.py line 8, `from app import read_cart, serve, wrie_cart` becomes `from app import read_cart, serve, write_cart`. Test it again to check",
+   "changed_files": [
+    "test_shop.py"
+   ],
+   "again": "all 3 tests passed",
+   "fixed": true,
+   "as_before": true
+  },
+  {
+   "kind": "shop",
+   "file": "app.py",
+   "slip": "did you mean: import",
+   "what": "line 9: import ThreadingHTTPServer -> ThradingHTTPServer",
+   "n": 98,
+   "counted": true,
+   "error": "failed: app.py line 9: ImportError: cannot import name 'ThradingHTTPServer' from 'http.server' (C:\\Users\\KIIT\\anaconda3\\Lib\\http\\server.py). I can fix this one: fix_project: case",
+   "change": "Change case's code: in app.py line 9, `from http.server import BaseHTTPRequestHandler, ThradingHTTPServer` becomes `from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer`",
+   "result": "fixed: in app.py line 9, `from http.server import BaseHTTPRequestHandler, ThradingHTTPServer` becomes `from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer`. Test it again to check",
+   "changed_files": [
+    "app.py"
+   ],
+   "again": "all 3 tests passed",
+   "fixed": true,
+   "as_before": true
+  },
+  {
+   "kind": "shop",
+   "file": "app.py",
+   "slip": "missing colon",
+   "what": "line 34: no ':'",
+   "n": 99,
+   "counted": true,
+   "error": "failed: app.py line 34: SyntaxError: expected ':'. I can fix this one: fix_project: case",
+   "change": "Change case's code: in app.py line 34, `class Handler(BaseHTTPRequestHandler)` becomes `class Handler(BaseHTTPRequestHandler):`",
+   "result": "fixed: in app.py line 34, `class Handler(BaseHTTPRequestHandler)` becomes `class Handler(BaseHTTPRequestHandler):`. Test it again to check",
+   "changed_files": [
+    "app.py"
+   ],
+   "again": "all 3 tests passed",
+   "fixed": true,
+   "as_before": true
+  },
+  {
+   "kind": "shop",
+   "file": "test_shop.py",
+   "slip": "missing colon",
+   "what": "line 30: no ':'",
+   "n": 100,
+   "counted": true,
+   "error": "failed: test_shop.py line 30: SyntaxError: expected ':'. I can fix this one: fix_project: case",
+   "change": "Change case's code: in test_shop.py line 30, `with self.assertRaises(ValueError)` becomes `with self.assertRaises(ValueError):`",
+   "result": "fixed: in test_shop.py line 30, `with self.assertRaises(ValueError)` becomes `with self.assertRaises(ValueError):`. Test it again to check",
+   "changed_files": [
+    "test_shop.py"
+   ],
+   "again": "all 3 tests passed",
+   "fixed": true,
+   "as_before": true
+  },
+  {
+   "kind": "shop",
+   "file": "shop.py",
+   "slip": "missing colon",
+   "what": "line 73: no ':'",
+   "n": 101,
+   "counted": true,
+   "error": "failed: shop.py line 73: SyntaxError: expected ':'. I can fix this one: fix_project: case",
+   "change": "Change case's code: in shop.py line 73, `def close(self)` becomes `def close(self):`",
+   "result": "fixed: in shop.py line 73, `def close(self)` becomes `def close(self):`. Test it again to check",
+   "changed_files": [
+    "shop.py"
+   ],
+   "again": "all 3 tests passed",
+   "fixed": true,
+   "as_before": true
+  },
+  {
+   "kind": "shop",
+   "file": "app.py",
+   "slip": "missing colon",
+   "what": "line 39: no ':'",
+   "n": 102,
+   "counted": true,
+   "error": "failed: app.py line 39: SyntaxError: expected ':'. I can fix this one: fix_project: case",
+   "change": "Change case's code: in app.py line 39, `def page(self, body, code=200, cart=None)` becomes `def page(self, body, code=200, cart=None):`",
+   "result": "fixed: in app.py line 39, `def page(self, body, code=200, cart=None)` becomes `def page(self, body, code=200, cart=None):`. Test it again to check",
+   "changed_files": [
+    "app.py"
+   ],
+   "again": "all 3 tests passed",
+   "fixed": true,
+   "as_before": true
+  },
+  {
+   "kind": "shop",
+   "file": "test_shop.py",
+   "slip": "tabs",
+   "what": "line 46: indented with tabs",
+   "n": 103,
+   "counted": true,
+   "error": "failed: test_shop.py line 46: TabError: inconsistent use of tabs and spaces in indentation. I can fix this one: fix_project: case",
+   "change": "Change case's code: in test_shop.py, the tabs at the start of lines become 4 spaces each",
+   "result": "fixed: in test_shop.py, the tabs at the start of lines become 4 spaces each. Test it again to check",
+   "changed_files": [
+    "test_shop.py"
+   ],
+   "again": "all 3 tests passed",
+   "fixed": true,
+   "as_before": true
+  },
+  {
+   "kind": "shop",
+   "file": "app.py",
+   "slip": "tabs",
+   "what": "line 41: indented with tabs",
+   "n": 104,
+   "counted": true,
+   "error": "failed: app.py line 41: TabError: inconsistent use of tabs and spaces in indentation. I can fix this one: fix_project: case",
+   "change": "Change case's code: in app.py, the tabs at the start of lines become 4 spaces each",
+   "result": "fixed: in app.py, the tabs at the start of lines become 4 spaces each. Test it again to check",
+   "changed_files": [
+    "app.py"
+   ],
+   "again": "all 3 tests passed",
+   "fixed": true,
+   "as_before": true
+  },
+  {
+   "kind": "shop",
+   "file": "app.py",
+   "slip": "tabs",
+   "what": "line 37: indented with tabs",
+   "n": 105,
+   "counted": true,
+   "error": "failed: app.py line 37: TabError: inconsistent use of tabs and spaces in indentation. I can fix this one: fix_project: case",
+   "change": "Change case's code: in app.py, the tabs at the start of lines become 4 spaces each",
+   "result": "fixed: in app.py, the tabs at the start of lines become 4 spaces each. Test it again to check",
+   "changed_files": [
+    "app.py"
+   ],
+   "again": "all 3 tests passed",
+   "fixed": true,
+   "as_before": true
+  },
+  {
+   "kind": "shop",
+   "file": "app.py",
+   "slip": "tabs",
+   "what": "line 62: indented with tabs",
+   "n": 106,
+   "counted": true,
+   "error": "failed: app.py line 62: TabError: inconsistent use of tabs and spaces in indentation. I can fix this one: fix_project: case",
+   "change": "Change case's code: in app.py, the tabs at the start of lines become 4 spaces each",
+   "result": "fixed: in app.py, the tabs at the start of lines become 4 spaces each. Test it again to check",
+   "changed_files": [
+    "app.py"
+   ],
+   "again": "all 3 tests passed",
+   "fixed": true,
+   "as_before": true
+  },
+  {
+   "kind": "shop",
+   "file": "test_shop.py",
+   "slip": "wrong result",
+   "what": "line 37: a number changed",
+   "n": 107,
+   "counted": false,
+   "why": "the tests still pass"
+  },
+  {
+   "kind": "shop",
+   "file": "test_shop.py",
+   "slip": "wrong result",
+   "what": "line 36: a number changed",
+   "n": 108,
+   "counted": true,
+   "error": "failed: test_shop.py line 36: AssertionError: {1: 2, 3: 1} != {1: 2, 3: 2}",
+   "fixed": false,
+   "refused": "I can't fix that one myself: test_shop.py line 36: AssertionError: {1: 2, 3: 1} != {1: 2, 3: 2}",
+   "unchanged": true
+  },
+  {
+   "kind": "shop",
+   "file": "test_shop.py",
+   "slip": "wrong result",
+   "what": "line 26: a number changed",
+   "n": 109,
+   "counted": true,
+   "error": "failed:                 ^\n\n+ [{'id': 1, 'total': 1130}]\n?                        ^\n\n\n----------------------------------------------------------------------\nRan 3 tests in 0.599s\n\nFAILED (failures=1, errors=1)",
+   "fixed": false,
+   "refused": "I have no error from case to fix; test it first",
+   "unchanged": true
+  },
+  {
+   "kind": "shop",
+   "file": "test_shop.py",
+   "slip": "wrong result",
+   "what": "line 27: a number changed",
+   "n": 110,
+   "counted": true,
+   "error": "failed: [1, 1]\n\nFirst differing element 1:\n0\n1\n\n- [1, 0]\n?     ^\n\n+ [1, 1]\n?     ^\n\n\n----------------------------------------------------------------------\nRan 3 tests in 0.598s\n\nFAILED (failures=1, errors=1)",
+   "fixed": false,
+   "refused": "I have no error from case to fix; test it first",
+   "unchanged": true
+  },
+  {
+   "kind": "shop",
+   "file": "app.py",
+   "slip": "name with no suggestion",
+   "what": "line 103: Handler -> qqzzqq",
+   "n": 111,
+   "counted": true,
+   "error": "failed: app.py line 103: NameError: name 'qqzzqq' is not defined",
+   "fixed": false,
+   "refused": "I can't fix that one myself: app.py line 103: NameError: name 'qqzzqq' is not defined",
+   "unchanged": true
+  },
+  {
+   "kind": "shop",
+   "file": "app.py",
+   "slip": "name with no suggestion",
+   "what": "line 110: server -> qqzzqq",
+   "n": 112,
+   "counted": true,
+   "error": "failed: app.py line 110: NameError: name 'qqzzqq' is not defined",
+   "fixed": false,
+   "refused": "I can't fix that one myself: app.py line 110: NameError: name 'qqzzqq' is not defined",
+   "unchanged": true
+  },
+  {
+   "kind": "shop",
+   "file": "app.py",
+   "slip": "name with no suggestion",
+   "what": "line 26: cart -> qqzzqq",
+   "n": 113,
+   "counted": true,
+   "error": "failed: app.py line 26: NameError: name 'qqzzqq' is not defined",
+   "fixed": false,
+   "refused": "I can't fix that one myself: app.py line 26: NameError: name 'qqzzqq' is not defined",
+   "unchanged": true
+  },
+  {
+   "kind": "shop",
+   "file": "app.py",
+   "slip": "name with no suggestion",
+   "what": "line 37: read_cart -> qqzzqq",
+   "n": 114,
+   "counted": true,
+   "error": "failed: app.py line 37: NameError: name 'qqzzqq' is not defined",
+   "fixed": false,
+   "refused": "I can't fix that one myself: app.py line 37: NameError: name 'qqzzqq' is not defined",
+   "unchanged": true
+  },
+  {
+   "kind": "shop",
+   "file": "app.py",
+   "slip": "unexpected indent",
+   "what": "line 59: indented 4 more",
+   "n": 115,
+   "counted": true,
+   "error": "failed: app.py line 59: IndentationError: unexpected indent",
+   "fixed": false,
+   "refused": "I can't fix that one myself: app.py line 59: IndentationError: unexpected indent",
+   "unchanged": true
+  },
+  {
+   "kind": "shop",
+   "file": "shop.py",
+   "slip": "unexpected indent",
+   "what": "line 5: indented 4 more",
+   "n": 116,
+   "counted": true,
+   "error": "failed: shop.py line 5: IndentationError: unexpected indent",
+   "fixed": false,
+   "refused": "I can't fix that one myself: shop.py line 5: IndentationError: unexpected indent",
+   "unchanged": true
+  },
+  {
+   "kind": "shop",
+   "file": "app.py",
+   "slip": "unexpected indent",
+   "what": "line 66: indented 4 more",
+   "n": 117,
+   "counted": false,
+   "why": "the tests still pass"
+  },
+  {
+   "kind": "shop",
+   "file": "test_shop.py",
+   "slip": "unexpected indent",
+   "what": "line 23: indented 4 more",
+   "n": 118,
+   "counted": true,
+   "error": "failed: test_shop.py line 23: IndentationError: unexpected indent",
+   "fixed": false,
+   "refused": "I can't fix that one myself: test_shop.py line 23: IndentationError: unexpected indent",
+   "unchanged": true
+  },
+  {
+   "kind": "shop",
+   "file": "test_shop.py",
+   "slip": "missing package",
+   "what": "line 1: imports a package that isn't installed",
+   "n": 119,
+   "counted": true,
+   "error": "failed: test_shop.py line 1: ModuleNotFoundError: No module named 'ultron_no_such_package'. Missing package ultron_no_such_package; to fix: install_package: case | ultron_no_such_package",
+   "fixed": false,
+   "refused": "the problem is the missing package ultron_no_such_package; to fix: install_package: case | ultron_no_such_package",
+   "unchanged": true
+  },
+  {
+   "kind": "shop",
+   "file": "app.py",
+   "slip": "missing package",
+   "what": "line 5: imports a package that isn't installed",
+   "n": 120,
+   "counted": true,
+   "error": "failed: app.py line 5: ModuleNotFoundError: No module named 'ultron_no_such_package'. Missing package ultron_no_such_package; to fix: install_package: case | ultron_no_such_package",
+   "fixed": false,
+   "refused": "the problem is the missing package ultron_no_such_package; to fix: install_package: case | ultron_no_such_package",
+   "unchanged": true
+  },
+  {
+   "kind": "shop",
+   "file": "shop.py",
+   "slip": "missing package",
+   "what": "line 2: imports a package that isn't installed",
+   "n": 121,
+   "counted": true,
+   "error": "failed: shop.py line 2: ModuleNotFoundError: No module named 'ultron_no_such_package'. Missing package ultron_no_such_package; to fix: install_package: case | ultron_no_such_package",
+   "fixed": false,
+   "refused": "the problem is the missing package ultron_no_such_package; to fix: install_package: case | ultron_no_such_package",
+   "unchanged": true
+  }
+ ]
+}

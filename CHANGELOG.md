@@ -1,6 +1,13 @@
 # Changelog
 
 ## [Unreleased]
+### Added (gap 6, 2026-12-24)
+- **Three new project templates**: `api` (a JSON API for a list of items in SQLite), `desktop` (a to-do list in a window) and `shop` (products, a cart and orders in SQLite, on this computer only; no payments). Standard library only, each with its own tests; the API and the shop start with the server tool, the desktop window with `run_project`.
+- **`fix_project`** fixes the last error a project's tests or run stopped with, only where the fix is not a guess: a slip Python names the fix for ("Did you mean: 'total'?", also when unittest drops the suggestion), a missing `:` after `def`, `if`, `for` and the like, and tabs mixed with spaces. It always asks and shows the exact change. Real check on seeded slips in all five templates (`scripts/check_project_fixes.py`): 62 of 64 fixed (96.9%, 90% needed), 34 of 34 other errors refused with no file changed, every fix changed only the file it named.
+- Practice for these tools (`project_tasks.py`, `make_computer_practice.py --projects`) and a frozen test of 50 requests (`config/eval/project_test_v1.json`), made before any model is trained on them.
+### Fixed (gap 6)
+- A misspelt standard module (`import http.sever`) or one close to a project's own file was advised as a package to download from PyPI, where a package of that name would be someone else's.
+- A project's `print` of a character outside Windows' code page failed; runs and tests now print in UTF-8.
 ### Tried (2026-12-24)
 - **Chat v9, trained to read the web, is not used**: it missed two of its seven marks (web test 64.3%, 70% needed; complete memory runs 40 of 60, 45 needed). It reads a page well (20 of 20) but swaps "search" with "find out". v8 stays. Report: `documentation/training_runs/micro_chat_v9.md`.
 ### Added (gaps 4 and 5, 2026-12-24)

@@ -28,3 +28,28 @@ Checked by `scripts/check_project_fixes.py` on real Python (3.12), real files an
 The chat model in use (v8) has never seen `fix_project` or the new kinds. Practice for them is added to the computer practice (`computer_tasks.py`), with a frozen test written before any model is trained on it; a model learns them in the next chat training. Until then the tools work when called, and the advice in the test result names the fix.
 
 **Scored run:** seed 2412 with 4 slips of each kind in each template (`--seed 2412 --per 4`). The tool was developed against seed 6 (two small runs, one slip of each kind), which found two bugs: unittest drops Python's suggestion for a failed import, and a misspelt standard module (`http.sever`) was advised as a package to download. Both were fixed before this line was written; seed 2412 has not been run.
+
+## Result (2026-12-24, seed 2412, 0.8 minutes)
+All four marks met (`documentation/benchmarks/project_fixes_v1.json`):
+
+| Mark | Needed | Result | |
+|---|---|---|---|
+| 1. Templates made, tested, started | all 5 | **5 of 5** | met |
+| 2. Fixable slips pass their tests after one fix | at least 90% | **62 of 64 (96.9%)** | met |
+| 3. Other errors refused, nothing changed | 100% | **34 of 34** | met |
+| 4. A fix changes only the file it names | 100% | **63 of 63** | met |
+
+| Slip | counted | fixed | | Other error | counted | refused |
+|---|---|---|---|---|---|---|
+| Did you mean: name | 9 | 8 | | wrong result | 8 | 8 |
+| Did you mean: attribute | 12 | 11 | | name with no suggestion | 7 | 7 |
+| Did you mean: import | 12 | 12 | | unexpected indent | 10 | 10 |
+| missing `:` | 16 | 16 | | missing package | 9 | 9 |
+| tabs | 15 | 15 | | | | |
+
+24 more slips were left out because the tests still passed with them (the tests can't see them).
+
+**The two misses.** (1) Python suggested the wrong name: `sore` was meant to be `store`, Python said `Store` (the class), the fix made that change after asking, and the next test run failed. A fix is only as good as Python's suggestion, which is why it always asks and the result says to test again. (2) A misspelt attribute in a test surfaced as an HTTP 404 instead of an AttributeError, which no procedure can trace back; it was refused.
+
+Model: practice (4,000 requests) and the frozen test (`config/eval/project_test_v1.json`, 50 requests, SHA-256 `8bd7f0c0…`) are ready; no model has been trained on them.
+Before any training on them, chat v8 (in use) scores **0%** on the project test (0 of 50; it picks the right tool for 13): `documentation/benchmarks/project_v1_chat_v8.json`.

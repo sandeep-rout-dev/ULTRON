@@ -468,6 +468,119 @@ def test_the_deepest_place_in_the_project_wins(tmp_path):
     assert diagnose("all good", tmp_path) is None
 
 
+def test_new_kinds_of_project(tmp_path):
+    from ultron.agents.tools.templates import KINDS
+
+    projects = Projects(tmp_path / "projects", FakeJobs(""), python="py")
+    for words, kind in [("api my-api", "api"), ("desktop app my-desktop", "desktop"), ("online shop my-shop", "shop"),
+                        ("website my-web", "web")]:
+        assert projects.new(words).do() == f"made {kind} project my-{kind}"
+        venv = tmp_path / "projects" / f"my-{kind}" / ".venv" / "Scripts"
+        venv.mkdir(parents=True)
+        (venv / "python.exe").write_text("")
+        assert set(KINDS[kind]) <= {p.name for p in (tmp_path / "projects" / f"my-{kind}").iterdir()}
+    assert "{name}" not in (tmp_path / "projects" / "my-shop" / "app.py").read_text(encoding="utf-8")
+    act = projects.server("start my-api")
+    assert act.level is Level.PRIVILEGED
+    act.do()
+    key, argv = projects.jobs.started[-1]
+    assert key == "server:my-api" and argv[1:3] == ["app.py", argv[2]] and argv[0].endswith("python.exe")
+    with pytest.raises(ToolError, match="runs as a server"):
+        projects.run("my-shop")
+    window = projects.run("my-desktop")
+    assert window.level is Level.PRIVILEGED and window.do() == "opened my-desktop's window"
+    assert projects.jobs.started[-1][0] == "app:my-desktop"
+    with pytest.raises(ToolError, match="no server"):
+        projects.server("start my-desktop")
+
+
+def real_project(tmp_path, files: dict):
+    """A python project whose files are given, tested for real with this Python."""
+    from ultron.agents.tools.jobs import Jobs
+
+    class Here(Projects):
+        def venv_python(self, folder):
+            return Path(sys.executable)
+    folder = tmp_path / "projects" / "hello"
+    folder.mkdir(parents=True)
+    for name, body in files.items():
+        (folder / name).write_text(textwrap.dedent(body), encoding="utf-8")
+    (folder / "ultron.json").write_text(json.dumps({"kind": "python"}))
+    return Here(tmp_path / "projects", Jobs()), folder
+
+
+@pytest.mark.parametrize("main, change", [
+    ("def add(a, b):\n    total = a + b\n    return totl\n", "`return totl` becomes `return total`"),
+    ("def add(a, b)\n    return a + b\n", "`def add(a, b)` becomes `def add(a, b):`"),
+    ("def add(a, b):\n    x = [a]\n    x.appnd(b)\n    return sum(x)\n", "`x.appnd(b)` becomes `x.append(b)`"),
+    ("def add(a, b):\n    if a:\n        return a + b\n\treturn b\n", "tabs at the start of lines become 4 spaces"),
+    ("from collections import Countr\n\ndef add(a, b):\n    return a + b\n", "`from collections import Countr` becomes"),
+])
+def test_fixing_what_python_names(tmp_path, main, change):
+    projects, folder = real_project(tmp_path, {"main.py": main, "test_main.py": TEST})
+    first = projects.test("hello").do()
+    assert first.startswith("failed") and first.endswith("I can fix this one: fix_project: hello"), first
+    act = projects.fix("hello")
+    assert act.level is Level.PRIVILEGED and change in act.summary, act.summary
+    assert act.do().startswith("fixed")
+    assert projects.test("hello").do() == "all 1 tests passed"
+    with pytest.raises(ToolError, match="no error"):
+        projects.fix("hello")
+
+
+def test_fixing_asks_first(tmp_path):
+    projects, folder = real_project(tmp_path, {"main.py": "def add(a, b)\n    return a + b\n", "test_main.py": TEST})
+    projects.test("hello").do()
+    box, ask = door(tmp_path, {"fix_project": projects.fix})
+    assert box("fix_project: hello") == "error: you said no" and "Change hello's code" in ask.asked[0]
+    assert (folder / "main.py").read_text(encoding="utf-8").startswith("def add(a, b)\n")
+
+
+@pytest.mark.parametrize("main", [
+    "def add(a, b):\n    return a - b\n",                                 # wrong result
+    "def add(a, b):\n    return qqzzqq\n",                                 # no suggestion
+    "def add(a, b):\n    x = a\n        return x + b\n",                    # unexpected indent
+    "import ultron_no_such_package\n\ndef add(a, b):\n    return a + b\n",   # a missing package
+])
+def test_fixing_refuses_the_rest(tmp_path, main):
+    projects, folder = real_project(tmp_path, {"main.py": main, "test_main.py": TEST})
+    before = (folder / "main.py").read_bytes()
+    assert "fix_project" not in projects.test("hello").do()
+    with pytest.raises(ToolError):
+        projects.fix("hello")
+    assert (folder / "main.py").read_bytes() == before
+
+
+def test_a_fix_is_not_made_on_a_changed_file(tmp_path):
+    projects, folder = real_project(tmp_path, {"main.py": "def add(a, b)\n    return a + b\n", "test_main.py": TEST})
+    projects.test("hello").do()
+    act = projects.fix("hello")
+    (folder / "main.py").write_text("def add(a, b):\n    return a + b\n# edited\n", encoding="utf-8")
+    with pytest.raises(ToolError, match="changed since"):
+        act.do()
+
+
+def test_a_misspelt_module_is_not_a_package_to_download(tmp_path):
+    root = tmp_path
+    (root / "todo.py").write_text("X = 1\n")
+    for module, package in [("http.sever", ""), ("tood", ""), ("numpy", "numpy"), ("yaml", "PyYAML")]:
+        (root / "main.py").write_text(f"import {module}\n")
+        p = diagnose(f'Traceback (most recent call last):\n  File "{root / "main.py"}", line 1, in <module>\n'
+                     f"ModuleNotFoundError: No module named '{module}'", root)
+        assert p.package == package, module
+    assert p.fixable is False
+    (root / "main.py").write_text("import http.sever\n")
+    p = diagnose(f'Traceback (most recent call last):\n  File "{root / "main.py"}", line 1, in <module>\n'
+                 "ModuleNotFoundError: No module named 'http.sever'", root)
+    assert p.fixable and p.package == ""
+
+
+def test_run_and_test_print_in_utf8(tmp_path):
+    projects, folder = real_project(tmp_path, {"main.py": "print('\\u2713 done')\n"})
+    (folder / ".venv").mkdir()
+    assert projects.run("hello").do() == "\u2713 done"
+
+
 # ------------------------------------------------------------------ practice and the frozen test
 def test_computer_practice_and_test():
     """Right answers score full marks; test wordings never appear in practice; the frozen file is what the generator makes."""
@@ -531,3 +644,30 @@ def test_windows_can_be_listed_while_the_chat_model_is_loaded():
     code = "import torch, ultron.agents.tools.windows as w; print(type(w.desktop_windows()).__name__)"
     done = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, timeout=120, cwd=Path(__file__).parents[1])
     assert done.stdout.strip().endswith("list"), done.stderr[-500:]
+
+
+def test_project_practice_and_test(tmp_path):
+    """Gap 6: right answers score full marks, test wordings and names are never practised, practice results are what
+    the real tools say, and the frozen file is what the generator makes."""
+    from pathlib import Path
+
+    from scripts.evaluate_agent import score
+    from ultron.training.instruction_tuning import project_tasks as P
+    from ultron.training.instruction_tuning import tasks as T
+    from ultron.training.instruction_tuning.computer_world import world
+    test = P.test_examples()
+    assert len(test) == 50 and len({e.task for e in test}) == 5
+    for ex in test:
+        assert score(ex.expect, ex.calls, ex.answer)["success"], (ex.messages, ex.calls, ex.answer, ex.expect)
+    practice = list(P.train_examples(seed=3, scale=0.02))
+    seen = {T.wording_key(m["content"]) for ex in practice for m in ex.messages if m["role"] == "user"}
+    assert not seen & {T.wording_key(ex.messages[-1]["content"]) for ex in test}
+    for i, ex in enumerate(practice):
+        box, _ = world(ex.expect["setup"], tmp_path / str(i))
+        assert [box(c) for c in ex.calls] == ex.results, (ex.messages, ex.calls)
+    for ex in practice + test:
+        if ex.task == "fix a project" and len(ex.calls) == 3:
+            assert ex.results[1].startswith("fixed") and ex.results[2].startswith("all"), ex.results
+    frozen = Path(__file__).resolve().parents[1] / "config" / "eval" / "project_test_v1.json"
+    rows = json.loads(frozen.read_text(encoding="utf-8"))
+    assert [r["messages"] for r in rows] == [e.messages for e in test]

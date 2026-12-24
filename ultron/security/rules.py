@@ -69,6 +69,8 @@ KINDS = [
     Kind("test_project", "Run a project's tests", "always", None, "They run outside the sandbox and can do anything."),
     Kind("setup_project", "Download a project's packages", "always", None, "Your brief: installing software needs a yes."),
     Kind("install_package", "Download and install a package into a project", "always", None, "Your brief: installing software needs a yes."),
+    Kind("fix_project", "Change a project's code to fix a slip Python names the fix for", "always", None,
+         "It changes the project's code; the exact change is shown first."),
     Kind("install", "Install a program with winget", "always", None, "Your brief: installing software needs a yes."),
     Kind("service", "Start or stop a Windows service (checking one is free)", "always", None, "Your brief: system and security settings need a yes."),
     Kind("end_program", "End a program at once", "always", None, "Anything unsaved in it is lost."),

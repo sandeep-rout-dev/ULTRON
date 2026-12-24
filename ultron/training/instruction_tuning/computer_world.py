@@ -21,6 +21,7 @@ from ...agents.tools.commands import LOOK_ONLY, run
 from ...agents.tools.files import Files
 from ...agents.tools.installs import install
 from ...agents.tools.projects import KINDS, Projects
+from ...agents.tools.templates import fill
 from ...agents.tools.settings import env, service
 from ...agents.tools.todo import ToDo
 from ...agents.tools.windows import Control, Window, click, close_window, read_window, type_text
@@ -181,12 +182,14 @@ def world(setup: dict, folder: Path) -> tuple[Toolbox, dict]:
         p = projects.root / name
         p.mkdir(parents=True)
         for file, body in KINDS[kind].items():
-            (p / file).write_text(body.format(name=name), encoding="utf-8")
+            (p / file).write_text(fill(body, name), encoding="utf-8")
+        for file, body in setup.get("project_files", {}).get(name, {}).items():      # a project with a slip in it
+            (p / file).write_text(body, encoding="utf-8")
         (p / "ultron.json").write_text(json.dumps({"kind": kind}), encoding="utf-8")
         (p / ".venv" / "Scripts").mkdir(parents=True)
         (p / ".venv" / "Scripts" / "python.exe").write_text("")
     for tool, fn in {"new_project": projects.new, "setup_project": projects.setup, "run_project": projects.run,
-                     "test_project": projects.test, "install_package": projects.install_package, "code": projects.code,
+                     "test_project": projects.test, "install_package": projects.install_package, "fix_project": projects.fix, "code": projects.code,
                      "git": projects.git, "server": projects.server}.items():
         box.tools[tool] = fn
     box.tools["code"] = lambda t: Action(projects.code(t).summary, lambda: f"opened {projects.folder(t).name} in VS Code")
