@@ -12,6 +12,16 @@ out_dir: C:/ULTRON_DATA/shards/medium_v1_extra10b
 val_fraction: 0.005
 val_max_tokens_per_source: 1000000
 workers: 12                      # 4 of the 16 threads stay free for the user
+# The first half found many copies in CodeParrot (103k exact and 46k near copies in 354k files), and copies
+# also turn up across files. So everything the first half read from these sources is remembered first and
+# its copies are skipped here. FineWeb-Edu only by exact copy (2.4% in the first half); the near-copy
+# check would take hours there. Wikipedia's files hold different articles, so it needs neither.
+prime:
+  from: config/data/medium_mix_10b.yaml
+  sources:                       # exactly the files the first half read (the registry lists more now)
+    codeparrot: {dedup: minhash, files: [0, 6]}
+    open_web_math: {dedup: minhash, files: [0, 4]}
+    fineweb_edu: {dedup: exact, files: [0, 7]}
 sources:
   wikipedia:
     files: [15, 29]
@@ -21,7 +31,7 @@ sources:
     files: [7, 14]
     train_tokens: 5400000000
     dedup: minhash
-  codeparrot:                    # only MIT, Apache-2.0, BSD, ISC, Unlicense or CC0 files are read (registry)
+  codeparrot:                    # likely fewer than 1.5B after the copies go; then all of it. Only MIT, Apache-2.0, BSD, ISC, Unlicense or CC0 files are read (registry)
     files: [6, 12]
     train_tokens: 1500000000
     dedup: minhash

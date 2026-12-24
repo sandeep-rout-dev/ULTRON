@@ -1,4 +1,5 @@
 import importlib.util
+from collections import Counter
 import json
 import math
 from pathlib import Path
@@ -390,3 +391,31 @@ def test_join_shards_refuses_other_tokenizer_or_broken_file(tmp_path):
     with pytest.raises(SystemExit):
         js.join(a, b, tmp_path / "out2", log=lambda m: None)
     assert (a / "train.bin").exists()
+
+
+def test_prime_skips_documents_an_earlier_build_read(tmp_path, monkeypatch):
+    spec = importlib.util.spec_from_file_location("prepare_data", Path(__file__).parents[1] / "scripts/prepare_data.py")
+    pd = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(pd)
+    from ultron.training.datasets.registry import DatasetSource
+
+    def doc(i):
+        return " ".join(f"sentence {i} word{j} about topic{i * 7 + j} and more." for j in range(12))
+    old, new = tmp_path / "old.txt", tmp_path / "new.txt"
+    old.write_text("|".join(doc(i) for i in range(5)), encoding="utf-8")
+    new.write_text("|".join([doc(2), doc(10), doc(4)]), encoding="utf-8")   # two copies, one new
+    src = DatasetSource(name="toy", license="test", kind="txt", files=(str(old), str(new)), separator="|", local=True)
+    monkeypatch.setitem(pd.REGISTRY, "toy", src)
+    earlier = tmp_path / "earlier.yaml"
+    earlier.write_text("sources:\n  toy:\n    train_tokens: 100\n", encoding="utf-8")   # read "all" files then
+    for how in ("exact", "minhash"):
+        exact, minhash = pd.ExactDeduper(), pd.MinHashDeduper()
+        done = pd.prime_dedupers({"prime": {"from": str(earlier), "sources": {"toy": {"dedup": how, "files": [0, 1]}}}},
+                                 exact, minhash, log=lambda m: None)
+        assert done["toy"]["documents_remembered"] == 5
+        kept = list(pd.clean_stream("toy", {"files": [1, 2], "dedup": how}, exact, minhash, Counter()))
+        assert kept == [doc(10)]
+    assert pd.prime_dedupers({}, None, None, log=print) == {}
+    with pytest.raises(SystemExit):                       # files must be named, never taken from the registry
+        pd.prime_dedupers({"prime": {"from": str(earlier), "sources": {"toy": {"dedup": "exact"}}}},
+                          pd.ExactDeduper(), pd.MinHashDeduper(), log=lambda m: None)

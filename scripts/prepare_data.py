@@ -12,6 +12,21 @@ set, a sample of the cleaned text (proportional to the budgets) is collected
 first and the tokenizer is trained on it.
 
 Outputs in out_dir: train.bin (+ .json), val_<source>.bin (+ .json), data_report.json
+
+A second build that is to be trained together with an earlier one can name it:
+
+  prime:
+    from: config/data/earlier_mix.yaml
+    sources:
+      codeparrot: {dedup: minhash, files: [0, 6]}
+      fineweb_edu: {dedup: exact, files: [0, 7]}
+
+Every document in those files is then cleaned (with the earlier build's
+settings) and remembered by the de-duplicators first (nothing is written), so
+this build skips their copies. "exact" only catches identical copies, but is
+much faster. `files` must name exactly the files the earlier build read: the
+registry may list more by now, and remembering this build's own files would
+throw them all away.
 """
 import json
 import sys
@@ -73,6 +88,29 @@ def train_tokenizer(cfg, tok_path: Path, log):
     return tok
 
 
+def prime_dedupers(cfg, exact, minhash, log) -> dict:
+    """Remember the documents an earlier build read, so this one skips their copies."""
+    prime = cfg.get("prime")
+    if not prime:
+        return {}
+    earlier_path = Path(prime["from"])
+    earlier = yaml.safe_load((earlier_path if earlier_path.is_absolute() else ROOT / earlier_path)
+                             .read_text(encoding="utf-8-sig"))
+    done = {}
+    for name, want in prime["sources"].items():
+        how = want.get("dedup")
+        if how not in ("exact", "minhash") or "files" not in want:
+            raise SystemExit(f"prime: {name} needs dedup ('exact' or 'minhash') and the files the earlier build read")
+        spec = {**earlier["sources"][name], "dedup": how, "files": want["files"]}
+        t0, stats, n = time.time(), Counter(), 0
+        for _ in clean_stream(name, spec, exact, minhash, stats):
+            n += 1
+        done[name] = {"how": how, "files": want["files"], "documents_remembered": n, "copies_within": stats["exact_duplicates"]
+                      + stats["near_duplicates"], "seconds": round(time.time() - t0)}
+        log(f"remembered {n:,} documents of {name} from {prime['from']} ({how}, {time.time() - t0:,.0f}s)")
+    return done
+
+
 def main():
     cfg = yaml.safe_load(Path(sys.argv[1]).read_text(encoding="utf-8-sig"))  # tolerate a BOM (Notepad, PowerShell)
     out = Path(cfg["out_dir"])
@@ -98,10 +136,13 @@ def main():
     val_permille = int(cfg.get("val_fraction", 0.005) * 1000)
     val_cap = cfg.get("val_max_tokens_per_source", 1_000_000)
     exact, minhash = ExactDeduper(), MinHashDeduper()   # shared across sources: no cross-source copies
+    primed = prime_dedupers(cfg, exact, minhash, log)
     train_w = ShardWriter(out / "train.bin")
     encoder = ParallelEncoder(str(tok_path), workers=cfg.get("workers", 8))
     report = {"mix": cfg["name"], "tokenizer": str(tok_path), "tokenizer_fingerprint": tok.fingerprint,
               "sources": {}, "started": time.strftime("%Y-%m-%d %H:%M:%S")}
+    if primed:
+        report["primed_from"] = {"mix": cfg["prime"]["from"], "sources": primed}
     t_all = time.time()
     try:
         for name, spec in cfg["sources"].items():
