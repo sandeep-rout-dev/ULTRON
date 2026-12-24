@@ -26,3 +26,5 @@ Checked by `scripts/check_project_fixes.py` on real Python (3.12), real files an
 
 ## The model
 The chat model in use (v8) has never seen `fix_project` or the new kinds. Practice for them is added to the computer practice (`computer_tasks.py`), with a frozen test written before any model is trained on it; a model learns them in the next chat training. Until then the tools work when called, and the advice in the test result names the fix.
+
+**Scored run:** seed 2412 with 4 slips of each kind in each template (`--seed 2412 --per 4`). The tool was developed against seed 6 (two small runs, one slip of each kind), which found two bugs: unittest drops Python's suggestion for a failed import, and a misspelt standard module (`http.sever`) was advised as a package to download. Both were fixed before this line was written; seed 2412 has not been run.
