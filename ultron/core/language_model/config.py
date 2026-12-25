@@ -90,6 +90,9 @@ PRESETS: dict[str, ModelConfig] = {
     # needs rented GPU time
     "base": ModelConfig(vocab_size=32768, d_model=768, n_layers=12, n_heads=12, n_kv_heads=4,
                         max_seq_len=1024, name="base"),
+    # ULTRON-medium v1 (documentation/MEDIUM_V1_PLAN.md): 695M, trained on a rented H100
+    "medium": ModelConfig(vocab_size=8192, d_model=1536, n_layers=28, n_heads=24, n_kv_heads=4,
+                          max_seq_len=1024, name="medium"),
 }
 
 

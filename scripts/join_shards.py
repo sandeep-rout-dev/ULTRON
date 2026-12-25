@@ -8,7 +8,8 @@ into OUT_DIR (no copy, same drive) and SECOND_DIR's is appended to it, so the
 join needs no extra disk. Training draws windows from the whole file, so the
 two halves are mixed during training.
 
-Held-out files: FIRST_DIR's keep their names; SECOND_DIR's get "_part2" added.
+Held-out files: FIRST_DIR's keep their names; SECOND_DIR's get "_partN" added, N being
+the next part number (so FIRST_DIR may itself be a join).
 If the join is cut off, running it again finishes it.
 """
 from __future__ import annotations
@@ -48,6 +49,8 @@ def join(first: Path, second: Path, out: Path, log=print) -> dict:
         (first / "train.bin").rename(target)
         (first / "train.json").unlink()
     m1, m2 = state["first"], state["second"]
+    parts1 = m1.get("parts") or [{"mix": m1.get("mix"), "tokens": m1["tokens"], "docs": m1["docs"]}]
+    suffix = f"_part{len(parts1) + 1}"
     with target.open("ab") as dst, (second / "train.bin").open("rb") as src:
         shutil.copyfileobj(src, dst, CHUNK)
     if target.stat().st_size != 2 * (m1["tokens"] + m2["tokens"]):
@@ -55,9 +58,9 @@ def join(first: Path, second: Path, out: Path, log=print) -> dict:
     for f in first.glob("val_*"):
         f.rename(out / f.name)
     for f in second.glob("val_*"):
-        shutil.copy2(f, out / f.name.replace(f.stem, f.stem + "_part2", 1))
+        shutil.copy2(f, out / f.name.replace(f.stem, f.stem + suffix, 1))   # part numbers never repeat
     reports = {}
-    for d, key in ((first, "part1"), (second, "part2")):
+    for d, key in ((first, "first"), (second, "second")):
         r = d / "data_report.json"
         if r.exists():
             reports[key] = json.loads(r.read_text())
@@ -66,7 +69,7 @@ def join(first: Path, second: Path, out: Path, log=print) -> dict:
     meta = {"tokens": m1["tokens"] + m2["tokens"], "docs": m1["docs"] + m2["docs"],
             "tokenizer_fingerprint": m1["tokenizer_fingerprint"], "split": "train",
             "mix": f"{m1.get('mix')} + {m2.get('mix')}",
-            "parts": [{"mix": m.get("mix"), "tokens": m["tokens"], "docs": m["docs"]} for m in (m1, m2)]}
+            "parts": parts1 + [{"mix": m2.get("mix"), "tokens": m2["tokens"], "docs": m2["docs"]}]}
     (out / "train.json").write_text(json.dumps(meta, indent=2))   # written last: marks the join complete
     log(f"joined {m1['tokens'] / 1e6:,.1f}M + {m2['tokens'] / 1e6:,.1f}M = {meta['tokens'] / 1e6:,.1f}M tokens -> {out}")
     return meta

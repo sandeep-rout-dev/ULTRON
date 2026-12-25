@@ -1,0 +1,17 @@
+# ULTRON-medium v1, third part: the rest of English Wikipedia (files 29-40), read by neither earlier part.
+# The first two parts came to 17.7B tokens, not 20B, because CodeParrot held so many copies
+# (data_report.json in C:/ULTRON_DATA/shards/medium_v1_20b). This tops it up toward the user's 20B.
+# Wikipedia files 15-28 gave ~121M tokens each, so these 12 should give ~1.4B.
+name: medium_v1_part3
+tokenizer: config/tokenizers/ultron-8192-micro_v1.json   # reused, not retrained
+train_tokenizer: false
+vocab_size: 8192
+out_dir: C:/ULTRON_DATA/shards/medium_v1_part3
+val_fraction: 0.005
+val_max_tokens_per_source: 1000000
+workers: 12
+sources:
+  wikipedia:
+    files: [29, 41]
+    train_tokens: 2000000000     # more than there is: all of it
+    dedup: minhash

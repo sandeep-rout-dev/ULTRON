@@ -44,9 +44,10 @@ REGISTRY: dict[str, DatasetSource] = {
     "wikipedia": DatasetSource(
         name="wikipedia", license="CC BY-SA 3.0 / GFDL", kind="parquet",
         files=tuple(f"{HF}/wikimedia/wikipedia/resolve/main/20231101.en/train-{i:05d}-of-00041.parquet"
-                    for i in range(29)),       # 0: micro, 1-2: small_v1, 3-14: medium_v1 (user's yes 2026-12-24),
-                                               # 15-28: medium_v1's second 10B (user's yes 2026-12-25)
-        description="English Wikipedia, 2023-11-01 dump, first 29 of 41 shards (about 5B tokens)."),
+                    for i in range(41)),       # 0: micro, 1-2: small_v1, 3-14: medium_v1 (user's yes 2026-12-24),
+                                               # 15-28: medium_v1's second 10B, 29-40: its top-up toward 20B
+                                               # (the user's 20B choice and "use the space", 2026-12-25)
+        description="English Wikipedia, 2023-11-01 dump, all 41 shards (about 5.5B tokens)."),
     "simplewiki": DatasetSource(
         name="simplewiki", license="CC BY-SA 4.0", kind="jsonl",
         files=("C:/ULTRON_DATA/datasets/simplewiki/simplewiki-20261201.jsonl",), local=True,

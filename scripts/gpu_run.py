@@ -6,7 +6,7 @@ the key C:/Users/<you>/.ssh/vast_ultron, and runs scripts/gpu/remote.py there.
   python scripts/gpu_run.py connect "ssh -p 41234 root@ssh5.vast.ai" --price 1.10   (the line Vast.ai shows)
   python scripts/gpu_run.py push-code                  the committed code (refuses uncommitted changes)
   python scripts/gpu_run.py setup                      two small packages; shows the GPU and PyTorch
-  python scripts/gpu_run.py push-data C:/ULTRON_DATA/shards/medium_v1_10b data/medium_v1_10b
+  python scripts/gpu_run.py push-data C:/ULTRON_DATA/shards/medium_v1_data data/medium_v1
   python scripts/gpu_run.py start pretrain config/train/medium_v1.yaml
   python scripts/gpu_run.py status /workspace/runs/medium_v1
   python scripts/gpu_run.py fetch /workspace/runs/medium_v1 latest

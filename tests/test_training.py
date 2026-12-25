@@ -374,6 +374,14 @@ def test_join_shards_appends_and_survives_a_cut(tmp_path):
     assert meta["tokens"] == 5 and meta["mix"] == "first + second"
     assert (out / "val_wikipedia.bin").exists() and (out / "val_wikipedia_part2.bin").exists()
     assert js.join(a, b, out, log=lambda m: None)["tokens"] == 5      # running again changes nothing
+    c = tmp_path / "c"                                                 # a third part, joined onto the join
+    c.mkdir()
+    _half(c, [6], mix="third")
+    meta = js.join(out, c, tmp_path / "all", log=lambda m: None)
+    assert np.fromfile(tmp_path / "all" / "train.bin", dtype=np.uint16).tolist() == [1, 2, 3, 4, 5, 6]
+    assert [p["mix"] for p in meta["parts"]] == ["first", "second", "third"]
+    names = sorted(p.name for p in (tmp_path / "all").glob("val_wikipedia*.bin"))
+    assert names == ["val_wikipedia.bin", "val_wikipedia_part2.bin", "val_wikipedia_part3.bin"]
 
 
 def test_join_shards_refuses_other_tokenizer_or_broken_file(tmp_path):
@@ -419,3 +427,23 @@ def test_prime_skips_documents_an_earlier_build_read(tmp_path, monkeypatch):
     with pytest.raises(SystemExit):                       # files must be named, never taken from the registry
         pd.prime_dedupers({"prime": {"from": str(earlier), "sources": {"toy": {"dedup": "exact"}}}},
                           pd.ExactDeduper(), pd.MinHashDeduper(), log=lambda m: None)
+
+
+def test_heldout_leak_check_finds_a_copied_document(tmp_path):
+    spec = importlib.util.spec_from_file_location("leak", Path(__file__).parents[1] / "scripts/check_heldout_leak.py")
+    lk = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(lk)
+    rng = np.random.default_rng(0)
+    bos, eos = 1, 2
+
+    def doc(n):
+        return np.concatenate([[bos], rng.integers(10, 8000, n), [eos]]).astype(np.uint16)
+    held = [doc(300), doc(300), doc(10)]                  # the last is too short to check
+    train = np.concatenate([doc(5000), held[1], doc(5000), held[0][:100]])   # all of doc 1, a third of doc 0
+    (tmp_path / "train.bin").write_bytes(train.tobytes())
+    (tmp_path / "held.bin").write_bytes(np.concatenate(held).tobytes())
+    r = lk.check(tmp_path / "train.bin", [tmp_path / "held.bin"], bos, procs=1, log=lambda m: None,
+                 chunk=1000)                              # small chunks: their edges are crossed on purpose
+    f = r["files"][str(tmp_path / "held.bin")]
+    assert f["documents"] == 2 and r["leaked_total"] == 1
+    assert f["documents with any matching window"] == 2

@@ -1,0 +1,33 @@
+# ULTRON-medium v1 (documentation/MEDIUM_V1_PLAN.md): 695M parameters from random weights, on one rented H100.
+# Paths are on the rented machine (scripts/gpu_run.py sends the code to /workspace/ultron and the data to
+# /workspace/data/medium_v1). 16 x 1024 tokens x 32 steps of accumulation = 524,288 tokens a step.
+# The rehearsal measures the speed; if memory allows, batch 32 x accumulation 16 is the same step, faster.
+run_name: medium_v1
+tokenizer: config/tokenizers/ultron-8192-micro_v1.json
+data_dir: /workspace/data/medium_v1
+out_dir: /workspace/runs/medium_v1
+backup_dir: /workspace/runs/backups
+model: medium
+total_tokens: 19000000000      # set to the joined data's size (data_order once reads every block once)
+batch_size: 16
+grad_accum: 32
+lr: 0.00025                    # GPT-3's 760M model used 2.5e-4 at this batch size
+min_lr: 0.000025               # cosine decay to 10%
+warmup_steps: 360              # about 1% of the ~36,000 steps
+weight_decay: 0.1
+grad_clip: 1.0
+eval_every: 1000
+eval_batches: 20
+log_every: 10
+checkpoint_every: 1000000      # saves are by the clock instead (save_minutes)
+save_minutes: 20               # an interrupted machine loses at most ~20 minutes
+milestone_every: 10000         # kept, resumable; each ~11 GB, so only a few fit on the 150 GB disk
+sample_every: 2000
+sample_prompts: ["The history of", "Water is", "def fibonacci(n):", "In mathematics,", "Once upon a time"]
+threads: 8
+bf16: true
+fused_adamw: true
+seed: 1337
+data_order: once
+device: cuda
+compile: true
