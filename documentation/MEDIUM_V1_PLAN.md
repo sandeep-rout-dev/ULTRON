@@ -30,14 +30,14 @@ First planned at 10B. On 2026-12-25 the user chose 20B tokens, then a ~700M mode
 
 | Source | Tokens | Licence | Files |
 |---|---|---|---|
-| FineWeb-Edu (educational web pages, `sample-10BT`) | ~11.6B | ODC-BY | all 14 |
-| English Wikipedia | ~4.2B | CC BY-SA 3.0 / GFDL | 29 of 41 |
-| Simple English Wikipedia, all of it | ~0.06B | CC BY-SA 4.0 | 1 |
-| Python code (CodeParrot), MIT, Apache-2.0, BSD, ISC, Unlicense and CC0 files only | ~2.5B | each file's own | 12 of 184 |
-| Mathematics web pages (OpenWebMath) | ~1.2B | ODC-BY | 9 of 114 |
+| FineWeb-Edu (educational web pages, `sample-10BT`) | 11.37B | ODC-BY | all 14 |
+| English Wikipedia | 5.69B | CC BY-SA 3.0 / GFDL | all 41 |
+| Simple English Wikipedia, all of it | 0.06B | CC BY-SA 4.0 | 1 |
+| Python code (CodeParrot), MIT, Apache-2.0, BSD, ISC, Unlicense and CC0 files only | 1.30B (about half the files were copies) | each file's own | 12 of 184 |
+| Mathematics web pages (OpenWebMath) | 1.11B | ODC-BY | 9 of 114 |
 | TinyStories | ~0.2B | CDLA-Sharing-1.0 | 2 |
 
-- **Built in two halves:** `config/data/medium_mix_10b.yaml`, then `config/data/medium_mix_extra10b.yaml`, which reads only files the first half never opened, so no document is trained on twice. `scripts/join_shards.py` then puts both into one `train.bin` (`C:/ULTRON_DATA/shards/medium_v1_20b`).
+- **Built in three parts, then cleaned** (2026-12-25): `config/data/medium_mix_10b.yaml` (9.65B), `medium_mix_extra10b.yaml` (8.09B; it reads only files the first part never opened and first remembers the first part's code, maths and web pages, so their copies are skipped) and `medium_mix_part3.yaml` (the rest of Wikipedia, 2.0B). `scripts/join_shards.py` put them into one `train.bin`. `scripts/check_heldout_leak.py` then found held-out documents whose text was mostly in training (near-copies: forked code, pages crawled twice, a cleaner that changed since micro). `scripts/remove_heldout_copies.py` removed the 1,315 training documents (3.0M tokens) holding at least half of one. Result: **19.73B tokens** in `C:/ULTRON_DATA/shards/medium_v1_final`. Checked again afterwards: no training document holds half of a held-out one. Still flagged by the scattered-window count: 5 of micro's 518 held-out web pages, 0 of its 301 Wikipedia articles and 19 of its 4,980 stories, whose matching text is spread over many documents (formulaic stories, template stubs), not a copy. That is under 1% of each set micro is compared on (`leak_check.json` next to the data).
 
 - **New downloads:** about 36 GB in two parts (17 GB, then 19 GB). Each one is asked for first, with its size and licence, and recorded with its SHA-256 like every download so far.
 - **Building the data:** done on this laptop with the existing cleaning, de-duplication and fixed train/held-out split. Each half takes about 5 hours. A half that is cut off by a shutdown starts again from its beginning. It comes to about 40 GB of prepared tokens.
@@ -53,7 +53,7 @@ First planned at 10B. On 2026-12-25 the user chose 20B tokens, then a ~700M mode
   - Weight decay 0.1, gradient clipping 1.0, bf16, PyTorch's fused attention.
 - **Saves:**
   - Every ~20 minutes to the machine's disk. If the machine is taken back or paused, the run carries on from the last save; resuming was already tested on the laptop.
-  - Every ~3 hours, the weights (about 1.4 GB) are copied home to `C:/ULTRON_DATA/checkpoints/medium_v1/`. If the host fails, at most a few hours are lost.
+  - Every ~3 hours, the weights (about 2.8 GB in float32) are copied home to `C:/ULTRON_DATA/checkpoints/medium_v1/`. If the host fails, at most a few hours are lost.
 - **Code to add first, with tests on the laptop:**
   - the trainer on a GPU: device choice, bf16 on CUDA, `torch.compile`, and reading the prepared data fast enough
   - one script that sets up the rented machine and starts or resumes the run

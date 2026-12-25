@@ -4,16 +4,16 @@
 # The rehearsal measures the speed; if memory allows, batch 32 x accumulation 16 is the same step, faster.
 run_name: medium_v1
 tokenizer: config/tokenizers/ultron-8192-micro_v1.json
-data_dir: /workspace/data/medium_v1
+data_dir: /workspace/data/medium_v1          # C:/ULTRON_DATA/shards/medium_v1_final, 19,732,353,129 tokens
 out_dir: /workspace/runs/medium_v1
 backup_dir: /workspace/runs/backups
 model: medium
-total_tokens: 19000000000      # set to the joined data's size (data_order once reads every block once)
+total_tokens: 19700000000      # just under the data's 19.73B (data_order once reads every block once): 37,575 steps
 batch_size: 16
 grad_accum: 32
 lr: 0.00025                    # GPT-3's 760M model used 2.5e-4 at this batch size
 min_lr: 0.000025               # cosine decay to 10%
-warmup_steps: 360              # about 1% of the ~36,000 steps
+warmup_steps: 375              # about 1% of the 37,575 steps
 weight_decay: 0.1
 grad_clip: 1.0
 eval_every: 1000

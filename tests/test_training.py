@@ -447,3 +447,57 @@ def test_heldout_leak_check_finds_a_copied_document(tmp_path):
     f = r["files"][str(tmp_path / "held.bin")]
     assert f["documents"] == 2 and r["leaked_total"] == 1
     assert f["documents with any matching window"] == 2
+
+
+def test_remove_heldout_copies_drops_only_real_copies(tmp_path):
+    spec = importlib.util.spec_from_file_location("rm", Path(__file__).parents[1] / "scripts/remove_heldout_copies.py")
+    rm = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(rm)
+    rng = np.random.default_rng(1)
+    bos, eos = 1, 2
+
+    def wrap(body):
+        return np.concatenate([[bos], body, [eos]]).astype(np.uint16)
+    held_a, held_b = rng.integers(10, 8000, 400), rng.integers(10, 8000, 400)
+    near_copy = held_a.copy()
+    near_copy[200:210] = 7                                  # a few changed tokens: still a copy
+    train_docs = [wrap(rng.integers(10, 8000, 3000)), wrap(np.concatenate([rng.integers(10, 8000, 50), near_copy])),
+                  wrap(rng.integers(10, 8000, 3000)), wrap(np.concatenate([held_b[:100], rng.integers(10, 8000, 900)])),
+                  wrap(rng.integers(10, 8000, 3000))]       # doc 3 holds only a quarter of held_b: kept
+    train = np.concatenate(train_docs)
+    (tmp_path / "train.bin").write_bytes(train.tobytes())
+    (tmp_path / "held.bin").write_bytes(np.concatenate([wrap(held_a), wrap(held_b)]).tobytes())
+    starts, remove, counts = rm.find_copies(tmp_path / "train.bin", [tmp_path / "held.bin"], bos, procs=1,
+                                            chunk=700, log=lambda m: None)
+    assert starts.tolist() == np.cumsum([0] + [len(d) for d in train_docs[:-1]]).tolist()
+    assert remove.tolist() == [1] and counts["heldout_documents_with_copies"] == 1
+    tokens, cut = rm.write_without(tmp_path / "train.bin", tmp_path / "new.bin", starts, remove)
+    kept = np.fromfile(tmp_path / "new.bin", dtype=np.uint16)
+    assert kept.tolist() == np.concatenate([d for i, d in enumerate(train_docs) if i != 1]).tolist()
+    assert cut == len(train_docs[1]) and tokens == len(kept)
+
+
+def test_remove_in_place_keeps_every_other_token(tmp_path):
+    spec = importlib.util.spec_from_file_location("rm", Path(__file__).parents[1] / "scripts/remove_heldout_copies.py")
+    rm = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(rm)
+    rng = np.random.default_rng(2)
+    docs = [np.concatenate([[1], rng.integers(10, 8000, int(rng.integers(5, 60))), [2]]).astype(np.uint16)
+            for _ in range(40)]
+    data = np.concatenate(docs)
+    starts = np.cumsum([0] + [len(d) for d in docs[:-1]])
+    for remove in ([3, 17, 38], [0], [39], [5, 6, 7, 36, 37, 39], []):
+        path = tmp_path / "train.bin"
+        path.write_bytes(data.tobytes())
+        holes = rm.holes_of(starts, np.array(remove, dtype=np.int64), len(data))
+        tokens, cut = rm.remove_in_place(path, holes)
+        out = np.fromfile(path, dtype=np.uint16)
+        kept = np.concatenate([d for i, d in enumerate(docs) if i not in remove])
+        assert len(out) == tokens == len(kept) and cut == len(data) - len(kept)
+        assert sorted(out.tolist()) == sorted(kept.tolist())               # the same tokens, only moved
+        removed = {i: d.tobytes() for i, d in enumerate(docs) if i in remove}
+        for d in removed.values():                                         # no removed document survives whole
+            assert d not in out.tobytes() or any(d == k.tobytes() for i, k in enumerate(docs) if i not in remove)
+        new_n, moves = rm.fill_plan(holes, len(data))
+        for dst, src, length in moves:                                     # every move reads past the new end
+            assert src >= new_n and dst + length <= new_n
